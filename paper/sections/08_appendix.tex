@@ -1,0 +1,248 @@
+\section{Formal Proofs}
+\label{app:proofs}
+
+\subsection{Proof of Proposition~\ref{prop:leace_cca} (Exact LEACE Erasure and Symmetrized CCA Invariance)}
+\label{app:proof_prop1}
+
+\begin{proof}
+We establish both parts directly from linear algebra without distributional assumptions.
+
+\emph{Part 1 (Exact Closed-Form LEACE Covariance Annihilation).}
+Assume without loss of generality that the columns of $X \in \R^{N \times d}$ and $Z \in \R^{N \times q}$ are sample-centered ($\vect{1}_N^\top X = \vect{0}$, $\vect{1}_N^\top Z = \vect{0}$). The empirical cross-covariance matrix is $C_{XZ} = \tfrac{1}{N} X^\top Z \in \R^{d \times q}$ with rank $r \le \min(d, q)$. Computing a thin QR factorization $C_{XZ} = Q_C R_C$ yields $Q_C \in \R^{d \times r}$ with $Q_C^\top Q_C = I_r$ and $C_{XZ} = Q_C R_C$. Under the orthogonal projector $P_\perp = I_d - Q_C Q_C^\top$, the cleaned representations $X^{\mathrm{clean}} = X P_\perp$ remain centered and satisfy
+\begin{align}
+  \Cov(X^{\mathrm{clean}}, Z)
+  &= \frac{1}{N}(X P_\perp)^\top Z
+   = P_\perp \left(\frac{1}{N} X^\top Z\right)
+   = (I_d - Q_C Q_C^\top) Q_C R_C \nonumber\\
+  &= (Q_C - Q_C I_r) R_C = \vect{0}_{d \times q}.
+\end{align}
+Now consider any linear predictor $\hat{z} = X^{\mathrm{clean}}\vect{\beta}$ targeting any linear combination $z = Z\vect{\gamma}$ ($\vect{\beta} \in \R^d$, $\vect{\gamma} \in \R^q$). Because $\inner{X^{\mathrm{clean}}\vect{\beta}}{Z\vect{\gamma}} = N\,\vect{\beta}^\top \Cov(X^{\mathrm{clean}}, Z)\vect{\gamma} = 0$, the squared prediction error expands as
+\begin{equation}
+  \norm{z - X^{\mathrm{clean}}\vect{\beta}}_2^2
+  = \norm{z}_2^2 + \norm{X^{\mathrm{clean}}\vect{\beta}}_2^2
+  \ge \norm{z}_2^2,
+\end{equation}
+so $R^2 = 1 - \norm{z - X^{\mathrm{clean}}\vect{\beta}}_2^2 / \norm{z}_2^2 = -\norm{X^{\mathrm{clean}}\vect{\beta}}_2^2 / \norm{z}_2^2 \le 0$, independently of the conditioning or anisotropy of $\Cov(X)$. Notice that unlike unnormalized ridge subtraction, the thin-QR projector requires no inversion of $\Cov(X)$ and therefore never suffers ill-conditioning blow-up on narrow residual cones \citep{belrose2023leace}.
+
+\emph{Part 2 (Bitwise Label-Swap Invariance of Symmetrized Within-Group CCA).}
+Let $\vect{d}_i^{(A)} = \vect{x}_{i,1}^{(A)} - \vect{x}_{i,2}^{(A)}$ and $\vect{d}_i^{(B)} = \vect{x}_{i,1}^{(B)} - \vect{x}_{i,2}^{(B)}$ for $i = 1, \dots, M$. Stacking both signs gives
+\begin{equation}
+  D^{(A)} = \bigl[\vect{d}_1^{(A)},\, -\vect{d}_1^{(A)},\, \dots,\, \vect{d}_M^{(A)},\, -\vect{d}_M^{(A)}\bigr]^\top \in \R^{2M \times d_A},
+\end{equation}
+and analogously for $D^{(B)}$. Notice first that the column means of $D^{(A)}$ and $D^{(B)}$ are identically $\vect{0}$, because every $\vect{d}_i$ is paired with $-\vect{d}_i$. Next, let $\vect{s} \in \{-1, +1\}^M$ be any arbitrary vector of per-pair label swaps transforming $\vect{d}_i^{(A)} \mapsto s_i \vect{d}_i^{(A)}$ and $\vect{d}_i^{(B)} \mapsto s_i \vect{d}_i^{(B)}$ simultaneously. Because $s_i^2 = 1$ for every $i$, all three second-moment matrices entering regularized CCA \citep{hotelling1936relations} are identically invariant:
+\begin{align}
+  (D^{(A)}_{\vect{s}})^\top D^{(A)}_{\vect{s}} &= 2 \sum_{i=1}^M s_i^2 \vect{d}_i^{(A)} (\vect{d}_i^{(A)})^\top = 2 \sum_{i=1}^M \vect{d}_i^{(A)} (\vect{d}_i^{(A)})^\top, \\
+  (D^{(A)}_{\vect{s}})^\top D^{(B)}_{\vect{s}} &= 2 \sum_{i=1}^M s_i^2 \vect{d}_i^{(A)} (\vect{d}_i^{(B)})^\top = 2 \sum_{i=1}^M \vect{d}_i^{(A)} (\vect{d}_i^{(B)})^\top,
+\end{align}
+and identically for $(D^{(B)}_{\vect{s}})^\top D^{(B)}_{\vect{s}}$. Hence the generalized singular-value decomposition defining the canonical pairs $(\vect{u}_k, \vect{v}_k)$ is identical up to an overall $\pm 1$ sign ambiguity per mode. Fixing the sign of each mode deterministically via a permutation-invariant hash over unordered pair endpoints (e.g., orienting $\vect{u}_k$ against the sum of unordered pair averages $\sum_i (\vect{x}_{i,1}^{(A)} + \vect{x}_{i,2}^{(A)})$) removes the $\pm 1$ sign ambiguity independently of $\vect{s}$, yielding exact $0.00 \times 10^0$ bitwise invariance to arbitrary label swaps.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:bilinear_neutrality} (Bilinear Counter-Torque Placebo Neutrality and Case-Shuffle Collapse)}
+\label{app:proof_prop2}
+
+\begin{proof}
+Consider any finite sum of pure bilinear features
+\begin{equation}
+  s(C, R) = \sum_{j=1}^m w_j\,\qcrisis(C)^\top M_j \dqrem(C, R)
+  = \qcrisis(C)^\top M \dqrem(C, R),
+  \qquad M = \sum_{j=1}^m w_j M_j \in \R^{K \times K_r},
+\end{equation}
+with pairwise preference score $\Delta S(C, R_a, R_b) = s(C, R_a) - s(C, R_b)$.
+
+\emph{Part 1 (Bilinear Antisymmetry and Unseen-Domain Centroid Cancellation).}
+By linearity in the first argument,
+\begin{equation}
+  s(-\qcrisis, \dqrem) + s(\qcrisis, \dqrem)
+  = (-\qcrisis)^\top M \dqrem + \qcrisis^\top M \dqrem = 0,
+\end{equation}
+and by linearity in the second argument, $\Delta S(C, R_b, R_a) = -\Delta S(C, R_a, R_b)$. Furthermore, suppose unseen domain $d$ introduces an additive domain shift $\vect{\mu}_d \in \R^{K_r}$ to all remedy embeddings, so observed linear RMS-scaled vectors are $\widetilde{\Delta \vect{q}}_{\mathrm{rem}}(C, R) = \dqrem(C, R) + \vect{\mu}_d$. Because no nonlinear per-vector $\ell_2$ normalization is applied after shifting, the pairwise difference cancels $\vect{\mu}_d$ identically:
+\begin{align}
+  \widetilde{\Delta \vect{q}}_{\mathrm{rem}}(C, R_a) - \widetilde{\Delta \vect{q}}_{\mathrm{rem}}(C, R_b)
+  &= \bigl(\dqrem(C, R_a) + \vect{\mu}_d\bigr) - \bigl(\dqrem(C, R_b) + \vect{\mu}_d\bigr) \nonumber\\
+  &= \dqrem(C, R_a) - \dqrem(C, R_b),
+\end{align}
+ensuring $0.00 \times 10^0$ sensitivity to any constant unseen-domain offset.
+
+\emph{Part 2 (Expected Placebo Neutrality).}
+Let $(R_a, R_b)$ be a placebo pair whose remedy difference decomposes into a case-invariant executive-varnish vector $\vect{v}_{\mathrm{varnish}}$ plus zero-mean case noise $\vect{\epsilon}_C$ satisfying $\E_{C \in d}[\vect{\epsilon}_C \mid \qcrisis(C)] = \vect{0}$. By iterated expectation and unlabeled per-domain origin centering $\E_{C \in d}[\qcrisis(C)] = \vect{0}$:
+\begin{align}
+  \E_{C \in d}[\Delta S(C, R_a, R_b)]
+  &= \E_{C \in d}\!\left[\qcrisis(C)^\top M \big(\vect{v}_{\mathrm{varnish}} + \E[\vect{\epsilon}_C \mid \qcrisis(C)]\big)\right] \nonumber\\
+  &= \left(\E_{C \in d}[\qcrisis(C)]\right)^\top M \vect{v}_{\mathrm{varnish}}
+   = \vect{0}^\top M \vect{v}_{\mathrm{varnish}} = 0.
+\end{align}
+In stark contrast, any additive main effect $\vect{a}^\top (\dqrem(C, R_a) - \dqrem(C, R_b))$ contributes a non-zero constant bias $\vect{a}^\top \vect{v}_{\mathrm{varnish}}$ on every case $C$, explaining why \code{v1} scored \saVOneWBParkAPct\% on \code{Parkinson's~A} whereas \code{v1.1} drops immediately to \saVElevenParkAPct\% (\code{Q$\to$G} \saVElevenQtoGParkAPct\%, \code{G$\to$Q} \saVElevenGtoQParkAPct\%).
+
+\emph{Part 3 (Counterfactual Case-Shuffle Collapse).}
+When $\qcrisis(C)$ is replaced by an independent permuted coordinate $\qcrisis(C_\pi)$ sampled uniformly across cases in domain $d$ independently of $(C, R_a, R_b)$, independence factorizes the expectation:
+\begin{equation}
+  \E[\Delta S_{\pi}]
+  = \E\!\left[\qcrisis(C_\pi)\right]^\top M\,\E\!\left[\dqrem(C, R_a) - \dqrem(C, R_b)\right]
+  = \vect{0}^\top M\,\E\!\left[\Delta \vect{d}_{\mathrm{rem}}\right] = 0.
+\end{equation}
+Because the permuted distribution of $\qcrisis(C_\pi)$ is centered at zero, any systematic positive alignment between $\qcrisis(C)$ and the restorative counter-torque direction $M(\dqrem(C, R_a) - \dqrem(C, R_b))$ is destroyed, collapsing paired win-rate to 50\% chance.
+\end{proof}
+
+\section{Complete Locked White-Box Equations and Operator Catalog}
+\label{app:equations}
+
+For full auditability, Tables~\ref{tab:app_ast_traj}, \ref{tab:app_cmv_laws}, and~\ref{tab:app_sa_laws} reproduce the exact locked parameters of every exported white-box law across Studies~3, 4, and~5 directly from the repository's immutable JSON files.
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Study 3 (Regime I) complete exported pure-stdlib weights.} Left: Track~A 9-weight Python \code{ast} scanner (\code{distilled\_rule.json}, intercept $+0.03397$). Right: Track~B 5-weight SWE-Gym trajectory guard (\code{distilled\_traj\_rule.json}, intercept $+1.77369$, threshold $0.33161$).}
+  \label{tab:app_ast_traj}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}rr@{\hspace{1.2em}}>{\raggedright\arraybackslash}Xrr@{}}
+    \toprule
+    \multicolumn{3}{@{}l}{\textbf{Track A: Python AST Scanner (9 Standardized Wts)}} & \multicolumn{3}{l}{\textbf{Track B: SWE Trajectory Guard (5 $\kappa$-Kink Wts)}} \\
+    \cmidrule(r{1em}){1-3} \cmidrule{4-6}
+    \textbf{AST Biomarker Feature} & \textbf{Wt} & \textbf{Dir.} & \textbf{Peel Term \& Coordinate} & \textbf{Kink $x^*$} & \textbf{Wt} \\
+    \midrule
+    \code{eq\_bool\_or\_none\_flag} & $+0.6782$ & Risk & \code{P1\_sig: phase\_\_last\_verify\_pos} & \trajPeelOneXStar & $-2.6645$ \\
+    \code{bare\_except\_flag} & $+0.4810$ & Risk & \code{P4\_hinge: nov\_\_act\_syms\_\_late\_q25} & 0.0318 & $+4.0658$ \\
+    \code{raise\_from\_chain\_ratio} & $+0.3608$ & Risk & \code{P1xP4: last\_verify * late\_nov} & --- & $-2.5692$ \\
+    \code{bare\_or\_broad\_except\_flag} & $+0.2134$ & Risk & \code{P2\_sig: phase\_\_first\_verify\_pos} & 0.9365 & $+0.9642$ \\
+    \code{resource\_outside\_with\_flag} & $+0.1930$ & Risk & \code{P5\_hinge: th\_diag\_lag1\_jacc\_d} & 0.0026 & $+0.1969$ \\
+    \code{mutable\_default\_arg\_flag} & $+0.1741$ & Risk & & & \\
+    \code{with\_context\_ratio} & $-0.0795$ & Safe & \multicolumn{3}{l}{\textit{Peel-1 $\kappa_1(x)$ peak = \trajPeelOnePeakRatio$\times$ median stretch;}} \\
+    \code{implicit\_fallthrough\_ratio} & $+0.0663$ & Risk & \multicolumn{3}{l}{\textit{Peel-1 width $\delta_1 = 0.1746$; Peel-2 $\delta_2 = 0.0889$;}} \\
+    \code{unguarded\_index\_zero\_ratio} & $+0.0552$ & Risk & \multicolumn{3}{l}{\textit{Peel-4 $\delta_4 = 0.0635$; Peel-5 $\delta_5 = 0.0067$.}} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Study 4 (Regime II) complete CMV Platonic White-Box Equations (\code{platonic\_whitebox\_equation.json}).} Every term enters antisymmetrically via $\Delta S(A, B) = s(A) - s(B)$ with zero intercept. Notice that all 8/8 independently selected \code{Granite} terms match \code{Qwen3}'s exact subset and sign.}
+  \label{tab:app_cmv_laws}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}Xrrrrr@{}}
+    \toprule
+    \textbf{Operator} & \textbf{Empirical Interpretation} & \textbf{Cons.\ (10w)} & \textbf{Qwen (12w)} & \textbf{Gran.\ (8w)} & \textbf{Val $r_{AB}$} & \textbf{Boot.\ Stab.} \\
+    \midrule
+    \code{eval\_cca\_03} & Epistemic Shift: Literal Stance & $+0.2646$ & $+0.3091$ & $+0.4765$ & $+0.529$ & 1.000 \\
+    \code{close\_cca\_01} & Closing State: Counterfactual Pivot & $-0.0871$ & $-0.0801$ & $-0.2221$ & $+0.934$ & 0.995 \\
+    \code{M\_P003\_to\_P004} & Markov Transition: Topic Jump & $+0.0628$ & $+0.0516$ & $+0.1402$ & $+0.850$ & 0.990 \\
+    \code{eval\_cca\_13} & Epistemic Shift: Lateral Frame Shift & $-0.2299$ & $-0.2194$ & $-0.5182$ & $+0.406$ & 0.995 \\
+    \code{eval\_cca\_01} & Epistemic Shift: Perspective Reframe & $+0.1322$ & $+0.1627$ & $+0.3096$ & $+0.474$ & 0.990 \\
+    \code{eval\_cca\_17} & Epistemic Shift: Concrete Exemplar & $-0.1604$ & $-0.2327$ & --- & $+0.096$ & 0.980 \\
+    \code{close\_cca\_03} & Closing State: Static Claim & $+0.0537$ & $+0.0481$ & $+0.1924$ & $+0.872$ & 0.950 \\
+    \code{close\_cca\_07} & Closing State: OP-Premise Anchoring & $+0.0476$ & $+0.0454$ & --- & $+0.850$ & 0.980 \\
+    \code{close\_cca\_08} & Closing State: Literal Stance & $-0.0397$ & $-0.0311$ & $-0.0665$ & $+0.840$ & 0.955 \\
+    \code{eval\_cca\_04} & Epistemic Shift: Direct Refutation & $-0.0949$ & $-0.1068$ & $-0.0392$ & $+0.307$ & 0.980 \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textit{Two additional Qwen-only terms in the 12w single-model fit: \code{eval\_cca\_14} ($-0.1940$) and \code{M\_P012\_to\_P015} ($+0.0270$).}} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Study 5 (Regime III) \code{v1} (12-weight) vs.\ \code{v1.1} (\saVElevenWts-weight pure bilinear) counter-torque equations.} Standardized weights $w_j$ enter antisymmetrically as $\Delta S = \sum_j w_j (z_j(C, R_a) - z_j(C, R_b))$. Every \code{v1.1} term is strictly bilinear with zero additive main effects; all 5/5 shared independent \code{Qwen3}/\code{Granite} terms (\code{B\_rem\_1}--\code{B\_rem\_5}) carry identical positive signs.}
+  \label{tab:app_sa_laws}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.45cm}rr@{\hspace{1.0em}}>{\raggedright\arraybackslash}Xrrrr@{}}
+    \toprule
+    \multicolumn{3}{@{}l}{\textbf{\code{v1} Consensus (12w; Uncond.\ + CT)}} & \multicolumn{5}{l}{\textbf{\code{v1.1} Pure Varnish-Free Bilinear Consensus (\saVElevenWts{}w)}} \\
+    \cmidrule(r{1.2em}){1-3} \cmidrule{4-8}
+    \textbf{Feature} & \textbf{Std.\ Wt} & \textbf{Family} & \textbf{Bilinear Term} & \textbf{Cons.\ Wt} & \textbf{Qwen (6w)} & \textbf{Gran.\ (9w)} & \textbf{Boot.\ $z$} \\
+    \midrule
+    \code{rem\_cca\_5} & $+1.842$ & Additive & \code{B\_rem\_2} & $+1.1224$ & $+0.4767$ & $+0.3860$ & 12.18 \\
+    \code{rem\_cca\_2} & $+1.448$ & Additive & \code{B\_rem\_1} & $+1.0302$ & $+0.4752$ & $+0.4181$ & 11.17 \\
+    \code{rem\_cca\_7} & $-1.441$ & Additive & \code{B\_rem\_4} & $+0.9691$ & $+0.4030$ & $+0.3896$ & 10.18 \\
+    \code{T\_Q3} & $+0.816$ & Bilinear & \code{B\_rem\_3} & $+0.8921$ & $+0.3790$ & $+0.3513$ & 9.04 \\
+    \code{rem\_cca\_3} & $+0.578$ & Additive & \code{B\_rem\_5} & $+0.5272$ & $+0.2401$ & $+0.3368$ & 6.55 \\
+    \code{rem\_cca\_1} & $+0.539$ & Additive & \code{B\_rem\_6} & $+0.3388$ & --- & $+0.1425$ & 4.51 \\
+    \code{rem\_cca\_6} & $-0.469$ & Additive & \code{T\_Q9} & $+0.1553$ & --- & --- & 1.66 \\
+    \code{T\_Q11} & $-0.362$ & Bilinear & \code{B\_post\_3} & $+0.0330$ & --- & --- & 1.63 \\
+    \code{rem\_cca\_4} & $-0.278$ & Additive & \multicolumn{5}{l}{\textit{Single-model extra terms: Qwen \code{B\_rem\_7} ($+0.1666$);}} \\
+    \code{T\_Q6} & $-0.248$ & Bilinear & \multicolumn{5}{l}{\textit{Granite \code{B\_post\_1} ($+0.1928$), \code{B\_post\_2} ($+0.1884$),}} \\
+    \code{rel\_energy\_drop} & $+0.192$ & Norm & \multicolumn{5}{l}{\textit{\code{T\_Q8} ($+0.1179$). Max pairwise $|r| = \saVElevenMaxCorr$.}} \\
+    \code{crisis\_axis\_pullback} & $+0.044$ & Bilinear & & & & & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{8-Element Periodic Table and Representative Cross-Domain Twin Catalog}
+\label{app:twins}
+
+Table~\ref{tab:app_periodic_catalog} summarizes all 8 universal dynamical elements discovered unsupervised inside the $K=\saKDims$-D LEACE Quotient Atlas together with real unseen Software and PowerGrid outages matched to their nearest Non-CS twins with \emph{zero shared domain nouns} and \emph{zero archetype labels}.
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{8-Element Periodic Table of Universal System Mechanics and zero-shared-noun cross-domain twins (\code{encyclopedia\_elements.json}).} Every software and power-grid outage below was strictly excluded during fitting and retrieved its exact Non-CS dynamical twin at Top-1 cosine similarity $0.78$--$0.96$.}
+  \label{tab:app_periodic_catalog}
+  \scriptsize
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{2.35cm}rrr>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Sym} & \textbf{Element (Regime)} & \textbf{Q$\leftrightarrow$G Cos} & \textbf{SR} & \textbf{Opt.\ Top-1} & \textbf{Unseen Engineering Outage} & \textbf{Nearest Non-CS Twin (Cosine)} \\
+    \midrule
+    \textbf{Ar} & Autocatalytic Runaway (Shattering) & 0.959 & 5.61 & 56.2\% &
+      SW: Webhook Delivery Dispatcher;\newline PG: Transformer Core Saturation &
+      Traffic: River Lock Sediment Shoaling (0.782);\newline Chem.: Bleach Storage Vessel (0.901) \\
+    \addlinespace[2pt]
+    \textbf{Ct} & Congestion Thrashing (Shattering) & 0.969 & 3.78 & 75.0\% &
+      SW: Linux Epoll Thread Pool;\newline PG: Smart Meter RF Collector &
+      Chem.: Reverse-Osmosis Spiral Module (0.913);\newline Biol.: ER Chaperone Folding (0.899) \\
+    \addlinespace[2pt]
+    \textbf{Do} & Delayed Oscillation (Compact) & 0.971 & 4.59 & 93.8\% &
+      SW: CloudFront Edge TTL Tuner;\newline PG: Hydro Turbine Governor &
+      Ecol.: Rangeland Cattle Stocking (0.892);\newline Traffic: Adaptive Signal Corridor (0.851) \\
+    \addlinespace[2pt]
+    \textbf{Pm} & Proxy Metric Gaming (Compact) & 0.950 & 3.86 & 81.2\% &
+      SW: Search Click-Through Ranker;\newline PG: Grid Queue Velocity Spec &
+      Org.: Job-Placement Stipends (0.871);\newline Chem.: Polymer Melt-Flow Spec (0.912) \\
+    \addlinespace[2pt]
+    \textbf{Cd} & Commons Depletion (Shattering) & 0.980 & 3.93 & 43.8\% &
+      SW: Multi-Tenant Ceph NVMe Pool;\newline PG: Campus Chilled-Water Loop &
+      Traffic: Harbor Outer Anchorage (0.793);\newline Traffic: Exempt-Vehicle HOV Lane (0.782) \\
+    \addlinespace[2pt]
+    \textbf{Bc} & Buffer Cliff Collapse (Shattering) & 0.980 & 3.33 & 87.5\% &
+      SW: Kafka Disk Retention Volume;\newline PG: Switchgear Receiver Tank &
+      Econ.: Corporate Pension Trust (0.892);\newline Chem.: Oil Antioxidant Depletion (0.913) \\
+    \addlinespace[2pt]
+    \textbf{Cl} & Circular Deadlock (Compact) & 0.976 & 3.88 & 100.0\% &
+      SW: K8s InitContainer Dependency;\newline PG: Aircraft Dual-Channel Voter &
+      Chem.: Tri-Vessel Startup Interlock (0.867);\newline Chem.: Dual-Chamber Adsorber Lock (0.962) \\
+    \addlinespace[2pt]
+    \textbf{Cs} & Cascading Spillover (Compact) & 0.955 & 4.93 & 75.0\% &
+      SW: Global Anycast DNS Failover;\newline PG: Parallel Step-Down Xfmrs &
+      Econ.: Clearinghouse Default Alloc.\ (0.896);\newline Chem.: Multi-Boiler Steam Bank (0.892) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Hardware Telemetry, Memory Ceilings, and 10-Manifest SHA-256 Audit}
+\label{app:telemetry}
+
+All five campaigns ran on a single Apple Silicon M4 Pro MacBook Pro (24\,GiB unified memory, macOS, PyTorch \code{mps}, Python 3.13.11) using frozen \code{bfloat16} checkpoints \code{Qwen3-4B} (commit \code{cdbee75f17c0}) and \code{Granite-3.1-2B} (commit \code{bbc2aed595bd}). Table~\ref{tab:app_telemetry} logs measured runtime and peak unified memory across both GPU-harvest and zero-LLM scientific-discovery phases, alongside our 10 immutable SHA-256 archive manifests.
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Hardware telemetry and SHA-256 archive integrity across Studies 1--5.} Zero-LLM scientific discovery pipelines (\code{PlatonicTransferEngine} and \code{system\_atlas v1.1}) reproduce all white-box laws in $<20$\,s and $\le 2.3$\,GB RAM with zero GPU requirement.}
+  \label{tab:app_telemetry}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+    \toprule
+    \textbf{Pipeline Stage} & \textbf{Compute Backend} & \textbf{Wall Time} & \textbf{Peak RSS (GB)} \\
+    \midrule
+    Study 3A: Stage~0 Plumbing Validation & Zero-GPU CPU & 1.56\,s & 0.521 \\
+    Study 3A: \code{Qwen3-4B} Python AST Activation Harvest & Apple \code{mps} & 457.5\,s & 9.178\textsuperscript{\dag} \\
+    Study 3B: \code{Qwen3-4B} SWE-Gym Trajectory Harvest & Apple \code{mps} & 759.6\,s & 8.487 \\
+    Study 4: Dual-Model CMV Harvest (\code{Qwen3} / \code{Granite}) & Apple \code{mps} & 1,323\,s / 1,160\,s & 8.512 / 10.481 \\
+    Study 4: Platonic Coordinate White-Box Discovery (\code{PlatonicTransferEngine}) & \textbf{Zero-LLM CPU} & \textbf{\cmvPlatElapsedSec\,s} & \textbf{\cmvPlatPeakRSS} \\
+    Study 5 \code{v1}: Dual-Model 512-Case Harvest (\code{Qwen3} / \code{Granite}) & Apple \code{mps} & 751.3\,s / 697.4\,s & 8.246 / 9.257 \\
+    Study 5 \code{v1}: Quotient Atlas + BSF/SAE + Block-Ising (Phase~2A) & Zero-LLM CPU & 17.27\,s & 1.989 \\
+    Study 5 \code{v1}: Live 12D Causal Patching (\code{Qwen3} / \code{Granite}) & Apple \code{mps} & 1,648\,s / 1,392\,s & 8.334 / 10.434 \\
+    Study 5 \code{v1.1}: Pure Bilinear Counter-Torque + LODO + Open-Pool + Geodesics & \textbf{Zero-PyTorch CPU} & \textbf{\saVElevenElapsedSec\,s} & \textbf{\saVElevenPeakRSS} \\
+    \midrule
+    \multicolumn{4}{@{}p{\textwidth}@{}}{\textbf{Immutable Archive Checksums:} 10/10 canonical SHA-256 manifests verified intact (\textbf{982 locked files}, 0 bytes mutated): {\scriptsize \code{primary\_4b\_v2\_1/archive\_before.sha256} (56), \code{primary\_4b\_v2\_2\_frozen/archive\_v2\_1.sha256} (70), \code{primary\_4b\_v2\_3\_final/archive\_v2\_2\_frozen.sha256} (51), \code{telescope\_4b/archive\_v2\_3\_final.sha256} (59), \code{distill\_4b/archive\_telescope\_4b.sha256} (24), \code{traj\_distill\_4b/archive\_distill\_4b.sha256} (621), \code{belief\_kinematics/archive\_traj\_distill\_4b.sha256} (35), \code{belief\_kinematics\_platonic\_test/archive\_belief\_kinematics.sha256} (30), \code{synthesis\_release/archive\_platonic\_test.sha256} (7), \code{system\_atlas\_v1\_1/archive\_system\_atlas\_v1.sha256} (29). \textsuperscript{\dag}Includes MPS driver pool.}} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

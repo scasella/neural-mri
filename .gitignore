@@ -8,6 +8,16 @@ __pycache__/
 .DS_Store
 **/.DS_Store
 
+# LaTeX build intermediates (keep main.pdf, main.bbl, arxiv_submission.tar.gz, figures/*.pdf)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
 # Ignore heavy binary caches, raw activation dumps, checkpoints, git mirrors, and videos under artifacts/
 artifacts/*
 
@@ -96,3 +106,20 @@ artifacts/belief_kinematics_platonic_test/*
 !artifacts/belief_kinematics_platonic_test/platonic_whitebox_summary.json
 !artifacts/belief_kinematics_platonic_test/platonic_whitebox_ui.png
 !artifacts/belief_kinematics_platonic_test/ui_verification.json
+
+!artifacts/paper_figures/
+artifacts/paper_figures/*
+!artifacts/paper_figures/*.svg
+
+!artifacts/system_atlas/
+artifacts/system_atlas/*
+!artifacts/system_atlas/*.json
+!artifacts/system_atlas/*.jsonl
+!artifacts/system_atlas/*.sha256
+!artifacts/system_atlas/periodic_table_ui.png
+
+!artifacts/system_atlas_v1_1/
+artifacts/system_atlas_v1_1/*
+!artifacts/system_atlas_v1_1/*.json
+!artifacts/system_atlas_v1_1/*.sha256
+!artifacts/system_atlas_v1_1/*.png

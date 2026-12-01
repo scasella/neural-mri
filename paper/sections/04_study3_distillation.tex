@@ -1,0 +1,85 @@
+\section{Study 3 (Regime I): Full Zero-AI Symbolic Compilation on Formal and Semi-Structured Substrates}
+\label{sec:study3}
+
+Having established that Layer~\mriEpiPeakLayer\ organizes abstract epistemic state into coherent multi-dimensional subspaces, we next test the \emph{Pleiades} scientific-discovery loop \citep{goodfire2025research}: can we use frozen Layer~\mriEpiPeakLayer\ geometry to discover subtle domain biomarkers, identify nonlinear phase-transition thresholds without tuning on labels, and compile the resulting predictive laws completely \emph{out} of the neural network into microsecond pure-stdlib software?
+
+\subsection{Orthogonal Onion-Peeling Deflation and Manifold Capacity Stretch \texorpdfstring{$\kappa(x)$}{kappa(x)}}
+\label{sec:onion_kappa}
+
+Distilling multiple non-redundant symbolic features from a high-dimensional residual space requires two mathematical primitives: iterative deflation of already-explained variance and an unsupervised geometric detector of functional tipping points.
+
+\begin{definition}[Iterative Orthogonal Onion-Peeling Deflation and Manifold Capacity Stretch $\kappa(x)$]
+\label{def:onion_kappa}
+Let $H^{(0)} \in \R^{N \times d}$ denote centered Layer~\mriEpiPeakLayer\ representations over a discovery corpus with binary risk indicator $\vect{y} \in \{0, 1\}^N$ and candidate symbolic coordinate family $\mathcal{F} = \{f: \mathcal{X} \to \R\}$. At peel iteration $m \ge 1$:
+\begin{enumerate}
+  \item Fit a regularized linear risk direction $\vect{w}^{(m)} \in \R^d$ on the deflated activations $H^{(m-1)}$ (projected onto top active \code{GrassmannianBSF} blocks) and select the symbolic coordinate $f_m \in \mathcal{F}$ maximizing out-of-fold correlation with the neural score $H^{(m-1)}\vect{w}^{(m)}$.
+  \item \emph{Orthogonal Onion-Peeling Deflation:} Letting $\vect{z}_m \in \R^N$ be the centered vector of $f_m$ values across the discovery set and $Q_m \in \R^{N \times m}$ an orthonormal basis for $\operatorname{span}(\vect{z}_1, \dots, \vect{z}_m)$, form the exact orthogonal residual
+  \begin{equation}
+    H^{(m)} = (I_N - Q_m Q_m^\top)\,H^{(0)},
+    \qquad \norm{Q_m^\top H^{(m)}}_\infty = 0,
+    \label{eq:onion_peel}
+  \end{equation}
+  so every subsequent peel $m+1$ is constrained strictly to neural signal linearly unexplained by $\{f_1, \dots, f_m\}$ (empirically verified to residual $\le 1.03 \times 10^{-7}$).
+  \item \emph{Unsupervised Manifold Capacity Stretch $\kappa_m(x)$:} To locate where the neural manifold bends sharply along scalar coordinate $x = f_m$ \emph{without consulting labels $\vect{y}$}, compute the local mean representation $\vect{\mu}(x) = \E[\vect{h} \mid f_m \approx x]$ via Nadaraya--Watson kernel smoothing and define the local manifold speed (arc-length stretch)
+  \begin{equation}
+    \kappa_m(x) = \norm{\frac{d\vect{\mu}(x)}{dx}}_2,
+    \qquad x_m^* = \arg\max_{x \in \mathcal{I}} \kappa_m(x).
+    \label{eq:kappa_stretch}
+  \end{equation}
+  A sharp peak in $\kappa_m(x)$ signals an intrinsic representation phase transition at $x_m^*$, yielding a zero-label sigmoid or hinge kink $\sigma((x - x_m^*)/\delta_m)$ whose threshold $x_m^*$ is fixed solely by unsupervised manifold geometry.
+\end{enumerate}
+\end{definition}
+
+Before scaling to real software repositories, Stage~0 validated this entire zero-GPU deflation pipeline on cached \code{telescope\_4b} activations (1.84\,s, 0.521\,GB RSS), where Layer~\mriEpiPeakLayer\ validation AUROC reached 0.9706, Peel-1 manifold stretch exhibited a $2.081\times$ kink at $x^* = 0.8907$, and the compiled 4-feature pure-stdlib rule achieved 0.9766 validation AUROC with 0.0000 confounder drift.
+
+\subsection{Track A (Regime I-A): Formal Syntax --- Python AST Biomarker Distillation}
+\label{sec:track_a_ast}
+
+We harvested real bug-fix commits across \textbf{\astTotalRepos\ open-source Python repositories}, partitioned strictly at the repository boundary into \astDiscRepos\ discovery repositories ($N = \astNDisc$ LOC-matched buggy/fixed functions), \astOptimaRepos\ strictly unseen \emph{OPTIMA} evaluation repositories ($N = \astNOptima$), and a \emph{Parkinson's specificity control} of $N = \astNParkinsons$ benign typed-refactor commits (adding static type annotations without altering runtime semantics).
+
+A nuanced empirical regime emerged immediately on isolated functions stripped of surrounding repository context. Frozen single-pass \code{Qwen3-4B} Layer~\mriEpiPeakLayer\ achieved a modest \astValTeacherAUROC\ validation AUROC and \textbf{\astOptTeacherAUROC} unseen OPTIMA AUROC (code \code{GrassmannianBSF} Val FVE = \astCodeBSFFVE), while classical software-complexity baselines \citep{mccabe1976complexity} scored \astValLitAUROC\ on validation and \astOptLitAUROC\ on unseen OPTIMA. Compiling the orthogonally peeled signals into a \textbf{\astNWeights-weight pure-stdlib \code{ast} scanner} (zero PyTorch, zero NumPy; complete weights in Appendix~\ref{app:equations}) yielded two decisive advantages (Table~\ref{tab:study3_regime1}):
+\begin{enumerate}
+  \item \textbf{Structural Denoising Beyond a Weak Teacher:} Running at \textbf{\astLatencyUs\,$\mu$s/function} (\astThroughput\ functions/sec, \astSpeedupX$\times$ faster than neural inference), the \astNWeights-weight AST scanner achieved \astValRuleAUROC\ validation AUROC and \textbf{\astOptRuleAUROC} unseen OPTIMA AUROC---outperforming classical complexity by \textbf{$+\astOptGainVsLit$} ($p = \astOptPVsLit$; \astOptPairedWRPct\% paired win-rate) and surpassing its own single-pass neural teacher via structural denoising of lexical identifier noise.
+  \item \textbf{\astParkFPRedX$\times$ Lower Typed-Refactor False-Positive Drift:} Classical complexity metrics severely misclassified benign static type annotations as defect risk (\textbf{\astParkLitAUROC} Parkinson's AUROC, with the neural teacher also drifting to \astParkTeacherAUROC). By contrast, the compiled AST scanner remained calibrated at \textbf{\astParkRuleAUROC} (\astParkFPRedX$\times$ lower false-positive elevation above chance).
+\end{enumerate}
+
+\noindent\textbf{Candid Boundary:} Dogfooding the scanner across our own \code{src/} tree (\astDogfoodFiles\ files, \astDogfoodFuncs\ functions in 0.196\,s) surfaced an instructive semantic limit of isolated AST rules: the unclosed-resource check (\code{resource\_outside\_with\_flag}) triggers false alarms on legitimate ownership-transfer factories (such as \code{\_\_enter\_\_} hooks or FastAPI dependency generators) whose callers manage context teardown.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Study 3 (Regime I) zero-AI symbolic compilation across formal syntax (Track~A) and semi-structured agent traces (Track~B).} Both compiled pure-stdlib rules run in $<170\,\mu$s with zero neural dependencies, beat conventional baselines on unseen OPTIMA repositories, and remain immune to Parkinson's confounder drift.}
+  \label{tab:study3_regime1}
+  \footnotesize
+  \setlength{\tabcolsep}{3.8pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrrr@{}}
+    \toprule
+    \textbf{Track \& Model} & \textbf{Disc.\ Val} & \textbf{OPTIMA} & \textbf{Parkinson's} & \textbf{Latency} & \textbf{Speedup} \\
+    & \textbf{AUROC} & \textbf{AUROC} & \textbf{(ideal 0.50)} & \textbf{($\mu$s)} & \textbf{vs.\ 4B} \\
+    \midrule
+    \multicolumn{6}{@{}p{\textwidth}@{}}{\textit{Track A: Python AST Bug Biomarkers (\astDiscRepos\ disc / \astOptimaRepos\ OPTIMA repos; $N=\astNOptima$ OPTIMA, $N=\astNParkinsons$ typed refactors)}} \\
+    Classical Complexity Baseline \citep{mccabe1976complexity} & \astValLitAUROC & \astOptLitAUROC & \astParkLitAUROC\ \emph{(FAIL)} & --- & --- \\
+    Frozen \code{Qwen3-4B} Layer~20 Teacher & \astValTeacherAUROC & \astOptTeacherAUROC & \astParkTeacherAUROC & ${\sim}251{,}000$ & $1\times$ \\
+    \textbf{Compiled \astNWeights-Weight Stdlib \code{ast} Rule} & \textbf{\astValRuleAUROC} & \textbf{\astOptRuleAUROC} & \textbf{\astParkRuleAUROC}\ \emph{(\astParkFPRedX$\times$)} & \textbf{\astLatencyUs} & \textbf{\astSpeedupX$\times$} \\
+    \midrule
+    \multicolumn{6}{@{}p{\textwidth}@{}}{\textit{Track B: SWE-Gym/OpenHands Agent Trajectories (\trajDiscRepos\ disc / \trajOptimaRepos\ OPTIMA repos; $N=\trajNOptima$ OPTIMA, $N=\trajNParkinsons$ debug controls)}} \\
+    Handwritten Count Heuristics (8 features) & \trajValHWAUROC & \trajOptHWAUROC & \trajParkHWAUROC\ \emph{(FAIL)} & --- & --- \\
+    Ablation: Median-Split Kink ($q_{50}=\trajPeelOneQFifty$) & --- & \trajOptMedianAUROC & --- & \trajLatencyUs & \trajSpeedupX$\times$ \\
+    Ablation: Linear Unkinked Features & --- & \trajOptLinearAUROC & --- & \trajLatencyUs & \trajSpeedupX$\times$ \\
+    Frozen \code{Qwen3-4B} Layer~20 Teacher & \textbf{\trajValTeacherAUROC} & \textbf{\trajOptTeacherAUROC} & --- & ${\sim}418{,}000$ & $1\times$ \\
+    \textbf{Compiled \trajNWeights-Weight $\kappa(x)$ Stdlib Guard} & \trajValRuleAUROC & \textbf{\trajOptRuleAUROC} & \textbf{\trajParkRuleAUROC}\ \emph{(0.000 FP)} & \textbf{\trajLatencyUs} & \textbf{\trajSpeedupX$\times$} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Track B (Regime I-B): Semi-Structured Traces --- Direct Proof of \texorpdfstring{$\kappa(x)$}{kappa(x)} Discovery}
+\label{sec:track_b_traj}
+
+To test the true high-teacher \emph{Pleiades} regime, we moved to multi-turn software-engineering agent trajectories from \code{SWE-Gym} \citep{pan2024training} and \code{OpenHands} \citep{wang2025openhands} across \textbf{\trajTotalRepos\ repositories} (\trajDiscRepos\ discovery repos $N = \trajNDisc$; \trajOptimaRepos\ strictly unseen OPTIMA repos $N = \trajNOptima$; and $N = \trajNParkinsons$ resolved high-friction debugging trajectories as a Parkinson's control). All 8 conventional human count heuristics (turn count, traceback counts, bash retries) were strictly quarantined inside \code{Baseline\_Handwritten}.
+
+Here, mid-network depth emergence struck decisively: frozen \code{Qwen3-4B} validation AUROC peaked at \textbf{Layer~20 (\trajLTwentyAUROC)}, decisively surpassing Layer~16 (\trajLSixteenAUROC), Layer~24 (\trajLTwentyFourAUROC), and the handwritten baseline (\code{Baseline\_\allowbreak Handwritten}, \trajValHWAUROC), and generalized to \textbf{\trajOptTeacherAUROC} on unseen OPTIMA repositories (vs.\ \trajOptHWAUROC\ for handwritten counts).
+
+More importantly, Track~B delivered direct, falsifiable proof of unsupervised $\kappa(x)$ phase-transition discovery (Definition~\ref{def:onion_kappa}). On Peel~1, orthogonal deflation surfaced \code{phase\_\_last\_verify\_pos} (the normalized trajectory position of the agent's final verification step; validation neural $r = -0.533$, $p = 3.3 \times 10^{-14}$). Because over half of discovery trajectories terminate right after a test run, the naive sample median \emph{degenerated completely} at $q_{50} = \trajPeelOneQFifty$, collapsing median-split unseen OPTIMA AUROC to \trajOptMedianAUROC. By contrast, purely unsupervised manifold capacity stretch $\kappa_1(x)$ exhibited a sharp \textbf{\trajPeelOnePeakRatio$\times$} peak over the median stretch right at \textbf{$x^* = \trajPeelOneXStar$}, identifying the exact endgame verification cliff without seeing a single outcome label. Replacing the degenerate median with the $\kappa_1(x)$ kink lifted unseen OPTIMA AUROC by \textbf{$+\trajOptGainVsMedPP$\,pp} ($p = \trajOptPVsMed$, \trajOptRuleAUROC\ vs.\ \trajOptMedianAUROC) and $+2.10$\,pp over unkinked linear features (\trajOptLinearAUROC).
+
+The resulting \textbf{\trajNWeights-weight pure-stdlib trajectory guard} (capturing a compact ``late symbol novelty $\times$ missing endgame verification'' interaction; Appendix~\ref{app:equations}) runs in \textbf{\trajLatencyUs\,$\mu$s/trajectory} (\trajThroughput\ trajectories/sec, \trajSpeedupX$\times$ speedup), achieves \textbf{\trajOptRuleAUROC} unseen OPTIMA AUROC ($+\trajOptGainVsHW$ over handwritten counts, $p = \trajOptPVsHW$; \trajOptExcessRetPct\% teacher excess retention), matches the 4B neural teacher head-to-head on unseen \code{python\_\_mypy} (\trajMypyAUROC\ vs.\ 0.7621), and maintains \textbf{\trajParkFPElev} debugging-friction false-positive elevation (\textbf{\trajParkRuleAUROC} Parkinson's AUROC where handwritten counts failed at \trajParkHWAUROC).
+
+\noindent\textbf{Candid Boundary (Where Symbolic Grammars Begin to Fracture):} Per-repository inspection revealed a sharp failure mode on unseen \code{conan-io\_\_conan}, where the zero-AI stdlib rule fell to \textbf{\trajConanAUROC} while frozen \code{Qwen3-4B} maintained 0.7556. Conan invokes bespoke C++/build test harnesses invisible to generic \code{pytest}/\code{unittest} command regexes. This single repository foreshadowed the exact cliff explored in Study~4: as soon as semantic variation escapes a fixed surface grammar, full symbolic compilation breaks down.

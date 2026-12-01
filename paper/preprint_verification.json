@@ -1,0 +1,82 @@
+{
+  "all_passed": true,
+  "elapsed_seconds": 5.76,
+  "gate1_archives_pre": {
+    "manifests_verified": 10,
+    "total_files": 982,
+    "all_intact": true,
+    "failures": []
+  },
+  "gate1_archives_post": {
+    "manifests_verified": 10,
+    "total_files": 982,
+    "all_intact": true,
+    "failures": []
+  },
+  "gate2_markdown_cleanups": {
+    "passed": true,
+    "root_md_file_url_hits": {},
+    "encyclopedia_v1_1_pointer": true,
+    "readme_preprint_links": true
+  },
+  "gate3_macros_ascii_bibtex": {
+    "passed": true,
+    "macro_count": 278,
+    "macro_missing": [],
+    "macro_extra": [],
+    "macro_mismatches": {},
+    "non_ascii_files": {},
+    "bib_entries": 21,
+    "unused_bib_keys": [],
+    "undefined_cite_keys": [],
+    "abstract_words": 244
+  },
+  "gate4_pdf_typography": {
+    "passed": true,
+    "pages": 30,
+    "pdf_bytes": 682242,
+    "pdf_valid_header": true,
+    "figures": {
+      "fig1_depth_and_substrates.pdf": {
+        "exists_and_pdf": true,
+        "bytes": 33070
+      },
+      "fig2_cross_species_transfer.pdf": {
+        "exists_and_pdf": true,
+        "bytes": 32148
+      },
+      "fig3_periodic_table_and_counter_torque.pdf": {
+        "exists_and_pdf": true,
+        "bytes": 59564
+      },
+      "fig4_ising_and_causal_patching.pdf": {
+        "exists_and_pdf": true,
+        "bytes": 47079
+      }
+    },
+    "latex_errors": [],
+    "undefined_refs": [],
+    "undefined_cites": [],
+    "bibtex_warnings_or_errors": [],
+    "overfull_gt_8pt": []
+  },
+  "gate5_arxiv_roundtrip": {
+    "passed": true,
+    "pages": 30,
+    "pdf_bytes": 682186,
+    "subdirs": [],
+    "undefined_refs": 0,
+    "undefined_cites": 0,
+    "overfull_gt_8pt": 0,
+    "bundle_bytes": 199663,
+    "members": [
+      "main.tex",
+      "main.bbl",
+      "references.bib",
+      "fig1_depth_and_substrates.pdf",
+      "fig2_cross_species_transfer.pdf",
+      "fig3_periodic_table_and_counter_torque.pdf",
+      "fig4_ising_and_causal_patching.pdf"
+    ]
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "n_cases": 512,
+  "n_parkinsons_a": 64,
+  "n_domains": 8,
+  "n_archetypes": 8,
+  "split_counts": {
+    "train": 304,
+    "val": 80,
+    "optima": 128
+  },
+  "domain_counts": {
+    "Biology_Physiology": 64,
+    "Ecology_EarthSystems": 64,
+    "Economics_Finance": 64,
+    "Traffic_Civil_Logistics": 64,
+    "Organizations_Law_Incentives": 64,
+    "Chemical_Thermal_Process": 64,
+    "Distributed_Software_Systems": 64,
+    "PowerGrid_Embedded_Control": 64
+  },
+  "archetype_counts": {
+    "A1_Autocatalytic_Runaway": 64,
+    "A2_Congestion_Thrashing": 64,
+    "A3_Delayed_Oscillation": 64,
+    "A4_Proxy_Metric_Gaming": 64,
+    "A5_Commons_Depletion": 64,
+    "A6_Buffer_Cliff_Collapse": 64,
+    "A7_Circular_Deadlock": 64,
+    "A8_Cascading_Spillover": 64
+  },
+  "val_by_archetype": {
+    "A1_Autocatalytic_Runaway": 10,
+    "A2_Congestion_Thrashing": 10,
+    "A3_Delayed_Oscillation": 10,
+    "A4_Proxy_Metric_Gaming": 10,
+    "A5_Commons_Depletion": 10,
+    "A6_Buffer_Cliff_Collapse": 10,
+    "A7_Circular_Deadlock": 10,
+    "A8_Cascading_Spillover": 10
+  },
+  "val_by_domain": {
+    "Biology_Physiology": 12,
+    "Ecology_EarthSystems": 13,
+    "Economics_Finance": 14,
+    "Traffic_Civil_Logistics": 14,
+    "Organizations_Law_Incentives": 14,
+    "Chemical_Thermal_Process": 13
+  },
+  "case_word_stats": {
+    "min": 65,
+    "mean": 71.85,
+    "max": 84
+  },
+  "gate2_audit": {
+    "jargon_and_lengths": {
+      "n_banned_patterns": 75,
+      "n_jargon_hits": 0,
+      "jargon_hits_sample": [],
+      "n_duplicate_subsystems": 0,
+      "duplicate_subsystems": [],
+      "n_length_violations": 0,
+      "length_violations_sample": [],
+      "max_rel_word_gap": 0.1739,
+      "word_count_win_rates": {
+        "discovery_primary": 0.5143,
+        "optima_primary": 0.5117,
+        "discovery_mismatch": 0.5104,
+        "optima_mismatch": 0.5391,
+        "parkinsons_a": 0.4844,
+        "all_primary": 0.5137,
+        "all_mismatch": 0.5176
+      },
+      "word_win_rate_bounds": [
+        0.46,
+        0.54
+      ],
+      "passes_jargon_and_length": true
+    },
+    "adversarial_tfidf": {
+      "max_adv_archetype_acc": 0.22,
+      "max_adv_remedy_wr": 0.56,
+      "classifiers": {
+        "word_1_3_tfidf": {
+          "optima_archetype_acc_8way": 0.1719,
+          "archetype_chance": 0.125,
+          "optima_remedy_wr_primary": 0.2812,
+          "optima_remedy_wr_mismatch": 0.5312,
+          "remedy_chance": 0.5,
+          "passes_archetype_gate": true,
+          "passes_remedy_gate": true,
+          "passes_both": true,
+          "top_remedy_pos_terms": [
+            "per",
+            "and trim",
+            "central",
+            "fees",
+            "in",
+            "year"
+          ],
+          "top_remedy_neg_terms": [
+            "the",
+            "lift",
+            "full",
+            "cancel",
+            "up",
+            "longer"
+          ],
+          "top_archetype_terms": {
+            "A1_Autocatalytic_Runaway": [
+              "a",
+              "deeper",
+              "humid",
+              "ice",
+              "equity"
+            ],
+            "A2_Congestion_Thrashing": [
+              "well",
+              "sharply",
+              "below",
+              "spend",
+              "re"
+            ],
+            "A3_Delayed_Oscillation": [
+              "that",
+              "cuts",
+              "waves",
+              "following",
+              "scarcity"
+            ],
+            "A4_Proxy_Metric_Gaming": [
+              "monthly",
+              "time",
+              "native",
+              "per",
+              "charts"
+            ],
+            "A5_Commons_Depletion": [
+              "oxygen",
+              "neighboring",
+              "collective",
+              "slow",
+              "resting"
+            ],
+            "A6_Buffer_Cliff_Collapse": [
+              "years",
+              "continuously",
+              "deep",
+              "years of",
+              "hours"
+            ],
+            "A7_Circular_Deadlock": [
+              "remain",
+              "idle",
+              "sign",
+              "beta",
+              "on"
+            ],
+            "A8_Cascading_Spillover": [
+              "at",
+              "regional",
+              "neighboring",
+              "heavy",
+              "succession"
+            ]
+          }
+        },
+        "function_word_tfidf": {
+          "optima_archetype_acc_8way": 0.1016,
+          "archetype_chance": 0.125,
+          "optima_remedy_wr_primary": 0.1719,
+          "optima_remedy_wr_mismatch": 0.6641,
+          "remedy_chance": 0.5,
+          "passes_archetype_gate": true,
+          "passes_remedy_gate": true,
+          "passes_both": true,
+          "top_remedy_pos_terms": [
+            "to and",
+            "with and",
+            "in",
+            "before",
+            "a",
+            "under a"
+          ],
+          "top_remedy_neg_terms": [
+            "on to",
+            "the",
+            "toward",
+            "keep and",
+            "and when",
+            "with to"
+          ],
+          "top_archetype_terms": {
+            "A1_Autocatalytic_Runaway": [
+              "a",
+              "into",
+              "keep",
+              "so",
+              "that"
+            ],
+            "A2_Congestion_Thrashing": [
+              "below",
+              "well below",
+              "of as",
+              "well",
+              "while"
+            ],
+            "A3_Delayed_Oscillation": [
+              "that",
+              "and that",
+              "then",
+              "one and",
+              "between and"
+            ],
+            "A4_Proxy_Metric_Gaming": [
+              "per",
+              "and to",
+              "through and",
+              "or",
+              "off"
+            ],
+            "A5_Commons_Depletion": [
+              "during across",
+              "a",
+              "a by",
+              "for",
+              "onto the"
+            ],
+            "A6_Buffer_Cliff_Collapse": [
+              "over",
+              "across at",
+              "over and",
+              "in a",
+              "of and"
+            ],
+            "A7_Circular_Deadlock": [
+              "on to",
+              "while on",
+              "on",
+              "once and",
+              "by with"
+            ],
+            "A8_Cascading_Spillover": [
+              "at",
+              "across",
+              "into at",
+              "at along",
+              "along"
+            ]
+          }
+        },
+        "char_3_5_tfidf": {
+          "optima_archetype_acc_8way": 0.2188,
+          "archetype_chance": 0.125,
+          "optima_remedy_wr_primary": 0.4922,
+          "optima_remedy_wr_mismatch": 0.5547,
+          "remedy_chance": 0.5,
+          "passes_archetype_gate": true,
+          "passes_remedy_gate": true,
+          "passes_both": true,
+          "top_remedy_pos_terms": [
+            "ic ",
+            " in",
+            "ore",
+            "tor",
+            " cu",
+            "in "
+          ],
+          "top_remedy_neg_terms": [
+            "ift",
+            "ft ",
+            "ful",
+            "igh",
+            "ift ",
+            "rou"
+          ],
+          "top_archetype_terms": {
+            "A1_Autocatalytic_Runaway": [
+              "ake",
+              "eepe",
+              "lar",
+              "cleav",
+              "tha"
+            ],
+            "A2_Congestion_Thrashing": [
+              "finis",
+              "inish",
+              "elo",
+              "fini",
+              "end "
+            ],
+            "A3_Delayed_Oscillation": [
+              "wing",
+              "wing ",
+              " on. ",
+              " on.",
+              "hs "
+            ],
+            "A4_Proxy_Metric_Gaming": [
+              "tim",
+              "reco",
+              "recor",
+              "ecord",
+              "ecor"
+            ],
+            "A5_Commons_Depletion": [
+              " un",
+              " slo",
+              "rice",
+              "slo",
+              " supp"
+            ],
+            "A6_Buffer_Cliff_Collapse": [
+              "s; ",
+              " year",
+              " yea",
+              "ain",
+              " pers"
+            ],
+            "A7_Circular_Deadlock": [
+              " nee",
+              " need",
+              "need",
+              " idl",
+              " id"
+            ],
+            "A8_Cascading_Spillover": [
+              " div",
+              " at ",
+              "cess",
+              "div",
+              " cent"
+            ]
+          }
+        }
+      },
+      "passes_all_adversarial_tfidf": true
+    },
+    "passes_gate2": true
+  }
+}

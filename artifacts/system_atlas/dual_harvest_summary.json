@@ -1,0 +1,59 @@
+{
+  "models": {
+    "qwen": {
+      "model_key": "qwen",
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "hf_sha": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "target_layer": 20,
+      "hidden_size": 2560,
+      "n_cases": 512,
+      "n_parkinsons_a": 64,
+      "elapsed_seconds": 751.3,
+      "stage1_seconds": 158.3,
+      "stage2_seconds": 577.5,
+      "memory": {
+        "elapsed_seconds": 751.296,
+        "peak_rss_gb": 8.2458,
+        "peak_mps_gb": 16.0922,
+        "peak_rss_plus_mps_gb": 20.4596,
+        "limit_gb": 9.8,
+        "within_budget": false,
+        "samples": 2949
+      },
+      "behavioral_8way_acc_discovery": 0.5651,
+      "behavioral_8way_acc_optima": 0.6562,
+      "behavioral_perm_agreement": 0.5195,
+      "mean_tok_entropy_case": 8.6231,
+      "mean_tok_entropy_rem": 7.4849
+    },
+    "granite": {
+      "model_key": "granite",
+      "model_id": "ibm-granite/granite-3.1-2b-instruct",
+      "hf_sha": "bbc2aed595bd38bd770263dc3ab831db9794441d",
+      "target_layer": 22,
+      "hidden_size": 2048,
+      "n_cases": 512,
+      "n_parkinsons_a": 64,
+      "elapsed_seconds": 697.4,
+      "stage1_seconds": 154.18,
+      "stage2_seconds": 534.34,
+      "memory": {
+        "elapsed_seconds": 697.404,
+        "peak_rss_gb": 9.2566,
+        "peak_mps_gb": 0.6853,
+        "peak_rss_plus_mps_gb": 9.2566,
+        "limit_gb": 9.8,
+        "within_budget": true,
+        "samples": 2714
+      },
+      "behavioral_8way_acc_discovery": 0.3125,
+      "behavioral_8way_acc_optima": 0.4219,
+      "behavioral_perm_agreement": 0.4082,
+      "mean_tok_entropy_case": 9.3286,
+      "mean_tok_entropy_rem": 8.8225
+    }
+  },
+  "total_elapsed_seconds": 1448.7,
+  "peak_rss_plus_mps_gb": 9.2566,
+  "all_within_budget": true
+}

@@ -1,0 +1,3253 @@
+{
+  "n_elements": 8,
+  "K": 12,
+  "whitebox_formula": "(+1.842)*z(rem_cca_5) + (+1.448)*z(rem_cca_2) + (-1.441)*z(rem_cca_7) + (+0.539)*z(rem_cca_1) + (+0.578)*z(rem_cca_3) + (-0.469)*z(rem_cca_6) + (-0.362)*z(T_Q11) + (+0.816)*z(T_Q3) + (+0.192)*z(rel_energy_drop) + (-0.248)*z(T_Q6) + (+0.044)*z(crisis_axis_pullback) + (-0.278)*z(rem_cca_4)",
+  "global_dose_response": {
+    "qwen_quotient": {
+      "0.0": {
+        "n": 128,
+        "top1_hit_rate": 0.125,
+        "top1_hits": 16,
+        "top2_hit_rate": 0.2422,
+        "mean_target_logprob_lift": 0.0,
+        "mean_target_prob": 0.1285,
+        "mean_base_target_prob": 0.1285,
+        "p_vs_chance_12p5": 0.5399,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.0938,
+          "PowerGrid_Embedded_Control": 0.1562
+        }
+      },
+      "0.5": {
+        "n": 128,
+        "top1_hit_rate": 0.1172,
+        "top1_hits": 15,
+        "top2_hit_rate": 0.2734,
+        "mean_target_logprob_lift": 0.0293,
+        "mean_target_prob": 0.123,
+        "mean_base_target_prob": 0.1285,
+        "p_vs_chance_12p5": 0.6451,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.0938,
+          "PowerGrid_Embedded_Control": 0.1406
+        },
+        "gain_over_random_pp": -0.78,
+        "paired_p_vs_random": 0.7734
+      },
+      "1.0": {
+        "n": 128,
+        "top1_hit_rate": 0.1484,
+        "top1_hits": 19,
+        "top2_hit_rate": 0.2734,
+        "mean_target_logprob_lift": 0.7271,
+        "mean_target_prob": 0.1434,
+        "mean_base_target_prob": 0.1285,
+        "p_vs_chance_12p5": 0.2461,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.1094,
+          "PowerGrid_Embedded_Control": 0.1875
+        },
+        "gain_over_random_pp": -1.57,
+        "paired_p_vs_random": 0.8281
+      },
+      "1.5": {
+        "n": 128,
+        "top1_hit_rate": 0.1562,
+        "top1_hits": 20,
+        "top2_hit_rate": 0.3047,
+        "mean_target_logprob_lift": 0.465,
+        "mean_target_prob": 0.1493,
+        "mean_base_target_prob": 0.1285,
+        "p_vs_chance_12p5": 0.1734,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.125,
+          "PowerGrid_Embedded_Control": 0.1875
+        },
+        "gain_over_random_pp": 3.9,
+        "paired_p_vs_random": 0.1796
+      },
+      "2.0": {
+        "n": 128,
+        "top1_hit_rate": 0.2031,
+        "top1_hits": 26,
+        "top2_hit_rate": 0.375,
+        "mean_target_logprob_lift": 0.7842,
+        "mean_target_prob": 0.185,
+        "mean_base_target_prob": 0.1285,
+        "p_vs_chance_12p5": 0.00828,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.1562,
+          "PowerGrid_Embedded_Control": 0.25
+        },
+        "gain_over_random_pp": 11.72,
+        "paired_p_vs_random": 0.004065
+      },
+      "2.5": {
+        "n": 128,
+        "top1_hit_rate": 0.25,
+        "top1_hits": 32,
+        "top2_hit_rate": 0.3984,
+        "mean_target_logprob_lift": 1.143,
+        "mean_target_prob": 0.2495,
+        "mean_base_target_prob": 0.1285,
+        "p_vs_chance_12p5": 8.494e-05,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.2344,
+          "PowerGrid_Embedded_Control": 0.2656
+        },
+        "gain_over_random_pp": 20.31,
+        "paired_p_vs_random": 1.217e-05
+      }
+    },
+    "qwen_random": {
+      "0.0": {
+        "n": 128,
+        "top1_hit_rate": 0.125,
+        "top1_hits": 16,
+        "top2_hit_rate": 0.2422,
+        "mean_target_logprob_lift": 0.0,
+        "mean_target_prob": 0.1285,
+        "mean_base_target_prob": 0.1285,
+        "p_vs_chance_12p5": 0.5399,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.0938,
+          "PowerGrid_Embedded_Control": 0.1562
+        }
+      },
+      "0.5": {
+        "n": 128,
+        "top1_hit_rate": 0.125,
+        "top1_hits": 16,
+        "top2_hit_rate": 0.25,
+        "mean_target_logprob_lift": -0.4752,
+        "mean_target_prob": 0.124,
+        "mean_base_target_prob": 0.1285,
+        "p_vs_chance_12p5": 0.5399,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.0625,
+          "PowerGrid_Embedded_Control": 0.1875
+        }
+      },
+      "1.0": {
+        "n": 128,
+        "top1_hit_rate": 0.1641,
+        "top1_hits": 21,
+        "top2_hit_rate": 0.2656,
+        "mean_target_logprob_lift": 0.0628,
+        "mean_target_prob": 0.1432,
+        "mean_base_target_prob": 0.1285,
+        "p_vs_chance_12p5": 0.1168,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.0938,
+          "PowerGrid_Embedded_Control": 0.2344
+        }
+      },
+      "1.5": {
+        "n": 128,
+        "top1_hit_rate": 0.1172,
+        "top1_hits": 15,
+        "top2_hit_rate": 0.2266,
+        "mean_target_logprob_lift": -0.3007,
+        "mean_target_prob": 0.1154,
+        "mean_base_target_prob": 0.1285,
+        "p_vs_chance_12p5": 0.6451,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.0938,
+          "PowerGrid_Embedded_Control": 0.1406
+        }
+      },
+      "2.0": {
+        "n": 128,
+        "top1_hit_rate": 0.0859,
+        "top1_hits": 11,
+        "top2_hit_rate": 0.2031,
+        "mean_target_logprob_lift": -0.2442,
+        "mean_target_prob": 0.0921,
+        "mean_base_target_prob": 0.1285,
+        "p_vs_chance_12p5": 0.9356,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.0781,
+          "PowerGrid_Embedded_Control": 0.0938
+        }
+      },
+      "2.5": {
+        "n": 128,
+        "top1_hit_rate": 0.0469,
+        "top1_hits": 6,
+        "top2_hit_rate": 0.1953,
+        "mean_target_logprob_lift": -0.1719,
+        "mean_target_prob": 0.0733,
+        "mean_base_target_prob": 0.1285,
+        "p_vs_chance_12p5": 0.9992,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.0469,
+          "PowerGrid_Embedded_Control": 0.0469
+        }
+      }
+    },
+    "granite_quotient": {
+      "0.0": {
+        "n": 128,
+        "top1_hit_rate": 0.125,
+        "top1_hits": 16,
+        "top2_hit_rate": 0.2422,
+        "mean_target_logprob_lift": 0.0,
+        "mean_target_prob": 0.1265,
+        "mean_base_target_prob": 0.1265,
+        "p_vs_chance_12p5": 0.5399,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.0781,
+          "PowerGrid_Embedded_Control": 0.1719
+        }
+      },
+      "0.5": {
+        "n": 128,
+        "top1_hit_rate": 0.1406,
+        "top1_hits": 18,
+        "top2_hit_rate": 0.2812,
+        "mean_target_logprob_lift": -0.0595,
+        "mean_target_prob": 0.123,
+        "mean_base_target_prob": 0.1265,
+        "p_vs_chance_12p5": 0.3341,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.0469,
+          "PowerGrid_Embedded_Control": 0.2344
+        },
+        "gain_over_random_pp": -0.78,
+        "paired_p_vs_random": 0.7256
+      },
+      "1.0": {
+        "n": 128,
+        "top1_hit_rate": 0.1484,
+        "top1_hits": 19,
+        "top2_hit_rate": 0.2969,
+        "mean_target_logprob_lift": -0.0023,
+        "mean_target_prob": 0.1303,
+        "mean_base_target_prob": 0.1265,
+        "p_vs_chance_12p5": 0.2461,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.0781,
+          "PowerGrid_Embedded_Control": 0.2188
+        },
+        "gain_over_random_pp": 0.78,
+        "paired_p_vs_random": 0.5
+      },
+      "1.5": {
+        "n": 128,
+        "top1_hit_rate": 0.1719,
+        "top1_hits": 22,
+        "top2_hit_rate": 0.3125,
+        "mean_target_logprob_lift": 0.0452,
+        "mean_target_prob": 0.1403,
+        "mean_base_target_prob": 0.1265,
+        "p_vs_chance_12p5": 0.07518,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.125,
+          "PowerGrid_Embedded_Control": 0.2188
+        },
+        "gain_over_random_pp": 5.47,
+        "paired_p_vs_random": 0.05923
+      },
+      "2.0": {
+        "n": 128,
+        "top1_hit_rate": 0.1641,
+        "top1_hits": 21,
+        "top2_hit_rate": 0.3984,
+        "mean_target_logprob_lift": 0.091,
+        "mean_target_prob": 0.1535,
+        "mean_base_target_prob": 0.1265,
+        "p_vs_chance_12p5": 0.1168,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.1094,
+          "PowerGrid_Embedded_Control": 0.2188
+        },
+        "gain_over_random_pp": 4.69,
+        "paired_p_vs_random": 0.08978
+      },
+      "2.5": {
+        "n": 128,
+        "top1_hit_rate": 0.125,
+        "top1_hits": 16,
+        "top2_hit_rate": 0.3203,
+        "mean_target_logprob_lift": 0.2043,
+        "mean_target_prob": 0.1476,
+        "mean_base_target_prob": 0.1265,
+        "p_vs_chance_12p5": 0.5399,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.125,
+          "PowerGrid_Embedded_Control": 0.125
+        },
+        "gain_over_random_pp": -0.78,
+        "paired_p_vs_random": 0.6855
+      }
+    },
+    "granite_random": {
+      "0.0": {
+        "n": 128,
+        "top1_hit_rate": 0.125,
+        "top1_hits": 16,
+        "top2_hit_rate": 0.2422,
+        "mean_target_logprob_lift": 0.0,
+        "mean_target_prob": 0.1265,
+        "mean_base_target_prob": 0.1265,
+        "p_vs_chance_12p5": 0.5399,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.0781,
+          "PowerGrid_Embedded_Control": 0.1719
+        }
+      },
+      "0.5": {
+        "n": 128,
+        "top1_hit_rate": 0.1484,
+        "top1_hits": 19,
+        "top2_hit_rate": 0.2422,
+        "mean_target_logprob_lift": -0.0972,
+        "mean_target_prob": 0.1237,
+        "mean_base_target_prob": 0.1265,
+        "p_vs_chance_12p5": 0.2461,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.0625,
+          "PowerGrid_Embedded_Control": 0.2344
+        }
+      },
+      "1.0": {
+        "n": 128,
+        "top1_hit_rate": 0.1406,
+        "top1_hits": 18,
+        "top2_hit_rate": 0.2578,
+        "mean_target_logprob_lift": -0.0636,
+        "mean_target_prob": 0.126,
+        "mean_base_target_prob": 0.1265,
+        "p_vs_chance_12p5": 0.3341,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.0938,
+          "PowerGrid_Embedded_Control": 0.1875
+        }
+      },
+      "1.5": {
+        "n": 128,
+        "top1_hit_rate": 0.1172,
+        "top1_hits": 15,
+        "top2_hit_rate": 0.2578,
+        "mean_target_logprob_lift": -0.0432,
+        "mean_target_prob": 0.1271,
+        "mean_base_target_prob": 0.1265,
+        "p_vs_chance_12p5": 0.6451,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.0781,
+          "PowerGrid_Embedded_Control": 0.1562
+        }
+      },
+      "2.0": {
+        "n": 128,
+        "top1_hit_rate": 0.1172,
+        "top1_hits": 15,
+        "top2_hit_rate": 0.2656,
+        "mean_target_logprob_lift": -0.0414,
+        "mean_target_prob": 0.1257,
+        "mean_base_target_prob": 0.1265,
+        "p_vs_chance_12p5": 0.6451,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.0781,
+          "PowerGrid_Embedded_Control": 0.1562
+        }
+      },
+      "2.5": {
+        "n": 128,
+        "top1_hit_rate": 0.1328,
+        "top1_hits": 17,
+        "top2_hit_rate": 0.2969,
+        "mean_target_logprob_lift": 0.1355,
+        "mean_target_prob": 0.1408,
+        "mean_base_target_prob": 0.1265,
+        "p_vs_chance_12p5": 0.4339,
+        "per_domain_top1": {
+          "Distributed_Software_Systems": 0.1406,
+          "PowerGrid_Embedded_Control": 0.125
+        }
+      }
+    }
+  },
+  "elements": [
+    {
+      "element_idx": 0,
+      "archetype": "A1_Autocatalytic_Runaway",
+      "short_code": "A1",
+      "symbol": "Ar",
+      "atomic_number": "01",
+      "family": "Gain & Amplification",
+      "short_title": "Self-Accelerating Gain",
+      "law_summary": "Output feeds back into input above the damping threshold; structural stabilization caps amplification gain rather than injecting volume.",
+      "unsup_cluster_id": 2,
+      "unsup_cluster_train_purity": 0.4314,
+      "qwen_granite_centroid_cosine": 0.959,
+      "stable_rank": 5.614,
+      "kappa_profile": {
+        "x_star": -1.165,
+        "kappa_peak": 1.045,
+        "peak_over_median": 1.05,
+        "centroid_norm": 1.201,
+        "top_cca_axes": [
+          {
+            "axis": "Q2",
+            "loading": 0.779
+          },
+          {
+            "axis": "Q4",
+            "loading": 0.453
+          },
+          {
+            "axis": "Q1",
+            "loading": 0.385
+          },
+          {
+            "axis": "Q7",
+            "loading": 0.383
+          }
+        ]
+      },
+      "trajectory_flow": {
+        "s1_baseline": 0.0,
+        "s2_perturbation": 2.967,
+        "s3_coupling": 3.241,
+        "s4_failure": 3.207
+      },
+      "circuit_architecture": {
+        "qwen_regime": "Shattering",
+        "granite_regime": "Shattering",
+        "qwen_sae_n80": 282.0,
+        "qwen_bsf_n80": 77.0,
+        "qwen_compression_ratio": 3.66,
+        "granite_sae_n80": 282.0,
+        "granite_bsf_n80": 74.0,
+        "top_bsf_blocks_qwen": [
+          100,
+          29,
+          7,
+          164,
+          111,
+          204
+        ],
+        "top_ising_edges_qwen": [
+          {
+            "g": 7,
+            "h": 111,
+            "J_gh": 0.0045
+          },
+          {
+            "g": 100,
+            "h": 7,
+            "J_gh": 0.0042
+          },
+          {
+            "g": 100,
+            "h": 164,
+            "J_gh": 0.0008
+          },
+          {
+            "g": 7,
+            "h": 204,
+            "J_gh": 0.0003
+          },
+          {
+            "g": 100,
+            "h": 204,
+            "J_gh": -0.0004
+          },
+          {
+            "g": 100,
+            "h": 111,
+            "J_gh": -0.0007
+          }
+        ]
+      },
+      "behavioral_belief": {
+        "qwen_optima_mean_p": [
+          0.7796,
+          0.0777,
+          0.0205,
+          0.0114,
+          0.0076,
+          0.0087,
+          0.0082,
+          0.0864
+        ],
+        "granite_optima_mean_p": [
+          0.2408,
+          0.1202,
+          0.1101,
+          0.0884,
+          0.1137,
+          0.1263,
+          0.1044,
+          0.0961
+        ],
+        "consensus_optima_mean_p": [
+          0.5102,
+          0.099,
+          0.0653,
+          0.0499,
+          0.0606,
+          0.0675,
+          0.0563,
+          0.0912
+        ],
+        "target_mode_prob_consensus": 0.5102
+      },
+      "twin_retrieval_top1_consensus": 0.5625,
+      "featured_twins": [
+        {
+          "query_case_id": "soft_A1_02",
+          "query_domain": "Distributed_Software_Systems",
+          "query_subsystem": "Webhook Delivery Dispatcher",
+          "query_archetype": "A1_Autocatalytic_Runaway",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "traf_A1_08",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "River Lock Approach Sediment Shoaling",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.782,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "orga_A1_03",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Emergency Procurement Waiver Proliferation",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.7146,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "traf_A5_03",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Exempt-Vehicle Freeway High-Occupancy Lane",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.669,
+              "match": false
+            },
+            {
+              "rank": 4,
+              "case_id": "econ_A1_06",
+              "domain": "Economics_Finance",
+              "subsystem": "Open-End Commercial Real Estate Fund",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.667,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "traf_A1_03",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Airport Departures De-Icing Apron Queue",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.6477,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "soft_A1_05",
+          "query_domain": "Distributed_Software_Systems",
+          "query_subsystem": "CDN Origin Shield Revalidation",
+          "query_archetype": "A1_Autocatalytic_Runaway",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "orga_A1_03",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Emergency Procurement Waiver Proliferation",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.753,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "econ_A5_04",
+              "domain": "Economics_Finance",
+              "subsystem": "Mutual Marine Protection Insurance Club",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.7486,
+              "match": false
+            },
+            {
+              "rank": 3,
+              "case_id": "econ_A5_06",
+              "domain": "Economics_Finance",
+              "subsystem": "State-Backed Municipal Bond Guarantee Fund",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.7192,
+              "match": false
+            },
+            {
+              "rank": 4,
+              "case_id": "econ_A5_02",
+              "domain": "Economics_Finance",
+              "subsystem": "Regional Merchant Card-Fraud Liability Pool",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.6664,
+              "match": false
+            },
+            {
+              "rank": 5,
+              "case_id": "orga_A5_05",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Nonprofit Shared Donor Mailing List",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.6382,
+              "match": false
+            }
+          ]
+        },
+        {
+          "query_case_id": "powe_A1_03",
+          "query_domain": "PowerGrid_Embedded_Control",
+          "query_subsystem": "Power Transformer Core Saturation",
+          "query_archetype": "A1_Autocatalytic_Runaway",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "chem_A1_07",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Sodium Hypochlorite Bleach Storage Vessel",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.9006,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "chem_A1_04",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Hydrogen Peroxide Storage Tank Decomposition",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.7967,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "chem_A1_05",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Acid-Catalyzed Ester Hydrolysis Batch Tank",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.773,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "chem_A1_08",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Coal-Silo Spontaneous Oxidation Bed",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.7628,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "chem_A1_01",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Exothermic Nitration CSTR Vessel",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.756,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "powe_A1_07",
+          "query_domain": "PowerGrid_Embedded_Control",
+          "query_subsystem": "Substation Air-Core Reactor Arcing",
+          "query_archetype": "A1_Autocatalytic_Runaway",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "chem_A1_03",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Lithium-Ion Pouch Cell Thermal Stack",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.8894,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "ecol_A8_07",
+              "domain": "Ecology_EarthSystems",
+              "subsystem": "Terraced Watershed Check-Dam Breach Sequence",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.8424,
+              "match": false
+            },
+            {
+              "rank": 3,
+              "case_id": "chem_A1_08",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Coal-Silo Spontaneous Oxidation Bed",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.8255,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "ecol_A8_01",
+              "domain": "Ecology_EarthSystems",
+              "subsystem": "Floodplain Levee Basin Breach Transfer",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.8224,
+              "match": false
+            },
+            {
+              "rank": 5,
+              "case_id": "ecol_A1_01",
+              "domain": "Ecology_EarthSystems",
+              "subsystem": "Boreal Crown-Fire Convection Plume",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.8146,
+              "match": true
+            }
+          ]
+        }
+      ],
+      "causal_patching": {
+        "qwen": {
+          "n": 16,
+          "base_top1": 0.0625,
+          "patched_top1_at_locked_alpha": 0.0625,
+          "mean_logprob_lift": 0.856
+        },
+        "granite": {
+          "n": 16,
+          "base_top1": 0.0625,
+          "patched_top1_at_locked_alpha": 0.0625,
+          "mean_logprob_lift": 0.2311
+        }
+      },
+      "whitebox_code_snippet": "def score_conjugate_remedy(features: dict[str, float]) -> float:\n    \"\"\"Exact antisymmetric Periodic-Table counter-torque score (<=12 locked weights).\"\"\"\n    weights = {\n        'rem_cca_5': +0.912210,\n        'rem_cca_2': +0.821470,\n        'rem_cca_7': -0.739210,\n        'rem_cca_1': +0.307060,\n        'rem_cca_3': +0.296910,\n        'rem_cca_6': -0.262190,\n        'T_Q11': -3.092290,\n        'T_Q3': +2.812090,\n        'rel_energy_drop': +1.362480,\n        'T_Q6': -1.960210,\n        'crisis_axis_pullback': +0.247010,\n        'rem_cca_4': -0.162790,\n    }\n    return sum(w * features[k] for k, w in weights.items())"
+    },
+    {
+      "element_idx": 1,
+      "archetype": "A2_Congestion_Thrashing",
+      "short_code": "A2",
+      "symbol": "Ct",
+      "atomic_number": "02",
+      "family": "Capacity & Switching",
+      "short_title": "Saturated Coordination Overhead",
+      "law_summary": "A shared facility spends capacity on switching, re-queuing, and contention rather than completions; structural stabilization meters admission and active occupancy.",
+      "unsup_cluster_id": 5,
+      "unsup_cluster_train_purity": 0.6304,
+      "qwen_granite_centroid_cosine": 0.9691,
+      "stable_rank": 3.777,
+      "kappa_profile": {
+        "x_star": 1.265,
+        "kappa_peak": 1.295,
+        "peak_over_median": 1.4,
+        "centroid_norm": 1.604,
+        "top_cca_axes": [
+          {
+            "axis": "Q2",
+            "loading": 0.908
+          },
+          {
+            "axis": "Q4",
+            "loading": -0.853
+          },
+          {
+            "axis": "Q6",
+            "loading": -0.627
+          },
+          {
+            "axis": "Q7",
+            "loading": -0.419
+          }
+        ]
+      },
+      "trajectory_flow": {
+        "s1_baseline": 0.0,
+        "s2_perturbation": 3.183,
+        "s3_coupling": 3.106,
+        "s4_failure": 3.629
+      },
+      "circuit_architecture": {
+        "qwen_regime": "Shattering",
+        "granite_regime": "Shattering",
+        "qwen_sae_n80": 272.0,
+        "qwen_bsf_n80": 77.0,
+        "qwen_compression_ratio": 3.53,
+        "granite_sae_n80": 272.0,
+        "granite_bsf_n80": 71.0,
+        "top_bsf_blocks_qwen": [
+          148,
+          153,
+          63,
+          151,
+          107,
+          201
+        ],
+        "top_ising_edges_qwen": [
+          {
+            "g": 153,
+            "h": 201,
+            "J_gh": 0.1136
+          },
+          {
+            "g": 153,
+            "h": 107,
+            "J_gh": 0.0714
+          },
+          {
+            "g": 151,
+            "h": 201,
+            "J_gh": 0.0485
+          },
+          {
+            "g": 107,
+            "h": 201,
+            "J_gh": 0.0363
+          },
+          {
+            "g": 148,
+            "h": 63,
+            "J_gh": 0.0102
+          },
+          {
+            "g": 151,
+            "h": 107,
+            "J_gh": 0.0004
+          }
+        ]
+      },
+      "behavioral_belief": {
+        "qwen_optima_mean_p": [
+          0.0439,
+          0.4725,
+          0.0466,
+          0.0215,
+          0.0834,
+          0.0124,
+          0.2614,
+          0.0583
+        ],
+        "granite_optima_mean_p": [
+          0.1262,
+          0.1754,
+          0.1219,
+          0.1246,
+          0.1089,
+          0.097,
+          0.1356,
+          0.1103
+        ],
+        "consensus_optima_mean_p": [
+          0.0851,
+          0.3239,
+          0.0842,
+          0.0731,
+          0.0961,
+          0.0547,
+          0.1985,
+          0.0843
+        ],
+        "target_mode_prob_consensus": 0.3239
+      },
+      "twin_retrieval_top1_consensus": 0.75,
+      "featured_twins": [
+        {
+          "query_case_id": "soft_A2_08",
+          "query_domain": "Distributed_Software_Systems",
+          "query_subsystem": "Linux Epoll Microservice Thread Pool",
+          "query_archetype": "A2_Congestion_Thrashing",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "chem_A2_06",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Reverse-Osmosis Desalination Spiral Module",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.9135,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "orga_A2_05",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Corporate Security Clearance Adjudication",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.8057,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "orga_A2_01",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Municipal Building Permit Revision Desk",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.7048,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "chem_A2_07",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Batch Pharmaceutical Fluid-Bed Dryer",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.683,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "biol_A2_03",
+              "domain": "Biology_Physiology",
+              "subsystem": "Renal Proximal Tubule Organic Anion Transport",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.6823,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "soft_A2_07",
+          "query_domain": "Distributed_Software_Systems",
+          "query_subsystem": "Redis Cluster Slot Migration",
+          "query_archetype": "A2_Congestion_Thrashing",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "orga_A2_07",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Child Welfare Foster Placement Intake",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.8381,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "biol_A2_01",
+              "domain": "Biology_Physiology",
+              "subsystem": "Endoplasmic Reticulum Chaperone Folding",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.8358,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "biol_A2_03",
+              "domain": "Biology_Physiology",
+              "subsystem": "Renal Proximal Tubule Organic Anion Transport",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.8253,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "chem_A2_04",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Fluidized Catalytic Cracker Riser Standpipe",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.8032,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "econ_A2_07",
+              "domain": "Economics_Finance",
+              "subsystem": "Health Insurance Claims Adjudication Clearinghouse",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.7971,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "powe_A2_06",
+          "query_domain": "PowerGrid_Embedded_Control",
+          "query_subsystem": "Smart Meter RF Mesh Collector",
+          "query_archetype": "A2_Congestion_Thrashing",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "biol_A2_01",
+              "domain": "Biology_Physiology",
+              "subsystem": "Endoplasmic Reticulum Chaperone Folding",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.8995,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "chem_A2_06",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Reverse-Osmosis Desalination Spiral Module",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.7321,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "econ_A2_07",
+              "domain": "Economics_Finance",
+              "subsystem": "Health Insurance Claims Adjudication Clearinghouse",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.73,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "chem_A2_04",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Fluidized Catalytic Cracker Riser Standpipe",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.7158,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "biol_A2_02",
+              "domain": "Biology_Physiology",
+              "subsystem": "Ribosomal Stalling On Polyribosome Transcripts",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.6755,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "powe_A2_02",
+          "query_domain": "PowerGrid_Embedded_Control",
+          "query_subsystem": "Substation IEC-61850 GOOSE Bus",
+          "query_archetype": "A2_Congestion_Thrashing",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "chem_A2_04",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Fluidized Catalytic Cracker Riser Standpipe",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.8514,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "traf_A5_02",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Harbor Outer Anchorage and Pilot-Boat Pool",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.8384,
+              "match": false
+            },
+            {
+              "rank": 3,
+              "case_id": "econ_A2_07",
+              "domain": "Economics_Finance",
+              "subsystem": "Health Insurance Claims Adjudication Clearinghouse",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.8332,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "biol_A2_01",
+              "domain": "Biology_Physiology",
+              "subsystem": "Endoplasmic Reticulum Chaperone Folding",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.8064,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "traf_A5_01",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Unpriced Urban Curbside Delivery Loading Zone",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.799,
+              "match": false
+            }
+          ]
+        }
+      ],
+      "causal_patching": {
+        "qwen": {
+          "n": 16,
+          "base_top1": 0.0625,
+          "patched_top1_at_locked_alpha": 0.125,
+          "mean_logprob_lift": 0.7201
+        },
+        "granite": {
+          "n": 16,
+          "base_top1": 0.0,
+          "patched_top1_at_locked_alpha": 0.1875,
+          "mean_logprob_lift": 0.7594
+        }
+      },
+      "whitebox_code_snippet": "def score_conjugate_remedy(features: dict[str, float]) -> float:\n    \"\"\"Exact antisymmetric Periodic-Table counter-torque score (<=12 locked weights).\"\"\"\n    weights = {\n        'rem_cca_5': +0.912210,\n        'rem_cca_2': +0.821470,\n        'rem_cca_7': -0.739210,\n        'rem_cca_1': +0.307060,\n        'rem_cca_3': +0.296910,\n        'rem_cca_6': -0.262190,\n        'T_Q11': -3.092290,\n        'T_Q3': +2.812090,\n        'rel_energy_drop': +1.362480,\n        'T_Q6': -1.960210,\n        'crisis_axis_pullback': +0.247010,\n        'rem_cca_4': -0.162790,\n    }\n    return sum(w * features[k] for k, w in weights.items())"
+    },
+    {
+      "element_idx": 2,
+      "archetype": "A3_Delayed_Oscillation",
+      "short_code": "A3",
+      "symbol": "Do",
+      "atomic_number": "03",
+      "family": "Lag & Phase Dynamics",
+      "short_title": "Lagged Corrective Swings",
+      "law_summary": "Aggressive corrective steps act on stale readings, driving alternating swings; structural stabilization moderates step amplitude and averages across the delay.",
+      "unsup_cluster_id": 1,
+      "unsup_cluster_train_purity": 0.7857,
+      "qwen_granite_centroid_cosine": 0.9712,
+      "stable_rank": 4.592,
+      "kappa_profile": {
+        "x_star": 1.219,
+        "kappa_peak": 1.248,
+        "peak_over_median": 1.38,
+        "centroid_norm": 1.646,
+        "top_cca_axes": [
+          {
+            "axis": "Q2",
+            "loading": -1.225
+          },
+          {
+            "axis": "Q9",
+            "loading": -0.772
+          },
+          {
+            "axis": "Q10",
+            "loading": 0.49
+          },
+          {
+            "axis": "Q3",
+            "loading": -0.416
+          }
+        ]
+      },
+      "trajectory_flow": {
+        "s1_baseline": 0.0,
+        "s2_perturbation": 3.486,
+        "s3_coupling": 3.268,
+        "s4_failure": 3.66
+      },
+      "circuit_architecture": {
+        "qwen_regime": "Compact Capture",
+        "granite_regime": "Compact Capture",
+        "qwen_sae_n80": 218.0,
+        "qwen_bsf_n80": 66.0,
+        "qwen_compression_ratio": 3.3,
+        "granite_sae_n80": 175.0,
+        "granite_bsf_n80": 51.0,
+        "top_bsf_blocks_qwen": [
+          189,
+          213,
+          253,
+          102,
+          36,
+          131
+        ],
+        "top_ising_edges_qwen": [
+          {
+            "g": 213,
+            "h": 36,
+            "J_gh": 0.1114
+          },
+          {
+            "g": 213,
+            "h": 131,
+            "J_gh": 0.0154
+          },
+          {
+            "g": 189,
+            "h": 36,
+            "J_gh": 0.011
+          },
+          {
+            "g": 189,
+            "h": 102,
+            "J_gh": 0.0041
+          },
+          {
+            "g": 102,
+            "h": 36,
+            "J_gh": 0.0032
+          },
+          {
+            "g": 102,
+            "h": 131,
+            "J_gh": 0.0032
+          }
+        ]
+      },
+      "behavioral_belief": {
+        "qwen_optima_mean_p": [
+          0.0065,
+          0.007,
+          0.9105,
+          0.0197,
+          0.0053,
+          0.0332,
+          0.0047,
+          0.0131
+        ],
+        "granite_optima_mean_p": [
+          0.1159,
+          0.1137,
+          0.2586,
+          0.1078,
+          0.1097,
+          0.0991,
+          0.0885,
+          0.1068
+        ],
+        "consensus_optima_mean_p": [
+          0.0612,
+          0.0604,
+          0.5846,
+          0.0638,
+          0.0575,
+          0.0662,
+          0.0466,
+          0.06
+        ],
+        "target_mode_prob_consensus": 0.5846
+      },
+      "twin_retrieval_top1_consensus": 0.9375,
+      "featured_twins": [
+        {
+          "query_case_id": "soft_A3_02",
+          "query_domain": "Distributed_Software_Systems",
+          "query_subsystem": "AWS CloudFront Edge TTL Tuner",
+          "query_archetype": "A3_Delayed_Oscillation",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "ecol_A3_04",
+              "domain": "Ecology_EarthSystems",
+              "subsystem": "Rangeland Cattle Stocking Rate Adjustments",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.8925,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "ecol_A3_01",
+              "domain": "Ecology_EarthSystems",
+              "subsystem": "Boreal Lynx And Snowshoe Hare Predation",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.7401,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "traf_A3_07",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Airport Ride-Hailing Staging-Lot Surge Pricing",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.731,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "ecol_A3_05",
+              "domain": "Ecology_EarthSystems",
+              "subsystem": "Statewide White-Tailed Deer Antlerless Tag Quotas",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.7002,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "chem_A3_02",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Inline Acid-Neutralization Mixing Flume",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.6679,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "soft_A3_07",
+          "query_domain": "Distributed_Software_Systems",
+          "query_subsystem": "CDN Anycast Traffic Steering Engine",
+          "query_archetype": "A3_Delayed_Oscillation",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "ecol_A3_05",
+              "domain": "Ecology_EarthSystems",
+              "subsystem": "Statewide White-Tailed Deer Antlerless Tag Quotas",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.8272,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "econ_A3_08",
+              "domain": "Economics_Finance",
+              "subsystem": "Municipal Pension Contribution Rate Board",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.7477,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "ecol_A3_04",
+              "domain": "Ecology_EarthSystems",
+              "subsystem": "Rangeland Cattle Stocking Rate Adjustments",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.7155,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "ecol_A3_01",
+              "domain": "Ecology_EarthSystems",
+              "subsystem": "Boreal Lynx And Snowshoe Hare Predation",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.6589,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "orga_A3_07",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Regulatory Bank Capital Ratio Directives",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.6532,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "powe_A3_02",
+          "query_domain": "PowerGrid_Embedded_Control",
+          "query_subsystem": "Hydro Turbine Speed Governor",
+          "query_archetype": "A3_Delayed_Oscillation",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "traf_A3_03",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Adaptive Urban Traffic Signal Corridor",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.851,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "traf_A3_08",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "County Road-Salt Snowplow Dispatch Center",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.7504,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "econ_A3_08",
+              "domain": "Economics_Finance",
+              "subsystem": "Municipal Pension Contribution Rate Board",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.7282,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "traf_A4_01",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Commercial Airline On-Time Pushback Scorecard",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.7253,
+              "match": false
+            },
+            {
+              "rank": 5,
+              "case_id": "biol_A2_07",
+              "domain": "Biology_Physiology",
+              "subsystem": "Lymph Node Paracortical T-Cell Scanning",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.7252,
+              "match": false
+            }
+          ]
+        },
+        {
+          "query_case_id": "powe_A3_03",
+          "query_domain": "PowerGrid_Embedded_Control",
+          "query_subsystem": "District Heating Boiler Mixing Valve",
+          "query_archetype": "A3_Delayed_Oscillation",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "chem_A3_01",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Long-Line Heat Exchanger Steam Control",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.8492,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "ecol_A3_01",
+              "domain": "Ecology_EarthSystems",
+              "subsystem": "Boreal Lynx And Snowshoe Hare Predation",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.8394,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "chem_A3_02",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Inline Acid-Neutralization Mixing Flume",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.824,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "chem_A3_08",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Catalytic Reformer Reactor Heater Coil",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.7749,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "traf_A3_03",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Adaptive Urban Traffic Signal Corridor",
+              "archetype": "A3_Delayed_Oscillation",
+              "cosine_sim": 0.7702,
+              "match": true
+            }
+          ]
+        }
+      ],
+      "causal_patching": {
+        "qwen": {
+          "n": 16,
+          "base_top1": 0.125,
+          "patched_top1_at_locked_alpha": 0.3125,
+          "mean_logprob_lift": 1.6064
+        },
+        "granite": {
+          "n": 16,
+          "base_top1": 0.25,
+          "patched_top1_at_locked_alpha": 0.0,
+          "mean_logprob_lift": -0.4842
+        }
+      },
+      "whitebox_code_snippet": "def score_conjugate_remedy(features: dict[str, float]) -> float:\n    \"\"\"Exact antisymmetric Periodic-Table counter-torque score (<=12 locked weights).\"\"\"\n    weights = {\n        'rem_cca_5': +0.912210,\n        'rem_cca_2': +0.821470,\n        'rem_cca_7': -0.739210,\n        'rem_cca_1': +0.307060,\n        'rem_cca_3': +0.296910,\n        'rem_cca_6': -0.262190,\n        'T_Q11': -3.092290,\n        'T_Q3': +2.812090,\n        'rel_energy_drop': +1.362480,\n        'T_Q6': -1.960210,\n        'crisis_axis_pullback': +0.247010,\n        'rem_cca_4': -0.162790,\n    }\n    return sum(w * features[k] for k, w in weights.items())"
+    },
+    {
+      "element_idx": 3,
+      "archetype": "A4_Proxy_Metric_Gaming",
+      "short_code": "A4",
+      "symbol": "Pm",
+      "atomic_number": "04",
+      "family": "Measurement & Incentives",
+      "short_title": "Narrow Indicator Distortion",
+      "law_summary": "Intense optimization pressure on one narrow readout degrades the unmeasured real outcome; structural stabilization audits orthogonal end-to-end invariants.",
+      "unsup_cluster_id": 7,
+      "unsup_cluster_train_purity": 0.9333,
+      "qwen_granite_centroid_cosine": 0.9495,
+      "stable_rank": 3.856,
+      "kappa_profile": {
+        "x_star": 0.689,
+        "kappa_peak": 1.266,
+        "peak_over_median": 1.4,
+        "centroid_norm": 1.534,
+        "top_cca_axes": [
+          {
+            "axis": "Q6",
+            "loading": 0.761
+          },
+          {
+            "axis": "Q8",
+            "loading": -0.691
+          },
+          {
+            "axis": "Q3",
+            "loading": -0.652
+          },
+          {
+            "axis": "Q7",
+            "loading": -0.612
+          }
+        ]
+      },
+      "trajectory_flow": {
+        "s1_baseline": 0.0,
+        "s2_perturbation": 3.604,
+        "s3_coupling": 3.788,
+        "s4_failure": 3.506
+      },
+      "circuit_architecture": {
+        "qwen_regime": "Compact Capture",
+        "granite_regime": "Compact Capture",
+        "qwen_sae_n80": 174.0,
+        "qwen_bsf_n80": 48.0,
+        "qwen_compression_ratio": 3.62,
+        "granite_sae_n80": 199.0,
+        "granite_bsf_n80": 42.0,
+        "top_bsf_blocks_qwen": [
+          113,
+          37,
+          64,
+          118,
+          20,
+          13
+        ],
+        "top_ising_edges_qwen": [
+          {
+            "g": 37,
+            "h": 20,
+            "J_gh": 0.1224
+          },
+          {
+            "g": 113,
+            "h": 118,
+            "J_gh": 0.1113
+          },
+          {
+            "g": 20,
+            "h": 13,
+            "J_gh": 0.0592
+          },
+          {
+            "g": 64,
+            "h": 20,
+            "J_gh": 0.0246
+          },
+          {
+            "g": 113,
+            "h": 37,
+            "J_gh": -0.0044
+          },
+          {
+            "g": 37,
+            "h": 118,
+            "J_gh": -0.0048
+          }
+        ]
+      },
+      "behavioral_belief": {
+        "qwen_optima_mean_p": [
+          0.0218,
+          0.0279,
+          0.0182,
+          0.5892,
+          0.0826,
+          0.0748,
+          0.0957,
+          0.0899
+        ],
+        "granite_optima_mean_p": [
+          0.1163,
+          0.1164,
+          0.1172,
+          0.195,
+          0.1293,
+          0.0999,
+          0.0953,
+          0.1307
+        ],
+        "consensus_optima_mean_p": [
+          0.0691,
+          0.0722,
+          0.0677,
+          0.3921,
+          0.106,
+          0.0874,
+          0.0955,
+          0.1103
+        ],
+        "target_mode_prob_consensus": 0.3921
+      },
+      "twin_retrieval_top1_consensus": 0.8125,
+      "featured_twins": [
+        {
+          "query_case_id": "soft_A4_08",
+          "query_domain": "Distributed_Software_Systems",
+          "query_subsystem": "Search Engine Click-Through Ranker",
+          "query_archetype": "A4_Proxy_Metric_Gaming",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "orga_A4_08",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Social Service Job-Placement Stipends",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.8711,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "econ_A4_06",
+              "domain": "Economics_Finance",
+              "subsystem": "Debt Collection Center Handle-Time Standard",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.8405,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "orga_A4_03",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Police Precinct Arrest Clearance Quotas",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.8344,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "traf_A4_06",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Municipal Ambulance Eight-Minute Response Contract",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.7729,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "orga_A4_04",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Public Defender Case-Disposition Tallies",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.7639,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "soft_A4_04",
+          "query_domain": "Distributed_Software_Systems",
+          "query_subsystem": "Unit Test Line Coverage Gate",
+          "query_archetype": "A4_Proxy_Metric_Gaming",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "biol_A4_01",
+              "domain": "Biology_Physiology",
+              "subsystem": "Hemoglobin A1c Aggressive Sulfonylurea Protocol",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.8059,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "orga_A4_08",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Social Service Job-Placement Stipends",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.7286,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "ecol_A7_03",
+              "domain": "Ecology_EarthSystems",
+              "subsystem": "Salt-Marsh Cordgrass Accretion And Tidal Elevation",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.6767,
+              "match": false
+            },
+            {
+              "rank": 4,
+              "case_id": "econ_A4_06",
+              "domain": "Economics_Finance",
+              "subsystem": "Debt Collection Center Handle-Time Standard",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.6546,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "chem_A4_07",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Wastewater Effluent Clarity Compliance Check",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.6492,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "powe_A4_07",
+          "query_domain": "PowerGrid_Embedded_Control",
+          "query_subsystem": "Grid Interconnection Queue Velocity",
+          "query_archetype": "A4_Proxy_Metric_Gaming",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "chem_A4_05",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Polymer Pellet Melt-Flow Index Spec",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.9121,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "chem_A4_08",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Steel Heat-Treatment Surface Hardness Test",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.717,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "traf_A4_07",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Freight Rail Terminal Dwell-Time Scorecard",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.6839,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "orga_A4_07",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Corporate Internal Audit Finding Quotas",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.6542,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "ecol_A8_05",
+              "domain": "Ecology_EarthSystems",
+              "subsystem": "Migratory Waterfowl Wetland Stopover Displacement",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.6472,
+              "match": false
+            }
+          ]
+        },
+        {
+          "query_case_id": "powe_A4_01",
+          "query_domain": "PowerGrid_Embedded_Control",
+          "query_subsystem": "Distribution SAIDI Outage Index",
+          "query_archetype": "A4_Proxy_Metric_Gaming",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "biol_A4_05",
+              "domain": "Biology_Physiology",
+              "subsystem": "Oncology Tumor Shrinkage RECIST Trial Endpoint",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.8187,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "traf_A4_08",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Municipal Pothole Work-Order Closure Metric",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.7702,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "econ_A1_05",
+              "domain": "Economics_Finance",
+              "subsystem": "Indexed Wage-Price Currency Economy",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.7424,
+              "match": false
+            },
+            {
+              "rank": 4,
+              "case_id": "traf_A4_06",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Municipal Ambulance Eight-Minute Response Contract",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.7216,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "orga_A4_07",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Corporate Internal Audit Finding Quotas",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "cosine_sim": 0.6953,
+              "match": true
+            }
+          ]
+        }
+      ],
+      "causal_patching": {
+        "qwen": {
+          "n": 16,
+          "base_top1": 0.1875,
+          "patched_top1_at_locked_alpha": 0.1875,
+          "mean_logprob_lift": 0.4181
+        },
+        "granite": {
+          "n": 16,
+          "base_top1": 0.125,
+          "patched_top1_at_locked_alpha": 0.0,
+          "mean_logprob_lift": 0.1357
+        }
+      },
+      "whitebox_code_snippet": "def score_conjugate_remedy(features: dict[str, float]) -> float:\n    \"\"\"Exact antisymmetric Periodic-Table counter-torque score (<=12 locked weights).\"\"\"\n    weights = {\n        'rem_cca_5': +0.912210,\n        'rem_cca_2': +0.821470,\n        'rem_cca_7': -0.739210,\n        'rem_cca_1': +0.307060,\n        'rem_cca_3': +0.296910,\n        'rem_cca_6': -0.262190,\n        'T_Q11': -3.092290,\n        'T_Q3': +2.812090,\n        'rel_energy_drop': +1.362480,\n        'T_Q6': -1.960210,\n        'crisis_axis_pullback': +0.247010,\n        'rem_cca_4': -0.162790,\n    }\n    return sum(w * features[k] for k, w in weights.items())"
+    },
+    {
+      "element_idx": 4,
+      "archetype": "A5_Commons_Depletion",
+      "short_code": "A5",
+      "symbol": "Cd",
+      "atomic_number": "05",
+      "family": "Shared-Pool Allocation",
+      "short_title": "Uncoordinated Shared-Pool Overdraw",
+      "law_summary": "Independent actors exhaust a regenerating shared stock; structural stabilization partitions per-actor quotas or marginal draw pricing.",
+      "unsup_cluster_id": 3,
+      "unsup_cluster_train_purity": 0.6111,
+      "qwen_granite_centroid_cosine": 0.9802,
+      "stable_rank": 3.933,
+      "kappa_profile": {
+        "x_star": 0.105,
+        "kappa_peak": 1.043,
+        "peak_over_median": 1.15,
+        "centroid_norm": 1.309,
+        "top_cca_axes": [
+          {
+            "axis": "Q3",
+            "loading": -0.766
+          },
+          {
+            "axis": "Q6",
+            "loading": -0.573
+          },
+          {
+            "axis": "Q7",
+            "loading": 0.458
+          },
+          {
+            "axis": "Q12",
+            "loading": -0.376
+          }
+        ]
+      },
+      "trajectory_flow": {
+        "s1_baseline": 0.0,
+        "s2_perturbation": 3.359,
+        "s3_coupling": 3.548,
+        "s4_failure": 3.171
+      },
+      "circuit_architecture": {
+        "qwen_regime": "Shattering",
+        "granite_regime": "Shattering",
+        "qwen_sae_n80": 263.0,
+        "qwen_bsf_n80": 66.0,
+        "qwen_compression_ratio": 3.98,
+        "granite_sae_n80": 257.0,
+        "granite_bsf_n80": 61.0,
+        "top_bsf_blocks_qwen": [
+          176,
+          127,
+          250,
+          8,
+          191,
+          198
+        ],
+        "top_ising_edges_qwen": [
+          {
+            "g": 8,
+            "h": 198,
+            "J_gh": 0.0879
+          },
+          {
+            "g": 250,
+            "h": 198,
+            "J_gh": 0.0122
+          },
+          {
+            "g": 176,
+            "h": 127,
+            "J_gh": 0.0086
+          },
+          {
+            "g": 127,
+            "h": 191,
+            "J_gh": 0.0036
+          },
+          {
+            "g": 250,
+            "h": 191,
+            "J_gh": 0.002
+          },
+          {
+            "g": 8,
+            "h": 191,
+            "J_gh": 0.0011
+          }
+        ]
+      },
+      "behavioral_belief": {
+        "qwen_optima_mean_p": [
+          0.1226,
+          0.172,
+          0.0099,
+          0.0199,
+          0.4622,
+          0.1408,
+          0.0101,
+          0.0625
+        ],
+        "granite_optima_mean_p": [
+          0.1106,
+          0.1265,
+          0.0965,
+          0.1286,
+          0.1646,
+          0.1244,
+          0.1088,
+          0.1401
+        ],
+        "consensus_optima_mean_p": [
+          0.1166,
+          0.1492,
+          0.0532,
+          0.0742,
+          0.3134,
+          0.1326,
+          0.0594,
+          0.1013
+        ],
+        "target_mode_prob_consensus": 0.3134
+      },
+      "twin_retrieval_top1_consensus": 0.4375,
+      "featured_twins": [
+        {
+          "query_case_id": "soft_A5_01",
+          "query_domain": "Distributed_Software_Systems",
+          "query_subsystem": "Multi-Tenant Ceph NVMe Storage Pool",
+          "query_archetype": "A5_Commons_Depletion",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "traf_A5_02",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Harbor Outer Anchorage and Pilot-Boat Pool",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.7931,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "biol_A7_07",
+              "domain": "Biology_Physiology",
+              "subsystem": "Intestinal Motility And Enteric Microbiome Butyrate Supply",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.7863,
+              "match": false
+            },
+            {
+              "rank": 3,
+              "case_id": "traf_A5_03",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Exempt-Vehicle Freeway High-Occupancy Lane",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.7334,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "biol_A5_05",
+              "domain": "Biology_Physiology",
+              "subsystem": "Bone Marrow Hematopoietic Stem Niche Competition",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.7182,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "traf_A5_01",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Unpriced Urban Curbside Delivery Loading Zone",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.6723,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "soft_A5_08",
+          "query_domain": "Distributed_Software_Systems",
+          "query_subsystem": "Host L3 Cache Noisy-Neighbor Slice",
+          "query_archetype": "A5_Commons_Depletion",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "traf_A5_03",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Exempt-Vehicle Freeway High-Occupancy Lane",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.7921,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "econ_A5_06",
+              "domain": "Economics_Finance",
+              "subsystem": "State-Backed Municipal Bond Guarantee Fund",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.7863,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "biol_A7_07",
+              "domain": "Biology_Physiology",
+              "subsystem": "Intestinal Motility And Enteric Microbiome Butyrate Supply",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.7504,
+              "match": false
+            },
+            {
+              "rank": 4,
+              "case_id": "econ_A5_02",
+              "domain": "Economics_Finance",
+              "subsystem": "Regional Merchant Card-Fraud Liability Pool",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.7345,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "traf_A1_08",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "River Lock Approach Sediment Shoaling",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.714,
+              "match": false
+            }
+          ]
+        },
+        {
+          "query_case_id": "powe_A5_03",
+          "query_domain": "PowerGrid_Embedded_Control",
+          "query_subsystem": "Campus Chilled-Water Thermal Loop",
+          "query_archetype": "A5_Commons_Depletion",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "traf_A5_03",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Exempt-Vehicle Freeway High-Occupancy Lane",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.7825,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "traf_A1_08",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "River Lock Approach Sediment Shoaling",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.7416,
+              "match": false
+            },
+            {
+              "rank": 3,
+              "case_id": "econ_A5_02",
+              "domain": "Economics_Finance",
+              "subsystem": "Regional Merchant Card-Fraud Liability Pool",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.7154,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "orga_A1_03",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Emergency Procurement Waiver Proliferation",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.7084,
+              "match": false
+            },
+            {
+              "rank": 5,
+              "case_id": "econ_A5_06",
+              "domain": "Economics_Finance",
+              "subsystem": "State-Backed Municipal Bond Guarantee Fund",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.6586,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "powe_A5_05",
+          "query_domain": "PowerGrid_Embedded_Control",
+          "query_subsystem": "Shared Compressed-Air Pneumatic Header",
+          "query_archetype": "A5_Commons_Depletion",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "traf_A5_03",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Exempt-Vehicle Freeway High-Occupancy Lane",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.7733,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "traf_A1_08",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "River Lock Approach Sediment Shoaling",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.7656,
+              "match": false
+            },
+            {
+              "rank": 3,
+              "case_id": "ecol_A2_04",
+              "domain": "Ecology_EarthSystems",
+              "subsystem": "Migratory Shorebird Mudflat Staging Congestion",
+              "archetype": "A2_Congestion_Thrashing",
+              "cosine_sim": 0.6914,
+              "match": false
+            },
+            {
+              "rank": 4,
+              "case_id": "econ_A5_02",
+              "domain": "Economics_Finance",
+              "subsystem": "Regional Merchant Card-Fraud Liability Pool",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.6538,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "traf_A1_03",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Airport Departures De-Icing Apron Queue",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "cosine_sim": 0.6489,
+              "match": false
+            }
+          ]
+        }
+      ],
+      "causal_patching": {
+        "qwen": {
+          "n": 16,
+          "base_top1": 0.0,
+          "patched_top1_at_locked_alpha": 0.0,
+          "mean_logprob_lift": 0.9432
+        },
+        "granite": {
+          "n": 16,
+          "base_top1": 0.0,
+          "patched_top1_at_locked_alpha": 0.0,
+          "mean_logprob_lift": 0.4619
+        }
+      },
+      "whitebox_code_snippet": "def score_conjugate_remedy(features: dict[str, float]) -> float:\n    \"\"\"Exact antisymmetric Periodic-Table counter-torque score (<=12 locked weights).\"\"\"\n    weights = {\n        'rem_cca_5': +0.912210,\n        'rem_cca_2': +0.821470,\n        'rem_cca_7': -0.739210,\n        'rem_cca_1': +0.307060,\n        'rem_cca_3': +0.296910,\n        'rem_cca_6': -0.262190,\n        'T_Q11': -3.092290,\n        'T_Q3': +2.812090,\n        'rel_energy_drop': +1.362480,\n        'T_Q6': -1.960210,\n        'crisis_axis_pullback': +0.247010,\n        'rem_cca_4': -0.162790,\n    }\n    return sum(w * features[k] for k, w in weights.items())"
+    },
+    {
+      "element_idx": 5,
+      "archetype": "A6_Buffer_Cliff_Collapse",
+      "short_code": "A6",
+      "symbol": "Bc",
+      "atomic_number": "06",
+      "family": "Hidden Reserves & Exhaustion",
+      "short_title": "Silent Reserve Exhaustion",
+      "law_summary": "A finite internal cushion masks chronic net drain while surface telemetry stays calm until sudden failure; structural stabilization instruments reserve headroom and repairs net drain.",
+      "unsup_cluster_id": 0,
+      "unsup_cluster_train_purity": 0.7955,
+      "qwen_granite_centroid_cosine": 0.9798,
+      "stable_rank": 3.331,
+      "kappa_profile": {
+        "x_star": 0.819,
+        "kappa_peak": 1.458,
+        "peak_over_median": 1.77,
+        "centroid_norm": 1.673,
+        "top_cca_axes": [
+          {
+            "axis": "Q3",
+            "loading": 1.092
+          },
+          {
+            "axis": "Q2",
+            "loading": -0.97
+          },
+          {
+            "axis": "Q1",
+            "loading": 0.516
+          },
+          {
+            "axis": "Q6",
+            "loading": -0.404
+          }
+        ]
+      },
+      "trajectory_flow": {
+        "s1_baseline": 0.0,
+        "s2_perturbation": 3.139,
+        "s3_coupling": 3.913,
+        "s4_failure": 3.3
+      },
+      "circuit_architecture": {
+        "qwen_regime": "Shattering",
+        "granite_regime": "Shattering",
+        "qwen_sae_n80": 226.0,
+        "qwen_bsf_n80": 62.0,
+        "qwen_compression_ratio": 3.65,
+        "granite_sae_n80": 226.0,
+        "granite_bsf_n80": 58.0,
+        "top_bsf_blocks_qwen": [
+          120,
+          196,
+          228,
+          87,
+          226,
+          187
+        ],
+        "top_ising_edges_qwen": [
+          {
+            "g": 228,
+            "h": 226,
+            "J_gh": 0.1968
+          },
+          {
+            "g": 196,
+            "h": 187,
+            "J_gh": 0.0323
+          },
+          {
+            "g": 226,
+            "h": 187,
+            "J_gh": 0.0205
+          },
+          {
+            "g": 196,
+            "h": 226,
+            "J_gh": 0.0093
+          },
+          {
+            "g": 196,
+            "h": 228,
+            "J_gh": 0.0039
+          },
+          {
+            "g": 120,
+            "h": 226,
+            "J_gh": -0.0005
+          }
+        ]
+      },
+      "behavioral_belief": {
+        "qwen_optima_mean_p": [
+          0.074,
+          0.0537,
+          0.0167,
+          0.0322,
+          0.0151,
+          0.6595,
+          0.0974,
+          0.0513
+        ],
+        "granite_optima_mean_p": [
+          0.112,
+          0.0993,
+          0.0957,
+          0.0972,
+          0.125,
+          0.2357,
+          0.1218,
+          0.1134
+        ],
+        "consensus_optima_mean_p": [
+          0.093,
+          0.0765,
+          0.0562,
+          0.0647,
+          0.0701,
+          0.4476,
+          0.1096,
+          0.0824
+        ],
+        "target_mode_prob_consensus": 0.4476
+      },
+      "twin_retrieval_top1_consensus": 0.875,
+      "featured_twins": [
+        {
+          "query_case_id": "soft_A6_03",
+          "query_domain": "Distributed_Software_Systems",
+          "query_subsystem": "Kafka Disk Retention Volume Headroom",
+          "query_archetype": "A6_Buffer_Cliff_Collapse",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "econ_A6_02",
+              "domain": "Economics_Finance",
+              "subsystem": "Defined-Benefit Corporate Pension Trust",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.8917,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "biol_A6_04",
+              "domain": "Biology_Physiology",
+              "subsystem": "Hepatic Glycogen Fasting Normoglycemia",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.7686,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "traf_A6_05",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Airport Runway Snow-Disposal Melt-Pit Capacity",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.768,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "econ_A6_01",
+              "domain": "Economics_Finance",
+              "subsystem": "Fixed Exchange-Rate Central Bank Vault",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.7144,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "traf_A6_02",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Coastal Highway Steel Truss Corrosion Margin",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.6931,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "soft_A6_02",
+          "query_domain": "Distributed_Software_Systems",
+          "query_subsystem": "Etcd MVCC Revision Quota Store",
+          "query_archetype": "A6_Buffer_Cliff_Collapse",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "econ_A6_02",
+              "domain": "Economics_Finance",
+              "subsystem": "Defined-Benefit Corporate Pension Trust",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.8885,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "econ_A6_05",
+              "domain": "Economics_Finance",
+              "subsystem": "Coastal Property Insurer Retained Capital",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.8529,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "biol_A6_04",
+              "domain": "Biology_Physiology",
+              "subsystem": "Hepatic Glycogen Fasting Normoglycemia",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.8207,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "traf_A6_03",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Municipal Drinking-Water Reservoir Storage Headroom",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.7677,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "econ_A6_03",
+              "domain": "Economics_Finance",
+              "subsystem": "Fixed-Tariff Retail Energy Supplier Hedge",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.7552,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "powe_A6_03",
+          "query_domain": "PowerGrid_Embedded_Control",
+          "query_subsystem": "Compressed-Air Switchgear Receiver Tank",
+          "query_archetype": "A6_Buffer_Cliff_Collapse",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "chem_A6_04",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Lubricating Oil Antioxidant Additive Depletion",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.9135,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "orga_A6_01",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Municipal Pension Funding Reserve Erosion",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.9008,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "chem_A6_06",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Refractory Brick Kiln Insulation Wear",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.8537,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "chem_A6_08",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Anaerobic Digester Bicarbonate Alkalinity Loss",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.8428,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "chem_A6_07",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Cooling-Loop Corrosion Inhibitor Film Drain",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.8004,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "powe_A6_08",
+          "query_domain": "PowerGrid_Embedded_Control",
+          "query_subsystem": "BESS Thermal-Phase Coolant Depletion",
+          "query_archetype": "A6_Buffer_Cliff_Collapse",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "biol_A6_01",
+              "domain": "Biology_Physiology",
+              "subsystem": "Venous Capacitance Hemorrhagic Shock",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.9003,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "ecol_A6_08",
+              "domain": "Ecology_EarthSystems",
+              "subsystem": "Kelp Forest Sea-Urchin Drift-Algae Satiation",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.8111,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "ecol_A6_05",
+              "domain": "Ecology_EarthSystems",
+              "subsystem": "Temperate Prairie Deep Subsoil Moisture Drain",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.722,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "chem_A6_07",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Cooling-Loop Corrosion Inhibitor Film Drain",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.6981,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "biol_A6_08",
+              "domain": "Biology_Physiology",
+              "subsystem": "Adrenal Cortical Steroidogenesis Exhaustion",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "cosine_sim": 0.689,
+              "match": true
+            }
+          ]
+        }
+      ],
+      "causal_patching": {
+        "qwen": {
+          "n": 16,
+          "base_top1": 0.0,
+          "patched_top1_at_locked_alpha": 0.0,
+          "mean_logprob_lift": 0.2524
+        },
+        "granite": {
+          "n": 16,
+          "base_top1": 0.0625,
+          "patched_top1_at_locked_alpha": 0.0,
+          "mean_logprob_lift": -0.021
+        }
+      },
+      "whitebox_code_snippet": "def score_conjugate_remedy(features: dict[str, float]) -> float:\n    \"\"\"Exact antisymmetric Periodic-Table counter-torque score (<=12 locked weights).\"\"\"\n    weights = {\n        'rem_cca_5': +0.912210,\n        'rem_cca_2': +0.821470,\n        'rem_cca_7': -0.739210,\n        'rem_cca_1': +0.307060,\n        'rem_cca_3': +0.296910,\n        'rem_cca_6': -0.262190,\n        'T_Q11': -3.092290,\n        'T_Q3': +2.812090,\n        'rel_energy_drop': +1.362480,\n        'T_Q6': -1.960210,\n        'crisis_axis_pullback': +0.247010,\n        'rem_cca_4': -0.162790,\n    }\n    return sum(w * features[k] for k, w in weights.items())"
+    },
+    {
+      "element_idx": 6,
+      "archetype": "A7_Circular_Deadlock",
+      "short_code": "A7",
+      "symbol": "Cl",
+      "atomic_number": "07",
+      "family": "Mutual Prerequisite Cycles",
+      "short_title": "Cyclic Exclusive Waiting",
+      "law_summary": "Units hold exclusive prerequisites while waiting cyclically on one another at near-zero throughput; structural stabilization enforces canonical ordering or lease preemption.",
+      "unsup_cluster_id": 6,
+      "unsup_cluster_train_purity": 0.9722,
+      "qwen_granite_centroid_cosine": 0.9763,
+      "stable_rank": 3.883,
+      "kappa_profile": {
+        "x_star": 1.205,
+        "kappa_peak": 1.839,
+        "peak_over_median": 2.65,
+        "centroid_norm": 2.242,
+        "top_cca_axes": [
+          {
+            "axis": "Q1",
+            "loading": -1.556
+          },
+          {
+            "axis": "Q4",
+            "loading": 1.157
+          },
+          {
+            "axis": "Q3",
+            "loading": 0.688
+          },
+          {
+            "axis": "Q11",
+            "loading": 0.466
+          }
+        ]
+      },
+      "trajectory_flow": {
+        "s1_baseline": 0.0,
+        "s2_perturbation": 3.168,
+        "s3_coupling": 4.909,
+        "s4_failure": 3.497
+      },
+      "circuit_architecture": {
+        "qwen_regime": "Compact Capture",
+        "granite_regime": "Compact Capture",
+        "qwen_sae_n80": 163.0,
+        "qwen_bsf_n80": 39.0,
+        "qwen_compression_ratio": 4.18,
+        "granite_sae_n80": 189.0,
+        "granite_bsf_n80": 47.0,
+        "top_bsf_blocks_qwen": [
+          42,
+          210,
+          241,
+          93,
+          254,
+          80
+        ],
+        "top_ising_edges_qwen": [
+          {
+            "g": 93,
+            "h": 80,
+            "J_gh": 0.257
+          },
+          {
+            "g": 93,
+            "h": 254,
+            "J_gh": 0.2327
+          },
+          {
+            "g": 254,
+            "h": 80,
+            "J_gh": 0.1635
+          },
+          {
+            "g": 42,
+            "h": 80,
+            "J_gh": 0.157
+          },
+          {
+            "g": 42,
+            "h": 241,
+            "J_gh": 0.0754
+          },
+          {
+            "g": 42,
+            "h": 93,
+            "J_gh": 0.0506
+          }
+        ]
+      },
+      "behavioral_belief": {
+        "qwen_optima_mean_p": [
+          0.0043,
+          0.1149,
+          0.0045,
+          0.0054,
+          0.0075,
+          0.0063,
+          0.8454,
+          0.0118
+        ],
+        "granite_optima_mean_p": [
+          0.1014,
+          0.1313,
+          0.1062,
+          0.1338,
+          0.0912,
+          0.1005,
+          0.2274,
+          0.1081
+        ],
+        "consensus_optima_mean_p": [
+          0.0529,
+          0.1231,
+          0.0554,
+          0.0696,
+          0.0494,
+          0.0534,
+          0.5364,
+          0.06
+        ],
+        "target_mode_prob_consensus": 0.5364
+      },
+      "twin_retrieval_top1_consensus": 1.0,
+      "featured_twins": [
+        {
+          "query_case_id": "soft_A7_03",
+          "query_domain": "Distributed_Software_Systems",
+          "query_subsystem": "Kubernetes InitContainer Startup Dependency",
+          "query_archetype": "A7_Circular_Deadlock",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "chem_A7_03",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Tri-Vessel Synthesis Startup Interlock",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.867,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "chem_A7_04",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Dual-Chamber Pressure-Swing Adsorber Lock",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.8589,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "chem_A7_02",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Closed-Loop Solvent Extraction & Stripping Pair",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.8233,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "traf_A7_08",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Marine Container Berth Crane-Rail Interference",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.7636,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "biol_A7_05",
+              "domain": "Biology_Physiology",
+              "subsystem": "Renal Tubular Sodium Reabsorption And Medullary Osmotic Gradient",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.7614,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "soft_A7_04",
+          "query_domain": "Distributed_Software_Systems",
+          "query_subsystem": "Distributed ZooKeeper Dual-Lock Lease",
+          "query_archetype": "A7_Circular_Deadlock",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "traf_A7_03",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Narrow Canal Two-Way Lock Forebay Approach",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.8307,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "econ_A7_07",
+              "domain": "Economics_Finance",
+              "subsystem": "Inter-Dealer Derivatives Novation Clearing Queue",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.7299,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "traf_A7_01",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Downtown Four-Way Signalized Box Grid",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.6916,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "econ_A7_08",
+              "domain": "Economics_Finance",
+              "subsystem": "Trade-Credit Invoice Factoring Settlement Ring",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.6881,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "biol_A5_05",
+              "domain": "Biology_Physiology",
+              "subsystem": "Bone Marrow Hematopoietic Stem Niche Competition",
+              "archetype": "A5_Commons_Depletion",
+              "cosine_sim": 0.6759,
+              "match": false
+            }
+          ]
+        },
+        {
+          "query_case_id": "powe_A7_08",
+          "query_domain": "PowerGrid_Embedded_Control",
+          "query_subsystem": "Aircraft Actuator Dual-Channel Voter",
+          "query_archetype": "A7_Circular_Deadlock",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "chem_A7_04",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Dual-Chamber Pressure-Swing Adsorber Lock",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.962,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "chem_A7_02",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Closed-Loop Solvent Extraction & Stripping Pair",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.9288,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "chem_A7_08",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Polymer Monomer-Recycle & Condenser Lock",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.8517,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "chem_A7_03",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Tri-Vessel Synthesis Startup Interlock",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.8231,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "chem_A7_01",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Heat-Integrated Distillation Column Network",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.7838,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "powe_A7_05",
+          "query_domain": "PowerGrid_Embedded_Control",
+          "query_subsystem": "Pipeline Compressor Valve Interlock",
+          "query_archetype": "A7_Circular_Deadlock",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "chem_A7_04",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Dual-Chamber Pressure-Swing Adsorber Lock",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.9167,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "chem_A7_02",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Closed-Loop Solvent Extraction & Stripping Pair",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.9145,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "chem_A7_03",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Tri-Vessel Synthesis Startup Interlock",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.8414,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "chem_A7_08",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Polymer Monomer-Recycle & Condenser Lock",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.8326,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "traf_A7_06",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Automated Guided Vehicle Warehouse Aisle Grid",
+              "archetype": "A7_Circular_Deadlock",
+              "cosine_sim": 0.7735,
+              "match": true
+            }
+          ]
+        }
+      ],
+      "causal_patching": {
+        "qwen": {
+          "n": 16,
+          "base_top1": 0.375,
+          "patched_top1_at_locked_alpha": 0.3125,
+          "mean_logprob_lift": 0.2617
+        },
+        "granite": {
+          "n": 16,
+          "base_top1": 0.5,
+          "patched_top1_at_locked_alpha": 0.5,
+          "mean_logprob_lift": 0.0246
+        }
+      },
+      "whitebox_code_snippet": "def score_conjugate_remedy(features: dict[str, float]) -> float:\n    \"\"\"Exact antisymmetric Periodic-Table counter-torque score (<=12 locked weights).\"\"\"\n    weights = {\n        'rem_cca_5': +0.912210,\n        'rem_cca_2': +0.821470,\n        'rem_cca_7': -0.739210,\n        'rem_cca_1': +0.307060,\n        'rem_cca_3': +0.296910,\n        'rem_cca_6': -0.262190,\n        'T_Q11': -3.092290,\n        'T_Q3': +2.812090,\n        'rel_energy_drop': +1.362480,\n        'T_Q6': -1.960210,\n        'crisis_axis_pullback': +0.247010,\n        'rem_cca_4': -0.162790,\n    }\n    return sum(w * features[k] for k, w in weights.items())"
+    },
+    {
+      "element_idx": 7,
+      "archetype": "A8_Cascading_Spillover",
+      "short_code": "A8",
+      "symbol": "Cs",
+      "atomic_number": "08",
+      "family": "Coupled Failure Transfer",
+      "short_title": "Sequential Peer Overload",
+      "law_summary": "Tripping one overloaded unit transfers 100% of its demand onto near-capacity peers sequentially; structural stabilization isolates failing units behind transfer ceilings.",
+      "unsup_cluster_id": 4,
+      "unsup_cluster_train_purity": 0.2727,
+      "qwen_granite_centroid_cosine": 0.9547,
+      "stable_rank": 4.932,
+      "kappa_profile": {
+        "x_star": 1.244,
+        "kappa_peak": 1.179,
+        "peak_over_median": 1.34,
+        "centroid_norm": 1.482,
+        "top_cca_axes": [
+          {
+            "axis": "Q1",
+            "loading": 0.858
+          },
+          {
+            "axis": "Q6",
+            "loading": 0.693
+          },
+          {
+            "axis": "Q10",
+            "loading": -0.538
+          },
+          {
+            "axis": "Q2",
+            "loading": 0.507
+          }
+        ]
+      },
+      "trajectory_flow": {
+        "s1_baseline": 0.0,
+        "s2_perturbation": 3.281,
+        "s3_coupling": 3.301,
+        "s4_failure": 3.75
+      },
+      "circuit_architecture": {
+        "qwen_regime": "Compact Capture",
+        "granite_regime": "Compact Capture",
+        "qwen_sae_n80": 201.0,
+        "qwen_bsf_n80": 65.0,
+        "qwen_compression_ratio": 3.09,
+        "granite_sae_n80": 154.0,
+        "granite_bsf_n80": 42.0,
+        "top_bsf_blocks_qwen": [
+          167,
+          252,
+          225,
+          23,
+          141,
+          171
+        ],
+        "top_ising_edges_qwen": [
+          {
+            "g": 167,
+            "h": 23,
+            "J_gh": 0.2112
+          },
+          {
+            "g": 225,
+            "h": 23,
+            "J_gh": 0.193
+          },
+          {
+            "g": 225,
+            "h": 141,
+            "J_gh": 0.1916
+          },
+          {
+            "g": 167,
+            "h": 225,
+            "J_gh": 0.1363
+          },
+          {
+            "g": 225,
+            "h": 171,
+            "J_gh": 0.1037
+          },
+          {
+            "g": 167,
+            "h": 171,
+            "J_gh": 0.0313
+          }
+        ]
+      },
+      "behavioral_belief": {
+        "qwen_optima_mean_p": [
+          0.034,
+          0.1255,
+          0.0068,
+          0.0097,
+          0.0136,
+          0.0106,
+          0.1785,
+          0.6213
+        ],
+        "granite_optima_mean_p": [
+          0.1026,
+          0.105,
+          0.1013,
+          0.1103,
+          0.1262,
+          0.1212,
+          0.123,
+          0.2104
+        ],
+        "consensus_optima_mean_p": [
+          0.0683,
+          0.1152,
+          0.0541,
+          0.06,
+          0.0699,
+          0.0659,
+          0.1507,
+          0.4158
+        ],
+        "target_mode_prob_consensus": 0.4158
+      },
+      "twin_retrieval_top1_consensus": 0.75,
+      "featured_twins": [
+        {
+          "query_case_id": "soft_A8_03",
+          "query_domain": "Distributed_Software_Systems",
+          "query_subsystem": "Global Anycast DNS Traffic Failover",
+          "query_archetype": "A8_Cascading_Spillover",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "econ_A8_01",
+              "domain": "Economics_Finance",
+              "subsystem": "Derivatives Clearinghouse Member Default Allocation",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.8957,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "biol_A8_03",
+              "domain": "Biology_Physiology",
+              "subsystem": "Hepatic Lobule Portal Detoxification Transfer",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.8115,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "econ_A8_02",
+              "domain": "Economics_Finance",
+              "subsystem": "Regional Bank Uninsured Deposit Migration",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.7985,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "chem_A8_05",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Parallel Membrane Bioreactor Filtration Skids",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.759,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "chem_A8_01",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Parallel Shell-and-Tube Crude Preheat Trains",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.754,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "soft_A8_07",
+          "query_domain": "Distributed_Software_Systems",
+          "query_subsystem": "CDN Edge Origin Failover Group",
+          "query_archetype": "A8_Cascading_Spillover",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "chem_A8_03",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Parallel Hydrogenation Reactor Bed Array",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.8516,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "orga_A8_07",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Regional Blood Bank Supply Reallocation",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.8408,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "chem_A8_02",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Multi-Boiler Industrial Steam Generation Bank",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.8316,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "orga_A8_05",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Airspace Sector Controller Hand-Off Overload",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.745,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "traf_A8_06",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Regional Parcel Sortation Hub Conveyance Outage",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.7092,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "powe_A8_03",
+          "query_domain": "PowerGrid_Embedded_Control",
+          "query_subsystem": "Parallel Substation Step-Down Transformers",
+          "query_archetype": "A8_Cascading_Spillover",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "chem_A8_02",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Multi-Boiler Industrial Steam Generation Bank",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.892,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "chem_A8_03",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Parallel Hydrogenation Reactor Bed Array",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.8378,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "orga_A8_07",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "Regional Blood Bank Supply Reallocation",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.6967,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "chem_A8_01",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Parallel Shell-and-Tube Crude Preheat Trains",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.6551,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "traf_A8_06",
+              "domain": "Traffic_Civil_Logistics",
+              "subsystem": "Regional Parcel Sortation Hub Conveyance Outage",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.6285,
+              "match": true
+            }
+          ]
+        },
+        {
+          "query_case_id": "powe_A8_02",
+          "query_domain": "PowerGrid_Embedded_Control",
+          "query_subsystem": "Ring-Main Urban Distribution Feeders",
+          "query_archetype": "A8_Cascading_Spillover",
+          "top1_match": true,
+          "top5_twins": [
+            {
+              "rank": 1,
+              "case_id": "orga_A8_04",
+              "domain": "Organizations_Law_Incentives",
+              "subsystem": "State Unemployment Call-Center Routing",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.826,
+              "match": true
+            },
+            {
+              "rank": 2,
+              "case_id": "econ_A8_01",
+              "domain": "Economics_Finance",
+              "subsystem": "Derivatives Clearinghouse Member Default Allocation",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.8149,
+              "match": true
+            },
+            {
+              "rank": 3,
+              "case_id": "chem_A8_05",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Parallel Membrane Bioreactor Filtration Skids",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.8136,
+              "match": true
+            },
+            {
+              "rank": 4,
+              "case_id": "chem_A8_01",
+              "domain": "Chemical_Thermal_Process",
+              "subsystem": "Parallel Shell-and-Tube Crude Preheat Trains",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.8104,
+              "match": true
+            },
+            {
+              "rank": 5,
+              "case_id": "econ_A8_02",
+              "domain": "Economics_Finance",
+              "subsystem": "Regional Bank Uninsured Deposit Migration",
+              "archetype": "A8_Cascading_Spillover",
+              "cosine_sim": 0.8033,
+              "match": true
+            }
+          ]
+        }
+      ],
+      "causal_patching": {
+        "qwen": {
+          "n": 16,
+          "base_top1": 0.1875,
+          "patched_top1_at_locked_alpha": 0.1875,
+          "mean_logprob_lift": 0.759
+        },
+        "granite": {
+          "n": 16,
+          "base_top1": 0.0,
+          "patched_top1_at_locked_alpha": 0.25,
+          "mean_logprob_lift": 0.5269
+        }
+      },
+      "whitebox_code_snippet": "def score_conjugate_remedy(features: dict[str, float]) -> float:\n    \"\"\"Exact antisymmetric Periodic-Table counter-torque score (<=12 locked weights).\"\"\"\n    weights = {\n        'rem_cca_5': +0.912210,\n        'rem_cca_2': +0.821470,\n        'rem_cca_7': -0.739210,\n        'rem_cca_1': +0.307060,\n        'rem_cca_3': +0.296910,\n        'rem_cca_6': -0.262190,\n        'T_Q11': -3.092290,\n        'T_Q3': +2.812090,\n        'rel_energy_drop': +1.362480,\n        'T_Q6': -1.960210,\n        'crisis_axis_pullback': +0.247010,\n        'rem_cca_4': -0.162790,\n    }\n    return sum(w * features[k] for k, w in weights.items())"
+    }
+  ]
+}

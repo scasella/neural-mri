@@ -1,0 +1,63 @@
+\section{Discussion: Practitioner Decision Matrix, Candid Limitations, and Reproducibility}
+\label{sec:discussion}
+
+Taken together, our five checksum-locked studies replace vague intuitions about ``probes versus steering versus sparse autoencoders'' with an actionable engineering framework grounded in the geometry of the target substrate.
+
+\subsection{The Four-Tier Practitioner Decision Matrix}
+\label{sec:decision_matrix}
+
+Table~\ref{tab:decision_matrix} synthesizes our recommended compilation depth across four progressively more abstract representational regimes. When a problem sits on formal syntax (Regime~I-A) or semi-structured action traces (Regime~I-B), keeping an LLM in the inference loop is both unnecessary and counterproductive: mid-network Layer~\mriEpiPeakLayer\ geometry discovers cleaner structural biomarkers and unsupervised $\kappa(x)$ tipping points than human intuition, and full symbolic compilation delivers $1{,}500\times$--$2{,}500\times$ speedups alongside dramatic reductions in confounder false positives.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Practitioner Decision Matrix derived from Studies 1--5.} Compilation depth should track the structural recoverability of the target substrate rather than defaulting either to full LLM deployment or to brittle surface regexes.}
+  \label{tab:decision_matrix}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Substrate \& Regime} & \textbf{Recommended Pipeline} & \textbf{Runtime Footprint} & \textbf{Verified Generalization \& Specificity} \\
+    \midrule
+    \textbf{I-A. Formal Syntax} (Python AST, SQL, IR) &
+      Onion-peeled L20 microscope $\to$ pure-stdlib \code{ast} rule + refactor Parkinson's control &
+      Zero-AI pure stdlib (\astLatencyUs\,$\mu$s/fn, \astSpeedupX$\times$) &
+      \astOptRuleAUROC\ OPTIMA (beats \astOptLitAUROC\ lit.\ \& \astOptTeacherAUROC\ teacher); \astParkFPRedX$\times$ lower refactor FP (\astParkRuleAUROC) \\
+    \addlinespace[3pt]
+    \textbf{I-B. Action Traces} (Agent loops, CI logs) &
+      L20 BSF + $\kappa(x)$ stretch kinks ($x^*=\trajPeelOneXStar$) $\to$ \trajNWeights-wt stdlib guard &
+      Zero-AI pure stdlib (\trajLatencyUs\,$\mu$s/traj, \trajSpeedupX$\times$) &
+      \trajOptRuleAUROC\ OPTIMA ($+\trajOptGainVsMedPP$\,pp vs.\ $q_{50}=1.0$); \trajParkFPElev\ debug FP (\trajParkRuleAUROC); audit custom harness parsers \\
+    \addlinespace[3pt]
+    \textbf{II. Natural Prose} (Persuasion, discourse) &
+      Stop one layer higher: closed-form LEACE + sym.\ within-group CCA $\to$ \cmvPlatNWeights-wt Platonic law &
+      Frozen encoder + \cmvPlatNWeights\ weights (\cmvPlatCompressX$\times$ compression) &
+      \cmvPlatAllPct\% All-\cmvNAllHeldout\ (\cmvTeacherRetAllPct\% teacher vs.\ \cmvRegexAllPct\% regex); Q$\to$G \cmvQtoGPct\% ($+\cmvQtoGDiffPP$\,pp); \cmvSharedSameSign/\cmvSharedTerms\ signs \\
+    \addlinespace[3pt]
+    \textbf{III. Cross-Domain Dynamical Systems} &
+      Unlabeled baseline + LEACE Quotient Atlas ($K=\saKDims$) + \saVElevenWts-wt pure bilinear counter-torque &
+      Frozen encoder + \saVElevenWts\ bilinear weights (0-shot transfer) &
+      \saTwinConsTopOnePct\% twin Top-1 ($+\saVElevenOpenGainQwenPP$/$+\saVElevenOpenGainGranitePP$\,pp Open-Pool); \saVElevenOptimaPct\% OPTIMA (\saVElevenLODOPct\% LODO), \saVElevenParkAPct\% placebo, \saVElevenShuffleOptimaPct\% shuffle \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Conversely, when causal semantics live in unconstrained prose (Regime~II) or cross-domain mechanical analogies sharing zero nouns (Regime~III), attempting full symbolic regex compilation destroys signal. Stopping compilation one layer higher---retaining a frozen mid-network encoder strictly as an invariant geometric sensor behind closed-form LEACE erasure and $\le 10$ antisymmetric or bilinear algebraic weights---captures nearly all neural signal while preserving auditability, provable placebo neutrality, and zero-shot portability across completely independent transformer families.
+
+\subsection{Candid Summary of Negative Results and Boundary Conditions}
+\label{sec:limitations}
+
+Scientific credibility in interpretability demands reporting boundary conditions with the same precision as positive discoveries. Across all five studies, seven concrete limitations frame the scope of our claims:
+\begin{enumerate}
+  \item \textbf{Free-Text Steering Ceiling:} Both Study~1 (\mriOpenSiteHits/\mriSiteCount\ open-site body hits; 0/\mriModeTwoInvN\ Mode-1 API repairs; \mriDetectorAUROC\ guard AUROC) and Study~5 ($<32\%$ Top-1 shell flipping under $<0.6\%$ subspace clamping, despite highly significant $p < 10^{-15}$ symptom-span log-odds shifts) demonstrate that narrow residual clamps cannot fully override intact multi-head KV-cache routing during open generation.
+  \item \textbf{Single-Function Context Blindness:} In Study~3A, frozen single-pass \code{Qwen3-4B} lacked repository-wide context (\astOptTeacherAUROC\ OPTIMA), and the distilled AST scanner inherited single-function ownership blindspots on context-manager factories (\code{\_\_enter\_\_}).
+  \item \textbf{Custom-Harness Grammar Fracture:} In Study~3B, our 5-weight stdlib guard dropped to \trajConanAUROC\ on unseen \code{conan-io\_\_conan} (vs.\ 0.7556 for frozen \code{Qwen3-4B}) because Conan's bespoke C++ test invocations escaped generic Python test-runner regexes.
+  \item \textbf{Semantic Compilation Ceiling of Regexes:} In Study~4, pure stdlib regexes over peeled velocity operators stalled at $|r| = 0.08$--$0.14$ and inverted to \cmvRegexValPct\% on validation (\cmvRegexAllPct\% All-\cmvNAllHeldout), confirming that natural-language belief shifts cannot be reduced to surface string patterns.
+  \item \textbf{Shared Instruction-Tuned Authority Varnish:} Study~5 \code{v1} revealed that even a 4,608-D black-box probe prefers authoritative SLA-charter placebos at \saVOneBBParkAPct\% (\code{v1} white-box \saVOneWBParkAPct\%), demonstrating why adversarial placebo controls are indispensable whenever scoring LLM-evaluated interventions.
+  \item \textbf{Cross-Species Donor Asymmetry in \code{v1.1}:} Once additive authority shortcuts are stripped away, transferring from the smaller 2B donor (\code{Granite} $\to$ \code{Qwen3}) reached \saVElevenGtoQPct\%---strongly above Non-Platonic control ($+\saVElevenGtoQGainPP$\,pp, $p = \saVElevenGtoQPVal$) and exact \saVElevenGtoQParkAPct\% on placebos, yet 2.12\,pp shy of the 74.0\% target due to \code{Granite-3.1-2B}'s lower within-species baseline (\saVElevenGraniteOptimaPct\%).
+  \item \textbf{Corpus Scale and Synthetic Authorship in Study~5:} While Studies~1--4 used authentic real-world corpora (OSS commits, SWE-Gym traces, \code{/r/ChangeMyView} threads), Study~5's 512-case zero-jargon Periodic Table was purposefully authored to guarantee zero buzzword leakage across 8 disjoint domains. Extending the Quotient Atlas to messy, naturally occurring multi-industry incident postmortems is an important next step.
+\end{enumerate}
+
+\subsection{Laptop-Scale Open-Science Reproducibility}
+\label{sec:reproducibility}
+
+A practical takeaway of this work is that rigorous, dual-architecture mechanistic interpretability does not require datacenter clusters. All five campaigns---including full \code{Qwen3-4B} and \code{Granite-3.1-2B} activation harvests, \code{GrassmannianBSF}/\code{ScalarTopKSAE} training, live mid-band causal patching, and zero-GPU Platonic/bilinear law discovery---ran sequentially on a single 24\,GiB Apple Silicon M4 Pro laptop (full telemetry in Appendix~\ref{app:telemetry}). Downstream practitioners can reproduce Study~4 in \cmvPlatElapsedSec\,s (\code{scripts/\allowbreak run\_platonic\_\allowbreak coordinate\_test.py}) and Study~5 \code{v1.1} in \saVElevenElapsedSec\,s (\code{scripts/\allowbreak run\_system\_\allowbreak atlas\_v1\_1.py}, \saVElevenPeakRSS\,GB RSS, 0 PyTorch), apply the core algorithm in ${\sim}15$ lines of Python via \code{src/neural\_mri/\allowbreak platonic\_engine.py}, inspect every interactive experiment through the zero-GPU FastAPI Observatory Hub (\code{scripts/\allowbreak serve\_observatory.py}), and audit all 982 historical artifacts across 10 SHA-256 manifests together with the exact JSON-to-LaTeX macro parity of this preprint (\code{scripts/\allowbreak verify\_latex\_preprint.py}).

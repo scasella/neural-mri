@@ -222,8 +222,75 @@ def run_provenance_audit(full_hash: bool = True) -> dict[str, Any]:
             "numeric_checks_total": len(expected_vals),
         }
 
+    # Also verify Study 5 (Periodic Table v1 + v1.1) metrics & new artifacts/paper_figures/*.svg
+    v1_qa_p = ROOT / "artifacts" / "system_atlas" / "quotient_atlas_summary.json"
+    v11_p = ROOT / "artifacts" / "system_atlas_v1_1" / "counter_torque_v1_1_summary.json"
+    v11_report_path = ROOT / "RESULTS_PERIODIC_TABLE_V1_1.md"
+    paper_fig_status: dict[str, Any] = {}
+    if v1_qa_p.is_file() and v11_p.is_file():
+        v1_qa = json.loads(v1_qa_p.read_text(encoding="utf-8"))
+        v11 = json.loads(v11_p.read_text(encoding="utf-8"))
+        c11 = v11["benchmark"]["v1_1_PureVarnishFree_Bilinear_Consensus"]
+        sh11 = v11["benchmark"]["v1_1_CaseShuffled_Control"]
+        dt11 = v11["double_transfer_matrix"]
+        op11 = v11["open_pool_twin_audit"]
+        s5_checks = [
+            ("s5.twin_top1", f"{v1_qa['twin_retrieval']['quotient_consensus']['top1_acc'] * 100:.2f}%"),
+            ("s5.ising_r", f"{v1_qa['block_ising']['cross_species_alignment']['ising_edge_pearson_r']:.4f}"),
+            ("s5.v11_optima", f"{c11['optima_primary']['win_rate'] * 100:.2f}%"),
+            ("s5.v11_lodo", f"{v11['lodo_8fold_v1_1']['mean_primary_wr'] * 100:.2f}%"),
+            ("s5.v11_pb", f"{c11['parkinsons_b_mismatch']['win_rate'] * 100:.2f}%"),
+            ("s5.v11_pa", f"{c11['parkinsons_a_placebo']['win_rate'] * 100:.2f}%"),
+            ("s5.v11_q2g", f"{dt11['qwen_to_granite']['win_rate'] * 100:.2f}%"),
+            ("s5.v11_g2q", f"{dt11['granite_to_qwen']['win_rate'] * 100:.2f}%"),
+            ("s5.v11_q2g_gain", f"+{dt11['q2g_gain_over_nonplatonic_pp']:.2f} pp"),
+            ("s5.v11_shuf_opt", f"{sh11['optima_primary']['win_rate'] * 100:.2f}%"),
+            ("s5.v11_shuf_pb", f"{sh11['parkinsons_b_mismatch']['win_rate'] * 100:.2f}%"),
+            ("s5.v11_open_q", f"+{op11['cross_domain_top1_gain_pp']['qwen_all512']:.2f}"),
+            ("s5.v11_frob_cos", f"{v11['diagnostics']['bilinear_M_rem_cross_species_frob_cosine']:.4f}"),
+        ]
+        s5_readme_checks = [
+            ("s5.twin_top1", f"{v1_qa['twin_retrieval']['quotient_consensus']['top1_acc'] * 100:.2f}%"),
+            ("s5.ising_r", f"{v1_qa['block_ising']['cross_species_alignment']['ising_edge_pearson_r']:.4f}"),
+            ("s5.v11_optima", f"{c11['optima_primary']['win_rate'] * 100:.2f}%"),
+            ("s5.v11_lodo", f"{v11['lodo_8fold_v1_1']['mean_primary_wr'] * 100:.2f}%"),
+            ("s5.v11_pb", f"{c11['parkinsons_b_mismatch']['win_rate'] * 100:.2f}%"),
+            ("s5.v11_pa", f"{c11['parkinsons_a_placebo']['win_rate'] * 100:.2f}%"),
+            ("s5.v11_q2g_gain", f"+{dt11['q2g_gain_over_nonplatonic_pp']:.2f} pp"),
+        ]
+        discrepancies.extend(_check_tokens("PAPER_MODEL_TO_RULE.md", paper_text, s5_checks))
+        discrepancies.extend(_check_tokens("README.md", readme_text, s5_readme_checks))
+        if v11_report_path.is_file():
+            v11_text = v11_report_path.read_text(encoding="utf-8")
+            discrepancies.extend(_check_tokens("RESULTS_PERIODIC_TABLE_V1_1.md", v11_text, s5_checks[2:]))
+
+        pfig_dir = ROOT / "artifacts" / "paper_figures"
+        for fname in (
+            "fig1_depth_and_substrates.svg",
+            "fig2_cross_species_transfer.svg",
+            "fig3_periodic_table_and_counter_torque.svg",
+        ):
+            fp = pfig_dir / fname
+            if not fp.is_file():
+                discrepancies.append({"document": f"paper_figures/{fname}", "error": "missing_svg"})
+                paper_fig_status[fname] = {"exists": False}
+                continue
+            raw = fp.read_text(encoding="utf-8")
+            n_bytes = len(raw.encode("utf-8"))
+            xml_ok = True
+            try:
+                ET.fromstring(raw)
+            except ET.ParseError as exc:
+                xml_ok = False
+                discrepancies.append({"document": f"paper_figures/{fname}", "error": f"xml_parse_error: {exc}"})
+            if n_bytes <= 4096:
+                discrepancies.append({"document": f"paper_figures/{fname}", "error": f"svg_too_small: {n_bytes}"})
+            paper_fig_status[fname] = {"exists": True, "bytes": n_bytes, "xml_valid": xml_ok}
+
     # Audit relative markdown links & images
     broken_links = _audit_markdown_links(paper_path) + _audit_markdown_links(readme_path)
+    if v11_report_path.is_file():
+        broken_links += _audit_markdown_links(v11_report_path)
     archives = verify_all_9_archives(ROOT, full_hash=full_hash)
 
     all_passed = (
@@ -234,13 +301,14 @@ def run_provenance_audit(full_hash: bool = True) -> dict[str, Any]:
 
     return {
         "all_passed": all_passed,
-        "paper_checks_total": len(paper_checks),
-        "readme_checks_total": len(readme_checks),
+        "paper_checks_total": len(paper_checks) + (len(s5_checks) if paper_fig_status else 0),
+        "readme_checks_total": len(readme_checks) + (len(s5_readme_checks) if paper_fig_status else 0),
         "n_discrepancies": len(discrepancies),
         "discrepancies": discrepancies,
         "n_broken_links": len(broken_links),
         "broken_links": broken_links,
         "svgs": svg_status,
+        "paper_figures": paper_fig_status,
         "archives": archives,
     }
 

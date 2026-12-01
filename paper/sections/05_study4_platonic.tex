@@ -1,0 +1,85 @@
+\section{Study 4 (Regime II): Stopping Compilation One Layer Higher on Open-Ended Prose}
+\label{sec:study4}
+
+Study~3 showed that full zero-AI compilation works remarkably well when causal state is grammar-recoverable, yet already begins to fray when domain-specific phrasing shifts out-of-grammar. Study~4 tests the limit directly on unconstrained human persuasion: \textbf{\cmvTotalConvs\ authentic \code{/r/ChangeMyView} (CMV) debates} \citep{tan2016winning} comprising \cmvUniqueTrajs\ unique trajectories and 21,805 cross-tokenizer-aligned sentences across two distinct model families---\code{Qwen/Qwen3-4B-Instruct-2507} (Layer~20, $d = 2{,}560$) \citep{qwen2025technical} and \code{ibm-granite/\allowbreak granite-3.1-2b-instruct} (Layer~22, $d = 2{,}048$) \citep{granite2024team}---split into \cmvNTrainPairs\ Discovery-Train pairs, \cmvNValPairs\ Discovery-Val pairs, \cmvNOptimaPairs\ unseen-topic OPTIMA pairs (Combined Held-Out $N = \cmvNAllHeldout$), and dual zero-$\Delta$ Parkinson's specificity controls ($N = \cmvNParkPairs$ pairs each, contrasting high-length/high-politeness non-persuasive replies against plain non-persuasive replies).
+
+\subsection{Cross-Architecture Velocity Kinematics and the Semantic Compilation Ceiling}
+\label{sec:cmv_kinematics}
+
+In raw hidden space, two arguments debating the same original post (OP) sit close together simply because they share topic vocabulary. Taking first-order discrete sentence velocities $\vect{v}_t = \vect{h}_t - \vect{h}_{t-1}$ cancels static topic identity dramatically, slashing static topic macro-F1 to \textbf{\cmvQwenTopicCancelX$\times$} on \code{Qwen3-4B} and \textbf{\cmvGraniteTopicCancelX$\times$} on \code{Granite-3.1-2B}. Training independent $384 \times 4\text{D}$ velocity \code{GrassmannianBSF} dictionaries on both models and solving exact $\Orth(4)$ Orthogonal Procrustes alignment \citep{schonemann1966generalized} uncovered \textbf{\cmvNPlatonicBlocks\ one-to-one replicated 4D velocity subspaces} ($p < 10^{-4}$ under 10,000-permutation validation; mean held-out activation correlation $\rho = \cmvMeanPlatRho$, subspace cosine $\cmvMeanPlatCos$), lending mechanistic support to the Platonic Representation Hypothesis \citep{huh2024platonic}.
+
+Testing three pre-registered kinematic hypotheses across both architectures yielded two replications and one clean empirical reversal:
+\begin{itemize}
+  \item \textbf{Law 1A (Opening Orthogonality):} Persuasive arguments enter at a larger orthogonal angle to the OP's initial framing in both models (\code{Qwen3}: \cmvLawOneQwenPct\%, Wilcoxon $p = 9.37 \times 10^{-4}$; \code{Granite}: \cmvLawOneGranitePct\%, $p = 0.0050$).
+  \item \textbf{Law 2 (Reversal of Crux Concentration):} Contrary to the hypothesis that winning arguments hammer a single rhetorical vector, trajectory directional coherence \emph{reversed} in both architectures (\code{Qwen3}: \cmvLawTwoQwenPct\%; \code{Granite}: \cmvLawTwoGranitePct\%)---winning arguments pivot across multiple conceptual moves.
+  \item \textbf{Law 3 (Post-Peel-0 Persistence):} After exact linear erasure of surface length, politeness, and formatting confounds, \textbf{\cmvLawThreeQwenPct\%} (\code{Qwen3}) and \textbf{\cmvLawThreeGranitePct\%} (\code{Granite}) of excess persuasion signal persisted.
+\end{itemize}
+
+Crucially, however, attempting Regime~I symbolic compilation on this open-ended prose hit a hard \textbf{Semantic Compilation Ceiling}. Compiling the 5 peeled velocity operators into confound-free pure-stdlib regular expressions (\cmvRegexLatencyUs\,$\mu$s/argument) achieved spotless Parkinson's calibration (\cmvRegexParkAPct\% / \cmvRegexParkAPct\%, whereas \citet{tan2016winning} features failed at \cmvTanParkAPct\% on Parkinson's~A), but correlated weakly with the underlying neural operators ($|r| = 0.08$--$0.14$) and collapsed to \textbf{\cmvRegexValPct\%} on Discovery-Val (\cmvRegexOptimaPct\% OPTIMA, \textbf{\cmvRegexAllPct\%} All-\cmvNAllHeldout). Natural-language persuasion semantics cannot be faithfully compressed into surface token regexes.
+
+\subsection{Exact Closed-Form LEACE and Bitwise Flip-Invariant Symmetrized CCA}
+\label{sec:leace_cca}
+
+Rather than abandoning interpretability for a dense 4,608-D black-box probe, we asked whether we can \emph{stop compilation one layer higher}: keep the frozen encoder solely as a sensory frontend, project out surface confounds with exact closed-form LEACE \citep{belrose2023leace}, align the two architectures without outcome labels using symmetrized within-group CCA \citep{hotelling1936relations}, and write a sparse ($\le 12$-weight) antisymmetric white-box law directly in those shared Platonic coordinates. The following proposition (proved in Appendix~\ref{app:proof_prop1}) guarantees both exact confound erasure on anisotropic residual spaces and zero outcome leakage during cross-species alignment.
+
+\begin{proposition}[Exact LEACE Covariance Erasure and Bitwise Flip-Invariant Symmetrized CCA]
+\label{prop:leace_cca}
+Let $X \in \R^{N \times d}$ be centered representations and $Z \in \R^{N \times q}$ a centered matrix of nuisance confounders.
+\begin{enumerate}
+  \item \textbf{Exact Closed-Form LEACE Annihilation:} Let $C_{XZ} = \tfrac{1}{N} X^\top Z \in \R^{d \times q}$ and let $Q_C \in \R^{d \times r}$ ($r = \operatorname{rank}(C_{XZ})$) be an orthonormal basis for $\operatorname{col}(C_{XZ})$ computed via thin QR factorization. Define the orthogonal projector $P_{\perp} = I_d - Q_C Q_C^\top$ and erased representations $X^{\mathrm{clean}} = X P_{\perp}$. Then the residual cross-covariance vanishes identically:
+  \begin{equation}
+    \Cov(X^{\mathrm{clean}}, Z) = \frac{1}{N} P_{\perp} X^\top Z = (I_d - Q_C Q_C^\top)\, C_{XZ} = \vect{0}_{d \times q},
+  \end{equation}
+  and consequently every linear predictor $\hat{z} = X^{\mathrm{clean}}\vect{\beta}$ achieves $R^2 \le 0$ against any linear combination of $Z$, regardless of the condition number or anisotropy of $\Cov(X)$.
+  \item \textbf{Bitwise Label-Swap Invariance of Symmetrized Within-Group CCA:} Given $M$ unlabeled within-group pairs $\{(\vect{x}^{(A)}_{i,1}, \vect{x}^{(A)}_{i,2}), (\vect{x}^{(B)}_{i,1}, \vect{x}^{(B)}_{i,2})\}_{i=1}^M$ from architectures $A$ and $B$, define the symmetrized difference matrices $D^{(A)}, D^{(B)} \in \R^{2M \times d}$ by stacking both $\vect{d}_i = \vect{x}_{i,1} - \vect{x}_{i,2}$ and $-\vect{d}_i = \vect{x}_{i,2} - \vect{x}_{i,1}$ for every pair $i$. Then the empirical covariance matrices $(D^{(A)})^\top D^{(A)}$, $(D^{(B)})^\top D^{(B)}$, and $(D^{(A)})^\top D^{(B)}$ are strictly invariant under arbitrary per-pair sign flips $\vect{d}_i \mapsto s_i \vect{d}_i$ ($s_i \in \{-1, +1\}$). Canonicalizing the sign of each canonical basis vector deterministically by a symmetric hash over unordered pair endpoints guarantees \emph{exact bitwise invariance} ($0.00 \times 10^0$) to any permutation of pair outcomes.
+\end{enumerate}
+\end{proposition}
+
+Empirically, thin-QR LEACE annihilated confound covariance to $\le 3.83 \times 10^{-7}$ (holding confound probe Val $R^2 = -0.002$ where naive ridge projection failed at $R^2 = 0.991$ due to residual-stream anisotropy), while symmetrized within-OP CCA verified exact $0.00 \times 10^0$ bitwise label-flip invariance and surfaced cross-architecture belief-shift coordinates correlating at $r = 0.817$--$0.957$ on unseen debate pairs.
+
+\subsection{\texorpdfstring{$461\times$}{461x} Compression, \texorpdfstring{$100\%$}{100\%} Teacher Recovery, and Causal Double Dissociation}
+\label{sec:study4_results}
+
+Executing the zero-LLM Platonic coordinate pipeline in \cmvPlatElapsedSec\,s (\cmvPlatPeakRSS\,GB peak RSS; packaged cleanly as \code{PlatonicTransferEngine}) selected a \textbf{\cmvPlatNWeights-weight antisymmetric consensus law} ($\Delta S(A, B) = s(A) - s(B)$, zero intercept; full equations and operator cards in Appendix~\ref{app:equations}) combining trajectory Markov transition \code{M\_P003\_to\_P004} with closing-state and epistemic-shift Platonic CCA modes. Table~\ref{tab:study4_platonic} and Figure~\ref{fig:cross_species_transfer}a detail the held-out benchmark and zero-shot cross-architecture transfer results.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_cross_species_transfer.pdf}
+  \caption{\textbf{Bilateral zero-shot cross-architecture law transfer (\code{Qwen3-4B} $\leftrightarrow$ \code{Granite-3.1-2B}).}
+  Untouched white-box weights fit solely on one architecture are evaluated directly on the other model family with zero refitting or sign flipping, contrasted against apples-to-apples Non-Platonic private-PCA controls.
+  \textbf{(a)} Study~4 open-ended CMV persuasion (\code{All-418}): \code{Qwen3 $\to$ Granite} beats the Non-Platonic control by $+\cmvQtoGDiffPP$\,pp ($p = \cmvQtoGPVal$), while \cmvSharedSameSign/\cmvSharedTerms\ independently selected \code{Granite} features match \code{Qwen3}'s exact subset and sign.
+  \textbf{(b)} Study~5 double transfer (\code{Non-CS} $\to$ unseen \code{Software/PowerGrid}, $N=128$): \code{v1.1} varnish-free bilinear transfer achieves $+\saVElevenQtoGGainPP$\,pp (\code{Q$\to$G}, $p = \saVElevenQtoGPVal$) and $+\saVElevenGtoQGainPP$\,pp (\code{G$\to$Q}, $p = \saVElevenGtoQPVal$) over Non-Platonic controls while neutralizing \code{Parkinson's~A} placebos (\saVElevenQtoGParkAPct\% / \saVElevenGtoQParkAPct\%).}
+  \label{fig:cross_species_transfer}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Study 4 (Regime II) CMV persuasion benchmark and bilateral zero-shot cross-architecture transfer.} Stopping compilation one layer higher recovers \cmvTeacherRetAllPct\% of the 4,608-D teacher's accuracy at \cmvPlatCompressX$\times$ compression while remaining immune to both zero-$\Delta$ Parkinson's controls.}
+  \label{tab:study4_platonic}
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrr@{}}
+    \toprule
+    \textbf{Model} & \textbf{Wts} & \textbf{Disc.\ Val} & \textbf{OPTIMA} & \textbf{All-\cmvNAllHeldout} & \textbf{Park.\ A} & \textbf{Park.\ B} \\
+    & & ($N=\cmvNValPairs$) & ($N=\cmvNOptimaPairs$) & ($N=\cmvNAllHeldout$) & ($N=\cmvNParkPairs$) & ($N=\cmvNParkPairs$) \\
+    \midrule
+    \citet{tan2016winning} Lexical Baseline & --- & --- & --- & \cmvTanAllPct\% & \cmvTanParkAPct\% \emph{(FAIL)} & 41.85\% \\
+    Pure Stdlib Regex Rule (\code{v1}) & 7 & \cmvRegexValPct\% & \cmvRegexOptimaPct\% & \cmvRegexAllPct\% & \cmvRegexParkAPct\% & 50.54\% \\
+    Tier-1 Velocity-Only Platonic Law & 6 & --- & --- & 48.56\% & --- & --- \\
+    4,608-D Black-Box Consensus Teacher & 4,608 & \cmvTeacherValPct\% & \cmvTeacherOptimaPct\% & \cmvTeacherAllPct\% & --- & --- \\
+    \textbf{Tier-2 Platonic Consensus Law} & \textbf{\cmvPlatNWeights} & \textbf{\cmvPlatValPct\%} & \textbf{\cmvPlatOptimaPct\%} & \textbf{\cmvPlatAllPct\%} & \textbf{\cmvPlatParkAPct\%} & \textbf{\cmvPlatParkBPct\%} \\
+    \midrule
+    Zero-Shot \code{Qwen3 $\to$ Granite} (Platonic) & \cmvPlatQwenWts & 63.95\% & 56.50\% & \textbf{\cmvQtoGPct\%} & --- & --- \\
+    Control: \code{Qwen3 $\to$ Granite} (Non-Platonic PCA) & \cmvPlatQwenWts & --- & --- & \cmvQtoGNonPlatPct\% & --- & --- \\
+    Zero-Shot \code{Granite $\to$ Qwen3} (Platonic) & \cmvPlatGraniteWts & 59.30\% & 56.91\% & \textbf{\cmvGtoQPct\%} & --- & --- \\
+    Control: \code{Granite $\to$ Qwen3} (Non-Platonic PCA) & \cmvPlatGraniteWts & --- & --- & \cmvGtoQNonPlatPct\% & --- & --- \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Three results stand out cleanly:
+\begin{enumerate}
+  \item \textbf{\cmvPlatCompressX$\times$ Compression with \cmvTeacherRetAllPct\% Teacher Recovery:} The \cmvPlatNWeights-weight Platonic law matches the 4,608-D dense black-box consensus teacher identically on All-\cmvNAllHeldout\ (\textbf{\cmvPlatAllPct\%} vs.\ \cmvTeacherAllPct\%; \cmvPlatValPct\% Val, \cmvPlatOptimaPct\% OPTIMA) while maintaining clean dual Parkinson's neutrality (\cmvPlatParkAPct\% and \cmvPlatParkBPct\%) and beating velocity-only Tier-1 by $+11.48$\,pp ($p = 0.0005$) via closing-state integration.
+  \item \textbf{Causal Double Dissociation Under Zero-Shot Transfer:} Applying \code{Qwen3-4B}'s untouched \cmvPlatQwenWts-weight law directly onto \code{Granite-3.1-2B} yields \textbf{\cmvQtoGPct\%} (\cmvQtoQPct\% within-\code{Qwen3}), beating an apples-to-apples Non-Platonic private-PCA control (which hits 59.57\% within-\code{Qwen3} but collapses to \textbf{\cmvQtoGNonPlatPct\%} on \code{Granite}) by \textbf{$+\cmvQtoGDiffPP$\,pp} ($p = \cmvQtoGPVal$). In the reverse direction, \code{Granite $\to$ Qwen3} transfers at \textbf{\cmvGtoQPct\%} ($+\cmvGtoQDiffPP$\,pp vs.\ Non-Platonic \cmvGtoQNonPlatPct\%).
+  \item \textbf{\cmvSharedSameSign/\cmvSharedTerms\ (100\%) Independent Sign Convergence:} Fitting completely independent sparse laws on \code{Qwen3} (\cmvPlatQwenWts\ weights) and \code{Granite} (\cmvPlatGraniteWts\ weights) produced an astonishing structural alignment: \emph{every single one} of \code{Granite}'s \cmvSharedTerms\ selected coordinates (\code{eval\_cca\_03 (+)}, \code{close\_cca\_01 (-)}, \code{M\_P003\_to\_P004 (+)}, \code{eval\_cca\_13 (-)}, \code{eval\_cca\_01 (+)}, \code{close\_cca\_08 (-)}, \code{close\_cca\_03 (+)}, \code{eval\_cca\_04 (-)}) belonged to \code{Qwen3}'s active set with 100\% identical signs.
+\end{enumerate}

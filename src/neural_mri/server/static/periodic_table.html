@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Periodic Table of Universal System Mechanics — Neural MRI Observatory</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --card: #121a30;
+    --card2: #17213d;
+    --border: #25335a;
+    --text: #e8eefc;
+    --muted: #93a4cc;
+    --accent: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.45;
+  }
+  header {
+    padding: 20px 28px; border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #0e1630 0%, #141e3c 60%, #0f1b33 100%);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  header h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; }
+  .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-pills a {
+    color: var(--text); text-decoration: none; font-size: 0.8rem;
+    padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card);
+  }
+  .nav-pills a:hover { border-color: var(--accent); color: var(--accent); }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 20px 24px 48px; }
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+  }
+  .kpi .lbl { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .kpi .val { font-size: 1.5rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+  .kpi .sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+  .panel {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 20px;
+  }
+  .panel-hdr {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px;
+  }
+  .panel-hdr h2 { margin: 0; font-size: 1.1rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button.btn {
+    background: var(--card2); color: var(--text); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 7px; cursor: pointer; font-size: 0.82rem; font-weight: 500;
+  }
+  button.btn.active { background: #1e3a5f; border-color: var(--accent); color: #fff; }
+  select.sel {
+    background: var(--card2); color: var(--text); border: 1px solid var(--border);
+    padding: 6px 10px; border-radius: 7px; font-size: 0.82rem;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 1024px) { .grid-2, .grid-2-eq { grid-template-columns: 1fr; } }
+  .svg-box {
+    background: #090e1c; border: 1px solid var(--border); border-radius: 9px; padding: 10px;
+    overflow: hidden;
+  }
+  .pt-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px;
+  }
+  @media (max-width: 820px) { .pt-grid { grid-template-columns: repeat(2, 1fr); } }
+  .el-tile {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    cursor: pointer; transition: transform 0.12s, border-color 0.12s;
+  }
+  .el-tile:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .el-tile.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.28); }
+  .el-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .el-num { font-size: 0.72rem; color: var(--muted); }
+  .el-sym { font-size: 1.45rem; font-weight: 800; color: var(--accent); }
+  .el-name { font-size: 0.84rem; font-weight: 600; margin-top: 4px; }
+  .el-meta { font-size: 0.73rem; color: var(--muted); margin-top: 4px; }
+  .badge {
+    display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.7rem; font-weight: 600;
+    border: 1px solid var(--border); background: #101933;
+  }
+  .badge.shatter { border-color: #fb7185; color: #fda4af; }
+  .badge.compact { border-color: #34d399; color: #6ee7b7; }
+  .badge.mixture { border-color: #fbbf24; color: #fde68a; }
+  .drawer {
+    background: #0d1428; border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+  }
+  .drawer h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 8px; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid #1e2a4a; text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.74rem; text-transform: uppercase; }
+  code, pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.77rem;
+    background: #090e1c; border-radius: 6px;
+  }
+  pre { padding: 10px 12px; border: 1px solid var(--border); overflow-x: auto; margin: 8px 0 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 0.74rem; color: var(--muted); }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .heat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .heat-cell {
+    border-radius: 8px; padding: 10px; border: 1px solid var(--border); text-align: center;
+  }
+  .heat-cell .dname { font-size: 0.72rem; color: var(--text); font-weight: 600; }
+  .heat-cell .dval { font-size: 1.1rem; font-weight: 800; margin-top: 4px; }
+  .heat-cell .dsub { font-size: 0.7rem; color: #dbeafe; opacity: 0.85; }
+  .matrix-2x2 { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 6px; margin-top: 10px; align-items: stretch; }
+  .mcell { padding: 10px; border-radius: 8px; border: 1px solid var(--border); text-align: center; background: var(--card2); }
+  .mcell.hdr { background: transparent; border: none; color: var(--muted); font-size: 0.76rem; font-weight: 600; display:flex; align-items:center; justify-content:center; }
+  .status-ok { color: var(--green); font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Periodic Table of Universal System Mechanics</h1>
+    <p>Unsupervised LEACE Quotient Atlas &middot; 256&times;4D GrassmannianBSF Block-Ising Circuits &middot; Bidirectional Belief Manifold &middot; Shared-Calculator Causal Patching</p>
+  </div>
+  <div class="nav-pills">
+    <a href="/">Unified Hub</a>
+    <a href="#panelFlip">1. Periodic Table Flip</a>
+    <a href="#panelEncyclopedia">2. 8-Element Encyclopedia</a>
+    <a href="#panelCalculator">3. Shared Calculator &amp; Remedy Law</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="kpi-row" id="kpiRow">
+    <div class="kpi"><div class="lbl">Loading Observatory...</div><div class="val">...</div></div>
+  </div>
+
+  <!-- PANEL 1: PERIODIC TABLE FLIP EXPLORER + BLOCK-ISING NETWORK -->
+  <section class="panel" id="panelFlip">
+    <div class="panel-hdr">
+      <h2>Panel 1 &mdash; Periodic Table Flip Explorer &amp; Cross-Species Block-Ising Network</h2>
+      <div class="controls">
+        <button class="btn active" id="btnQuotient" onclick="setSpace('quot')">LEACE Quotient Periodic Table</button>
+        <button class="btn" id="btnRawQ" onclick="setSpace('raw_q')">Raw Domain Islands (Qwen3)</button>
+        <button class="btn" id="btnRawG" onclick="setSpace('raw_g')">Raw Domain Islands (Granite)</button>
+        <span style="color:var(--border)">|</span>
+        <button class="btn active" id="btnColArch" onclick="setColorMode('archetype')">Color: Archetype</button>
+        <button class="btn" id="btnColDom" onclick="setColorMode('domain')">Color: Domain</button>
+        <button class="btn" id="btnColClust" onclick="setColorMode('unsup_cluster')">Color: Unsup Cluster</button>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="svg-box">
+          <svg id="scatterSvg" viewBox="0 0 680 420" width="100%" height="390"></svg>
+        </div>
+        <div class="legend" id="scatterLegend"></div>
+      </div>
+      <div>
+        <div class="svg-box">
+          <div style="font-size:0.82rem;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;">
+            <span>Block-Ising Precision Coupling Network (J<sub>gh</sub>)</span>
+            <span id="isingStatsBadge" style="color:var(--green);font-size:0.76rem;"></span>
+          </div>
+          <svg id="isingSvg" viewBox="0 0 460 360" width="100%" height="340"></svg>
+        </div>
+        <div id="flipSummaryBox" style="margin-top:8px;font-size:0.8rem;color:var(--muted);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 2: CLICK-AN-ELEMENT ENCYCLOPEDIA PAGE & CROSS-DOMAIN TWIN DRAWER -->
+  <section class="panel" id="panelEncyclopedia">
+    <div class="panel-hdr">
+      <h2>Panel 2 &mdash; Click-an-Element Encyclopedia &amp; Cross-Domain Twin Drawer</h2>
+      <div class="controls">
+        <label for="optimaCaseSelect" style="font-size:0.8rem;color:var(--muted);">Inspect Unseen Software / PowerGrid Outage:</label>
+        <select id="optimaCaseSelect" class="sel" onchange="renderSelectedTwin()"></select>
+      </div>
+    </div>
+    <div class="pt-grid" id="periodicGrid"></div>
+    <div class="grid-2">
+      <div class="drawer" id="elementDrawer">Select an element tile above to inspect its full Encyclopedia page.</div>
+      <div class="drawer" id="twinDrawer">Select an unseen Software or PowerGrid outage to inspect its Top-5 Non-CS Twins.</div>
+    </div>
+  </section>
+
+  <!-- PANEL 3: SHARED-CALCULATOR CAUSAL PATCHING & COUNTER-TORQUE REMEDY LAB -->
+  <section class="panel" id="panelCalculator">
+    <div class="panel-hdr">
+      <h2>Panel 3 &mdash; Shared-Calculator Causal Patching &amp; v1 &rarr; v1.1 Counter-Torque Lab</h2>
+      <div class="controls">
+        <button class="btn active" id="btnLawV11" onclick="setLawVersion('v1_1')">Law: v1.1 Varnish-Free (8w)</button>
+        <button class="btn" id="btnLawV1" onclick="setLawVersion('v1')">Law: v1 Original (12w)</button>
+        <button class="btn active" id="btnPatchQwen" onclick="setPatchModel('qwen')">Patch: Qwen3-4B</button>
+        <button class="btn" id="btnPatchGranite" onclick="setPatchModel('granite')">Patch: Granite-3.1-2B</button>
+      </div>
+    </div>
+    <div class="grid-2-eq">
+      <div class="svg-box">
+        <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;">
+          Assay 1: Non-CS Donor &rarr; Unseen Software/Grid Shell Dose-Response (&alpha; &isin; [0, 2.5])
+        </div>
+        <svg id="doseSvg" viewBox="0 0 560 300" width="100%" height="280"></svg>
+        <div id="assay2Summary" style="margin-top:8px;font-size:0.79rem;color:var(--muted);"></div>
+      </div>
+      <div>
+        <div style="font-size:0.84rem;font-weight:600;margin-bottom:4px;" id="dtHeader">
+          2&times;2 Cross-Species Double-Transfer Matrix (Non-CS Fit &rarr; Unseen Engineering OPTIMA)
+        </div>
+        <div id="doubleTransferBox"></div>
+        <div style="font-size:0.84rem;font-weight:600;margin-top:14px;margin-bottom:4px;" id="lodoHeader">
+          8-Fold Leave-One-Domain-Out (LODO) Zero-Shot Remedy Win-Rate Heatmap
+        </div>
+        <div class="heat-grid" id="lodoHeatmap"></div>
+      </div>
+    </div>
+    <div style="margin-top:14px;">
+      <div style="font-size:0.84rem;font-weight:600;margin-bottom:4px;" id="benchHeader">v1.1 Pure Varnish-Free Bilinear Counter-Torque Benchmark, Case-Shuffle Proof &amp; Dual Specificity</div>
+      <div id="equationBanner" style="font-size:0.78rem;color:#93c5fd;margin-bottom:6px;font-family:monospace;"></div>
+      <div style="overflow-x:auto;"><table id="benchmarkTable"></table></div>
+    </div>
+    <div style="margin-top:16px;" class="grid-2-eq">
+      <div>
+        <div style="font-size:0.84rem;font-weight:600;margin-bottom:4px;">Open-Pool (All 512) vs. Non-CS-Filtered Twin Retrieval Audit</div>
+        <div style="overflow-x:auto;"><table id="openPoolTable"></table></div>
+      </div>
+      <div>
+        <div style="font-size:0.84rem;font-weight:600;margin-bottom:4px;">Uninflated G<sub>inv</sub> Belief Geodesics vs. v1 Shell Projection (28 Mode Pairs)</div>
+        <div style="overflow-x:auto;"><table id="geodesicTable"></table></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const PALETTE = [
+  "#38bdf8", "#34d399", "#fbbf24", "#fb7185",
+  "#a78bfa", "#fb923c", "#2dd4bf", "#f472b6"
+];
+const DOMAINS = [
+  "Biology_Physiology", "Ecology_EarthSystems", "Economics_Finance", "Traffic_Civil_Logistics",
+  "Organizations_Law_Incentives", "Chemical_Thermal_Process",
+  "Distributed_Software_Systems", "PowerGrid_Embedded_Control"
+];
+const ARCHETYPES = [
+  "A1_Autocatalytic_Runaway", "A2_Congestion_Thrashing", "A3_Delayed_Oscillation",
+  "A4_Proxy_Metric_Gaming", "A5_Commons_Depletion", "A6_Buffer_Cliff_Collapse",
+  "A7_Circular_Deadlock", "A8_Cascading_Spillover"
+];
+
+let DATA = { summary: null, scatter: null, twins: null };
+let spaceMode = "quot";
+let colorMode = "archetype";
+let selectedElementIdx = 0;
+let patchModel = "qwen";
+let lawVersion = "v1_1";
+
+function pct(v) { return (v == null ? "—" : (v * 100).toFixed(1) + "%"); }
+
+async function init() {
+  const [sRes, scRes, twRes] = await Promise.all([
+    fetch("/api/system-atlas/summary"),
+    fetch("/api/system-atlas/scatter"),
+    fetch("/api/system-atlas/twins")
+  ]);
+  DATA.summary = await sRes.json();
+  DATA.scatter = await scRes.json();
+  DATA.twins = await twRes.json();
+  if (!DATA.summary?.v1_1?.benchmark) lawVersion = "v1";
+
+  renderKPIs();
+  renderScatter();
+  renderIsingGraph();
+  renderPeriodicGrid();
+  renderElementDrawer(0);
+  populateOptimaSelect();
+  renderSelectedTwin();
+  renderDoseCurve();
+  renderDoubleTransferAndLodo();
+  renderBenchmarkTable();
+  renderOpenPoolAndGeodesics();
+}
+
+function setLawVersion(v) {
+  lawVersion = v;
+  document.getElementById("btnLawV11").classList.toggle("active", v === "v1_1");
+  document.getElementById("btnLawV1").classList.toggle("active", v === "v1");
+  renderDoubleTransferAndLodo();
+  renderBenchmarkTable();
+}
+
+function renderKPIs() {
+  const s = DATA.summary;
+  const q = s.quotient || {};
+  const r = s.remedy || {};
+  const c = s.causal || {};
+  const flipQ = q.periodic_table_flip?.qwen || {};
+  const flipG = q.periodic_table_flip?.granite || {};
+  const twinQ = q.twin_retrieval?.quotient_qwen || {};
+  const twinG = q.twin_retrieval?.quotient_granite || {};
+  const wbOpt = r.benchmark?.WhiteBox_PeriodicTable_Consensus?.optima_primary?.win_rate;
+  const cpQ = c.models?.qwen?.assay1_ambiguous_shell?.headline_at_locked_alpha || {};
+  const cpG = c.models?.granite?.assay1_ambiguous_shell?.headline_at_locked_alpha || {};
+  const cards = [
+    { lbl: "Domain Purity Drop (Flip)", val: `-${flipQ.domain_purity_drop_pp ?? "—"} / -${flipG.domain_purity_drop_pp ?? "—"} pp`, sub: "Qwen3 / Granite (k=5, >=35 pp gate)" },
+    { lbl: "Cross-Domain Twin Top-1", val: `${pct(twinQ.top1_acc)} / ${pct(twinG.top1_acc)}`, sub: `Unseen SW/Grid -> Non-CS (chance 12.5%)` },
+    { lbl: "White-Box Remedy OPTIMA", val: pct(wbOpt), sub: `<=12 weights, 0 CS train | LODO ${pct(r.lodo_8fold?.mean_primary_wr)}` },
+    { lbl: "Shared-Calculator Patch", val: `${pct(cpQ.top1_hit_rate)} / ${pct(cpG.top1_hit_rate)}`, sub: `Non-CS -> SW/Grid K=${q.K ?? "?"}D (vs Rand +${cpQ.gain_over_random_pp ?? 0}/${cpG.gain_over_random_pp ?? 0}pp)` },
+    { lbl: "Block-Ising Cross-Species", val: `r = ${q.block_ising?.cross_species_alignment?.ising_edge_pearson_r ?? "—"}`, sub: `Mantel p = ${q.block_ising?.cross_species_alignment?.ising_mantel_p_value ?? "—"} (${q.block_ising?.cross_species_alignment?.n_replicated_blocks ?? 0} blocks)` },
+  ];
+  document.getElementById("kpiRow").innerHTML = cards.map(k =>
+    `<div class="kpi"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div><div class="sub">${k.sub}</div></div>`
+  ).join("");
+}
+
+function setSpace(m) {
+  spaceMode = m;
+  document.getElementById("btnQuotient").classList.toggle("active", m === "quot");
+  document.getElementById("btnRawQ").classList.toggle("active", m === "raw_q");
+  document.getElementById("btnRawG").classList.toggle("active", m === "raw_g");
+  renderScatter();
+}
+function setColorMode(m) {
+  colorMode = m;
+  document.getElementById("btnColArch").classList.toggle("active", m === "archetype");
+  document.getElementById("btnColDom").classList.toggle("active", m === "domain");
+  document.getElementById("btnColClust").classList.toggle("active", m === "unsup_cluster");
+  renderScatter();
+}
+
+function renderScatter() {
+  const pts = DATA.scatter?.points || [];
+  if (!pts.length) return;
+  const coords = pts.map(p => spaceMode === "quot" ? p.quot_xy : (spaceMode === "raw_q" ? p.raw_xy_q : p.raw_xy_g));
+  const xs = coords.map(c => c[0]), ys = coords.map(c => c[1]);
+  const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+  const pad = 28, W = 680, H = 420;
+  const sx = x => pad + ((x - minX) / Math.max(maxX - minX, 1e-6)) * (W - 2 * pad);
+  const sy = y => H - pad - ((y - minY) / Math.max(maxY - minY, 1e-6)) * (H - 2 * pad);
+
+  let svg = `<rect x="0" y="0" width="${W}" height="${H}" fill="#090e1c"/>`;
+  svg += `<line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#1e2a4a"/>`;
+  svg += `<line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H-pad}" stroke="#1e2a4a"/>`;
+
+  pts.forEach((p, idx) => {
+    const cx = sx(coords[idx][0]).toFixed(1), cy = sy(coords[idx][1]).toFixed(1);
+    let ci = 0;
+    if (colorMode === "archetype") ci = ARCHETYPES.indexOf(p.archetype);
+    else if (colorMode === "domain") ci = DOMAINS.indexOf(p.domain);
+    else ci = p.unsup_cluster % 8;
+    const col = PALETTE[Math.max(0, ci) % 8];
+    const isOpt = p.split === "optima";
+    const r = isOpt ? 4.8 : 3.2;
+    const stroke = isOpt ? "#ffffff" : "none";
+    const sw = isOpt ? 1.1 : 0;
+    svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" fill-opacity="${isOpt ? 0.95 : 0.72}" stroke="${stroke}" stroke-width="${sw}"><title>${p.case_id} | ${p.domain} | ${p.archetype} | ${p.subsystem}</title></circle>`;
+  });
+  document.getElementById("scatterSvg").innerHTML = svg;
+
+  const labels = colorMode === "archetype" ? ARCHETYPES.map(a => a.replace(/_/g, " "))
+    : (colorMode === "domain" ? DOMAINS.map(d => d.replace(/_/g, " ")) : [0,1,2,3,4,5,6,7].map(i => `Unsup Cluster C${i}`));
+  document.getElementById("scatterLegend").innerHTML = labels.map((l, i) =>
+    `<span class="legend-item"><span class="dot" style="background:${PALETTE[i]}"></span>${l}</span>`
+  ).join("") + `<span class="legend-item" style="margin-left:8px;color:#fff;">&#9675; White outline = Unseen Software/PowerGrid OPTIMA</span>`;
+
+  const fl = DATA.scatter?.flip || {};
+  document.getElementById("flipSummaryBox").innerHTML =
+    `Qwen3 k=5 Domain Purity: <b>${pct(fl.qwen?.raw_domain_purity_k5)} &rarr; ${pct(fl.qwen?.quotient_domain_purity_k5)}</b> (Archetype Purity: <b>${pct(fl.qwen?.raw_archetype_purity_k5)} &rarr; ${pct(fl.qwen?.quotient_archetype_purity_k5)}</b>) &middot; ` +
+    `Granite Domain Purity: <b>${pct(fl.granite?.raw_domain_purity_k5)} &rarr; ${pct(fl.granite?.quotient_domain_purity_k5)}</b> (Archetype: <b>${pct(fl.granite?.raw_archetype_purity_k5)} &rarr; ${pct(fl.granite?.quotient_archetype_purity_k5)}</b>)`;
+}
+
+function renderIsingGraph() {
+  const edges = DATA.scatter?.ising_top_edges_qwen || [];
+  const align = DATA.scatter?.ising_alignment || {};
+  document.getElementById("isingStatsBadge").textContent =
+    `Q↔G Edge r=${align.ising_edge_pearson_r ?? "—"}, p=${align.ising_mantel_p_value ?? "—"}`;
+  if (!edges.length) return;
+  const nodesSet = new Set();
+  edges.slice(0, 18).forEach(e => { nodesSet.add(e.g); nodesSet.add(e.h); });
+  const nodes = Array.from(nodesSet);
+  const cx = 230, cy = 180, rad = 132;
+  const pos = {};
+  nodes.forEach((n, i) => {
+    const ang = (2 * Math.PI * i) / nodes.length - Math.PI / 2;
+    pos[n] = [cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)];
+  });
+  let svg = `<rect x="0" y="0" width="460" height="360" fill="#090e1c"/>`;
+  edges.slice(0, 18).forEach(e => {
+    const [x1, y1] = pos[e.g], [x2, y2] = pos[e.h];
+    const w = Math.max(1.2, Math.min(5, e.J_gh * 10));
+    const col = e.same_module ? "#38bdf8" : "#a78bfa";
+    svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-opacity="0.65" stroke-width="${w.toFixed(1)}"><title>B${e.g} - B${e.h}: J=${e.J_gh}</title></line>`;
+  });
+  nodes.forEach((n, i) => {
+    const [x, y] = pos[n];
+    svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="#17213d" stroke="${PALETTE[i%8]}" stroke-width="2"/>`;
+    svg += `<text x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}" text-anchor="middle" fill="#e8eefc" font-size="9" font-weight="600">B${n}</text>`;
+  });
+  document.getElementById("isingSvg").innerHTML = svg;
+}
+
+function renderPeriodicGrid() {
+  const els = DATA.summary?.encyclopedia?.elements || [];
+  document.getElementById("periodicGrid").innerHTML = els.map((el, idx) => {
+    const reg = el.circuit_architecture.qwen_regime;
+    const bcls = reg === "Shattering" ? "shatter" : (reg === "Compact Capture" ? "compact" : "mixture");
+    return `<div class="el-tile ${idx === selectedElementIdx ? 'selected' : ''}" data-code="${el.short_code}" onclick="renderElementDrawer(${idx})">
+      <div class="el-top"><span class="el-num">#${el.atomic_number} &middot; C${el.unsup_cluster_id}</span><span class="badge ${bcls}">${reg}</span></div>
+      <div class="el-sym">${el.symbol}</div>
+      <div class="el-name">${el.short_title}</div>
+      <div class="el-meta">Q&harr;G ${el.qwen_granite_centroid_cosine.toFixed(2)} &middot; Twin ${pct(el.twin_retrieval_top1_consensus)} &middot; SR ${el.stable_rank.toFixed(1)}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderElementDrawer(idx) {
+  selectedElementIdx = idx;
+  renderPeriodicGrid();
+  const el = (DATA.summary?.encyclopedia?.elements || [])[idx];
+  if (!el) return;
+  const ca = el.circuit_architecture;
+  const fl = el.trajectory_flow;
+  const cpq = el.causal_patching.qwen, cpg = el.causal_patching.granite;
+  const bel = el.behavioral_belief.consensus_optima_mean_p;
+  const bars = bel.map((p, k) =>
+    `<span style="display:inline-block;margin-right:8px;font-size:0.74rem;color:${k===idx?'#34d399':'#93a4cc'}">A${k+1}:${(p*100).toFixed(0)}%</span>`
+  ).join("");
+  document.getElementById("elementDrawer").innerHTML = `
+    <h3>Element ${el.atomic_number} [${el.symbol}]: ${el.archetype}</h3>
+    <p style="font-size:0.83rem;margin:0 0 10px;color:#cbd5e1;">${el.law_summary}</p>
+    <div style="font-size:0.8rem;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+      <div><b>Unsup Cluster:</b> C${el.unsup_cluster_id} (${pct(el.unsup_cluster_train_purity)} train)</div>
+      <div><b>Q&harr;G Centroid Cos:</b> ${el.qwen_granite_centroid_cosine.toFixed(3)}</div>
+      <div><b>1D SAE vs 4D BSF:</b> ${ca.qwen_regime} (N80 ${ca.qwen_sae_n80} vs ${ca.qwen_bsf_n80})</div>
+      <div><b>Stable Rank / &kappa;*:</b> SR=${el.stable_rank.toFixed(2)} | &kappa; ${el.kappa_profile.peak_over_median}x at x*=${el.kappa_profile.x_star}</div>
+      <div><b>s1&rarr;s4 Flow:</b> 0 &rarr; ${fl.s2_perturbation} &rarr; ${fl.s3_coupling} &rarr; ${fl.s4_failure}</div>
+      <div><b>Causal Patch Lift:</b> Q ${cpq.mean_logprob_lift >= 0 ? '+' : ''}${cpq.mean_logprob_lift} | G ${cpg.mean_logprob_lift >= 0 ? '+' : ''}${cpg.mean_logprob_lift}</div>
+    </div>
+    <div style="font-size:0.78rem;margin-bottom:8px;"><b>OPTIMA Behavioral Belief p&#772;:</b> ${bars}</div>
+    <div style="font-size:0.78rem;margin-bottom:6px;"><b>Top Coupled BSF Blocks (Ising):</b> ${ca.top_bsf_blocks_qwen.map(b=>'B'+b).join(', ')}</div>
+    <pre>${el.whitebox_code_snippet}</pre>
+  `;
+}
+
+function populateOptimaSelect() {
+  const list = DATA.twins?.consensus || [];
+  const sel = document.getElementById("optimaCaseSelect");
+  sel.innerHTML = list.map((r, i) =>
+    `<option value="${i}">[${r.query_domain.startsWith("Dist") ? "SW" : "Grid"}] ${r.query_subsystem} (${r.query_archetype.slice(0,2)}) ${r.top1_match ? "✓" : ""}</option>`
+  ).join("");
+}
+
+function renderSelectedTwin() {
+  const list = DATA.twins?.consensus || [];
+  const idx = parseInt(document.getElementById("optimaCaseSelect").value || "0", 10);
+  const row = list[idx];
+  if (!row) return;
+  const rowsHtml = row.top5_twins.map(t => `
+    <tr>
+      <td>#${t.rank}</td>
+      <td><b>${t.domain.replace(/_/g, " ")}</b></td>
+      <td>${t.subsystem}</td>
+      <td><code>${t.cosine_sim.toFixed(3)}</code></td>
+      <td style="color:${t.match ? '#34d399' : '#fb7185'}">${t.archetype.slice(0,2)} ${t.match ? "MATCH" : ""}</td>
+    </tr>
+  `).join("");
+  document.getElementById("twinDrawer").innerHTML = `
+    <h3>Unseen Engineering Outage &rarr; Top-5 Non-CS Twins (0 Shared Nouns)</h3>
+    <div style="font-size:0.83rem;margin-bottom:8px;">
+      <b>Query:</b> ${row.query_subsystem} <span class="badge">${row.query_domain.replace(/_/g, " ")}</span>
+      <span class="badge">${row.query_archetype}</span>
+    </div>
+    <table>
+      <thead><tr><th>Rank</th><th>Non-CS Domain</th><th>Nearest Twin Subsystem</th><th>Cosine</th><th>Archetype</th></tr></thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+  `;
+}
+
+function setPatchModel(m) {
+  patchModel = m;
+  document.getElementById("btnPatchQwen").classList.toggle("active", m === "qwen");
+  document.getElementById("btnPatchGranite").classList.toggle("active", m === "granite");
+  renderDoseCurve();
+}
+
+function renderDoseCurve() {
+  const cp = DATA.summary?.causal?.models?.[patchModel];
+  if (!cp) return;
+  const dq = cp.assay1_ambiguous_shell.dose_response_quotient;
+  const dr = cp.assay1_ambiguous_shell.dose_response_random;
+  const alphas = ["0.0", "0.5", "1.0", "1.5", "2.0", "2.5"];
+  const W = 560, H = 300, pL = 52, pR = 24, pT = 22, pB = 42;
+  const sx = i => pL + (i / (alphas.length - 1)) * (W - pL - pR);
+  const sy = v => H - pB - Math.min(1, Math.max(0, v)) * (H - pT - pB);
+
+  let svg = `<rect x="0" y="0" width="${W}" height="${H}" fill="#090e1c"/>`;
+  [0, 0.25, 0.5, 0.75, 1.0].forEach(y => {
+    const py = sy(y);
+    svg += `<line x1="${pL}" y1="${py}" x2="${W-pR}" y2="${py}" stroke="#1b2644" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${pL-8}" y="${py+4}" text-anchor="end" fill="#93a4cc" font-size="10">${(y*100).toFixed(0)}%</text>`;
+  });
+  // Chance 12.5%
+  const pyCh = sy(0.125);
+  svg += `<line x1="${pL}" y1="${pyCh}" x2="${W-pR}" y2="${pyCh}" stroke="#fb7185" stroke-dasharray="5,4"/>`;
+  svg += `<text x="${W-pR-4}" y="${pyCh-5}" text-anchor="end" fill="#fda4af" font-size="10">Chance 12.5%</text>`;
+
+  const polyQ = alphas.map((a, i) => `${sx(i).toFixed(1)},${sy(dq[a].top1_hit_rate).toFixed(1)}`).join(" ");
+  const polyR = alphas.map((a, i) => `${sx(i).toFixed(1)},${sy(dr[a].top1_hit_rate).toFixed(1)}`).join(" ");
+  svg += `<polyline points="${polyR}" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6,4"/>`;
+  svg += `<polyline points="${polyQ}" fill="none" stroke="#38bdf8" stroke-width="3"/>`;
+
+  alphas.forEach((a, i) => {
+    const x = sx(i);
+    const yq = sy(dq[a].top1_hit_rate), yr = sy(dr[a].top1_hit_rate);
+    svg += `<circle cx="${x}" cy="${yq}" r="4.5" fill="#38bdf8"/>`;
+    svg += `<text x="${x}" y="${yq-9}" text-anchor="middle" fill="#e0f2fe" font-size="10" font-weight="600">${(dq[a].top1_hit_rate*100).toFixed(1)}%</text>`;
+    svg += `<circle cx="${x}" cy="${yr}" r="3.5" fill="#94a3b8"/>`;
+    svg += `<text x="${x}" y="${H-18}" text-anchor="middle" fill="#93a4cc" font-size="10">&alpha;=${a}</text>`;
+  });
+  svg += `<text x="${pL+6}" y="${pT+12}" fill="#38bdf8" font-size="10.5" font-weight="600">━━ Non-CS Quotient Patch (K=${cp.K}D = ${cp.subspace_fraction_pct}% of d)</text>`;
+  svg += `<text x="${pL+6}" y="${pT+27}" fill="#94a3b8" font-size="10.5">┅┅ Matched-Norm Random Orthogonal K-D Control</text>`;
+  document.getElementById("doseSvg").innerHTML = svg;
+
+  const a2 = cp.assay2_counterfactual_override;
+  const uns = cp.assay1_ambiguous_shell.unsupervised_cluster_donor_at_locked_alpha;
+  document.getElementById("assay2Summary").innerHTML =
+    `<b>Locked &alpha;*=${cp.non_cs_val_lock.locked_alpha} (${cp.non_cs_val_lock.locked_mode}):</b> Unsup Cluster Donor Top-1 = <b>${pct(uns.top1_hit_rate)}</b> (+${uns.gain_over_random_pp} pp vs Rand) &middot; ` +
+    `<b>Assay 2 Override (Span vs Final-Token):</b> Symptom-Span &Delta;log-odds = <b>${a2.symptom_span_mid_band.mean_log_odds_shift >= 0 ? '+' : ''}${a2.symptom_span_mid_band.mean_log_odds_shift}</b> (flip ${pct(a2.symptom_span_mid_band.overall_donor_top1_rate)}) vs Final-Token-Only = <b>${a2.final_token_only_mid_band.mean_log_odds_shift >= 0 ? '+' : ''}${a2.final_token_only_mid_band.mean_log_odds_shift}</b> (flip ${pct(a2.final_token_only_mid_band.overall_donor_top1_rate)})`;
+}
+
+function renderDoubleTransferAndLodo() {
+  const useV11 = lawVersion === "v1_1" && DATA.summary?.v1_1?.double_transfer_matrix;
+  const r = useV11 ? DATA.summary.v1_1 : DATA.summary?.remedy;
+  if (!r) return;
+  const dt = r.double_transfer_matrix;
+  document.getElementById("dtHeader").textContent = useV11
+    ? "2×2 Cross-Species Double-Transfer Matrix (v1.1 Varnish-Free Pure Bilinear · Non-CS → Eng OPTIMA)"
+    : "2×2 Cross-Species Double-Transfer Matrix (v1 Original · Non-CS → Eng OPTIMA)";
+  document.getElementById("lodoHeader").textContent = useV11
+    ? `8-Fold LODO Zero-Shot Remedy Win-Rate Heatmap (v1.1 Mean ${pct(r.lodo_8fold_v1_1?.mean_primary_wr)} · Shuffle ${pct(r.lodo_8fold_v1_1?.mean_case_shuffle_wr)})`
+    : `8-Fold LODO Zero-Shot Remedy Win-Rate Heatmap (v1 Mean ${pct(r.lodo_8fold?.mean_primary_wr)})`;
+
+  const q2gPa = useV11 ? ` · PA ${pct(dt.q2g_parkinsons_a?.win_rate)}` : "";
+  const g2qPa = useV11 ? ` · PA ${pct(dt.g2q_parkinsons_a?.win_rate)}` : "";
+  document.getElementById("doubleTransferBox").innerHTML = `
+    <div class="matrix-2x2">
+      <div class="mcell hdr">Train Non-CS &darr; / Eval Eng &rarr;</div>
+      <div class="mcell hdr">Qwen3-4B Engineering</div>
+      <div class="mcell hdr">Granite-3.1-2B Engineering</div>
+      <div class="mcell hdr">Qwen3-4B Non-CS</div>
+      <div class="mcell"><div style="font-size:1.15rem;font-weight:800;color:#38bdf8">${pct(dt.qwen_to_qwen.win_rate)}</div><div style="font-size:0.7rem;color:var(--muted)">Within-Species</div></div>
+      <div class="mcell" style="border-color:#34d399"><div style="font-size:1.15rem;font-weight:800;color:#34d399">${pct(dt.qwen_to_granite.win_rate)}</div><div style="font-size:0.7rem;color:#6ee7b7">Zero-Shot Q&rarr;G (+${dt.q2g_gain_over_nonplatonic_pp}pp${q2gPa})</div></div>
+      <div class="mcell hdr">Granite-3.1-2B Non-CS</div>
+      <div class="mcell" style="border-color:#34d399"><div style="font-size:1.15rem;font-weight:800;color:#34d399">${pct(dt.granite_to_qwen.win_rate)}</div><div style="font-size:0.7rem;color:#6ee7b7">Zero-Shot G&rarr;Q (+${dt.g2q_gain_over_nonplatonic_pp}pp${g2qPa})</div></div>
+      <div class="mcell"><div style="font-size:1.15rem;font-weight:800;color:#38bdf8">${pct(dt.granite_to_granite.win_rate)}</div><div style="font-size:0.7rem;color:var(--muted)">Within-Species</div></div>
+    </div>
+  `;
+
+  const lodo = useV11 ? (r.lodo_8fold_v1_1?.per_domain || {}) : (r.lodo_8fold?.per_domain || {});
+  document.getElementById("lodoHeatmap").innerHTML = Object.entries(lodo).map(([dom, v]) => {
+    const intensity = Math.min(1, Math.max(0, (v.primary_wr - 0.5) / 0.45));
+    const bg = `rgba(52, 211, 153, ${(0.14 + 0.48 * intensity).toFixed(2)})`;
+    const sub = useV11
+      ? `ParkB ${pct(v.mismatch_wr)} &middot; Shuf ${pct(v.case_shuffle_wr)}`
+      : `ParkB ${pct(v.mismatch_wr)} &middot; Twin ${pct(v.twin_top1_acc)}`;
+    return `<div class="heat-cell" style="background:${bg}">
+      <div class="dname">${dom.replace(/_/g, " ").split(" ").slice(0,2).join(" ")}</div>
+      <div class="dval">${pct(v.primary_wr)}</div>
+      <div class="dsub">${sub}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderBenchmarkTable() {
+  const useV11 = lawVersion === "v1_1" && DATA.summary?.v1_1?.benchmark;
+  const eqEl = document.getElementById("equationBanner");
+  if (useV11) {
+    const v11 = DATA.summary.v1_1;
+    document.getElementById("benchHeader").textContent =
+      "v1 → v1.1 Pure Varnish-Free Bilinear Counter-Torque Benchmark, Case-Shuffle Causal Proof & Dual Specificity";
+    eqEl.textContent = `v1.1 Consensus (${v11.equation.n_weights_consensus} wts, M_rem cos=${v11.diagnostics.bilinear_M_rem_cross_species_frob_cosine}): ${v11.equation.formula_consensus}`;
+    const b = v11.benchmark;
+    const rows = [
+      ["BlackBox_4608D_Concat_Teacher_v1_Ref", "BlackBox 4,608-D Teacher (v1 ref)", false],
+      ["v1_WhiteBox_Unconditional_RemCCA_Plus_CounterTorque", "v1 White-Box (12w · Uncond RemCCA + CT)", false],
+      ["v1_1_PureVarnishFree_Bilinear_Consensus", "v1.1 Pure Varnish-Free Bilinear Consensus (8w)", true],
+      ["v1_1_PureVarnishFree_Bilinear_Qwen", "v1.1 Pure Bilinear Qwen3-4B (6w)", false],
+      ["v1_1_PureVarnishFree_Bilinear_Granite", "v1.1 Pure Bilinear Granite-3.1-2B (9w)", false],
+      ["v1_1_ZeroShot_DoubleTransfer_QwenNonCS_to_GraniteEng", "v1.1 Zero-Shot Double Transfer Q→G (6w)", false],
+      ["v1_1_ZeroShot_DoubleTransfer_GraniteNonCS_to_QwenEng", "v1.1 Zero-Shot Double Transfer G→Q (9w)", false],
+      ["v1_1_NonPlatonic_CrossSpecies_Control", "v1.1 Non-Platonic Private-PCA Control (Q→G / G→Q)", false],
+      ["v1_1_CaseShuffled_Control", "v1.1 Case-Shuffled Control (q_crisis permuted)", false],
+      ["True_CaseBlind_RemedyText_Baseline", "True Case-Blind Remedy-Text TF-IDF Baseline", false],
+    ];
+    let html = `<thead><tr><th>Model</th><th>Disc-Val (N=80)</th><th>OPTIMA All (N=128)</th><th>Software (N=64)</th><th>PowerGrid (N=64)</th><th>Parkinson's B Mismatch</th><th>Parkinson's A Placebo (50% ideal)</th></tr></thead><tbody>`;
+    rows.forEach(([key, lbl, isHi]) => {
+      const m = b[key];
+      if (!m) return;
+      if (key === "v1_1_NonPlatonic_CrossSpecies_Control") {
+        html += `<tr><td>${lbl}</td><td>${pct(m.qwen_to_granite.discovery_val_primary.win_rate)} / ${pct(m.granite_to_qwen.discovery_val_primary.win_rate)}</td><td><b>${pct(m.optima_primary.win_rate)}</b> (${pct(m.qwen_to_granite.optima_primary.win_rate)} / ${pct(m.granite_to_qwen.optima_primary.win_rate)})</td><td>—</td><td>—</td><td>${pct(m.qwen_to_granite.parkinsons_b_mismatch.win_rate)} / ${pct(m.granite_to_qwen.parkinsons_b_mismatch.win_rate)}</td><td>50.0%</td></tr>`;
+      } else if (key === "v1_1_CaseShuffled_Control") {
+        html += `<tr style="background:#261a0e;"><td>${lbl}</td><td>${pct(m.discovery_val_primary.win_rate)} (-${m.discovery_val_primary.drop_from_intact_pp}pp)</td><td><b>${pct(m.optima_primary.win_rate)}</b> (-${m.optima_primary.drop_from_intact_pp}pp)</td><td>—</td><td>—</td><td><b>${pct(m.parkinsons_b_mismatch.win_rate)}</b> (-${m.parkinsons_b_mismatch.drop_from_intact_pp}pp)</td><td>${pct(m.parkinsons_a_placebo.win_rate)}</td></tr>`;
+      } else {
+        const hi = isHi ? ' style="background:#132544;font-weight:700;"' : "";
+        const pa = m.parkinsons_a_placebo?.win_rate;
+        const paCol = pa != null ? (Math.abs(pa - 0.5) <= 0.08 ? "#34d399" : (Math.abs(pa - 0.5) <= 0.12 ? "#fbbf24" : "#fb7185")) : "#93a4cc";
+        html += `<tr${hi}><td>${lbl}</td><td>${pct(m.discovery_val_primary?.win_rate)}</td><td><b>${pct(m.optima_primary?.win_rate)}</b></td><td>${pct(m.optima_software?.win_rate)}</td><td>${pct(m.optima_powergrid?.win_rate)}</td><td>${pct(m.parkinsons_b_mismatch?.win_rate)}</td><td style="color:${paCol};font-weight:700;">${pct(pa)}</td></tr>`;
+      }
+    });
+    html += `</tbody>`;
+    document.getElementById("benchmarkTable").innerHTML = html;
+    return;
+  }
+
+  document.getElementById("benchHeader").textContent = "9-Model Counter-Torque Remedy Benchmark & Dual Specificity (v1 Original)";
+  eqEl.textContent = "";
+  const b = DATA.summary?.remedy?.benchmark || {};
+  const order = [
+    "BlackBox_4608D_Concat_Teacher",
+    "WhiteBox_PeriodicTable_Consensus",
+    "WhiteBox_PeriodicTable_Qwen",
+    "WhiteBox_PeriodicTable_Granite",
+    "ZeroShot_DoubleTransfer_QwenNonCS_to_GraniteEng",
+    "ZeroShot_DoubleTransfer_GraniteNonCS_to_QwenEng",
+    "NonPlatonic_CrossSpecies_Control",
+    "Ablation_RemedyOnly_NoCaseInteraction",
+    "Baseline_Lexical_TFIDF"
+  ];
+  let html = `<thead><tr><th>Model</th><th>Disc-Val (N=80)</th><th>OPTIMA All (N=128)</th><th>Software (N=64)</th><th>PowerGrid (N=64)</th><th>Parkinson's B Mismatch</th><th>Parkinson's A Placebo</th></tr></thead><tbody>`;
+  order.forEach(name => {
+    const m = b[name];
+    if (!m) return;
+    if (name === "NonPlatonic_CrossSpecies_Control") {
+      html += `<tr><td>${name}</td><td>${pct(m.qwen_to_granite.discovery_val_primary.win_rate)} / ${pct(m.granite_to_qwen.discovery_val_primary.win_rate)}</td><td><b>${pct(m.optima_primary.win_rate)}</b> (${pct(m.qwen_to_granite.optima_primary.win_rate)} / ${pct(m.granite_to_qwen.optima_primary.win_rate)})</td><td>—</td><td>—</td><td>${pct(m.qwen_to_granite.parkinsons_b_mismatch.win_rate)} / ${pct(m.granite_to_qwen.parkinsons_b_mismatch.win_rate)}</td><td>—</td></tr>`;
+    } else {
+      const hi = name === "WhiteBox_PeriodicTable_Consensus" ? ' style="background:#132544;font-weight:700;"' : "";
+      html += `<tr${hi}><td>${name}</td><td>${pct(m.discovery_val_primary?.win_rate)}</td><td><b>${pct(m.optima_primary?.win_rate)}</b></td><td>${pct(m.optima_software?.win_rate)}</td><td>${pct(m.optima_powergrid?.win_rate)}</td><td>${pct(m.parkinsons_b_mismatch?.win_rate)}</td><td>${pct(m.parkinsons_a_placebo?.win_rate)}</td></tr>`;
+    }
+  });
+  html += `</tbody>`;
+  document.getElementById("benchmarkTable").innerHTML = html;
+}
+
+function renderOpenPoolAndGeodesics() {
+  const v11 = DATA.summary?.v1_1;
+  if (!v11) return;
+  const op = v11.open_pool_twin_audit?.per_space || {};
+  const opRows = [
+    ["TFIDF_Case_Baseline", "TF-IDF Baseline"],
+    ["Raw_h_bar_Qwen3", "Raw h̄ (Qwen3-4B)"],
+    ["Raw_h_bar_Granite", "Raw h̄ (Granite-3.1-2B)"],
+    ["Quotient_K12_Qwen3", "LEACE Quotient K=12 (Qwen3)"],
+    ["Quotient_K12_Granite", "LEACE Quotient K=12 (Granite)"],
+    ["Quotient_K12_Consensus", "LEACE Quotient K=12 (Consensus)"],
+  ];
+  let opHtml = `<thead><tr><th>Space</th><th>Open-512 Cross-Dom Top-1</th><th>Same-Dom Capture</th><th>Cross-Dom &amp; Correct Arch</th><th>Non-CS 128&rarr;384 Top-1</th></tr></thead><tbody>`;
+  opRows.forEach(([k, lbl]) => {
+    const s = op[k];
+    if (!s) return;
+    const isQ = k.startsWith("Quotient");
+    opHtml += `<tr${isQ ? ' style="background:#102238;"' : ""}><td>${lbl}</td><td style="color:${isQ ? '#34d399' : '#93a4cc'};font-weight:700;">${pct(s.open_pool_all512.cross_domain_top1_rate)}</td><td>${pct(s.open_pool_all512.same_domain_capture_rate)}</td><td><b>${pct(s.open_pool_all512.simultaneous_cross_domain_and_arch_rate)}</b></td><td>${pct(s.noncs_filtered_optima128.top1_archetype_acc)}</td></tr>`;
+  });
+  opHtml += `</tbody>`;
+  document.getElementById("openPoolTable").innerHTML = opHtml;
+
+  const ug = v11.uninflated_belief_geodesics || {};
+  const qg = ug.qwen, gg = ug.granite;
+  if (qg && gg) {
+    document.getElementById("geodesicTable").innerHTML = `
+      <thead><tr><th>Interpolation Path (28 OPTIMA Pairs)</th><th>Qwen3 Mid d<sub>off</sub></th><th>Granite Mid d<sub>off</sub></th><th>vs. v1 Shell</th></tr></thead>
+      <tbody>
+        <tr style="background:#102238;font-weight:700;"><td>v1.1 Uninflated G<sub>inv</sub>(b(&lambda;))</td><td style="color:#34d399">${qg.midpoint_doff_uninflated_g_inv}</td><td style="color:#34d399">${gg.midpoint_doff_uninflated_g_inv}</td><td>-${qg.reduction_vs_v1_shell_pct}% / -${gg.reduction_vs_v1_shell_pct}% (p=3.7e-9)</td></tr>
+        <tr><td>v1 Shell-Inflated G<sub>inv</sub></td><td>${qg.midpoint_doff_v1_shell_inflated}</td><td>${gg.midpoint_doff_v1_shell_inflated}</td><td>baseline</td></tr>
+        <tr><td>Quotient-Space Linear Chord</td><td>${qg.midpoint_doff_quotient_chord}</td><td>${gg.midpoint_doff_quotient_chord}</td><td>+3.0% / +1.2% vs uninflated</td></tr>
+        <tr><td>Raw Ambient Chord</td><td>${qg.midpoint_doff_raw_chord}</td><td>${gg.midpoint_doff_raw_chord}</td><td>2560-D / 2048-D ref</td></tr>
+      </tbody>`;
+  }
+}
+
+init();
+</script>
+</body>
+</html>

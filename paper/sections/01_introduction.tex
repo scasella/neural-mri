@@ -1,0 +1,85 @@
+\section{Introduction}
+\label{sec:intro}
+
+Mechanistic interpretability has made rapid progress in locating interpretable linear directions \citep{park2024linear,zou2023representation}, sparse dictionary atoms \citep{bricken2023towards,gao2024scaling}, and multi-dimensional geometric features \citep{engels2025not} inside frozen large language models (LLMs). Yet as the field moves from qualitative visualization toward scientific discovery and reliable deployment \citep{goodfire2025research}, practitioners face a sharp architectural decision that remains under-theorized: \emph{once a meaningful structure is discovered inside an LLM's residual stream, where should it live?}
+
+Three distinct operational fates compete in current practice. The first is \emph{internal activation steering}, where discovered vectors are added back into the residual stream at inference time to control generation \citep{turner2023activation,zou2023representation}. The second is \emph{complete symbolic compilation} (as in biomarker discovery pipelines), where the neural network serves strictly as a microscope whose internal concepts are deflated, translated into deterministic human-readable code, and then discarded at runtime \citep{goodfire2025research}. The third is \emph{geometric coordinate retention}, where the frozen foundation model is kept only as a lightweight sensory encoder feeding a handful of white-box algebraic weights defined over a deconfounded, architecture-invariant subspace \citep{belrose2023leace,huh2024platonic}.
+
+In this paper, we argue and empirically demonstrate that no single operational fate dominates universally. Instead, the optimal level of compilation is governed systematically by the \emph{representational substrate} of the target phenomenon. To test this claim rigorously without cherry-picking favorable benchmarks, we synthesize five sequential, checksum-locked empirical campaigns executed end-to-end on a single 24\,GiB Apple Silicon laptop across two distinct frozen instruction-tuned architectures: \code{Qwen/Qwen3-4B-Instruct-2507} \citep{qwen2025technical} (Layer~\mriEpiPeakLayer/36, $d = 2{,}560$) and \code{ibm-granite/granite-3.1-2b-instruct} \citep{granite2024team} (Layer~22/40, $d = 2{,}048$). Every historical artifact across all five studies is protected by immutable SHA-256 manifests (10 canonical archives covering 982 files), and every metric cited in this manuscript is injected programmatically from locked JSON summaries.
+
+\subsection{The Three-Substrate Compilation Taxonomy}
+\label{sec:taxonomy}
+
+Our central synthesis is the \textbf{Three-Substrate Compilation Taxonomy} (summarized in Figure~\ref{fig:depth_substrates}b and Table~\ref{tab:master_overview}), which delineates exact empirical boundaries for when neural representations can be compiled out entirely versus when compilation should stop one layer higher:
+
+\begin{enumerate}
+  \item \textbf{Regime I --- Formal Syntax and Semi-Structured Action Traces (Full Zero-AI Compilation).} When the latent causal state of a problem is deterministically recoverable from an explicit grammar (such as Python abstract syntax trees or multi-turn tool-calling logs from software engineering agents), frozen mid-network representations act as a high-signal microscope that identifies non-obvious structural biomarkers and nonlinear phase-transition thresholds via unsupervised manifold capacity stretch $\kappa(x)$. Once discovered, these laws compile cleanly into 5--9 weight pure-stdlib Python rules running in $<170\,\mu$s with zero neural dependencies, matching or outperforming both human heuristics and dense teachers on unseen repositories while drastically reducing confounder false-positive drift.
+  \item \textbf{Regime II --- Open-Ended Natural Prose (Stop Compilation One Layer Higher).} When causal outcomes depend on nuanced semantic shifts in unconstrained human discourse---such as multi-turn belief revision on \code{/r/ChangeMyView}---projecting neural operators down to surface lexical regexes hits a hard \emph{Semantic Compilation Ceiling}, collapsing to chance or inverting on held-out debates. Stopping compilation one layer higher---by retaining the frozen encoder solely as a sensor projected through exact closed-form LEACE erasure \citep{belrose2023leace} and label-blind symmetrized within-group CCA \citep{hotelling1936relations}---compresses a 4,608-D dense teacher by over $460\times$ into 10 antisymmetric white-box weights that recover \cmvTeacherRetAllPct\% of teacher performance and transfer zero-shot across distinct model families.
+  \item \textbf{Regime III --- Cross-Domain Dynamical Systems (Universal Quotient Atlases and Bilinear Counter-Torque).} When structurally isomorphic feedback dynamics recur across disjoint scientific and engineering fields sharing zero domain vocabulary \citep{meadows2008thinking}, raw LLM activations remain trapped in lexical domain islands. Unsupervised baseline subtraction and closed-form LEACE erasure collapse those islands into a shared \saKDims-dimensional \emph{Periodic Table of Universal System Mechanics} with replicated cross-architecture Block-Ising circuit topology. Crucially, testing against adversarial authority-placebo controls exposes a hidden ``executive varnish'' bias even inside 4,608-D black-box teachers; enforcing a pure zero-additive bilinear counter-torque geometry eliminates this shortcut while preserving cross-domain and cross-architecture generalization.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_depth_and_substrates.pdf}
+  \caption{\textbf{Mid-network depth emergence and the Three-Substrate Compilation Taxonomy.}
+  \textbf{(a)} Carrier-adjusted representational agreement across all 36 layers of frozen \code{Qwen3-4B-Instruct-2507} separates mid-network epistemic validity (Layer~\mriEpiPeakLayer, \mriEpiPeak; ${\sim}56\%$ depth) from late anatomical somatotopy (Layer~\mriBodyPeakLayer, \mriBodyPeak) and early physical world-container encoding (Layer~\mriWorldPeakLayer, \mriWorldPeak).
+  \textbf{(b)} Held-out generalization across all five studies contrasting lexical/heuristic baselines, compiled zero-AI stdlib rules (Regime~I), pure regex failure on natural prose (Semantic Compilation Ceiling), compact Platonic/bilinear white-box laws (Regimes~II--III), and dense black-box teachers.}
+  \label{fig:depth_substrates}
+\end{figure}
+
+\subsection{Key Contributions and Evaluation Discipline}
+\label{sec:contributions}
+
+Across all five studies, we enforce two methodological guardrails designed to prevent optimistic interpretability artifacts. First, every predictive rule is evaluated on strictly unseen out-of-domain cohorts (\emph{OPTIMA} splits: unseen repositories, unseen debate topics, or strictly unseen software and power-grid domains trained exclusively on non-CS sciences). Second, every study pairs its primary generalization benchmark with explicit \emph{Parkinson's specificity controls}---confounded negative pairs (benign typed refactors, high-friction resolved debugging traces, high-politeness/high-length zero-$\Delta$ debates, and authoritative SLA-charter placebos) where naive heuristics and black-box teachers exhibit strong false-positive elevation.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Master overview of the five checksum-locked studies on \code{Qwen3-4B} (L20) and \code{Granite-3.1-2B} (L22).} All metrics are injected programmatically from locked repository JSON artifacts. Candid negative findings and boundary conditions are reported alongside primary discoveries.}
+  \label{tab:master_overview}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{3.05cm}>{\raggedright\arraybackslash}p{5.25cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Study (Regime)} & \textbf{Scope \& Method} & \textbf{Headline Verified Result} & \textbf{Candid Boundary / Failure Mode} \\
+    \midrule
+    \textbf{1. Neural MRI} (\code{v1--v2.3}, Foundation) &
+      L0--L35 emergence, whitening \& rank-1/gated steering &
+      Epistemic peak L\mriEpiPeakLayer\ (\mriEpiPeak) vs.\ body L\mriBodyPeakLayer\ (\mriBodyPeak); $0.995$ cone opened ($-0.050$); Mode~2 keeps 40/40 controls &
+      \mriOpenSiteHits/\mriSiteCount\ open-site body hits; guard AUROC \mriDetectorAUROC\ (\mriControlFPRPct\% FPR); KV-cache routing wall \\
+    \addlinespace[3pt]
+    \textbf{2. Concept Telescope} (Unsupervised) &
+      \telNBlocks$\times$\telBlockDim{}D GrassmannianBSF vs.\ $2048\times 1$D SAE &
+      \telMultiDEligible/\telNBlocks\ multi-D blocks; \telSpeakerBlocks\ speaker blocks ($p=\telSpeakerFireP$); \telBlindVerified/\telBlindEvaluated\ blind poles (\telBlindAccPct\%); $\SO(4)$ $-\telWeirdChatRedPct\%$/$-\telWheelRedPct\%$ $\doff$ &
+      $\SO(4)$ rescues active traps (100\% at $t=0.25$) but cannot force unrelated topics onto open prompts (6.2\%) \\
+    \addlinespace[3pt]
+    \textbf{3A. Python AST} (Regime~I-A) &
+      \astTotalRepos\ OSS repos (\astDiscRepos\ disc / \astOptimaRepos\ OPTIMA); \astNWeights-wt stdlib \code{ast} &
+      OPTIMA AUROC \astOptRuleAUROC\ ($+\astOptGainVsLit$ vs.\ lit.\ \astOptLitAUROC, $p=\astOptPVsLit$); \astParkFPRedX$\times$ lower refactor FP (\astParkRuleAUROC); \astLatencyUs\,$\mu$s/fn &
+      Denoises a weak single-pass teacher (\astOptTeacherAUROC); flags ownership factories (\code{\_\_enter\_\_}) \\
+    \addlinespace[3pt]
+    \textbf{3B. SWE Traces} (Regime~I-B) &
+      \trajTotalRepos\ SWE-Gym repos; L20 BSF + $\kappa(x)$ stretch kinks; \trajNWeights-wt guard &
+      L20 \trajLTwentyAUROC; $\kappa_1$ \trajPeelOnePeakRatio$\times$ peak at $x^*=\trajPeelOneXStar$ ($+\trajOptGainVsMedPP$\,pp vs.\ $q_{50}=1.0$, $p=\trajOptPVsMed$); OPTIMA \trajOptRuleAUROC; \trajParkFPElev\ debug FP &
+      Custom C++/build harness parser blindspot on \code{conan} (\trajConanAUROC\ vs.\ \code{mypy} \trajMypyAUROC) \\
+    \addlinespace[3pt]
+    \textbf{4. CMV Belief Kinematics} (Regime~II) &
+      \cmvTotalConvs\ debates; LEACE + sym.\ CCA; \cmvPlatNWeights-wt Platonic law &
+      \cmvNPlatonicBlocks\ replicated 4D blocks; \cmvPlatCompressX$\times$ compression recovering \cmvTeacherRetAllPct\% teacher (\cmvPlatAllPct\%); Q$\to$G \cmvQtoGPct\% ($+\cmvQtoGDiffPP$\,pp, $p=\cmvQtoGPVal$); \cmvSharedSameSign/\cmvSharedTerms\ signs &
+      Pure stdlib regexes hit semantic ceiling (\cmvRegexValPct\% Val / \cmvRegexAllPct\% All-418); velocity alone drops 11.48\,pp \\
+    \addlinespace[3pt]
+    \textbf{5. System Atlas} (\code{v1}$\to$\code{v1.1}, Regime~III) &
+      512 zero-jargon cases (8 fields); \saKDims{}D quotient, Ising, patching, \saVElevenWts-wt bilinear &
+      Twin Top-1 \saTwinConsTopOnePct\% ($p=\saTwinConsP$); Ising Mantel $r=\saIsingMantelR$; span patch $+\saPatchQwenSpanLogOdds$/$+\saPatchGraniteSpanLogOdds$; \code{v1.1} cuts placebo \saVOneWBParkAPct\%$\to$\saVElevenParkAPct\% at \saVElevenOptimaPct\% OPTIMA, \saVElevenShuffleOptimaPct\% shuffle &
+      \code{v1} revealed shared LLM authority varnish (\saVOneBBParkAPct\% teacher); \code{v1.1} G$\to$Q \saVElevenGtoQPct\% (2.1\,pp shy of 74\%); $<0.6\%$ clamp $<32\%$ Top-1 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Our specific contributions are fivefold:
+\begin{itemize}
+  \item \textbf{Depth Stratification and the Readout-vs.-Steering Law (Section~\ref{sec:study1}):} We map carrier-adjusted concept emergence across \code{L0}--\code{L35}, demonstrate zero-fluency-loss whitening of the $0.995$ domain-presence cone, and establish why rank-1 residual steering encounters key-value (KV) cache routing walls.
+  \item \textbf{Multi-Dimensional Unsupervised Subspaces (Section~\ref{sec:study2}):} We formalize block-sparse orthonormal \code{GrassmannianBSF} featurizers and exact $\SO(4)$ Givens geodesics (Definition~\ref{def:bsf}), proving that multi-dimensional subspaces are the default Layer~20 representation unit and reduce off-manifold steering drift by \telWeirdChatRedPct\%--\telWheelRedPct\%.
+  \item \textbf{Symbolic Compilation and Unsupervised Phase-Transition Discovery (Section~\ref{sec:study3}):} We formalize orthogonal onion-peeling deflation and manifold capacity stretch $\kappa(x)$ (Definition~\ref{def:onion_kappa}), providing direct statistical proof that $\kappa(x)$ locates functional phase boundaries where sample quantiles collapse.
+  \item \textbf{Exact Closed-Form Platonic Coordinates (Section~\ref{sec:study4}):} We prove exact LEACE covariance annihilation and bitwise label-swap invariance of symmetrized within-group CCA (Proposition~\ref{prop:leace_cca}), establishing a \cmvPlatCompressX$\times$ compression law with \cmvSharedSameSign/\cmvSharedTerms\ independent cross-species sign agreement and a $+\cmvQtoGDiffPP$\,pp causal double dissociation against unaligned private principal components.
+  \item \textbf{Universal Dynamical Quotient Atlas and Varnish-Free Counter-Torque (Section~\ref{sec:study5}):} We uncover a domain-invariant 8-element Periodic Table of Universal System Mechanics across 512 zero-jargon cases, prove cross-species Block-Ising circuit conservation and live $<0.6\%$ symptom-span causal patching, and formulate Proposition~\ref{prop:bilinear_neutrality} to prove and empirically verify how a domain-centered pure bilinear counter-torque law eliminates shared instruction-tuned authority-varnish bias while collapsing to chance under counterfactual case-coordinate shuffling.
+\end{itemize}

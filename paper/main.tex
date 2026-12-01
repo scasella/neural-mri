@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+
+\input{preamble}
+\input{macros_metrics}
+
+\title{%
+  \vspace{-1.4em}
+  \Large\textbf{Extracting Scientific Laws and Universal Dynamical Atlases\\
+  from Frozen LLM Geometry: Depth Emergence, Substrate-Dependent\\
+  Compilation, and Zero-Shot Cross-Architecture Transfer}%
+}
+
+\author{%
+  \textbf{Neural MRI Open-Science Research Release}\\[2pt]
+  \footnotesize Executed End-to-End on Apple Silicon (M4 Pro, 24 GiB Unified Memory)\\
+  \footnotesize Backbones: \code{Qwen/Qwen3-4B-Instruct-2507} (L20) $\times$ \code{ibm-granite/granite-3.1-2b-instruct} (L22)\\
+  \footnotesize Artifact Checksums: 10/10 SHA-256 Manifests Intact (982 Locked Historical Files)
+}
+
+\date{\small Preprint --- Programmatically Verified Against Locked Repository Artifacts}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\input{sections/00_abstract}
+
+\vspace{0.4em}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{0.3em}
+
+\input{sections/01_introduction}
+\input{sections/02_study1_neural_mri}
+\input{sections/03_study2_telescope}
+\input{sections/04_study3_distillation}
+\input{sections/05_study4_platonic}
+\input{sections/06_study5_system_atlas}
+\input{sections/07_discussion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/08_appendix}
+
+\end{document}

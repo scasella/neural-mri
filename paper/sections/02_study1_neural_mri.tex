@@ -1,0 +1,62 @@
+\section{Study 1: Depth-Stratified Sensors vs.\ Free-Text Steering Boundaries}
+\label{sec:study1}
+
+A widespread working hypothesis in representation engineering \citep{zou2023representation,turner2023activation} holds that discovering an accurate linear concept probe in a transformer's residual stream immediately yields a reliable steering lever for free-text generation. Our foundational \code{neural-mri} campaigns (\code{v1} through \code{v2.3}) on frozen \code{Qwen/Qwen3-4B-Instruct-2507} \citep{qwen2025technical} systematically falsified the strong form of this equivalence: \emph{geometric readability} and \emph{open-ended causal steerability} obey separate physical regimes. This asymmetry motivated our pivot from single-token residual control toward representation-guided scientific discovery.
+
+\subsection{Carrier-Adjusted Depth Stratification Across \texorpdfstring{\code{L0}--\code{L35}}{L0-L35}}
+\label{sec:depth_emergence}
+
+Raw cosine similarities between residual states across transformer layers are severely confounded by shared prompt syntax and lexical carrier templates. To isolate genuine conceptual geometry from surface phrasing, we measured carrier-adjusted representational agreement across all 36 layers (\code{L0}--\code{L35}) along three orthogonal cognitive axes: abstract \emph{epistemic validity} (distinguishing grounded assertions from fabricated specifications), \emph{anatomical somatotopy} (spatial topology across 8 distinct body sites), and \emph{world container} encoding (physical spatial containment).
+
+As shown in Figure~\ref{fig:depth_substrates}a, these representational families stratify cleanly by network depth. Abstract epistemic validity rises from essentially zero at the embedding boundary (\mriEpiLZero\ at \code{L0}) into a pronounced mid-network plateau that peaks sharply at \textbf{Layer~\mriEpiPeakLayer} (\mriEpiPeak, ${\sim}56\%$ network depth). By contrast, anatomical somatotopy remains near baseline throughout the first two-thirds of the network before climbing late to peak at \textbf{Layer~\mriBodyPeakLayer} (\mriBodyPeak), while physical world-container structure appears immediately at \textbf{Layer~\mriWorldPeakLayer} (\mriWorldPeak, with a secondary lexical echo of \mriWorldLThirtyFive\ at \code{L35}). This stratification establishes mid-network Layer~\mriEpiPeakLayer\ in \code{Qwen3-4B}---and its matched 55\%-depth counterpart Layer~22/40 in \code{Granite-3.1-2B}---as the canonical abstract epistemic microscope for Studies~2--5.
+
+\subsection{Opening the \texorpdfstring{$0.995$}{0.995} Domain-Presence Cone Without Fluency Loss}
+\label{sec:cone_whitening}
+
+Inspection of raw residual vectors across the 8 anatomical body sites revealed an extreme geometric anisotropy: all raw site contrasts sat collapsed inside a tight $5.7^\circ$ hypercone (median pairwise cosine $0.995$) dominated by a shared ``domain-presence'' direction rather than relative anatomical topology. This geometry mirrors the narrow-cone anisotropy noted in prior studies of LLM residual streams \citep{park2024linear}.
+
+We compared two strategies for recovering clean internal geometry: supervised LoRA manifold sculpting (\code{v1}--\code{v2.1}) versus strictly frozen, zero-parameter active-mean centering coupled with orthogonal domain-presence decoupling and eigenvalue-tapered whitening (\code{v2.3}). Let $\vect{h}_i \in \R^d$ denote the residual activation for site $i$, $\bar{\vect{h}}$ the active-domain mean, and $\vect{u}_{\mathrm{dom}}$ the unit domain-presence carrier direction. Centering and projecting onto $\vect{u}_{\mathrm{dom}}^\perp$, followed by eigenvalue-tapered whitening $\Sigma_\tau^{-1/2} = U (\Lambda + \tau I)^{-1/2} U^\top$, opens the $0.995$ cone to a median pairwise cosine of $-0.050$ while yielding $\text{EV@8} = \mriEVEight$, Projected Representational Similarity Analysis \citep[RSA;][]{kriegeskorte2008representational} $= \mriProjRSA$, tapered RSA $= \mriTaperedRSA$, and Top-15 nearest-neighbor agreement $= 0.675$.
+
+Crucially, frozen geometric whitening preserves the exact pretrained narrative negative log-likelihood ($\text{NLL} = \mriRefNLL$). By contrast, supervised LoRA sculpting (\code{v1}) achieved higher $\text{EV@8} = 0.328$ ($\text{RSA} = 0.189$) only by severely degrading generative fluency ($\text{NLL} = 0.589$); subsequent self-distillation (\code{v2}/\code{v2.1}) recovered fluency ($\text{NLL} = 0.438/0.436$) only by surrendering most sculpted geometry ($\text{EV@8} = 0.085/0.126$). Freezing the foundation backbone and applying exact post-hoc linear projections avoids the sculpting-fluency trade-off altogether.
+
+\subsection{The Readout-vs.-Steering Boundary and KV-Cache Routing Walls}
+\label{sec:readout_vs_steering}
+
+Having established crisp geometric readability at Layers~\mriEpiPeakLayer\ and~\mriBodyPeakLayer, we subjected residual-stream steering to rigorous free-text counterfactual tests summarized in Table~\ref{tab:study1_boundary}.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Study 1 readout-vs.-steering boundary on frozen \code{Qwen3-4B-Instruct-2507} (\code{v2.3}).} Mid- and late-layer residual directions provide high-resolution geometric readout with zero fluency degradation, yet rank-1 linear edits cannot reliably override intact KV-cache routing during open-ended generation.}
+  \label{tab:study1_boundary}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Assay \& Target Layer(s)} & \textbf{Measured Outcome} & \textbf{Mechanistic Diagnosis} \\
+    \midrule
+    Epistemic / Body / World Emergence &
+      L\mriEpiPeakLayer\ = \mriEpiPeak\ / L\mriBodyPeakLayer\ = \mriBodyPeak\ / L\mriWorldPeakLayer\ = \mriWorldPeak &
+      Clean depth separation of abstract vs.\ surface concepts \\
+    Frozen Whitening (\code{v2.3}) vs.\ LoRA (\code{v1}) &
+      Cosine $0.995 \to -0.050$; Proj.\ RSA \mriProjRSA; exact NLL \mriRefNLL\ (LoRA: 0.589) &
+      Post-hoc linear projections open the cone with zero fluency tax \\
+    Norm-Relative Body Edits (L33, L22--27, L30--35) &
+      \mriOpenSiteHits/\mriSiteCount\ open-site hits across all bands vs.\ \mriExplicitCueHits/\mriSiteCount\ explicit text cues &
+      Intact prompt tokens dominate downstream attention readouts \\
+    Regional Anatomical Masking &
+      \mriMaskHits/\mriSiteCount\ target hits, \mriCtrlHits/\mriSiteCount\ opposite-limb hits, 0.0\% verbal numbness &
+      Partial local disruption without coherent sensory hallucination \\
+    API Traps --- Mode~1 (Linear Rank-1) &
+      0/\mriModeTwoInvN\ invented options fixed; 1/\mriModeTwoRevN\ false claims fixed (0/80 degen.) &
+      $<0.5\%$ residual perturbation cannot override multi-head KV routing \\
+    API Traps --- Mode~2 (Gated Self-Audit) &
+      \mriModeTwoInvCorr/\mriModeTwoInvN\ invented, \mriModeTwoRevCorr/\mriModeTwoRevN\ reviewer fixed; \mriModeTwoGenCorr/20 \& \mriModeTwoTrueCorr/20 controls preserved &
+      Discrete telemetry routing rescues traps safely, but detector AUROC = \mriDetectorAUROC\ (\mriControlFPRPct\% FPR) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+In the anatomical somatotopy assay, norm-relative residual steering across 8 body sites produced \textbf{\mriOpenSiteHits/\mriSiteCount} open-site behavioral hits at Layer~\mriBodyPeakLayer, \mriOpenSiteHits/\mriSiteCount\ across mid-network Layers~22--27, and \mriOpenSiteHits/\mriSiteCount\ across late Layers~30--35, whereas supplying explicit textual cues elicited \textbf{\mriExplicitCueHits/\mriSiteCount} accurate site localizations. Even regional masking achieved only \mriMaskHits/\mriSiteCount\ target shifts alongside \mriCtrlHits/\mriSiteCount\ opposite-limb false shifts with 0.0\% verbal numbness.
+
+In a locked 80-prompt Python API hallucination suite (20 invented library options, 20 false code-reviewer claims, and 40 genuine controls), rank-1 linear planning edits (\emph{Mode~1}, 0/80 degenerate outputs) repaired \textbf{0/\mriModeTwoInvN} invented options and only 1/\mriModeTwoRevN\ false reviewer claims. Routing residual telemetry into a discrete self-audit prompt (\emph{Mode~2}, 0/80 degenerate) lifted corrections to \textbf{\mriModeTwoInvCorr/\mriModeTwoInvN} invented options and \textbf{\mriModeTwoRevCorr/\mriModeTwoRevN} false reviewer claims while preserving all \mriModeTwoGenCorr/20 genuine options and \mriModeTwoTrueCorr/20 true notes intact. However, the underlying two-head linear trap detector achieved only \textbf{\mriDetectorAUROC} AUROC (triggering a \mriControlFPRPct\% false-positive rate across 25/40 genuine controls).
+
+The mechanistic cause is straightforward: a rank-1 single-token residual edit modifies less than $0.5\%$ of the hidden-state variance while leaving $>99.5\%$ of the residual stream and the entire multi-token KV cache intact. Downstream attention heads continue attending directly to the unedited prompt tokens, bypassing the local edit---a phenomenon we confirm independently via a \saPatchQwenSpanRatio$\times$ symptom-span over final-token ratio in Study~5 (Section~\ref{sec:causal_patching}). Rather than fighting KV-cache inertia with brittle free-text steering, Studies~2--5 harness Layer~\mriEpiPeakLayer\ as a precision \emph{scientific discovery microscope}.

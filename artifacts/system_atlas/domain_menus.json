@@ -1,0 +1,82 @@
+{
+  "Biology_Physiology": [
+    "Administer targeted receptor antagonists to dampen self-amplifying biochemical signaling and arrest escalating cellular activation.",
+    "Restrict substrate arrival and pace cellular entry so crowded metabolic pathways finish processing active complexes.",
+    "Moderate corrective hormone doses and integrate multi-hour physiological trends before adjusting endocrine titration schedules.",
+    "Verify clinical interventions against direct organ-function assays and patient survival outcomes alongside routine lab markers.",
+    "Partition limiting nutrient delivery across competing tissue compartments using regulated vascular distribution and uptake quotas.",
+    "Measure depleted internal storage reserves directly and repair chronic upstream deficits before clinical vitals decompensate.",
+    "Break mutually stalled physiological dependencies by supplying exogenous interim support and sequencing organ reactivation steps.",
+    "Isolate failing functional units with strict transfer ceilings and curtail nonessential demand across neighboring parenchyma."
+  ],
+  "Ecology_EarthSystems": [
+    "Introduce fuel breaks or dampening controls to interrupt self-amplifying disturbance spread across coupled landscape processes.",
+    "Space arrivals and clear congested habitat corridors so breeding or migrating organisms complete site transitions smoothly.",
+    "Moderate seasonal harvest or water-release adjustments using multi-year ecological averages and early recruitment lead indicators.",
+    "Audit conservation programs directly against biodiversity persistence, soil structure, and reproductive recruitment alongside headline census figures.",
+    "Assign enforceable per-user extraction shares and seasonal access pricing across communities sharing one regenerating natural stock.",
+    "Monitor deep underground or stored ecological reserves directly and repair chronic net depletion before surface indicators falter.",
+    "Restore mutually stalled ecological partnerships by seeding one prerequisite species or physical condition in staged sequence.",
+    "Contain localized ecosystem collapse with transfer barriers and controlled demand reductions across adjacent habitat patches."
+  ],
+  "Economics_Finance": [
+    "Impose progressive price collars, collateral haircut floors, and mandatory trading pauses to dampen rapid position liquidations.",
+    "Pace trade intake and batch settlement queues so clearing engines finish open instructions rather than reprocessing failures.",
+    "Scale policy rate and pricing moves in smaller steps using leading order data rather than lagged indices.",
+    "Verify borrower solvency and asset quality through independent audits instead of rewarding single headline volume ratios.",
+    "Assign binding institution-level drawing quotas and tiered usage fees across shared liquidity and underwriting facilities.",
+    "Track underlying cash reserves directly and close structural funding deficits while surface market quotes remain calm.",
+    "Enforce ordered net settlement priorities and timed collateral release to unwind mutually blocked counterparty obligations.",
+    "Quarantine distressed desks behind strict loss transfer caps and orderly wind-downs to shield neighboring institutions."
+  ],
+  "Traffic_Civil_Logistics": [
+    "Insert spacing intervals, speed harmonization limits, and holding gates to break self-amplifying headway bunching and queue surges.",
+    "Meter vehicle entry rates and dock admissions so active lanes clear journeys instead of churning blocked merges.",
+    "Adjust signal plans and fleet dispatch gradually using upstream flow sensors rather than sharp reactions to stale tallies.",
+    "Audit end-to-end delivery integrity and passenger safety independently rather than rewarding narrow schedule or scan counts.",
+    "Allocate per-carrier slot permits and peak corridor tolls across shared road, dock, and terminal infrastructure.",
+    "Inspect hidden yard capacity and structural wear directly to stop steady net depletion while daily timetables look calm.",
+    "Enforce strict intersection priority sequencing and timed berth preemption to clear mutually blocked vehicle and vessel movements.",
+    "Contain disrupted hubs with hard diversion ceilings and phased service cutbacks so overflow stays off saturated neighbor routes."
+  ],
+  "Organizations_Law_Incentives": [
+    "Enact mandatory cooling periods, tiered sign-off hurdles, or diminishing payout schedules that curb escalating institutional actions.",
+    "Meter active docket intake and hold new filings in pre-screening queues so active reviewers complete assigned cases.",
+    "Pace staffing and policy adjustments in smaller increments anchored to leading operational indicators and multi-period averages.",
+    "Verify substantive service quality through blind field inspections and tie promotions to diverse independent outcome records.",
+    "Partition shared institutional budgets into metered departmental allotments backed by tiered internal chargebacks for excess draws.",
+    "Audit underlying staffing slack or endowment principal directly and restore recurring revenue above ongoing institutional obligations.",
+    "Mandate a numbered inter-agency sign-off sequence backed by automatic expiration timers that release stalled departmental holds.",
+    "Enforce regional transfer ceilings and authorize strained offices to defer routine intake rather than swamping peer branches."
+  ],
+  "Chemical_Thermal_Process": [
+    "Inject cold quench fluid, dilute reactant concentration, or expand jacket cooling to break accelerating thermal conversion.",
+    "Throttle fresh feed rates and maintain upstream surge holdup so packed stages complete separation without internal flooding.",
+    "Trim valve gain steps and incorporate upstream feed sensors so thermal controls adjust smoothly across transport delays.",
+    "Verify product purity through direct laboratory chromatography and bind batch release to multiple independent assay readings.",
+    "Assign metered utility quotas to each process train and install flow orifices limiting draws from shared plant headers.",
+    "Measure neutralizing reserve or catalyst activity directly and match continuous replenishment rates to chronic chemical consumption.",
+    "Enforce a strict valve-opening sequence backed by timed interlock overrides that vent mutually blocked process loops.",
+    "Install train isolation trips and flare excess feed locally rather than dumping full thermal loads onto parallel units."
+  ],
+  "Distributed_Software_Systems": [
+    "Dampen self-multiplying request loops by enforcing jittered exponential backoff, bounded attempt budgets, and loop-termination headers.",
+    "Curb active concurrency at ingress through strict admission caps and fixed worker queues to halt context-switch churn.",
+    "Smooth autoscaling decisions over lagged telemetry using smaller step sizes, longer cooldowns, and rate-of-change lead dampening.",
+    "Audit live end-to-end user transactions through independent synthetic canaries and orthogonal reliability checks beyond narrow probe scores.",
+    "Enforce per-tenant quotas, isolated resource slices, and metered burst budgets across shared storage, network, and cache infrastructure.",
+    "Instrument hidden capacity reserves directly with continuous headroom alerts while repairing the chronic upstream leak draining them.",
+    "Enforce canonical resource acquisition ordering across services and apply bounded lease preemption with deterministic transaction rollback.",
+    "Isolate degraded zones behind strict per-peer traffic ceilings and drop low-priority requests rather than shifting full failover load."
+  ],
+  "PowerGrid_Embedded_Control": [
+    "Dampen self-amplifying electrical or thermal coupling using series resistance, excitation gain clamps, and strict hardware current ceilings.",
+    "Curb active arbitration and switching frequency through bounded access slots, hold timers, and controlled task admission queues.",
+    "Smooth actuator stepping over lagged grid telemetry with smaller increments, wider deadbands, and rate-of-change lead compensation.",
+    "Verify real end-to-end delivery quality using independent feeder instrumentation and field power-quality audits beyond narrow compliance logs.",
+    "Enforce per-feeder withdrawal caps, allocated reactive power slices, and usage tariffs across shared substation and cooling assets.",
+    "Instrument hidden physical reserves directly with continuous margin telemetry while eliminating the chronic upstream drain depleting them.",
+    "Enforce canonical interlock sequencing across switchgear and embedded controllers with bounded watchdogs and safe fault preemption.",
+    "Isolate faulted feeders behind strict transfer ceilings and enact selective nonessential demand disconnection rather than unrestricted rerouting."
+  ]
+}

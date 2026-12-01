@@ -1,0 +1,146 @@
+\section{Study 5 (Regime III): Periodic Table of Universal System Mechanics (\texorpdfstring{\code{v1} $\to$ \code{v1.1}}{v1 to v1.1})}
+\label{sec:study5}
+
+Study~4 established that sparse Platonic laws transfer across distinct model architectures within a single discourse domain. Study~5 pushes geometric discovery across a far steeper chasm---simultaneous cross-domain and cross-architecture generalization---to ask whether frozen LLMs internally organize structurally isomorphic failures from disparate fields into a shared, domain-invariant \emph{Periodic Table of Universal System Mechanics} \citep{meadows2008thinking,goodfire2025research}.
+
+\subsection{Zero-Jargon Benchmark and Adversarial Deconfounding}
+\label{sec:sa_corpus}
+
+To guarantee that cross-domain alignment reflects genuine causal mechanics rather than shared systems-theory buzzwords, we authored a corpus of \textbf{512 real-world system failure scenarios} organized across \textbf{8 distinct domains} and \textbf{8 universal dynamical archetypes} (8 unique concrete subsystems per cell; 65--84 words, mean 71.85), partitioned strictly by field into \textbf{6 Non-CS Discovery Domains} ($N = 384$: 304 Train, 80 Val spanning Biology/Physiology, Ecology/Earth Systems, Economics/Finance, Traffic/Civil Logistics, Organizations/Law, and Chemical/Thermal Processes) and \textbf{2 Strictly Unseen Engineering OPTIMA Domains} ($N = 128$: 64 \code{Distributed\_Software\_Systems} and 64 \code{PowerGrid\_Embedded\_Control}). Every scenario pairs a healthy equilibrium sentence ($s_1$) with a three-sentence failure progression ($s_2$--$s_4$), plus three case-specific remedies (\emph{stabilize}, \emph{backfire}, and \emph{cross-archetype mismatch}) and 64 dedicated \code{Parkinson's~A} executive-placebo pairs contrasting authoritative SLA/governance prose against plain non-cures.
+
+Before loading any transformer weights, the corpus passed strict deconfounding audits: \textbf{0 hits} across 75 banned systems-theory jargon patterns (e.g., ``feedback loop'', ``deadlock'', ``thrashing'', ``tragedy of the commons''), 0 duplicate subsystems, paired word-count win-rates strictly within $[0.484, 0.514]$, and all three cross-domain adversarial TF-IDF classifiers (\code{word\_1\_3}, \code{function\_word}, \code{char\_3\_5}) held at $\le 21.88\%$ 8-way archetype accuracy (chance 12.5\%) and $\le 49.22\%$ remedy win-rate (chance 50.0\%).
+
+\subsection{The Unsupervised Periodic Table Flip and Open-Pool Twin Discovery}
+\label{sec:periodic_flip}
+
+In raw activation space, frozen \code{Qwen3-4B} (L20) and \code{Granite-3.1-2B} (L22) cluster cases overwhelmingly into lexical domain islands: $k=5$ cosine nearest-neighbor domain purity stands at \textbf{\saQwenPurityRawPct\%} (\code{Qwen3}) and \textbf{\saGranitePurityRawPct\%} (\code{Granite}), and in an unrestricted 512-case Open Pool (\code{v1.1} Diagnostic~3B), \textbf{\saVElevenOpenRawQwenSamePct\%} and \textbf{\saVElevenOpenRawGraniteSamePct\%} of Top-1 neighbors belong to the \emph{same} field (Figure~\ref{fig:periodic_table}a).
+
+Using \textbf{zero archetype or outcome labels} and fitting exclusively on the 304 Non-CS Discovery-Train cases, we apply three unsupervised linear operations: (i) scalar healthy-baseline anchoring $\vect{x}(C) = \bar{\vect{h}}_{s_2..s_4}(C) - \beta_{s_1}\vect{h}_{s_1}(C)$ ($\beta_{s_1} = 0.1123$ / $0.2406$), (ii) exact closed-form LEACE erasure over the 6 Non-CS domain indicators and 4 surface-style confounds (rank 10, max projection residual $9.09 \times 10^{-14}$), and (iii) Cross-Covariance Partial Least Squares across \code{Qwen3} and \code{Granite} constrained to $\operatorname{span}(Q_{\mathrm{conf}})^\perp$ to extract an orthonormal $K = \saKDims$-dimensional shared Quotient Atlas (orthogonality error $1.78 \times 10^{-15}$, LEACE leakage $8.16 \times 10^{-17}$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_periodic_table_and_counter_torque.pdf}
+  \caption{\textbf{Unsupervised Periodic Table Flip (512 zero-jargon cases) and \code{v1} $\to$ \code{v1.1} varnish-free counter-torque proof.}
+  \textbf{(a)} Raw \code{Qwen3-4B} activations trap cases in domain islands (\saQwenPurityRawPct\% $k=5$ purity; \saVElevenOpenRawQwenSamePct\% Open-Pool same-domain capture).
+  \textbf{(b)} Unsupervised baseline anchoring + closed-form LEACE + Cross-Covariance PLS ($K = \saKDims$, 0 labels) collapses domain islands ($-\saQwenPurityDropPP$/$-\saGranitePurityDropPP$\,pp) and maps unseen Software and PowerGrid outages (triangles) directly atop Non-CS dynamical twins (\saTwinConsTopOnePct\% Top-1, $p = \saTwinConsP$).
+  \textbf{(c)} Replacing \code{v1}'s unconditional \code{rem\_cca} terms with \code{v1.1}'s \saVElevenWts-weight pure bilinear counter-torque slashes \code{Parkinson's~A} executive-placebo bias by $-\saVElevenParkARedPP$\,pp into the $50\% \pm 8\%$ neutral band (\saVElevenParkAPct\%) while preserving \saVElevenOptimaPct\% unseen OPTIMA and \saVElevenParkBPct\% \code{Parkinson's~B} accuracy---and collapsing to \saVElevenShuffleOptimaPct\%/\saVElevenShuffleParkBPct\% under counterfactual case-coordinate permutation.}
+  \label{fig:periodic_table}
+\end{figure}
+
+As shown in Figure~\ref{fig:periodic_table}b, this unsupervised projection triggers a dramatic \textbf{Periodic Table Flip}: $k=5$ domain purity plunges by \textbf{$-\saQwenPurityDropPP$\,pp} (\code{Qwen3}, to \saQwenPurityQuotPct\%) and \textbf{$-\saGranitePurityDropPP$\,pp} (\code{Granite}, to \saGranitePurityQuotPct\%), while cross-species element centroids align at cosines $0.950$--$0.980$ across all 8 mechanics (Appendix~\ref{app:twins}). When querying the 128 unseen Software and PowerGrid outages against the 384 Non-CS database with zero labels, the Consensus Quotient Atlas matches the exact non-CS dynamical twin at \textbf{\saTwinConsTopOnePct\% Top-1} and \textbf{\saTwinConsTopThreePct\% Top-3} (MRR $= \saTwinConsMRR$, unsupervised K-Means $\text{NMI} = \saTwinConsNMI$, $p = \saTwinConsP$; vs.\ \saTwinTFIDFPct\% TF-IDF; individual models \saTwinQwenPct\% \code{Qwen3}, \saTwinGranitePct\% \code{Granite}). Crucially, in the unrestricted \textbf{All-512 Open Pool} (Table~\ref{tab:open_pool_twins}), unsupervised LEACE Quotient projection boosts cross-domain Top-1 discovery by \textbf{$+\saVElevenOpenGainQwenPP$\,pp} (\code{Qwen3}) and \textbf{$+\saVElevenOpenGainGranitePP$\,pp} (\code{Granite}), increasing simultaneous cross-domain + correct-archetype twin discovery $3.65\times$--$5.16\times$ (Consensus \textbf{\saVElevenOpenSimultConsPct\%} vs.\ 12.89\%/8.59\% raw).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Open-Pool (All 512 cases, excluding self) vs.\ Non-CS-Filtered twin retrieval audit (\code{v1.1} Diagnostic~3B).} Filtering to Non-CS targets hides raw domain lock-in; in the unrestricted pool, unsupervised LEACE Quotient projection lifts cross-domain Top-1 twin discovery by $>51$\,pp.}
+  \label{tab:open_pool_twins}
+  \footnotesize
+  \setlength{\tabcolsep}{3.6pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrrr@{}}
+    \toprule
+    \textbf{Representation Space} & \textbf{All-512} & \textbf{All-512} & \textbf{All-512} & \textbf{OPT-128} & \textbf{Non-CS ($128\to 384$)} \\
+    & \textbf{Same-Dom.} & \textbf{Cross-Dom.} & \textbf{Cross+Arch} & \textbf{Cross-Dom.} & \textbf{Top-1 / Top-3} \\
+    \midrule
+    TF-IDF Case Baseline & 82.62\% & 17.38\% & 9.57\% & 14.06\% & 18.75\% / 46.09\% \\
+    Raw $\bar{\vect{h}}$ (\code{Qwen3-4B}) & \saVElevenOpenRawQwenSamePct\% & 14.06\% & 12.89\% & 20.31\% & 78.91\% / 88.28\% \\
+    Raw $\bar{\vect{h}}$ (\code{Granite-3.1-2B}) & \saVElevenOpenRawGraniteSamePct\% & 10.35\% & 8.59\% & 14.84\% & 71.88\% / 87.50\% \\
+    \textbf{LEACE Quotient ($K=\saKDims$, \code{Qwen3})} & \textbf{34.57\%} & \textbf{65.43\%} ($+\saVElevenOpenGainQwenPP$) & \textbf{47.07\%} ($3.65\times$) & 61.72\% & \saTwinQwenPct\% / 84.38\% \\
+    \textbf{LEACE Quotient ($K=\saKDims$, \code{Granite})} & \textbf{36.72\%} & \textbf{63.28\%} ($+\saVElevenOpenGainGranitePP$) & \textbf{44.34\%} ($5.16\times$) & 63.28\% & \saTwinGranitePct\% / 83.59\% \\
+    \textbf{LEACE Quotient ($K=\saKDims$, Consensus)} & \textbf{36.13\%} & \textbf{63.87\%} & \textbf{\saVElevenOpenSimultConsPct\%} & 58.59\% & \textbf{\saTwinConsTopOnePct\%} / \textbf{\saTwinConsTopThreePct\%} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{3-Regime Decomposition, Block-Ising Circuits, and Uninflated Belief Geodesics}
+\label{sec:ising_belief}
+
+To dissect composite circuit geometry inside the Periodic Table, we trained exact $L_0 = 24$-matched $256 \times 4\text{D}$ \code{GrassmannianBSF} (\saBSFQwenLivePct\% / \saBSFGraniteLivePct\% held-out live) and $1{,}024 \times 1\text{D}$ \code{ScalarTopKSAE} (\saSAEQwenLivePct\% / \saSAEGraniteLivePct\% live) dictionaries on both architectures:
+\begin{itemize}
+  \item \textbf{8/8 Cross-Species Agreement on 3-Regime Fragmentation (Figure~\ref{fig:ising_patching}b):} Across all 8 mechanics, 1D SAEs required $3.6\times$--$3.9\times$ more units to capture 80\% energy (\saSAEQwenNEighty\ vs.\ \saBSFQwenNEighty\ on \code{Qwen3}; \saSAEGraniteNEighty\ vs.\ \saBSFGraniteNEighty\ on \code{Granite}). Both architectures agreed \textbf{8/8 (100\%)} on the exact 3-regime classification: 4 \emph{Shattering} elements (\code{Ar}, \code{Ct}, \code{Cd}, \code{Bc}) vs.\ 4 \emph{Compact Capture} elements (\code{Do}, \code{Pm}, \code{Cl}, \code{Cs}).
+  \item \textbf{Unsupervised Cross-Species Block-Ising Precision Network (Figure~\ref{fig:ising_patching}a):} Estimating graphical partial-correlation couplings $J_{gh}$ over \code{GrassmannianBSF} block norms yielded modular circuit graphs ($Q = \saIsingQwenQ$ / $\saIsingGraniteQ$; 353 / 361 edges with $J_{gh} > 0.10$). Across \textbf{\saIsingNRep\ one-to-one Procrustes-replicated 4D blocks} (300 pairwise couplings), partial-correlation edge topology correlated across \code{Qwen3} $\leftrightarrow$ \code{Granite} at \textbf{Mantel \citep{mantel1967detection} $r = \saIsingMantelR$, $p = \saIsingMantelP$} (0/10,000 random node permutations), demonstrating that distinct model families wire multi-block mechanical interactions with conserved circuit topology.
+  \item \textbf{Behavioral Belief Manifold and Uninflated $G_{\mathrm{inv}}$ Geodesics (\code{v1.1} Diagnostic~3C):} Contextually calibrated 8-way behavioral intervention accuracy on unseen OPTIMA reached \saBeliefQwenAccPct\% (\code{Qwen3}) and \saBeliefGraniteAccPct\% (\code{Granite}; cross-species belief RSA $= \saBeliefCrossRSA$). Forward Activation $\leftrightarrow$ Belief RSA \citep{kriegeskorte2008representational} was highly significant ($p = 5.0 \times 10^{-4}$), with Quotient mode-centroid RSA beating Raw by ${\sim}9\times$ ($0.2107/0.1549$ vs.\ $0.0252/0.0170$; 128-case pairwise \saBeliefQwenQuotRSA\ vs.\ \saBeliefQwenRawRSA\ on \code{Qwen3}, \saBeliefGraniteQuotRSA\ on \code{Granite}). On \citeauthor{geiger2021causal}'s inverse belief-to-activation interpolation across all 28 opposing OPTIMA mode pairs, \code{v1}'s outward projection onto the median radial shell had artificially inflated midpoint $\doff$ into outer voids (\saVElevenGeoQwenShell\ / \saVElevenGeoGraniteShell). Removing shell inflation in \code{v1.1} evaluates pure interior geodesics $G_{\mathrm{inv}}(\vect{b}(\lambda)) = (\vect{b}(\lambda) - \vect{\mu}_b)W_{\mathrm{inv}} + \vect{\mu}_q$, slashing midpoint $\doff$ by \textbf{$-\saVElevenGeoQwenRedPct\%$} (\code{Qwen3}, to \textbf{\saVElevenGeoQwenUninf}) and \textbf{$-\saVElevenGeoGraniteRedPct\%$} (\code{Granite}, to \textbf{\saVElevenGeoGraniteUninf}; Wilcoxon $p = 3.73 \times 10^{-9}$ on both), outperforming direct Quotient chords (\saVElevenGeoQwenChord, $p = 0.0314$ / \saVElevenGeoGraniteChord), while candidly remaining slightly above isotropic high-D ambient chords ($0.7374/0.7743$).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_ising_and_causal_patching.pdf}
+  \caption{\textbf{Cross-species Block-Ising circuit conservation, 3-regime fragmentation, and live $<0.6\%$ subspace causal patching.}
+  \textbf{(a)} Pairwise partial-correlation couplings $J_{gh}$ across \saIsingNRep\ Procrustes-matched 4D blocks (300 edges) replicate across \code{Qwen3} $\leftrightarrow$ \code{Granite} (Mantel $r = \saIsingMantelR$, $p = \saIsingMantelP$).
+  \textbf{(b)} 4D \code{GrassmannianBSF} vs.\ 1D \code{ScalarTopKSAE} $N_{80\%}$ energy spread shows 8/8 cross-species regime agreement (4 Shattering, 4 Compact Capture; $3.6\times$--$3.9\times$ 1D fragmentation).
+  \textbf{(c)} Assay~1 live $K=\saKDims$-D Non-CS Quotient patching into unseen Software/PowerGrid shells beats matched-norm random orthogonal 12D controls by $+\saPatchQwenAlphaMaxGainPP$\,pp at $\alpha=2.5$ on \code{Qwen3-4B}.
+  \textbf{(d)} Assay~2 explicit-outage counterfactual override confirms Study~1's KV-cache law: patching the full symptom span ($s_2$--$s_4$ + cue) yields \saPatchQwenSpanRatio$\times$ (\code{Qwen3}) and \saPatchGraniteSpanRatio$\times$ (\code{Granite}) stronger counterfactual log-odds shifts than final-token-only edits ($p < 10^{-15}$).}
+  \label{fig:ising_patching}
+\end{figure}
+
+\subsection{Live \texorpdfstring{$<0.6\%$}{<0.6\%} Shared-Calculator Causal Patching}
+\label{sec:causal_patching}
+
+To verify whether the unsupervised Non-CS Quotient Subspace ($K = \saKDims$; only $0.469\%$ of \code{Qwen3-4B} and $0.586\%$ of \code{Granite-3.1-2B} residual dimensions) is causally active during live inference \citep{geiger2021causal}, we clamped projections strictly inside $U_{\mathrm{quot}}$ (with Euclidean norm parity $\le 3.55 \times 10^{-15}$ against matched-norm random orthogonal 12D controls):
+\begin{itemize}
+  \item \textbf{Assay 1 (Ambiguous Engineering Shells, Figure~\ref{fig:ising_patching}c):} Injecting Non-CS donor coordinates into ambiguous unseen Software/PowerGrid shells lifted \code{Qwen3-4B} monotonically to \textbf{\saPatchQwenAlphaMaxTopOnePct\% Top-1 / \saPatchQwenAlphaMaxTopTwoPct\% Top-2} at $\alpha = 2.5$ ($\Delta\log P = +\saPatchQwenAlphaMaxDLogP$, \textbf{$+\saPatchQwenAlphaMaxGainPP$\,pp} vs.\ matched-norm random control \saPatchQwenAlphaMaxRandPct\%, $p = 1.22 \times 10^{-5}$), while \code{Granite-3.1-2B} peaked at \saPatchGranitePeakTopOnePct\% Top-1 ($\alpha=1.5$) and \saPatchGranitePeakTopTwoPct\% Top-2 ($\alpha=2.0$).
+  \item \textbf{Assay 2 (Explicit-Outage Counterfactual Override, Figure~\ref{fig:ising_patching}d):} Overriding an explicit unseen Software/PowerGrid outage with an opposing Non-CS archetype across the full symptom span ($s_2$--$s_4$ + cue across a 5-layer mid-band) drove \textbf{$+\saPatchQwenSpanLogOdds$} (\code{Qwen3}, $p = 1.50 \times 10^{-15}$) and \textbf{$+\saPatchGraniteSpanLogOdds$} (\code{Granite}, $p = 3.45 \times 10^{-16}$; 22.66\% vs.\ 9.38\% random donor Top-1) counterfactual log-odds shifts---exceeding final-token-only mid-band edits ($+\saPatchQwenFinalLogOdds$ / $+\saPatchGraniteFinalLogOdds$) by \textbf{\saPatchQwenSpanRatio$\times$} and \textbf{\saPatchGraniteSpanRatio$\times$}. Simultaneously, full Top-1 flipping remained below 32\%, independently reproducing Study~1's Readout-vs.-Steering boundary law: a $<0.6\%$ subspace is causally real and span-propagated, yet cannot wholly overpower unpatched multi-head attention across the remaining $>99.4\%$ of the residual stream.
+\end{itemize}
+
+\subsection{The \texorpdfstring{\code{v1} $\to$ \code{v1.1}}{v1 to v1.1} Discovery: Eliminating Shared LLM Executive-Varnish Bias}
+\label{sec:v1_to_v11}
+
+A striking diagnostic failure in \code{system\_atlas v1} proved just as valuable scientifically as its positive transfer results. In \code{v1}, our 12-weight white-box law trained exclusively on the 304 Non-CS Discovery-Train cases achieved \saVOneWBOptimaPct\% on unseen Software and PowerGrid outages (\saVOneWBLODOPct\% 8-fold LODO), \saVOneWBParkBPct\% on \code{Parkinson's~B} (mismatch), and strong double transfer (\saVOneQtoGPct\% / \saVOneGtoQPct\%). Yet on \code{Parkinson's~A} (authoritative SLA/governance placebo vs.\ plain non-cure), \code{v1} scored an alarming \textbf{\saVOneWBParkAPct\%}---and crucially, even the 4,608-D Black-Box Teacher scored \textbf{\saVOneBBParkAPct\%} and case-blind TF-IDF scored \saVOneTFIDFParkAPct\%. Instruction-tuned LLMs share an unconditional \emph{executive-authority varnish bias} encoded directly inside remedy shifts $\vect{h}_{\mathrm{rem}}(C, R) - \vect{h}_4(C)$, which any additive main-effect term (\code{rem\_cca}) or scalar energy-drop shortcut (\code{rel\_energy\_drop}) immediately exploits.
+
+In \code{system\_atlas v1.1} (\saVElevenElapsedSec\,s, \saVElevenPeakRSS\,GB RSS, 0 PyTorch imports, $0.00 \times 10^0$ bitwise invariant to corrupting \code{parkinsons\_a.jsonl}), we eliminated this vulnerability strictly inside the 6 Non-CS Discovery-Train domains ($N=304$, zero OPTIMA and zero \code{Parkinson's~A} exposure) via a two-stage geometric fix:
+\begin{enumerate}
+  \item \textbf{25-Column Non-CS Remedy-Register LEACE + Global Unconditional Erasure:} Closed-form LEACE (rank 24, max covariance residual $2.51 \times 10^{-15}$) erases 6 Non-CS domain indicators, 10 surface/nominalization/governance-register scalars, top-8 discovery TF-IDF SVD axes, and a 5-fold out-of-fold case-blind remedy-text logit $\hat{\eta}_{\mathrm{text}}(R)$, followed by orthogonal projection of the unconditional mean contrast $\bar{\vect{\delta}}_{\mathrm{uncond}} = \operatorname{mean}_{\mathrm{DiscTrain}}[\vect{x}^{\mathrm{clean}}(\mathrm{stab}) - \vect{x}^{\mathrm{clean}}(\mathrm{back})]$ (residual $\le 1.48 \times 10^{-16}$).
+  \item \textbf{Pure Zero-Additive Bilinear Counter-Torque Geometry:} We discard \emph{all} additive remedy main effects and scalar norm-contraction terms, keep $\dqrem$ and $\dqpost$ linear RMS-scaled (preserving exact domain-centroid cancellation and ${\sim}10^{-15}$ LEACE zero-covariance), apply strictly unlabeled per-domain origin centering to crisis coordinates $\qcrisis(C)$, weight symmetrized within-case remedy CCA modes ($K_r = 20$) by unlabeled cross-species shared variance $r_j^2$, and extract pure bilinear counter-torque interactions
+  \begin{equation}
+    B_{\mathrm{rem}, j}(C, R) = \qcrisis(C)^\top M_{\mathrm{rem}, j}\,\dqrem(C, R),
+  \end{equation}
+  selected via 6-domain leave-one-group-out cross-validation.
+\end{enumerate}
+
+\begin{proposition}[Expected Placebo Neutrality and Case-Shuffle Collapse of Pure Bilinear Counter-Torque]
+\label{prop:bilinear_neutrality}
+Let $s(C, R) = \qcrisis(C)^\top M \dqrem(C, R)$ be any strictly bilinear counter-torque functional with $\Delta S(C, R_a, R_b) = s(C, R_a) - s(C, R_b)$, where crisis coordinates satisfy unlabeled per-domain origin centering $\E_{C \in d}[\qcrisis(C)] = \vect{0}$ for every domain $d$.
+\begin{enumerate}
+  \item \textbf{Exact Bilinear Antisymmetry and Unseen-Domain Centroid Cancellation:} $s(-\qcrisis, \dqrem) + s(\qcrisis, \dqrem) = 0$ identically. Moreover, if an unseen domain shifts remedy representations by any constant vector $\vect{\mu}_d$, linear scaling yields $\Delta S(C, R_a, R_b) = \qcrisis(C)^\top M\big((\dqrem(C, R_a) - \vect{\mu}_d) - (\dqrem(C, R_b) - \vect{\mu}_d)\big)$, cancelling $\vect{\mu}_d$ to exact machine zero.
+  \item \textbf{Expected Neutrality to Case-Invariant Authority Varnish:} Suppose a placebo pair $(R_a, R_b)$ induces a case-invariant executive-varnish offset $\dqrem(C, R_a) - \dqrem(C, R_b) = \vect{v}_{\mathrm{varnish}} + \vect{\epsilon}_C$ with $\E_{C \in d}[\vect{\epsilon}_C \mid \qcrisis(C)] = \vect{0}$. Then the expected preference vanishes identically:
+  \begin{equation}
+    \E_{C \in d}[\Delta S(C, R_a, R_b)] = \E_{C \in d}[\qcrisis(C)]^\top M \vect{v}_{\mathrm{varnish}} = \vect{0}^\top M \vect{v}_{\mathrm{varnish}} = 0.
+  \end{equation}
+  \item \textbf{Counterfactual Case-Shuffle Collapse:} Replacing $\qcrisis(C)$ with an independent permuted crisis coordinate $\qcrisis(C_\pi)$ ($C_\pi \perp (C, R_a, R_b)$) forces
+  \begin{equation}
+    \E[\Delta S_{\pi}] = \E[\qcrisis(C_\pi)]^\top M\,\E[\dqrem(C, R_a) - \dqrem(C, R_b)] = 0,
+  \end{equation}
+  driving paired win-rate to 50\% chance whenever true restorative skill depends on case-to-remedy geometric matching rather than case-blind remedy shortcuts.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Study 5 (\code{v1} vs.\ \code{v1.1}) head-to-head benchmark, bilateral double transfer, and counterfactual case-shuffle proof.} All white-box models train strictly on the 304 Non-CS Discovery-Train cases (0 Software/PowerGrid, 0 \code{Parkinson's~A}, 0 archetype labels).}
+  \label{tab:study5_v11}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrrr@{}}
+    \toprule
+    \textbf{Model (304 Non-CS Train Only)} & \textbf{Wts} & \textbf{Val} & \textbf{OPTIMA} & \textbf{SW / PG} & \textbf{LODO} & \textbf{Park.\ B} & \textbf{Park.\ A} \\
+    & & ($N=80$) & ($N=128$) & ($64/64$) & (8-fold) & ($N=128$) & ($N=64$) \\
+    \midrule
+    4,608-D Black-Box Teacher (\code{v1} ref.) & 4,608 & 100.0\% & \saVOneBBOptimaPct\% & 92.2 / 98.4\% & --- & 95.31\% & \saVOneBBParkAPct\% \emph{(FAIL)} \\
+    \code{v1} White-Box (Uncond.\ + CT) & 12 & 86.25\% & \saVOneWBOptimaPct\% & 82.8 / 87.5\% & \saVOneWBLODOPct\% & \saVOneWBParkBPct\% & \saVOneWBParkAPct\% \emph{(FAIL)} \\
+    \textbf{\code{v1.1} Pure Bilinear Consensus} & \textbf{\saVElevenWts} & \textbf{\saVElevenDiscValPct\%} & \textbf{\saVElevenOptimaPct\%} & \textbf{\saVElevenSWPct\ / \saVElevenPGPct\%} & \textbf{\saVElevenLODOPct\%} & \textbf{\saVElevenParkBPct\%} & \textbf{\saVElevenParkAPct\%} \emph{(PASS)} \\
+    \code{v1.1} Pure Bilinear \code{Qwen3-4B} & \saVElevenQwenWts & 82.50\% & \saVElevenQwenOptimaPct\% & 82.8 / 78.1\% & --- & 83.59\% & 54.69\% \emph{(PASS)} \\
+    \code{v1.1} Pure Bilinear \code{Granite-3.1-2B} & \saVElevenGraniteWts & 85.00\% & \saVElevenGraniteOptimaPct\% & 76.6 / 68.8\% & --- & 77.34\% & 54.69\% \emph{(PASS)} \\
+    \midrule
+    \textbf{\code{v1.1} 0-Shot Transfer \code{Q $\to$ G}} & \saVElevenQwenWts & 85.00\% & \textbf{\saVElevenQtoGPct\%} & 89.1 / 71.9\% & --- & 83.59\% & \textbf{\saVElevenQtoGParkAPct\%} \emph{(PASS)} \\
+    \textbf{\code{v1.1} 0-Shot Transfer \code{G $\to$ Q}} & \saVElevenGraniteWts & 78.75\% & \textbf{\saVElevenGtoQPct\%} & 73.4 / 70.3\% & --- & 78.91\% & \textbf{\saVElevenGtoQParkAPct\%} \emph{(EXACT)} \\
+    \code{v1.1} Non-Platonic Control (\code{Q$\to$G}/\code{G$\to$Q}) & 7/9 & --- & 51.95\% & \saVElevenNonPlatQtoGPct/\saVElevenNonPlatGtoQPct\% & --- & 49.2 / 57.0\% & 50.00\% \\
+    \textbf{\code{v1.1} Case-Shuffled ($\qcrisis(C_\pi)$)} & \saVElevenWts & 48.88\% & \textbf{\saVElevenShuffleOptimaPct\%} & ($-\saVElevenShuffleOptimaDropPP$\,pp) & \textbf{\saVElevenShuffleLODOPct\%} & \textbf{\saVElevenShuffleParkBPct\%} & 53.63\% \\
+    True Case-Blind TF-IDF Baseline & --- & 81.25\% & \saVOneTFIDFOptimaPct\% & 57.8 / 64.1\% & --- & 45.31\% & \saVOneTFIDFParkAPct\% \emph{(FAIL)} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Table~\ref{tab:study5_v11} and Figures~\ref{fig:cross_species_transfer}b and~\ref{fig:periodic_table}c confirm Proposition~\ref{prop:bilinear_neutrality} quantitatively with an \textbf{\saVElevenWts-weight all-positive consensus law} (max feature pairwise $|r| = \saVElevenMaxCorr$, antisymmetry and bilinearity error $0.00 \times 10^0$; exact weights in Appendix~\ref{app:equations}):
+\begin{itemize}
+  \item \textbf{Placebo Neutrality Without Losing Engineering Transfer:} \code{Parkinson's~A} plunges \textbf{$-\saVElevenParkARedPP$\,pp} from \saVOneWBParkAPct\% into calibrated neutrality (\textbf{\saVElevenParkAPct\%}, $|\text{dev}| = \saVElevenParkADev \le 0.08$; \code{Q$\to$G} = \saVElevenQtoGParkAPct\%, \code{G$\to$Q} = \saVElevenGtoQParkAPct\% exact 32/64), while preserving \textbf{\saVElevenOptimaPct\%} unseen Engineering OPTIMA ($p = \saVElevenOptimaP$; Software \saVElevenSWPct\%, PowerGrid \saVElevenPGPct\%), \textbf{\saVElevenLODOPct\% $\pm$ \saVElevenLODOSD\%} across all 8 leave-one-domain-out folds (75.0\%--93.8\%, every fold $p < 10^{-4}$), and \textbf{\saVElevenParkBPct\%} on \code{Parkinson's~B} ($p = \saVElevenParkBP$).
+  \item \textbf{Counterfactual Case-Shuffle Proof:} Permuting crisis coordinates collapses OPTIMA Primary by \textbf{$-\saVElevenShuffleOptimaDropPP$\,pp} straight to \textbf{\saVElevenShuffleOptimaPct\% $\pm$ \saVElevenShuffleOptimaSD\%} (McNemar $p = \saVElevenShuffleOptimaP$), \code{Parkinson's~B} by \textbf{$-\saVElevenShuffleParkBDropPP$\,pp} to \textbf{\saVElevenShuffleParkBPct\% $\pm$ \saVElevenShuffleParkBSD\%} ($p = \saVElevenShuffleParkBP$), and 8-fold LODO mean to \textbf{\saVElevenShuffleLODOPct\%}---proving causally that \code{v1.1} must locate an unseen engineering outage on the \saKDims{}D Periodic Table to select its stabilizing counter-torque.
+  \item \textbf{Bilateral Convergence and Candid Asymmetry:} Independent \code{Qwen3} vs.\ \code{Granite} bilinear restorative operators $M_{\mathrm{rem}}$ align at Frobenius cosine \textbf{\saVElevenFrobCos} with \textbf{5/5 (100\%)} shared-term sign convergence, and \code{Q$\to$G} double transfer hits \textbf{\saVElevenQtoGPct\%} ($+\saVElevenQtoGGainPP$\,pp vs.\ Non-Platonic, $p = \saVElevenQtoGPVal$), matching \code{Qwen3}'s own score. Candidly, the weaker 2B donor direction (\code{G$\to$Q} = \textbf{\saVElevenGtoQPct\%}, $+\saVElevenGtoQGainPP$\,pp vs.\ Non-Platonic, $p = \saVElevenGtoQPVal$) landed 2.12\,pp shy of our 74.0\% target, directly reflecting \code{Granite-3.1-2B}'s lower within-species baseline (\saVElevenGraniteOptimaPct\% vs.\ \saVElevenQwenOptimaPct\%) once additive authority shortcuts are removed.
+\end{itemize}

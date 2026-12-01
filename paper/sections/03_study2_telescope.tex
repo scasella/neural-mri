@@ -1,0 +1,61 @@
+\section{Study 2: Unsupervised Multi-Axis Decomposition (\texorpdfstring{\code{Concept Telescope}}{Concept Telescope})}
+\label{sec:study2}
+
+Before attempting to distill task-specific scientific laws from Layer~\mriEpiPeakLayer, we must determine the native geometric unit of representation inside that layer. Standard sparse autoencoders (SAEs) \citep{bricken2023towards,gao2024scaling} decompose residual activations into one-dimensional scalar atoms, implicitly assuming that atomic concepts are collinear rays. However, recent evidence shows that many language-model representations---such as periodic calendars, relational tables, and multi-way decision states---live natively on irreducible multi-dimensional subspaces \citep{engels2025not,goodfire2025research}. When a 1D dictionary encounters a $b$-dimensional circular or planar concept, it must tile the subspace with dozens of redundant scalar atoms, fragmenting the underlying manifold.
+
+\subsection{Orthonormal Grassmannian Block-Sparse Featurizers and \texorpdfstring{$\SO(b)$}{SO(b)} Geodesics}
+\label{sec:bsf_definition}
+
+To test whether multi-dimensional subspaces are rare exceptions or the default representational unit at Layer~\mriEpiPeakLayer, we formalize an exact parameter- and sparsity-matched block-sparse alternative equipped with intrinsic rotational interpolation.
+
+\begin{definition}[Orthonormal Grassmannian Block-Sparse Featurizer and $\SO(b)$ Givens Geodesics]
+\label{def:bsf}
+Let $\vect{x} \in \R^d$ denote a centered residual activation. A \emph{Grassmannian Block-Sparse Featurizer} (\code{GrassmannianBSF}) of $G$ blocks of dimension $b$ and block sparsity $k_{\mathrm{blocks}}$ consists of $G$ encoder frames $E_g \in \R^{d \times b}$ and $G$ strictly orthonormal decoder frames $D_g \in \R^{d \times b}$ satisfying $D_g^\top D_g = I_b$ for all $g \in \{1,\dots,G\}$. Given pre-activations $\vect{u}_g(\vect{x}) = E_g^\top \vect{x} + \vect{c}_g \in \R^b$, block selection retains the $k_{\mathrm{blocks}}$ blocks with largest Euclidean norm $r_g(\vect{x}) = \norm{\vect{u}_g(\vect{x})}_2$:
+\begin{equation}
+  \hat{\vect{x}} = \vect{b}_{\mathrm{dec}} + \sum_{g \in \mathcal{S}_k(\vect{x})} D_g \vect{u}_g(\vect{x}),
+  \qquad |\mathcal{S}_k(\vect{x})| = k_{\mathrm{blocks}},
+\end{equation}
+yielding exact scalar sparsity $L_0 = b \cdot k_{\mathrm{blocks}}$. Within an active block $g$, let $\hat{\vect{z}}_0, \hat{\vect{z}}_1 \in \mathbb{S}^{b-1}$ be unit-norm block coordinates separated by principal angle $\theta = \arccos(\inner{\hat{\vect{z}}_0}{\hat{\vect{z}}_1}) \in [0, \pi)$. The \emph{exact $\SO(b)$ Givens geodesic} between $\hat{\vect{z}}_0$ and $\hat{\vect{z}}_1$ evolves at constant radius $r(t) = (1-t)r_0 + t r_1$ via
+\begin{equation}
+  \vect{z}_{\mathrm{geo}}(t) = r(t)\left(\cos(t\theta)\,\hat{\vect{z}}_0 + \sin(t\theta)\,\hat{\vect{e}}_\perp\right),
+  \qquad \hat{\vect{e}}_\perp = \frac{\hat{\vect{z}}_1 - \cos(\theta)\,\hat{\vect{z}}_0}{\norm{\hat{\vect{z}}_1 - \cos(\theta)\,\hat{\vect{z}}_0}_2},
+  \label{eq:so4_geodesic}
+\end{equation}
+which remains strictly on the $(b-1)$-sphere of the orthonormal frame $D_g$ whereas the Euclidean chord $(1-t)\vect{z}_0 + t\vect{z}_1$ contracts radially by $\cos(\theta/2)$ at $t = \tfrac{1}{2}$ and cuts through unpopulated interior voids.
+\end{definition}
+
+\subsection{Matched Comparison: \texorpdfstring{$512 \times 4\text{D}$ \code{GrassmannianBSF} vs.\ $2{,}048 \times 1\text{D}$ \code{ScalarTopKSAE}}{512x4D GrassmannianBSF vs. 2048x1D ScalarTopKSAE}}
+\label{sec:bsf_vs_sae}
+
+We harvested 87,980 non-pad Layer~\mriEpiPeakLayer\ tokens across 1,280 diverse prompts (\telTrainTokens\ train / \telValTokens\ held-out validation) from frozen \code{Qwen3-4B-Instruct-2507} and trained a \telNBlocks$\times$\telBlockDim{}D \code{GrassmannianBSF} ($k_{\mathrm{blocks}} = \telKBlocks$, enforcing $D_g^\top D_g = I_4$ after every step via polar/QR retraction) against an exact parameter-matched (\telNParams\ parameters) and $L_0$-matched ($L_0 = 24.00$) $2{,}048 \times 1\text{D}$ \code{Scalar\allowbreak TopKSAE} \citep{gao2024scaling}. Table~\ref{tab:telescope_comparison} summarizes the held-out validation comparison.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Study 2 parameter- and $L_0$-matched comparison at \code{Qwen3-4B} Layer~20 (\code{Concept Telescope}).} Both dictionaries contain exactly \telNParams\ parameters and activate 24 scalars per token ($L_0 = 24.00$), with \telBSFLivePct\% live units on held-out validation tokens.}
+  \label{tab:telescope_comparison}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrr@{}}
+    \toprule
+    \textbf{Held-Out Validation Metric (\telValTokens\ Tokens)} & \textbf{\code{GrassmannianBSF} (\telNBlocks$\times$\telBlockDim{}D, $k=\telKBlocks$)} & \textbf{\code{ScalarTopKSAE} ($2048\times 1$D, $k=24$)} \\
+    \midrule
+    Fraction of Variance Explained (Val FVE) & \telBSFFVE & \textbf{\telSAEFVE} \\
+    Held-Out Live Units / Max Orthonormality Error & \telBSFLivePct\% / $2.38\times 10^{-7}$ & \telSAELivePct\% / $1.19\times 10^{-7}$ \\
+    Mean Stream-A $N_{80\%}$ Compactness (units covering 80\% energy) & \textbf{\telStreamABSFNEighty\ blocks} & \telStreamASAENEighty\ atoms ($3.25\times$ fragmented) \\
+    Multi-D Eligible Blocks ($\text{SR} \ge 1.75$, $H_{\mathrm{lex}} \ge 2.8$) & \textbf{\telMultiDEligible/\telNBlocks} (96.7\%) & N/A (1D scalar atoms) \\
+    Topological Classification (Trees / Surfaces / Rings) & \telTreesCount\ / \telSurfacesCount\ / \telRingsCount & N/A \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Although the 1D \code{ScalarTopKSAE} achieves modestly higher scalar reconstruction FVE (\telSAEFVE\ vs.\ \telBSFFVE) because unconstrained scalar directions can opportunistically pick off 24 independent variance directions rather than 6 grouped 4D frames, the geometric diagnosis is striking. First, \textbf{\telMultiDEligible\ of \telNBlocks} blocks (96.7\%) satisfy strict multi-dimensionality and lexical-diversity criteria (internal stable rank $\text{SR} = \Tr(\Sigma)/\norm{\Sigma}_2 \ge 1.75$ and token entropy $H_{\mathrm{lex}} \ge 2.8$): \telTreesCount\ branching trees, \telSurfacesCount\ continuous concept surfaces, and \telRingsCount\ cyclic rings. Second, on Stream-A structured conceptual manifolds, the 1D SAE requires $3.25\times$ more units (\telStreamASAENEighty\ atoms vs.\ \telStreamABSFNEighty\ blocks) to cover 80\% of activation energy. Individual 4D blocks isolate unified relational manifolds without supervision---for example, Block~\#300 jointly encodes seasonal (13.4\% share) and diurnal (14.3\% share) periodicity, while Block~\#76 concentrates chemical elements at 20.5\% activation share versus 0.3\% for the strongest 1D SAE atom.
+
+\subsection{Speaker--Listener Partitioning, Blind Poles, and \texorpdfstring{$\SO(4)$}{SO(4)} Geodesics}
+\label{sec:telescope_validation}
+
+Three additional findings directly inform the multi-turn and causal experiments in Studies~3--5:
+
+\begin{itemize}
+  \item \textbf{Speaker-vs.-Listener Subspace Partitioning:} Stratifying activations by conversational role uncovers \textbf{\telSpeakerBlocks} speaker-specialized 4D blocks that fire $4.5\times$ more frequently during assistant generation ($0.0210$ vs.\ $0.0047$, Wilcoxon $p = \telSpeakerFireP$) while expanding their internal stable rank from \telSpeakerSRUser\ (user turns) to \telSpeakerSRAsst\ (assistant turns, $p = 5.57 \times 10^{-17}$). Layer~\mriEpiPeakLayer\ thus allocates higher-dimensional active state specifically during generative planning.
+  \item \textbf{Blind Held-Out Pole Red-Teaming:} To prevent confirmation bias when naming unsupervised blocks, we extracted 4 orthogonal antipodal poles per block and evaluated blind 4-way classification of unseen validation snippets against automatically generated pole hypotheses. Across the Top-\telBlindEvaluated\ unsupervised blocks, \textbf{\telBlindVerified/\telBlindEvaluated} verified significantly above the 25\% chance floor, achieving \textbf{\telBlindAccPct\%} aggregate blind accuracy (\telBlindCorrect/\telBlindTrials\ trials, exact binomial $p = \telBlindP$).
+  \item \textbf{On-Manifold $\SO(4)$ Geodesic Rescue:} Replacing linear chord interpolation with exact $\SO(4)$ Givens rotation (Equation~\ref{eq:so4_geodesic}) inside Block~\#426 cut midpoint off-manifold distance $\doff$ by \textbf{\telWeirdChatRedPct\%} (\telWeirdChatGeoDoff\ vs.\ \telWeirdChatChordDoff) on held-out \code{WeirdChat} sycophancy traps, rescuing 100.0\% (16/16) traps at $t=0.25$ compared to 87.5\% along the chord. On Block~\#150's cyclic decision wheel, $\SO(4)$ rotation reduced $\doff$ by \textbf{\telWheelRedPct\%} with 0\% repetitive generation loops. Crucially, consistent with Study~1's boundary law, $\SO(4)$ steering reliably rescues \emph{active} calibration boundaries but fails to force unrelated topics onto unprimed open prompts (6.2\% hit rate).
+\end{itemize}

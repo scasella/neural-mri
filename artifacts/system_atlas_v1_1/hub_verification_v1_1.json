@@ -1,0 +1,70 @@
+{
+  "all_passed": true,
+  "boot_seconds": 0.0901,
+  "zero_torch_at_boot": true,
+  "routes": {
+    "hub": {
+      "route": "/",
+      "http_status": 200,
+      "console_errors": 0,
+      "page_errors": 0,
+      "paper_svg_images_count": 3,
+      "paper_svg_images_loaded": true,
+      "cockpit_cards": 6
+    },
+    "mri_v23": {
+      "route": "/mri-v23",
+      "http_status": 200,
+      "console_errors": 0,
+      "page_errors": 0
+    },
+    "telescope": {
+      "route": "/telescope",
+      "http_status": 200,
+      "console_errors": 0,
+      "page_errors": 0
+    },
+    "distill_ast": {
+      "route": "/distill-ast",
+      "http_status": 200,
+      "console_errors": 0,
+      "page_errors": 0
+    },
+    "distill_traj": {
+      "route": "/distill-traj",
+      "http_status": 200,
+      "console_errors": 0,
+      "page_errors": 0
+    },
+    "belief_kinematics": {
+      "route": "/belief-kinematics",
+      "http_status": 200,
+      "console_errors": 0,
+      "page_errors": 0
+    },
+    "periodic_table": {
+      "route": "/periodic-table",
+      "http_status": 200,
+      "console_errors": 0,
+      "page_errors": 0,
+      "n_tiles": 8,
+      "n_scatter_points": 512,
+      "n_lodo_cells": 8,
+      "n_v11_benchmark_rows": 10,
+      "n_v1_benchmark_rows": 9,
+      "n_v11_rows_restored": 10,
+      "n_open_pool_rows": 6,
+      "n_geodesic_rows": 4
+    }
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "provenance_all_passed": true,
+  "provenance_paper_checks": 66,
+  "provenance_readme_checks": 21,
+  "provenance_discrepancies": 0,
+  "provenance_broken_links": 0,
+  "archives_10_manifests": 10,
+  "archives_10_files": 982,
+  "archives_10_intact": true
+}

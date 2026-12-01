@@ -468,7 +468,8 @@ def _render_hub_html(manifest: dict[str, Any], archive_info: dict[str, Any], mou
       <a class="nav-btn" href="/telescope">Concept Telescope</a>
       <a class="nav-btn" href="/distill-ast">AST Biomarker Lab</a>
       <a class="nav-btn" href="/distill-traj">Trajectory Lab</a>
-      <a class="nav-btn" href="/belief-kinematics">Belief Kinematics &amp; Platonic</a>
+      <a class="nav-btn" href="/belief-kinematics">Belief Kinematics</a>
+      <a class="nav-btn" href="/periodic-table" style="border-color:var(--accent);color:var(--accent);">Periodic Table (v1.1)</a>
       <span class="pill gpu" id="gpuBadge">0 GPU Weights Loaded</span>
       <span class="pill" id="archiveBadge">{escape(arch_status)}</span>
     </nav>
@@ -548,6 +549,13 @@ def _render_hub_html(manifest: dict[str, Any], archive_info: dict[str, Any], mou
         </div>
         <div class="foot"><span>Panel 4 Transfer + Live Sandbox</span><span>Open →</span></div>
       </a>
+      <a class="cockpit-card" href="/periodic-table" style="border-color:rgba(96,165,250,0.45);">
+        <div>
+          <h3>6. Periodic Table of System Mechanics (v1 &rarr; v1.1)</h3>
+          <p>512 zero-jargon failures, LEACE Quotient Flip (76.6% twin, +51/+53 pp open-pool), Block-Ising r=0.693, live 12D patching &amp; 8-wt v1.1 varnish-free counter-torque (80.5% SW/Grid, 56.3% placebo, 50.2% case-shuffle).</p>
+        </div>
+        <div class="foot"><span>8-Element Encyclopedia + v1.1 Lab</span><span>Open →</span></div>
+      </a>
     </section>
 
     <h3 class="section-title">Substrate-Dependent Compilation Decision Matrix</h3>
@@ -583,14 +591,21 @@ def _render_hub_html(manifest: dict[str, Any], archive_info: dict[str, Any], mou
           <td>Frozen Encoder + <strong>10 Weights</strong> (461× head compression)</td>
           <td>All-418 <strong>60.05%</strong> (100% of 4608D teacher); Q→G <strong>59.57%</strong> (+14.11 pp)</td>
         </tr>
+        <tr>
+          <td><strong>4. Cross-Domain Dynamical Systems</strong><br><span style="color:var(--muted)">System Atlas (512 zero-jargon cases)</span></td>
+          <td>LEACE Quotient flips domain islands (-51/-54 pp); v1.1 removes LLM executive-polish bias</td>
+          <td><strong>8-Wt Pure Bilinear Counter-Torque</strong> in K=12 Quotient Space</td>
+          <td>Frozen Encoder + <strong>8 Bilinear Weights</strong> (14 s zero-LLM refit)</td>
+          <td>Unseen SW/Grid <strong>80.47%</strong> (84.2% LODO); Park B <strong>84.4%</strong>; Park A <strong>56.3%</strong> (-39.1 pp)</td>
+        </tr>
       </tbody>
     </table>
 
-    <h3 class="section-title">Deterministic Publication Figures (Generated Directly from Locked JSON Artifacts)</h3>
+    <h3 class="section-title">Deterministic 5-Study Publication Figures (Generated Directly from Locked JSON Artifacts)</h3>
     <section class="fig-stack" id="figureGallery">
-      <div class="fig-card"><img src="/figures/fig1_compilation_taxonomy.svg" alt="Figure 1: Three-Substrate Compilation Taxonomy and Parkinson's Confounder Immunity" /></div>
-      <div class="fig-card"><img src="/figures/fig2_geometry_and_kinks.svg" alt="Figure 2: Depth Stratification, SO(4) Geodesics and kappa(x) Phase Transitions" /></div>
-      <div class="fig-card"><img src="/figures/fig3_platonic_transfer.svg" alt="Figure 3: Zero-Shot Cross-Architecture Transfer and 8/8 Independent Weight Convergence" /></div>
+      <div class="fig-card"><img src="/paper-figures/fig1_depth_and_substrates.svg" alt="Figure 1: Depth Emergence and Five-Study Substrate-Dependent Compilation Taxonomy" /></div>
+      <div class="fig-card"><img src="/paper-figures/fig2_cross_species_transfer.svg" alt="Figure 2: Bilateral Zero-Shot Cross-Architecture Transfer Across Studies 4 and 5" /></div>
+      <div class="fig-card"><img src="/paper-figures/fig3_periodic_table_and_counter_torque.svg" alt="Figure 3: Unsupervised Periodic Table Flip and v1 to v1.1 Counter-Torque Calibration" /></div>
     </section>
   </main>
 </body>
@@ -749,6 +764,15 @@ def create_unified_hub_app(verify_full_sha256: bool = False) -> FastAPI:
         app.include_router(make_belief_kinematics_router(b_rt))
         mounted_views.append("/belief-kinematics")
 
+    # 4b. Mount Periodic Table of Universal System Mechanics (/periodic-table)
+    sa_cfg_path = ROOT / "configs" / "system_atlas_primary.yaml"
+    if sa_cfg_path.is_file() and (ROOT / "artifacts" / "system_atlas" / "quotient_atlas_summary.json").is_file():
+        from neural_mri.system_atlas import load_config as load_sa_cfg
+        from neural_mri.system_atlas.api import build_system_atlas_router
+
+        app.include_router(build_system_atlas_router(load_sa_cfg(sa_cfg_path)))
+        mounted_views.append("/periodic-table")
+
     boot_seconds = round(time.perf_counter() - t_start, 4)
 
     # 5. Unified Landing Page, Figures & Cached v2.3 View
@@ -773,6 +797,14 @@ def create_unified_hub_app(verify_full_sha256: bool = False) -> FastAPI:
         fp = FIG_DIR / safe
         if not fp.is_file() or fp.suffix != ".svg":
             raise HTTPException(404, f"Unknown figure: {filename}")
+        return FileResponse(fp, media_type="image/svg+xml")
+
+    @app.get("/paper-figures/{filename}")
+    def paper_figure(filename: str):
+        safe = Path(filename).name
+        fp = ROOT / "artifacts" / "paper_figures" / safe
+        if not fp.is_file() or fp.suffix != ".svg":
+            raise HTTPException(404, f"Unknown paper figure: {filename}")
         return FileResponse(fp, media_type="image/svg+xml")
 
     @app.get("/api/hub/summary")

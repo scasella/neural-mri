@@ -1,0 +1,114 @@
+% Publication-grade single-column arXiv preamble (BasicTeX & arXiv safe, pure ASCII)
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper, margin=0.92in, headheight=14pt]{geometry}
+\usepackage[sc]{mathpazo}
+\linespread{1.05}
+\usepackage{microtype}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[authoryear,round]{natbib}
+
+% Academic Okabe-Ito-inspired accent palette
+\definecolor{navyaccent}{HTML}{004C78}
+\definecolor{tealaccent}{HTML}{0F766E}
+\definecolor{slateink}{HTML}{334155}
+\definecolor{softtint}{HTML}{F1F5F9}
+\definecolor{warnamber}{HTML}{92400E}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=navyaccent,
+  citecolor=navyaccent,
+  urlcolor=tealaccent,
+  pdftitle={Extracting Scientific Laws and Universal Dynamical Atlases from Frozen LLM Geometry},
+  pdfauthor={Neural MRI Open-Science Release}
+]{hyperref}
+
+% Caption styling
+\captionsetup{
+  font=small,
+  labelfont={bf,color=slateink},
+  textfont=normalfont,
+  skip=6pt
+}
+
+% Running headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Scientific Laws \& Universal Dynamical Atlases from Frozen LLM Geometry}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% Formal theorem & definition environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+
+% Mathematical notation macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Orth}{\mathrm{O}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\inner}[2]{\langle #1, #2 \rangle}
+\newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\qcrisis}{\hat{\vect{q}}_{\mathrm{crisis}}}
+\newcommand{\dqrem}{\Delta \vect{q}_{\mathrm{rem}}}
+\newcommand{\dqpost}{\Delta \vect{q}_{\mathrm{post}}}
+\newcommand{\doff}{d_{\mathrm{off}}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% Tighter list spacing without enumitem
+\let\olditemize\itemize
+\let\endolditemize\enditemize
+\renewenvironment{itemize}{%
+  \begin{olditemize}%
+  \setlength{\itemsep}{3pt}%
+  \setlength{\parskip}{0pt}%
+  \setlength{\parsep}{0pt}%
+}{\end{olditemize}}
+
+\let\oldenumerate\enumerate
+\let\endoldenumerate\endenumerate
+\renewenvironment{enumerate}{%
+  \begin{oldenumerate}%
+  \setlength{\itemsep}{3pt}%
+  \setlength{\parskip}{0pt}%
+  \setlength{\parsep}{0pt}%
+}{\end{oldenumerate}}
+
+% Prevent awkward floats and orphans
+\clubpenalty=10000
+\widowpenalty=10000
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}

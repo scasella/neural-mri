@@ -1,0 +1,42 @@
+{
+  "zero_torch_at_boot": true,
+  "http_200": true,
+  "api_summary_ok": true,
+  "api_scatter_ok": true,
+  "api_twins_ok": true,
+  "api_element_ok": true,
+  "playwright_http": 200,
+  "console_errors": [],
+  "page_errors": [],
+  "dom_checks": {
+    "n_element_tiles": 8,
+    "n_scatter_points": 512,
+    "n_ising_nodes": 34,
+    "n_lodo_cells": 8,
+    "n_benchmark_rows": 9,
+    "element_a3_drawer_loaded": true
+  },
+  "screenshot": "artifacts/system_atlas/periodic_table_ui.png",
+  "archives": {
+    "historical_8_manifests": 8,
+    "historical_8_files": 946,
+    "manifests_verified": 9,
+    "total_files_verified": 953,
+    "per_manifest": {
+      "artifacts/primary_4b_v2_1/archive_before.sha256": 56,
+      "artifacts/primary_4b_v2_2_frozen/archive_v2_1.sha256": 70,
+      "artifacts/primary_4b_v2_3_final/archive_v2_2_frozen.sha256": 51,
+      "artifacts/telescope_4b/archive_v2_3_final.sha256": 59,
+      "artifacts/distill_4b/archive_telescope_4b.sha256": 24,
+      "artifacts/traj_distill_4b/archive_distill_4b.sha256": 621,
+      "artifacts/belief_kinematics/archive_traj_distill_4b.sha256": 35,
+      "artifacts/belief_kinematics_platonic_test/archive_belief_kinematics.sha256": 30,
+      "artifacts/system_atlas/archive_platonic_coordinates.sha256": 7
+    },
+    "extra_manifests": {
+      "artifacts/synthesis_release/archive_platonic_test.sha256": 7
+    },
+    "all_intact": true
+  },
+  "all_passed": true
+}
