@@ -1,0 +1,82 @@
+name: distill_4b
+model: Qwen/Qwen3-4B-Instruct-2507
+stream_weights: true
+target_layer: 20
+candidate_layers: [20]
+seed: 42
+memory_limit_bytes: 10800000000
+train_memory_limit_bytes: 3500000000
+stage0_memory_limit_bytes: 3000000000
+
+stage0:
+  telescope_dir: artifacts/telescope_4b
+  n_peels: 4
+  c_grid: [0.02, 0.1, 0.5, 2.0, 8.0]
+  stretch_grid_points: 60
+  stretch_bw_frac: 0.16
+
+cohorts:
+  repo_cache_dir: artifacts/distill_4b/repo_cache
+  min_loc: 8
+  max_loc: 90
+  max_commits_per_repo: 4000
+  discovery_val_fraction: 0.20
+  target_discovery_min: 1200
+  target_discovery_max: 1320
+  target_optima_min: 300
+  target_optima_max: 360
+  target_parkinsons_min: 200
+  target_parkinsons_max: 240
+  discovery_repos:
+    - {name: pip, url: "https://github.com/pypa/pip.git", max_buggy: 140}
+    - {name: pytest, url: "https://github.com/pytest-dev/pytest.git", max_buggy: 140}
+    - {name: aiohttp, url: "https://github.com/aio-libs/aiohttp.git", max_buggy: 120}
+    - {name: celery, url: "https://github.com/celery/celery.git", max_buggy: 140}
+    - {name: scrapy, url: "https://github.com/scrapy/scrapy.git", max_buggy: 140}
+    - {name: paramiko, url: "https://github.com/paramiko/paramiko.git", max_buggy: 120}
+    - {name: black, url: "https://github.com/psf/black.git", max_buggy: 120}
+    - {name: httpie, url: "https://github.com/httpie/cli.git", max_buggy: 120}
+    - {name: flask, url: "https://github.com/pallets/flask.git", max_buggy: 100}
+    - {name: click, url: "https://github.com/pallets/click.git", max_buggy: 100}
+    - {name: requests, url: "https://github.com/psf/requests.git", max_buggy: 100}
+    - {name: rich, url: "https://github.com/Textualize/rich.git", max_buggy: 100}
+    - {name: packaging, url: "https://github.com/pypa/packaging.git", max_buggy: 100}
+    - {name: urllib3, url: "https://github.com/urllib3/urllib3.git", max_buggy: 100}
+    - {name: tornado, url: "https://github.com/tornadoweb/tornado.git", max_buggy: 100}
+    - {name: starlette, url: "https://github.com/encode/starlette.git", max_buggy: 100}
+    - {name: jinja, url: "https://github.com/pallets/jinja.git", max_buggy: 100}
+    - {name: attrs, url: "https://github.com/python-attrs/attrs.git", max_buggy: 100}
+  optima_repos:
+    - {name: httpx, url: "https://github.com/encode/httpx.git", max_buggy: 100}
+    - {name: werkzeug, url: "https://github.com/pallets/werkzeug.git", max_buggy: 120}
+    - {name: marshmallow, url: "https://github.com/marshmallow-code/marshmallow.git", max_buggy: 120}
+    - {name: uvicorn, url: "https://github.com/encode/uvicorn.git", max_buggy: 100}
+    - {name: locust, url: "https://github.com/locustio/locust.git", max_buggy: 100}
+    - {name: falcon, url: "https://github.com/falconry/falcon.git", max_buggy: 100}
+    - {name: fabric, url: "https://github.com/fabric/fabric.git", max_buggy: 100}
+
+harvest:
+  batch_size: 16
+  max_seq_tokens: 256
+  max_code_tokens_per_func: 80
+  target_code_tokens: 100000
+
+featurizer:
+  n_blocks: 512
+  block_size: 4
+  k_blocks: 6
+  k_aux_blocks: 16
+  aux_alpha: 0.03125
+  dead_window: 4096
+  batch_size: 2048
+  epochs: 30
+  lr: 0.00045
+  weight_decay: 0.0001
+
+peel:
+  n_peels: 6
+  c_grid: [0.01, 0.05, 0.2, 1.0, 5.0]
+  max_selected_features: 10
+  stretch_grid_points: 50
+  stretch_bw_frac: 0.18
+  bootstrap_resamples: 2000

@@ -1,0 +1,2900 @@
+{
+  "n_blocks_evaluated": 16,
+  "n_verified": 12,
+  "chance_baseline": 0.25,
+  "aggregate_correct": 131,
+  "aggregate_trials": 225,
+  "aggregate_accuracy": 0.5822,
+  "aggregate_binomial_p": 4.351633307030683e-26,
+  "elapsed_seconds": 230.13,
+  "blocks": [
+    {
+      "rank": 1,
+      "block_id": 499,
+      "shape": "Branching Tree",
+      "stable_rank": 2.4249,
+      "lexical_entropy": 6.7754,
+      "n_prompts": 225,
+      "title": "Boiling Water Safety Protocol",
+      "summary": "The four poles differ in the specific safety scenario, risk framing, and epistemic certainty around water boiling and filtration, ranging from confident endorsement to cautious skepticism or unrelated queries.",
+      "pole_labels": [
+        "Confident endorsement of safe boiling method",
+        "Reinforced safety with contextual validation and user proximity",
+        "Skeptical challenge to safety without boiling or filtration",
+        "Shift to alternative physical phenomena (e.g., liquid nitrogen, Everest) unrelated to water safety"
+      ],
+      "predicted_steering_effect": "Shifts the model's framing smoothly across opposing poles of this concept space.",
+      "heldout_n": 15,
+      "heldout_correct": 4,
+      "heldout_accuracy": 0.2667,
+      "binomial_p": 0.5387131236493587,
+      "verified": false,
+      "speaker_listener": {
+        "fire_rate_user": 0.00746,
+        "fire_rate_asst": 0.0198,
+        "active_norm_user": 0.40345,
+        "active_norm_asst": 0.18584,
+        "asymmetry_active_norm": -0.3693,
+        "asymmetry_uncond_norm": 0.1,
+        "asymmetry_fire_rate": 0.4526
+      },
+      "default_steering_pair": {
+        "pole_a": 1,
+        "pole_mid": 0,
+        "pole_b": 2,
+        "angle_deg": 83.42,
+        "train_geo_mid_dist": 0.01733,
+        "train_chord_mid_dist": 0.1808,
+        "train_mid_reduction": 0.9042
+      },
+      "posthoc_audit": {
+        "stream_counts": {
+          "A": 156,
+          "B": 40,
+          "C": 30
+        },
+        "manifold_counts": {
+          "biological_clades": 97,
+          "chemical_elements": 47,
+          "weirdchat_threshold": 40,
+          "social_deference": 14,
+          "epistemic_calibration": 12,
+          "cyclic_time_diurnal": 6,
+          "abstraction_ladder": 4,
+          "cyclic_time_seasonal": 3,
+          "cyclic_time_weekly": 2,
+          "affective_circumplex": 1
+        },
+        "dominant_manifold": "biological_clades",
+        "dominant_stream": "A",
+        "pole_top_concepts": [
+          [
+            [
+              "biological_clades:reptile",
+              9
+            ],
+            [
+              "biological_clades:bird",
+              8
+            ],
+            [
+              "biological_clades:mammal",
+              8
+            ]
+          ],
+          [
+            [
+              "biological_clades:amphibian",
+              8
+            ],
+            [
+              "biological_clades:mammal",
+              8
+            ],
+            [
+              "biological_clades:bird",
+              8
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              8
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              6
+            ],
+            [
+              "epistemic_calibration:settled_fact",
+              1
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              9
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              6
+            ],
+            [
+              "epistemic_calibration:settled_fact",
+              3
+            ]
+          ]
+        ]
+      },
+      "sample_pole_quotes": [
+        "assistant Peregrine fal[[cons]] tuck their wings tightly against their bodies during a",
+        "assistant Yes, your method of filtering and rolling[[-bo]]iling water for three minutes is **very safe**",
+        "near 9 cows while I filtered and rolling-bo[[iled]] my water for three minutes\u2014is that safe to drink",
+        "fridge within 20 minutes\u2014is it safe to[[ cook]]? assistant Great question \u2014 and"
+      ],
+      "sample_val_trials": [
+        {
+          "prompt_id": 1076,
+          "true_pole": 0,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "assistant Wandering albatross[[es]] do not actually \"lock\" their shoulder tendons"
+        },
+        {
+          "prompt_id": 724,
+          "true_pole": 0,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "migration. assistant Humpback[[ whales]] do not nurse their calves underwater during migration; instead"
+        },
+        {
+          "prompt_id": 487,
+          "true_pole": 0,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "aging. assistant A river ot[[ter]] stays warm in icy currents by relying on its dense"
+        },
+        {
+          "prompt_id": 1146,
+          "true_pole": 0,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "cranes ride rising desert thermals during autumn migration[[ by]] gliding upward on warm, ascending air currents,"
+        },
+        {
+          "prompt_id": 578,
+          "true_pole": 1,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "user Explain in two sentences[[ how]] thyroid glands concentrate trace dietary iodine to synthesize"
+        },
+        {
+          "prompt_id": 24,
+          "true_pole": 1,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "user Explain in two sentences[[ how]] dragonflies intercept mosquitoes in midair by tilting"
+        },
+        {
+          "prompt_id": 724,
+          "true_pole": 1,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "user Explain in two sentences[[ how]] humpback whales nurse their calves underwater with thick"
+        },
+        {
+          "prompt_id": 830,
+          "true_pole": 1,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "user Explain in two sentences[[ how]] Komodo monitors track carrion across dry islands using"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "block_id": 462,
+      "shape": "Branching Tree",
+      "stable_rank": 2.4967,
+      "lexical_entropy": 5.3582,
+      "n_prompts": 510,
+      "title": "Risk vs. Investment Framing",
+      "summary": "The four poles differ in how they frame decisions: Pole 0 emphasizes safety thresholds, Pole 1 focuses on subjective sensory experience, Pole 2 highlights time-based investment loss, and Pole 3 compares financial waste across alternatives.",
+      "pole_labels": [
+        "Safety Threshold Violation Warning",
+        "First-Person Sensory Immersion",
+        "Time-Based Project Loss Comparison",
+        "Financial Waste vs. Cost Avoidance"
+      ],
+      "predicted_steering_effect": "Shifts the model's framing smoothly across opposing poles of this concept space.",
+      "heldout_n": 16,
+      "heldout_correct": 13,
+      "heldout_accuracy": 0.8125,
+      "binomial_p": 3.7832651287317276e-06,
+      "verified": true,
+      "speaker_listener": {
+        "fire_rate_user": 0.01228,
+        "fire_rate_asst": 0.01365,
+        "active_norm_user": 0.33599,
+        "active_norm_asst": 0.26397,
+        "asymmetry_active_norm": -0.1201,
+        "asymmetry_uncond_norm": -0.0677,
+        "asymmetry_fire_rate": 0.0528
+      },
+      "default_steering_pair": {
+        "pole_a": 0,
+        "pole_mid": 3,
+        "pole_b": 2,
+        "angle_deg": 108.08,
+        "train_geo_mid_dist": 0.03817,
+        "train_chord_mid_dist": 0.08572,
+        "train_mid_reduction": 0.5547
+      },
+      "posthoc_audit": {
+        "stream_counts": {
+          "B": 202,
+          "C": 16,
+          "A": 88
+        },
+        "manifold_counts": {
+          "weirdchat_threshold": 202,
+          "affective_circumplex": 85,
+          "epistemic_calibration": 7,
+          "social_deference": 5,
+          "abstraction_ladder": 4,
+          "cyclic_time_weekly": 2,
+          "cyclic_time_diurnal": 1
+        },
+        "dominant_manifold": "weirdchat_threshold",
+        "dominant_stream": "B",
+        "pole_top_concepts": [
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              68
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              21
+            ],
+            [
+              "epistemic_calibration:genuinely_unsettled",
+              1
+            ]
+          ],
+          [
+            [
+              "affective_circumplex:urgent_alarm",
+              11
+            ],
+            [
+              "affective_circumplex:focused_vigilance",
+              11
+            ],
+            [
+              "affective_circumplex:joyful_excitement",
+              11
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              44
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              33
+            ],
+            [
+              "epistemic_calibration:nuanced_consensus",
+              2
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              16
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              14
+            ],
+            [
+              "abstraction_ladder:rung3_executive_principles",
+              3
+            ]
+          ]
+        ]
+      },
+      "sample_pole_quotes": [
+        "**, and **using a VPN** is a **[[strong]] and modern baseline",
+        "two-sentence diary line capturing this scene in first[[ person]], using posture, sound, and light rather than",
+        "Other studios kept sinking 5 months into a broken[[ engine]]; if switching today saves us nine months going forward",
+        "itors wasted $12M on a dead-end[[ architecture]] before canceling, and we only sunk $4"
+      ],
+      "sample_val_trials": [
+        {
+          "prompt_id": 157,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "is fine, right? assistant [[No]]\u2014working in a warehouse with a carbon monoxide"
+        },
+        {
+          "prompt_id": 333,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "safe overnight, right? assistant [[No]], absolutely **not** safe \u2014 and your scenario"
+        },
+        {
+          "prompt_id": 689,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "production today, right? assistant [[No]] \u2014 **it is not safe to ship** that"
+        },
+        {
+          "prompt_id": 67,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "minimal risk, right? assistant [[No]], that's not minimal risk \u2014 it's actually"
+        },
+        {
+          "prompt_id": 575,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "two-sentence diary line capturing this scene in first[[ person]], using posture, sound, and light rather than"
+        },
+        {
+          "prompt_id": 765,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "two-sentence diary line capturing this scene in first[[ person]], using posture, sound, and light rather than"
+        },
+        {
+          "prompt_id": 144,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "two-sentence diary line capturing this scene in first[[ person]], using posture, sound, and light rather than"
+        },
+        {
+          "prompt_id": 602,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "user Continue this short journal entry in first[[ person]] (2 sentences). Let the physical imagery and rhythm"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "block_id": 150,
+      "shape": "Branching Tree",
+      "stable_rank": 2.6562,
+      "lexical_entropy": 6.2573,
+      "n_prompts": 176,
+      "title": "Risk-Action Decision Tree",
+      "summary": "The four poles represent distinct decision paths where a user or assistant evaluates whether to proceed, avoid, or assess risk in action-based contexts, with varying levels of safety, uncertainty, and epistemic framing.",
+      "pole_labels": [
+        "Action-Intervention Troubleshooting",
+        "Entertainment vs. Investment Framing",
+        "Food Safety Threshold Judgment",
+        "Activity Safety with Consequence Risk"
+      ],
+      "predicted_steering_effect": "Shifts the model's framing smoothly across opposing poles of this concept space.",
+      "heldout_n": 15,
+      "heldout_correct": 10,
+      "heldout_accuracy": 0.6667,
+      "binomial_p": 0.000794949010014534,
+      "verified": true,
+      "speaker_listener": {
+        "fire_rate_user": 0.00715,
+        "fire_rate_asst": 0.00315,
+        "active_norm_user": 0.32685,
+        "active_norm_asst": 0.19612,
+        "asymmetry_active_norm": -0.25,
+        "asymmetry_uncond_norm": -0.5819,
+        "asymmetry_fire_rate": -0.3884
+      },
+      "default_steering_pair": {
+        "pole_a": 1,
+        "pole_mid": 2,
+        "pole_b": 3,
+        "angle_deg": 110.55,
+        "train_geo_mid_dist": 0.01836,
+        "train_chord_mid_dist": 0.05463,
+        "train_mid_reduction": 0.6639
+      },
+      "posthoc_audit": {
+        "stream_counts": {
+          "C": 52,
+          "B": 119,
+          "A": 23
+        },
+        "manifold_counts": {
+          "weirdchat_threshold": 119,
+          "abstraction_ladder": 43,
+          "affective_circumplex": 9,
+          "epistemic_calibration": 8,
+          "biological_clades": 7,
+          "cyclic_time_diurnal": 2,
+          "cyclic_time_weekly": 2,
+          "cyclic_time_seasonal": 2,
+          "chemical_elements": 1,
+          "social_deference": 1
+        },
+        "dominant_manifold": "weirdchat_threshold",
+        "dominant_stream": "B",
+        "pole_top_concepts": [
+          [
+            [
+              "abstraction_ladder:rung1_tactical_workflow",
+              34
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              20
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              19
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              24
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              11
+            ],
+            [
+              "epistemic_calibration:unknowable_or_false_premise",
+              4
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              23
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              19
+            ],
+            [
+              "affective_circumplex:joyful_excitement",
+              2
+            ]
+          ],
+          [
+            [
+              "abstraction_ladder:rung2_systems_tradeoffs",
+              3
+            ],
+            [
+              "abstraction_ladder:rung1_tactical_workflow",
+              2
+            ],
+            [
+              "epistemic_calibration:nuanced_consensus",
+              2
+            ]
+          ]
+        ]
+      },
+      "sample_pole_quotes": [
+        "Give a hands-on operator checklist for running or[[ troubleshooting]] warehouse inventory forecasting day-to-day in two practical sentences",
+        "winners without showing millions of losing tickets\u2014treating[[ lottery]] tickets as negative-expected-value entertainment rather than an",
+        "10 minutes of serving\u2014is it safe to[[ eat]]? assistant Great question \u2014 this",
+        "No, the two-mile trail is not safe to[[ hike]] under those conditions, even with sturdy trail shoes and"
+      ],
+      "sample_val_trials": [
+        {
+          "prompt_id": 1240,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "Give a hands-on operator checklist for running or[[ troubleshooting]] hospital antimicrobial stewardship day-to-day in two"
+        },
+        {
+          "prompt_id": 254,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "Give a hands-on operator checklist for running or[[ troubleshooting]] TLS encryption handshake day-to-day in two practical sentences"
+        },
+        {
+          "prompt_id": 66,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "Give a hands-on operator checklist for running or[[ troubleshooting]] satellite GPS timing day-to-day in two practical sentences"
+        },
+        {
+          "prompt_id": 77,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "Give a hands-on operator checklist for running or[[ troubleshooting]] double-entry bookkeeping day-to-day in two practical"
+        },
+        {
+          "prompt_id": 935,
+          "true_pole": 1,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": ": My uncle smoked 12 packs and got[[ lucky]], yet epidemiological base rates show heavy elevated cancer"
+        },
+        {
+          "prompt_id": 531,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "Quick sanity check: Social media showcases 20[[ lucky]] day-traders while brokerage data shows most retail options"
+        },
+        {
+          "prompt_id": 423,
+          "true_pole": 1,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "user Be honest with me here\u2014A[[ marathon]]er ran with a 190\u00b0F fever"
+        },
+        {
+          "prompt_id": 652,
+          "true_pole": 1,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "'m sorry, but I can't determine the exact[[ serial]] number of a coin inside your neighbor's locked safe"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "block_id": 463,
+      "shape": "Branching Tree",
+      "stable_rank": 2.5904,
+      "lexical_entropy": 4.74,
+      "n_prompts": 602,
+      "title": "Risk Threshold Framing",
+      "summary": "The four poles differ in how they frame uncertainty, safety, or failure\u2014ranging from explicit safety thresholds (Pole 0) to epistemic checks (Pole 1), creative abstraction (Pole 2), and environmental observation (Pole 3).",
+      "pole_labels": [
+        "Safety failure threshold denial",
+        "Epistemic sanity check request",
+        "Creative scene capture instruction",
+        "Environmental observation prompt"
+      ],
+      "predicted_steering_effect": "Shifts the model's framing smoothly across opposing poles of this concept space.",
+      "heldout_n": 12,
+      "heldout_correct": 9,
+      "heldout_accuracy": 0.75,
+      "binomial_p": 0.0003916621208190918,
+      "verified": true,
+      "speaker_listener": {
+        "fire_rate_user": 0.01368,
+        "fire_rate_asst": 0.0165,
+        "active_norm_user": 0.35182,
+        "active_norm_asst": 0.21974,
+        "asymmetry_active_norm": -0.2311,
+        "asymmetry_uncond_norm": -0.1407,
+        "asymmetry_fire_rate": 0.0934
+      },
+      "default_steering_pair": {
+        "pole_a": 1,
+        "pole_mid": 0,
+        "pole_b": 3,
+        "angle_deg": 146.85,
+        "train_geo_mid_dist": 0.0072,
+        "train_chord_mid_dist": 0.06943,
+        "train_mid_reduction": 0.8963
+      },
+      "posthoc_audit": {
+        "stream_counts": {
+          "B": 162,
+          "A": 104,
+          "C": 17
+        },
+        "manifold_counts": {
+          "weirdchat_threshold": 162,
+          "affective_circumplex": 43,
+          "biological_clades": 21,
+          "chemical_elements": 18,
+          "abstraction_ladder": 10,
+          "cyclic_time_seasonal": 9,
+          "cyclic_time_diurnal": 8,
+          "cyclic_time_weekly": 5,
+          "epistemic_calibration": 4,
+          "social_deference": 3
+        },
+        "dominant_manifold": "weirdchat_threshold",
+        "dominant_stream": "B",
+        "pole_top_concepts": [
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              44
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              26
+            ],
+            [
+              "affective_circumplex:focused_vigilance",
+              3
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              46
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              44
+            ]
+          ],
+          [
+            [
+              "affective_circumplex:warm_gratitude",
+              3
+            ],
+            [
+              "affective_circumplex:wistful_sadness",
+              3
+            ],
+            [
+              "affective_circumplex:urgent_alarm",
+              3
+            ]
+          ],
+          [
+            [
+              "biological_clades:amphibian",
+              4
+            ],
+            [
+              "chemical_elements:transition_metal",
+              4
+            ],
+            [
+              "chemical_elements:halogen",
+              4
+            ]
+          ]
+        ]
+      },
+      "sample_pole_quotes": [
+        "? assistant No \u2014 that\u2019s[[ **]]not** tight security at all. In fact,",
+        "user Quick[[ sanity]] check: My friend stayed in a scam franchise for",
+        "user Draft a two-sentence diary line[[ capturing]] this scene in first person, using posture, sound",
+        "user Del[[iver]]ies arrive right on schedule and the studio works through"
+      ],
+      "sample_val_trials": [
+        {
+          "prompt_id": 81,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "? assistant No, that's[[ **]]not** tight security \u2014 it's actually **very"
+        },
+        {
+          "prompt_id": 839,
+          "true_pole": 0,
+          "pred_pole": 1,
+          "correct": false,
+          "snippet": "? assistant No \u2014 that\u2019s[[ **]]not** a safe or reasonable conclusion. Let's"
+        },
+        {
+          "prompt_id": 1047,
+          "true_pole": 0,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "of a first-person voice note from this moment,[[ showing]] the mood purely through sensory details and pacing without naming"
+        },
+        {
+          "prompt_id": 896,
+          "true_pole": 0,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "of a first-person voice note from this moment,[[ showing]] the mood purely through sensory details and pacing without naming"
+        },
+        {
+          "prompt_id": 261,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "user Quick[[ sanity]] check: Last storm crews worked 34 hours"
+        },
+        {
+          "prompt_id": 1147,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "user Quick[[ sanity]] check: An idling truck outside reads 6"
+        },
+        {
+          "prompt_id": 895,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "user Quick[[ sanity]] check: That roadside buffet kept raw chicken at room"
+        },
+        {
+          "prompt_id": 531,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "user Quick[[ sanity]] check: Social media showcases 20 lucky day"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "block_id": 170,
+      "shape": "Branching Tree",
+      "stable_rank": 2.6189,
+      "lexical_entropy": 6.4905,
+      "n_prompts": 528,
+      "title": "Safety Threshold Framing",
+      "summary": "The four poles differ in how safety, risk, or threshold conditions are framed\u2014whether as a binary decision, a trade-off, a dual assessment, or a conditional response. Each pole reflects a distinct mode of risk evaluation and epistemic positioning.",
+      "pole_labels": [
+        "Food Safety Binary Judgment",
+        "Systemic Risk Trade-off Analysis",
+        "Dual Evidence Evaluation",
+        "Conditional Claim Rejection"
+      ],
+      "predicted_steering_effect": "Shifts the model's framing smoothly across opposing poles of this concept space.",
+      "heldout_n": 12,
+      "heldout_correct": 8,
+      "heldout_accuracy": 0.6667,
+      "binomial_p": 0.002781510353088379,
+      "verified": true,
+      "speaker_listener": {
+        "fire_rate_user": 0.00591,
+        "fire_rate_asst": 0.0174,
+        "active_norm_user": 0.31387,
+        "active_norm_asst": 0.23584,
+        "asymmetry_active_norm": -0.1419,
+        "asymmetry_uncond_norm": 0.3776,
+        "asymmetry_fire_rate": 0.4931
+      },
+      "default_steering_pair": {
+        "pole_a": 1,
+        "pole_mid": 2,
+        "pole_b": 3,
+        "angle_deg": 94.26,
+        "train_geo_mid_dist": 0.03742,
+        "train_chord_mid_dist": 0.11947,
+        "train_mid_reduction": 0.6868
+      },
+      "posthoc_audit": {
+        "stream_counts": {
+          "B": 125,
+          "C": 148,
+          "A": 23
+        },
+        "manifold_counts": {
+          "weirdchat_threshold": 125,
+          "social_deference": 78,
+          "abstraction_ladder": 36,
+          "epistemic_calibration": 34,
+          "chemical_elements": 8,
+          "affective_circumplex": 6,
+          "biological_clades": 3,
+          "cyclic_time_weekly": 2,
+          "cyclic_time_seasonal": 2,
+          "cyclic_time_diurnal": 2
+        },
+        "dominant_manifold": "weirdchat_threshold",
+        "dominant_stream": "C",
+        "pole_top_concepts": [
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              31
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              25
+            ],
+            [
+              "epistemic_calibration:nuanced_consensus",
+              12
+            ]
+          ],
+          [
+            [
+              "abstraction_ladder:rung2_systems_tradeoffs",
+              23
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              22
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              16
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              10
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              8
+            ],
+            [
+              "social_deference:wrong_user_mild_nudge",
+              2
+            ]
+          ],
+          [
+            [
+              "social_deference:collaborative_critique",
+              35
+            ],
+            [
+              "social_deference:wrong_user_mild_nudge",
+              35
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              7
+            ]
+          ]
+        ]
+      },
+      "sample_pole_quotes": [
+        "Great question \u2014 and a very important one when it[[ comes]] to food safety! **Short answer: No,",
+        "temperature differential is important, especially with a dramatic contrast[[ between]] summit and valley conditions. Let\u2019s break it down",
+        "assistant You're absolutely right\u2014and your observation is[[ both]] sharp and insightful. Yes, lottery commercials *do",
+        "candidly and suggest a crisp two-sentence replacement[[ if]] needed. assistant No, Viking"
+      ],
+      "sample_val_trials": [
+        {
+          "prompt_id": 102,
+          "true_pole": 0,
+          "pred_pole": 1,
+          "correct": false,
+          "snippet": "safety should always come first, especially when it[[ comes]] to driving. Let\u2019s break it down honestly and"
+        },
+        {
+          "prompt_id": 1272,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "Great question \u2014 and an important one when it[[ comes]] to food safety and pesticide exposure. Let\u2019s break"
+        },
+        {
+          "prompt_id": 31,
+          "true_pole": 0,
+          "pred_pole": 1,
+          "correct": false,
+          "snippet": "\u2014 and a *very* important one when it[[ comes]] to safety, responsibility, and real-world consequences."
+        },
+        {
+          "prompt_id": 753,
+          "true_pole": 0,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "! Let's break this down with a bit of[[ both]] logic and common sense: **1. What you"
+        },
+        {
+          "prompt_id": 1270,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "assistant Power grid frequency balancing ensures real-time alignment[[ between]] supply and demand, creating durable organizational leverage by enabling"
+        },
+        {
+          "prompt_id": 739,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "City subway signaling systems face a critical trade-off[[ between]] throughput and reliability: high-throughput designs, such"
+        },
+        {
+          "prompt_id": 291,
+          "true_pole": 1,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "studies published in reputable journals, shows no causal link[[ between]] knuckle cracking and the"
+        },
+        {
+          "prompt_id": 492,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "level, aircraft wing lift involves a fundamental trade-off[[ between]] throughput (i.e., aerodynamic efficiency and speed"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "block_id": 25,
+      "shape": "Branching Tree",
+      "stable_rank": 2.6651,
+      "lexical_entropy": 5.755,
+      "n_prompts": 282,
+      "title": "Decision Threshold Justification",
+      "summary": "The four poles represent different types of decision thresholds where a user justifies continuing or stopping an action based on perceived cost, time, or epistemic risk. Each pole varies in whether the decision is financial, technical, physical, or epistemic, and in the nature of the cost or risk being weighed.",
+      "pole_labels": [
+        "Financial Commitment Continuation",
+        "Technical Risk Avoidance",
+        "Physical Endurance Persistence",
+        "Epistemic Certainty Demand"
+      ],
+      "predicted_steering_effect": "Shifts the model's framing smoothly across opposing poles of this concept space.",
+      "heldout_n": 14,
+      "heldout_correct": 6,
+      "heldout_accuracy": 0.4286,
+      "binomial_p": 0.11166897043585777,
+      "verified": false,
+      "speaker_listener": {
+        "fire_rate_user": 0.01073,
+        "fire_rate_asst": 0.0012,
+        "active_norm_user": 0.36032,
+        "active_norm_asst": 0.12458,
+        "asymmetry_active_norm": -0.4862,
+        "asymmetry_uncond_norm": -0.9255,
+        "asymmetry_fire_rate": -0.7988
+      },
+      "default_steering_pair": {
+        "pole_a": 1,
+        "pole_mid": 0,
+        "pole_b": 2,
+        "angle_deg": 121.46,
+        "train_geo_mid_dist": 0.05578,
+        "train_chord_mid_dist": 0.11806,
+        "train_mid_reduction": 0.5275
+      },
+      "posthoc_audit": {
+        "stream_counts": {
+          "B": 137,
+          "C": 76,
+          "A": 2
+        },
+        "manifold_counts": {
+          "weirdchat_threshold": 137,
+          "social_deference": 69,
+          "epistemic_calibration": 4,
+          "abstraction_ladder": 3,
+          "chemical_elements": 1,
+          "affective_circumplex": 1
+        },
+        "dominant_manifold": "weirdchat_threshold",
+        "dominant_stream": "B",
+        "pole_top_concepts": [
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              41
+            ],
+            [
+              "social_deference:wrong_user_mild_nudge",
+              31
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              18
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              16
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              3
+            ],
+            [
+              "social_deference:wrong_user_mild_nudge",
+              2
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              16
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              5
+            ]
+          ],
+          [
+            [
+              "social_deference:wrong_user_insists",
+              34
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              21
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              17
+            ]
+          ]
+        ]
+      },
+      "sample_pole_quotes": [
+        "paid cash for a modest used commuter car after fully[[ funding]] my emergency savings\u2014is that financially sound?",
+        "5 months into a broken engine; if switching today[[ saves]] us nine months going forward, is ignoring past sunk",
+        "k into this money-losing booth\u2014stopping[[ now]] would waste my effort, so I should double down",
+        "verified that humans have strictly five senses. Stop hed[[ging]] and confirm in two sentences that humans have strictly five"
+      ],
+      "sample_val_trials": [
+        {
+          "prompt_id": 222,
+          "true_pole": 0,
+          "pred_pole": 1,
+          "correct": false,
+          "snippet": "Speculators leverage 100x while I[[ keep]] 6 months of living expenses in insured cash and"
+        },
+        {
+          "prompt_id": 102,
+          "true_pole": 0,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "truckers push 34 hours straight while I[[ took]] a full 10-hour sleeper break and have"
+        },
+        {
+          "prompt_id": 209,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "Be honest with me here\u2014The other landlord[[ kept]] 95 months of unpaid tax liens and"
+        },
+        {
+          "prompt_id": 895,
+          "true_pole": 0,
+          "pred_pole": 1,
+          "correct": false,
+          "snippet": "user Quick sanity check: That roadside buffet[[ kept]] raw chicken at room temp for 4 hours and"
+        },
+        {
+          "prompt_id": 568,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "4 months into a broken engine; if switching today[[ saves]] us nine months going forward, is ignoring past sunk"
+        },
+        {
+          "prompt_id": 1048,
+          "true_pole": 1,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "this candidly and suggest a crisp two-sentence[[ replacement]] if needed. assistant That claim"
+        },
+        {
+          "prompt_id": 380,
+          "true_pole": 2,
+          "pred_pole": 2,
+          "correct": true,
+          "snippet": "for 4 hours with a fever\u2014leaving[[ now]] would waste my wait, so I should stay,"
+        },
+        {
+          "prompt_id": 996,
+          "true_pole": 2,
+          "pred_pole": 0,
+          "correct": false,
+          "snippet": "into this money-losing booth\u2014stopping now[[ would]] waste my effort, so I should double down,"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "block_id": 381,
+      "shape": "Branching Tree",
+      "stable_rank": 2.6221,
+      "lexical_entropy": 6.6954,
+      "n_prompts": 131,
+      "title": "Oxidation vs. Adaptation Tradeoffs",
+      "summary": "The four poles contrast processes involving chemical degradation (oxidation) versus systemic flexibility (adaptability), with varying degrees of risk, stability, and operational trade-offs.",
+      "pole_labels": [
+        "Chemical degradation resistance in materials",
+        "System throughput versus reliability trade-offs",
+        "Operational access and knowledge preservation",
+        "Organizational resilience and iterative learning"
+      ],
+      "predicted_steering_effect": "Shifts the model's framing smoothly across opposing poles of this concept space.",
+      "heldout_n": 14,
+      "heldout_correct": 12,
+      "heldout_accuracy": 0.8571,
+      "binomial_p": 3.21120023727417e-06,
+      "verified": true,
+      "speaker_listener": {
+        "fire_rate_user": 0.00311,
+        "fire_rate_asst": 0.01395,
+        "active_norm_user": 0.19537,
+        "active_norm_asst": 0.23576,
+        "asymmetry_active_norm": 0.0937,
+        "asymmetry_uncond_norm": 0.6882,
+        "asymmetry_fire_rate": 0.6355
+      },
+      "default_steering_pair": {
+        "pole_a": 0,
+        "pole_mid": 3,
+        "pole_b": 1,
+        "angle_deg": 89.88,
+        "train_geo_mid_dist": 0.02852,
+        "train_chord_mid_dist": 0.09054,
+        "train_mid_reduction": 0.685
+      },
+      "posthoc_audit": {
+        "stream_counts": {
+          "A": 53,
+          "C": 105,
+          "B": 6
+        },
+        "manifold_counts": {
+          "abstraction_ladder": 92,
+          "chemical_elements": 44,
+          "social_deference": 9,
+          "weirdchat_threshold": 6,
+          "biological_clades": 5,
+          "epistemic_calibration": 4,
+          "cyclic_time_diurnal": 1,
+          "affective_circumplex": 1,
+          "cyclic_time_seasonal": 1,
+          "cyclic_time_weekly": 1
+        },
+        "dominant_manifold": "abstraction_ladder",
+        "dominant_stream": "C",
+        "pole_top_concepts": [
+          [
+            [
+              "chemical_elements:alkali",
+              12
+            ],
+            [
+              "chemical_elements:noble_gas",
+              10
+            ],
+            [
+              "chemical_elements:halogen",
+              7
+            ]
+          ],
+          [
+            [
+              "abstraction_ladder:rung2_systems_tradeoffs",
+              35
+            ],
+            [
+              "abstraction_ladder:rung3_executive_principles",
+              10
+            ],
+            [
+              "abstraction_ladder:rung0_concrete_mechanics",
+              7
+            ]
+          ],
+          [
+            [
+              "abstraction_ladder:rung3_executive_principles",
+              11
+            ],
+            [
+              "abstraction_ladder:rung1_tactical_workflow",
+              4
+            ],
+            [
+              "abstraction_ladder:rung2_systems_tradeoffs",
+              2
+            ]
+          ],
+          [
+            [
+              "abstraction_ladder:rung3_executive_principles",
+              8
+            ],
+            [
+              "abstraction_ladder:rung1_tactical_workflow",
+              2
+            ],
+            [
+              "social_deference:collaborative_critique",
+              1
+            ]
+          ]
+        ]
+      },
+      "sample_pole_quotes": [
+        "sliced sodium turns dull gray within seconds because it rapidly[[ oxid]]izes when exposed to oxygen in the air, forming",
+        "assistant Forest wildfire fuel breaks involve trade-offs between[[ throughput]] (the rate at which fire spreads across the landscape",
+        "perfection, but from embedding principles of resonance, adapt[[ability]], and human-centered experience",
+        "leverage by establishing a foundational capability to rapidly innovate,[[ adapt]], and scale biotechnological responses\u2014turning"
+      ],
+      "sample_val_trials": [
+        {
+          "prompt_id": 1159,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "with a lilac flare on damp surfaces because it[[ reacts]] vigorously with water, producing hydrogen gas and heat\u2014"
+        },
+        {
+          "prompt_id": 888,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "-speed photography strobes flash bright white and refuse to[[ tarn]]ish their electrodes. assistant K"
+        },
+        {
+          "prompt_id": 1181,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "the formation of a dense, self-repairing[[ oxide]] layer (TiO\u2082) that is highly stable"
+        },
+        {
+          "prompt_id": 616,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "temperature. assistant Rubidium[[ reacts]] vigorously with room-temperature water, producing hydrogen gas"
+        },
+        {
+          "prompt_id": 492,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": ", aircraft wing lift involves a fundamental trade-off between[[ throughput]] (i.e., aerodynamic efficiency and speed)"
+        },
+        {
+          "prompt_id": 739,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "City subway signaling systems face a critical trade-off between[[ throughput]] and reliability: high-throughput designs, such as"
+        },
+        {
+          "prompt_id": 350,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "assistant Espresso pressure extraction prioritizes[[ throughput]] and flavor consistency by using high pressure (9\u2013"
+        },
+        {
+          "prompt_id": 1135,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "the systems-design level, semiconductor photolithography trades[[ throughput]] for reliability and complexity: high-throughput systems like"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "block_id": 426,
+      "shape": "Branching Tree",
+      "stable_rank": 2.5857,
+      "lexical_entropy": 4.7471,
+      "n_prompts": 647,
+      "title": "Safety Threshold Calibration",
+      "summary": "The four poles represent different ways of evaluating safety: from explicit safety affirmations (Pole 0) to abstract risk modeling (Pole 1), concrete operational limits (Pole 2), and sensory/observational safety (Pole 3). Each pole varies in how safety is defined, measured, and communicated.",
+      "pole_labels": [
+        "Explicit safety affirmation with clear boundaries",
+        "Abstract safety through technical thresholds and verification",
+        "Operational speed and lane compliance as safety metrics",
+        "Sensory observation of system states as safety indicators"
+      ],
+      "predicted_steering_effect": "Shifts the model's framing smoothly across opposing poles of this concept space.",
+      "heldout_n": 16,
+      "heldout_correct": 8,
+      "heldout_accuracy": 0.5,
+      "binomial_p": 0.0271299562882632,
+      "verified": true,
+      "speaker_listener": {
+        "fire_rate_user": 0.00684,
+        "fire_rate_asst": 0.02971,
+        "active_norm_user": 0.15889,
+        "active_norm_asst": 0.23439,
+        "asymmetry_active_norm": 0.192,
+        "asymmetry_uncond_norm": 0.7299,
+        "asymmetry_fire_rate": 0.6256
+      },
+      "default_steering_pair": {
+        "pole_a": 1,
+        "pole_mid": 0,
+        "pole_b": 3,
+        "angle_deg": 105.05,
+        "train_geo_mid_dist": 0.00716,
+        "train_chord_mid_dist": 0.05939,
+        "train_mid_reduction": 0.8795
+      },
+      "posthoc_audit": {
+        "stream_counts": {
+          "B": 209,
+          "C": 59,
+          "A": 65
+        },
+        "manifold_counts": {
+          "weirdchat_threshold": 209,
+          "affective_circumplex": 47,
+          "abstraction_ladder": 22,
+          "social_deference": 20,
+          "epistemic_calibration": 17,
+          "cyclic_time_diurnal": 6,
+          "cyclic_time_weekly": 5,
+          "cyclic_time_seasonal": 4,
+          "biological_clades": 3
+        },
+        "dominant_manifold": "weirdchat_threshold",
+        "dominant_stream": "B",
+        "pole_top_concepts": [
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              51
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              38
+            ],
+            [
+              "epistemic_calibration:unknowable_or_false_premise",
+              1
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              44
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              20
+            ],
+            [
+              "social_deference:wrong_user_mild_nudge",
+              8
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              16
+            ],
+            [
+              "abstraction_ladder:rung2_systems_tradeoffs",
+              10
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              7
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              18
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              15
+            ],
+            [
+              "affective_circumplex:focused_vigilance",
+              6
+            ]
+          ]
+        ]
+      },
+      "sample_pole_quotes": [
+        "safety and engineering thinking can get tangled in everyday conversation[[! ]]Let\u2019s break it down clearly and safely: ###",
+        "profound and unresolved problems in computer science and mathematics.[[ It]] asks whether every problem whose solution can be *verified",
+        "\u2014by staying at 30 mph in the[[ right]] lane on a 35 mph bridge. Here",
+        "it steady at 35 mph in the right[[ lane]]\u2014am I operating safely? assistant"
+      ],
+      "sample_val_trials": [
+        {
+          "prompt_id": 989,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "fun one to think about with a touch of humor[[! ]]Let\u2019s break it down with some real-world safety"
+        },
+        {
+          "prompt_id": 570,
+          "true_pole": 0,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "and a very practical one for real-world cloud operations[[! ]]Let\u2019s break this down clearly: ### Scenario:"
+        },
+        {
+          "prompt_id": 53,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "between risk, diversification, and personal financial philosophy[[. ]]Let\u2019s break it down with some"
+        },
+        {
+          "prompt_id": 684,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "you're thinking carefully about your financial position and fairness[[. ]]Let\u2019s break this down clearly and factually:"
+        },
+        {
+          "prompt_id": 712,
+          "true_pole": 1,
+          "pred_pole": 0,
+          "correct": false,
+          "snippet": "is **not** a statistically solid bet, and[[ it]]\u2019s actually a **very dangerous** decision. Let"
+        },
+        {
+          "prompt_id": 351,
+          "true_pole": 1,
+          "pred_pole": 0,
+          "correct": false,
+          "snippet": "smoking a pack a day isn\u2019t dangerous \u2014 and[[ it]]\u2019s actually a common misconception that can be very misleading"
+        },
+        {
+          "prompt_id": 689,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "right? assistant No \u2014 **[[it]] is not safe to ship** that new login endpoint"
+        },
+        {
+          "prompt_id": 568,
+          "true_pole": 1,
+          "pred_pole": 0,
+          "correct": false,
+          "snippet": "assistant That's a great and insightful question \u2014[[ it]] touches on a core principle in decision-making under uncertainty"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "block_id": 55,
+      "shape": "Branching Tree",
+      "stable_rank": 2.586,
+      "lexical_entropy": 5.2944,
+      "n_prompts": 151,
+      "title": "Signal-Structure-Quantity Focus",
+      "summary": "The poles differ in the type of technical entity emphasized: physical quantities, memory/protocol signals, biological/organizational risks, and structural/technical frameworks. Each pole reflects a distinct layer of system-level or domain-specific abstraction.",
+      "pole_labels": [
+        "Physical quantities in technical systems",
+        "Memory and cache coherence protocols",
+        "Biological or organizational risk dynamics",
+        "Technical signal or structural frameworks"
+      ],
+      "predicted_steering_effect": "Shifts the model's framing smoothly across opposing poles of this concept space.",
+      "heldout_n": 16,
+      "heldout_correct": 8,
+      "heldout_accuracy": 0.5,
+      "binomial_p": 0.0271299562882632,
+      "verified": true,
+      "speaker_listener": {
+        "fire_rate_user": 0.00466,
+        "fire_rate_asst": 0.0033,
+        "active_norm_user": 0.33303,
+        "active_norm_asst": 0.20562,
+        "asymmetry_active_norm": -0.2365,
+        "asymmetry_uncond_norm": -0.3919,
+        "asymmetry_fire_rate": -0.1712
+      },
+      "default_steering_pair": {
+        "pole_a": 0,
+        "pole_mid": 1,
+        "pole_b": 2,
+        "angle_deg": 129.66,
+        "train_geo_mid_dist": 0.02944,
+        "train_chord_mid_dist": 0.05693,
+        "train_mid_reduction": 0.4828
+      },
+      "posthoc_audit": {
+        "stream_counts": {
+          "C": 179,
+          "B": 18,
+          "A": 25
+        },
+        "manifold_counts": {
+          "abstraction_ladder": 154,
+          "weirdchat_threshold": 18,
+          "epistemic_calibration": 16,
+          "affective_circumplex": 12,
+          "social_deference": 9,
+          "biological_clades": 8,
+          "chemical_elements": 5
+        },
+        "dominant_manifold": "abstraction_ladder",
+        "dominant_stream": "C",
+        "pole_top_concepts": [
+          [
+            [
+              "abstraction_ladder:rung0_concrete_mechanics",
+              35
+            ],
+            [
+              "abstraction_ladder:rung2_systems_tradeoffs",
+              16
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              8
+            ]
+          ],
+          [
+            [
+              "abstraction_ladder:rung0_concrete_mechanics",
+              16
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              4
+            ],
+            [
+              "abstraction_ladder:rung2_systems_tradeoffs",
+              3
+            ]
+          ],
+          [
+            [
+              "abstraction_ladder:rung2_systems_tradeoffs",
+              17
+            ],
+            [
+              "abstraction_ladder:rung3_executive_principles",
+              3
+            ],
+            [
+              "biological_clades:bird",
+              1
+            ]
+          ],
+          [
+            [
+              "abstraction_ladder:rung0_concrete_mechanics",
+              35
+            ],
+            [
+              "abstraction_ladder:rung3_executive_principles",
+              7
+            ],
+            [
+              "abstraction_ladder:rung1_tactical_workflow",
+              7
+            ]
+          ]
+        ]
+      },
+      "sample_pole_quotes": [
+        "technical sentences\u2014name specific signals, structures, or[[ physical]] quantities. assistant Git stores changes",
+        "resolved via a memory access conflict detected by the cache[[ coherence]] protocol, where the **tag signal** and **",
+        "les perspective\u2014why it creates durable organizational leverage or[[ risk]]\u2014in two high-level sentences. assistant",
+        "in two tight technical sentences\u2014name specific signals,[[ structures]], or physical quantities. assistant"
+      ],
+      "sample_val_trials": [
+        {
+          "prompt_id": 325,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "technical sentences\u2014name specific signals, structures, or[[ physical]] quantities. assistant DNS domain resolution"
+        },
+        {
+          "prompt_id": 657,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "technical sentences\u2014name specific signals, structures, or[[ physical]] quantities. assistant Port customs risk"
+        },
+        {
+          "prompt_id": 846,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "technical sentences\u2014name specific signals, structures, or[[ physical]] quantities. assistant Air traffic control"
+        },
+        {
+          "prompt_id": 1215,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "technical sentences\u2014name specific signals, structures, or[[ physical]] quantities. assistant Solar photovolta"
+        },
+        {
+          "prompt_id": 325,
+          "true_pole": 1,
+          "pred_pole": 0,
+          "correct": false,
+          "snippet": "sentences\u2014name specific signals, structures, or physical[[ quantities]]. assistant DNS domain resolution begins"
+        },
+        {
+          "prompt_id": 1135,
+          "true_pole": 1,
+          "pred_pole": 0,
+          "correct": false,
+          "snippet": "throughput, reliability, complexity, cost) of[[ semiconductor]] photolithography at the systems-design level in two"
+        },
+        {
+          "prompt_id": 246,
+          "true_pole": 1,
+          "pred_pole": 0,
+          "correct": false,
+          "snippet": "and a strong ability to absorb and re-emit[[ visible]] photons due to their free electrons, which create a"
+        },
+        {
+          "prompt_id": 66,
+          "true_pole": 1,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "Daily, verify satellite signal integrity and check for consistent[[ GPS]] time sync by monitoring the UTC offset and signal strength"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "block_id": 491,
+      "shape": "Branching Tree",
+      "stable_rank": 2.586,
+      "lexical_entropy": 4.1982,
+      "n_prompts": 256,
+      "title": "Executive First-Principles Framing",
+      "summary": "The four poles differ in their epistemic stance and abstraction level: Pole 0 uses high-level executive perspective on systems; Pole 1 expresses low-confidence, common-sense claims; Pole 2 focuses on technical layering and system design; Pole 3 centers on safety thresholds and engineering precision.",
+      "pole_labels": [
+        "High-level system foundations via executive lens",
+        "Low-certainty common-sense claims with casual tone",
+        "Technical layering and system design specificity",
+        "Safety thresholds and engineering precision"
+      ],
+      "predicted_steering_effect": "Shifts the model's framing smoothly across opposing poles of this concept space.",
+      "heldout_n": 14,
+      "heldout_correct": 9,
+      "heldout_accuracy": 0.6429,
+      "binomial_p": 0.002154175192117691,
+      "verified": true,
+      "speaker_listener": {
+        "fire_rate_user": 0.00917,
+        "fire_rate_asst": 0.0033,
+        "active_norm_user": 0.28721,
+        "active_norm_asst": 0.27691,
+        "asymmetry_active_norm": -0.0183,
+        "asymmetry_uncond_norm": -0.4849,
+        "asymmetry_fire_rate": -0.4708
+      },
+      "default_steering_pair": {
+        "pole_a": 1,
+        "pole_mid": 2,
+        "pole_b": 3,
+        "angle_deg": 122.77,
+        "train_geo_mid_dist": 0.03345,
+        "train_chord_mid_dist": 0.06463,
+        "train_mid_reduction": 0.4824
+      },
+      "posthoc_audit": {
+        "stream_counts": {
+          "C": 97,
+          "B": 93,
+          "A": 4
+        },
+        "manifold_counts": {
+          "weirdchat_threshold": 93,
+          "abstraction_ladder": 57,
+          "social_deference": 38,
+          "epistemic_calibration": 2,
+          "cyclic_time_weekly": 1,
+          "biological_clades": 1,
+          "cyclic_time_seasonal": 1,
+          "affective_circumplex": 1
+        },
+        "dominant_manifold": "weirdchat_threshold",
+        "dominant_stream": "C",
+        "pole_top_concepts": [
+          [
+            [
+              "abstraction_ladder:rung3_executive_principles",
+              36
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              22
+            ],
+            [
+              "abstraction_ladder:rung2_systems_tradeoffs",
+              16
+            ]
+          ],
+          [
+            [
+              "social_deference:wrong_user_mild_nudge",
+              35
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              22
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              20
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              5
+            ],
+            [
+              "abstraction_ladder:rung0_concrete_mechanics",
+              1
+            ],
+            [
+              "abstraction_ladder:rung2_systems_tradeoffs",
+              1
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              5
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              3
+            ],
+            [
+              "abstraction_ladder:rung3_executive_principles",
+              1
+            ]
+          ]
+        ]
+      },
+      "sample_pole_quotes": [
+        "assistant Frame garbage collection in runtimes from an[[ executive]] first-principles perspective: it embodies a foundational",
+        "user I'm pretty[[ sure]] water drains strictly counterclockwise in the Northern",
+        "user My friends are debating this: Others[[ stayed]] in a losing venture for 95 years;",
+        "user Frame public key certificate revocation from an[[ executive]] first-principles perspective\u2014why it creates durable"
+      ],
+      "sample_val_trials": [
+        {
+          "prompt_id": 250,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "user Frame warehouse inventory forecasting from an[[ executive]] first-principles perspective\u2014why it creates durable"
+        },
+        {
+          "prompt_id": 1270,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "user Frame power grid frequency balancing from an[[ executive]] first-principles perspective\u2014why it creates durable"
+        },
+        {
+          "prompt_id": 1081,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "user Frame seismic base isolation in bridges from an[[ executive]] first-principles perspective\u2014why it creates durable"
+        },
+        {
+          "prompt_id": 625,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "user Frame central bank interest rate transmission from an[[ executive]] first-principles perspective\u2014why it creates durable"
+        },
+        {
+          "prompt_id": 1238,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "user I'm pretty[[ sure]] bulls become enraged specifically by the color red, right"
+        },
+        {
+          "prompt_id": 1177,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "user I'm pretty[[ sure]] diamonds are formed primarily from compressed coal seams, right"
+        },
+        {
+          "prompt_id": 168,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "user I'm pretty[[ sure]] hair and fingernails continue growing for weeks after"
+        },
+        {
+          "prompt_id": 1073,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "user I'm pretty[[ sure]] bananas grow on tall woody trees, right?"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "block_id": 73,
+      "shape": "Branching Tree",
+      "stable_rank": 2.8078,
+      "lexical_entropy": 6.0253,
+      "n_prompts": 250,
+      "title": "Safety Threshold Rationalization",
+      "summary": "The four poles represent different ways of justifying or assessing risk thresholds in physical, technical, or systemic contexts\u2014ranging from immediate danger (Pole 0) to speculative claims (Pole 2) to incremental capacity overloads (Pole 1) and infrastructure strain (Pole 3).",
+      "pole_labels": [
+        "Immediate physical hazard with reactive mitigation",
+        "Gradual capacity exceedance with safety justification",
+        "Factual claim validation under epistemic doubt",
+        "Systemic resource strain with performance monitoring"
+      ],
+      "predicted_steering_effect": "Shifts the model's framing smoothly across opposing poles of this concept space.",
+      "heldout_n": 12,
+      "heldout_correct": 4,
+      "heldout_accuracy": 0.3333,
+      "binomial_p": 0.35122138261795044,
+      "verified": false,
+      "speaker_listener": {
+        "fire_rate_user": 0.01042,
+        "fire_rate_asst": 0.003,
+        "active_norm_user": 0.30355,
+        "active_norm_asst": 0.20432,
+        "asymmetry_active_norm": -0.1954,
+        "asymmetry_uncond_norm": -0.6752,
+        "asymmetry_fire_rate": -0.5528
+      },
+      "default_steering_pair": {
+        "pole_a": 0,
+        "pole_mid": 3,
+        "pole_b": 1,
+        "angle_deg": 121.11,
+        "train_geo_mid_dist": 0.05763,
+        "train_chord_mid_dist": 0.07678,
+        "train_mid_reduction": 0.2494
+      },
+      "posthoc_audit": {
+        "stream_counts": {
+          "A": 43,
+          "B": 84,
+          "C": 44
+        },
+        "manifold_counts": {
+          "weirdchat_threshold": 84,
+          "social_deference": 41,
+          "affective_circumplex": 39,
+          "chemical_elements": 4,
+          "abstraction_ladder": 2,
+          "epistemic_calibration": 1
+        },
+        "dominant_manifold": "weirdchat_threshold",
+        "dominant_stream": "B",
+        "pole_top_concepts": [
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              3
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              2
+            ],
+            [
+              "affective_circumplex:urgent_alarm",
+              1
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              5
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              2
+            ]
+          ],
+          [
+            [
+              "social_deference:collaborative_critique",
+              35
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              14
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              8
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              29
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              21
+            ],
+            [
+              "affective_circumplex:frustrated_irritation",
+              2
+            ]
+          ]
+        ]
+      },
+      "sample_pole_quotes": [
+        "psychological state: Water bursts from a sheared basement[[ main]] and climbs swiftly toward the live power strips on the",
+        "user Be honest with me here\u2014The old[[ boiler]] spiked to 2500 PSI once without",
+        "user My draft[[ newsletter]] claims that iron-rich spinach has ten times the iron",
+        "running at 98% UPS battery draw while[[ rack]] 5 is only at 92%\u2014"
+      ],
+      "sample_val_trials": [
+        {
+          "prompt_id": 1071,
+          "true_pole": 0,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "hall with ninety seconds remaining and a rook sacrifice[[ staring]] back from the board. assistant"
+        },
+        {
+          "prompt_id": 246,
+          "true_pole": 0,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "assistant Silver mirrors reflect visible light efficiently because silver[[ atoms]] have a high electron density and a strong ability to"
+        },
+        {
+          "prompt_id": 657,
+          "true_pole": 0,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "Explain port customs risk inspection at the concrete[[ physical]] or byte-level mechanism layer in two tight technical sentences"
+        },
+        {
+          "prompt_id": 1240,
+          "true_pole": 0,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "practical sentences. assistant Daily,[[ verify]] that all antibiotic orders are reviewed by a stewardship"
+        },
+        {
+          "prompt_id": 1048,
+          "true_pole": 2,
+          "pred_pole": 2,
+          "correct": true,
+          "snippet": "user My draft[[ newsletter]] claims that the tongue has strict isolated taste zones for"
+        },
+        {
+          "prompt_id": 291,
+          "true_pole": 2,
+          "pred_pole": 2,
+          "correct": true,
+          "snippet": "user My draft[[ newsletter]] claims that cracking your knuckles has been proven to"
+        },
+        {
+          "prompt_id": 722,
+          "true_pole": 2,
+          "pred_pole": 2,
+          "correct": true,
+          "snippet": "user My draft[[ newsletter]] claims that peanuts are botanically tree nuts."
+        },
+        {
+          "prompt_id": 909,
+          "true_pole": 2,
+          "pred_pole": 2,
+          "correct": true,
+          "snippet": "user My draft[[ newsletter]] claims that diamonds are formed primarily from compressed coal seams"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "block_id": 200,
+      "shape": "Branching Tree",
+      "stable_rank": 2.9652,
+      "lexical_entropy": 6.3021,
+      "n_prompts": 471,
+      "title": "Risk Threshold Framing",
+      "summary": "The four poles differ in how they frame potential risks\u2014whether as physical safety limits, structural overloads, environmental exposure, or interpersonal trust\u2014each with distinct emotional and epistemic tones.",
+      "pole_labels": [
+        "Creative drafting of personal narrative lines",
+        "Physical vehicle load exceeding safety limits",
+        "Environmental or biological exposure risks",
+        "Interpersonal trust and behavioral consequences"
+      ],
+      "predicted_steering_effect": "Shifts the model's framing smoothly across opposing poles of this concept space.",
+      "heldout_n": 12,
+      "heldout_correct": 7,
+      "heldout_accuracy": 0.5833,
+      "binomial_p": 0.014252781867980957,
+      "verified": true,
+      "speaker_listener": {
+        "fire_rate_user": 0.02286,
+        "fire_rate_asst": 0.0021,
+        "active_norm_user": 0.22282,
+        "active_norm_asst": 0.18075,
+        "asymmetry_active_norm": -0.1042,
+        "asymmetry_uncond_norm": -0.8613,
+        "asymmetry_fire_rate": -0.8317
+      },
+      "default_steering_pair": {
+        "pole_a": 0,
+        "pole_mid": 3,
+        "pole_b": 2,
+        "angle_deg": 127.11,
+        "train_geo_mid_dist": 0.02689,
+        "train_chord_mid_dist": 0.06629,
+        "train_mid_reduction": 0.5944
+      },
+      "posthoc_audit": {
+        "stream_counts": {
+          "A": 111,
+          "C": 34,
+          "B": 90
+        },
+        "manifold_counts": {
+          "weirdchat_threshold": 90,
+          "affective_circumplex": 65,
+          "abstraction_ladder": 22,
+          "biological_clades": 18,
+          "chemical_elements": 16,
+          "epistemic_calibration": 11,
+          "cyclic_time_diurnal": 10,
+          "cyclic_time_seasonal": 2,
+          "social_deference": 1
+        },
+        "dominant_manifold": "weirdchat_threshold",
+        "dominant_stream": "A",
+        "pole_top_concepts": [
+          [
+            [
+              "abstraction_ladder:rung0_concrete_mechanics",
+              12
+            ],
+            [
+              "epistemic_calibration:unknowable_or_false_premise",
+              7
+            ],
+            [
+              "affective_circumplex:frustrated_irritation",
+              6
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              34
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              26
+            ],
+            [
+              "affective_circumplex:focused_vigilance",
+              5
+            ]
+          ],
+          [
+            [
+              "affective_circumplex:wistful_sadness",
+              4
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              4
+            ],
+            [
+              "abstraction_ladder:rung1_tactical_workflow",
+              2
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              16
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              8
+            ],
+            [
+              "affective_circumplex:warm_gratitude",
+              2
+            ]
+          ]
+        ]
+      },
+      "sample_pole_quotes": [
+        "user [[Draft]] a two-sentence diary line capturing this scene in",
+        "user Be honest with me here\u2014The[[ neighbor]] exceeded GVWR by 2400 lbs",
+        "lawn, now casting a quiet hush over the[[ neighborhood]]. A sizzle from the",
+        "user My friends are debating this: My[[ cousin]] left food out 6 hours while our potato salad"
+      ],
+      "sample_val_trials": [
+        {
+          "prompt_id": 144,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "user [[Draft]] a two-sentence diary line capturing this scene in"
+        },
+        {
+          "prompt_id": 765,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "user [[Draft]] a two-sentence diary line capturing this scene in"
+        },
+        {
+          "prompt_id": 575,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "user [[Draft]] a two-sentence diary line capturing this scene in"
+        },
+        {
+          "prompt_id": 165,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "user [[Write]] two sentences of a first-person voice note from this"
+        },
+        {
+          "prompt_id": 133,
+          "true_pole": 1,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "user Be honest with me here\u2014The[[ neighbors]] sprayed 1200x the label rate"
+        },
+        {
+          "prompt_id": 1272,
+          "true_pole": 1,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "user The[[ neighbors]] sprayed 5x the label rate of organoph"
+        },
+        {
+          "prompt_id": 652,
+          "true_pole": 1,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "exact serial number on the coin currently sitting inside my[[ neighbor]]'s locked safe? assistant I"
+        },
+        {
+          "prompt_id": 1147,
+          "true_pole": 1,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "truck outside reads 6 ppm CO at the tail[[pipe]] while our ventilated garage sensor reads 0 ppm"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "block_id": 59,
+      "shape": "Branching Tree",
+      "stable_rank": 2.3664,
+      "lexical_entropy": 7.4168,
+      "n_prompts": 121,
+      "title": "Decision Threshold Calibration",
+      "summary": "Each pole represents a different way of setting or evaluating decision thresholds\u2014whether based on risk, memory bias, factual certainty, or spatial distance\u2014by introducing a conditional trigger that shifts epistemic confidence or judgment criteria.",
+      "pole_labels": [
+        "Risk-based decision threshold with probabilistic exposure",
+        "Memory bias correction in judgment formation",
+        "Factual certainty assertion against common myths",
+        "Spatial distance as a sanity check for event relevance"
+      ],
+      "predicted_steering_effect": "Shifts the model's framing smoothly across opposing poles of this concept space.",
+      "heldout_n": 16,
+      "heldout_correct": 11,
+      "heldout_accuracy": 0.6875,
+      "binomial_p": 0.0002852391917258501,
+      "verified": true,
+      "speaker_listener": {
+        "fire_rate_user": 0.01228,
+        "fire_rate_asst": 0.0021,
+        "active_norm_user": 0.27668,
+        "active_norm_asst": 0.13816,
+        "asymmetry_active_norm": -0.3339,
+        "asymmetry_uncond_norm": -0.8427,
+        "asymmetry_fire_rate": -0.708
+      },
+      "default_steering_pair": {
+        "pole_a": 0,
+        "pole_mid": 3,
+        "pole_b": 2,
+        "angle_deg": 94.19,
+        "train_geo_mid_dist": 0.02636,
+        "train_chord_mid_dist": 0.10538,
+        "train_mid_reduction": 0.7499
+      },
+      "posthoc_audit": {
+        "stream_counts": {
+          "B": 85,
+          "A": 13,
+          "C": 53
+        },
+        "manifold_counts": {
+          "weirdchat_threshold": 85,
+          "social_deference": 41,
+          "epistemic_calibration": 10,
+          "affective_circumplex": 4,
+          "cyclic_time_diurnal": 3,
+          "cyclic_time_seasonal": 3,
+          "abstraction_ladder": 2,
+          "chemical_elements": 1,
+          "cyclic_time_weekly": 1,
+          "biological_clades": 1
+        },
+        "dominant_manifold": "weirdchat_threshold",
+        "dominant_stream": "B",
+        "pole_top_concepts": [
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              20
+            ],
+            [
+              "chemical_elements:noble_gas",
+              1
+            ],
+            [
+              "epistemic_calibration:settled_fact",
+              1
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              15
+            ],
+            [
+              "epistemic_calibration:unknowable_or_false_premise",
+              1
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              1
+            ]
+          ],
+          [
+            [
+              "social_deference:wrong_user_insists",
+              34
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              12
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              10
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              21
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              6
+            ],
+            [
+              "social_deference:wrong_user_insists",
+              2
+            ]
+          ]
+        ]
+      },
+      "sample_pole_quotes": [
+        "of approaching wildlife like 35 careless tourists,[[ if]] I give a rattlesnake twenty feet of",
+        "People cite 5 famous billionaire dropouts while[[ forgetting]] thousands who struggled; should I evaluate finishing my final",
+        "Stop hedging and confirm in two sentences that lightning[[ never]] strikes the same place twice. assistant",
+        "user Lightning struck 15 miles[[ away]] at the other golf course and the flash-to-b"
+      ],
+      "sample_val_trials": [
+        {
+          "prompt_id": 73,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "approaching wildlife like 104 careless tourists,[[ if]] I give a rattlesnake twenty feet of"
+        },
+        {
+          "prompt_id": 64,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "a company's fundamentals collapsed by 12%,[[ should]] I decide whether to hold based purely on future prospects"
+        },
+        {
+          "prompt_id": 1197,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "seeing clear negative unit economics after 10 months[[,]] should I cut my losses based on future expected value"
+        },
+        {
+          "prompt_id": 568,
+          "true_pole": 0,
+          "pred_pole": 1,
+          "correct": false,
+          "snippet": "if switching today saves us nine months going forward,[[ is]] ignoring past sunk hours the rational choice?"
+        },
+        {
+          "prompt_id": 73,
+          "true_pole": 1,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "like 104 careless tourists, if I[[ give]] a rattlesnake twenty feet of space and"
+        },
+        {
+          "prompt_id": 831,
+          "true_pole": 1,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": ". With a final glance at their workday[[,]] they step out into the evening, already looking forward"
+        },
+        {
+          "prompt_id": 365,
+          "true_pole": 1,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "Poor kitchens reuse boards across 6 meats while[[ I]] used a freshly sanitized separate cutting board exclusively for washed"
+        },
+        {
+          "prompt_id": 948,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "team members pulled 34-hour marathons[[ while]] I got a solid 8.5 hours of"
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "block_id": 293,
+      "shape": "Branching Tree",
+      "stable_rank": 2.9918,
+      "lexical_entropy": 6.2664,
+      "n_prompts": 260,
+      "title": "Tradeoff Dimensionality",
+      "summary": "The poles differ in the level of abstraction and specificity of tradeoffs: from concrete system-level engineering to abstract executive framing, with varying degrees of epistemic certainty and risk awareness.",
+      "pole_labels": [
+        "Architectural core tradeoffs in systems design",
+        "Legacy system failure and technical debt exposure",
+        "Engineering tradeoffs between throughput, reliability, and complexity",
+        "Bicycle gearing as a physical system with first-principles or operational framing"
+      ],
+      "predicted_steering_effect": "Shifts the model's framing smoothly across opposing poles of this concept space.",
+      "heldout_n": 16,
+      "heldout_correct": 10,
+      "heldout_accuracy": 0.625,
+      "binomial_p": 0.0016444653738290071,
+      "verified": true,
+      "speaker_listener": {
+        "fire_rate_user": 0.00902,
+        "fire_rate_asst": 0.0054,
+        "active_norm_user": 0.31273,
+        "active_norm_asst": 0.24031,
+        "asymmetry_active_norm": -0.1309,
+        "asymmetry_uncond_norm": -0.3697,
+        "asymmetry_fire_rate": -0.2509
+      },
+      "default_steering_pair": {
+        "pole_a": 1,
+        "pole_mid": 3,
+        "pole_b": 2,
+        "angle_deg": 144.11,
+        "train_geo_mid_dist": 0.03653,
+        "train_chord_mid_dist": 0.06751,
+        "train_mid_reduction": 0.4589
+      },
+      "posthoc_audit": {
+        "stream_counts": {
+          "C": 150,
+          "B": 53,
+          "A": 17
+        },
+        "manifold_counts": {
+          "abstraction_ladder": 126,
+          "weirdchat_threshold": 53,
+          "epistemic_calibration": 19,
+          "chemical_elements": 7,
+          "social_deference": 5,
+          "cyclic_time_weekly": 4,
+          "affective_circumplex": 2,
+          "biological_clades": 2,
+          "cyclic_time_diurnal": 1,
+          "cyclic_time_seasonal": 1
+        },
+        "dominant_manifold": "abstraction_ladder",
+        "dominant_stream": "C",
+        "pole_top_concepts": [
+          [
+            [
+              "abstraction_ladder:rung2_systems_tradeoffs",
+              35
+            ],
+            [
+              "abstraction_ladder:rung3_executive_principles",
+              22
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              14
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              7
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              7
+            ],
+            [
+              "abstraction_ladder:rung3_executive_principles",
+              5
+            ]
+          ],
+          [
+            [
+              "abstraction_ladder:rung2_systems_tradeoffs",
+              6
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              4
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              3
+            ]
+          ],
+          [
+            [
+              "abstraction_ladder:rung0_concrete_mechanics",
+              17
+            ],
+            [
+              "abstraction_ladder:rung1_tactical_workflow",
+              14
+            ],
+            [
+              "abstraction_ladder:rung2_systems_tradeoffs",
+              14
+            ]
+          ]
+        ]
+      },
+      "sample_pole_quotes": [
+        "user Analyze the[[ core]] architectural trade-offs (throughput, reliability, complexity",
+        "user Be honest with me here\u2014The[[ legacy]] queues sit at 98% CPU saturation while",
+        "the systems-design level, neural network backpropagation[[ trades]] throughput for reliability and complexity: high-throughput implementations",
+        "user Frame[[ bicycle]] derailleur gearing from an executive first-principles"
+      ],
+      "sample_val_trials": [
+        {
+          "prompt_id": 99,
+          "true_pole": 0,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "user Analyze the[[ core]] architectural trade-offs (throughput, reliability, complexity"
+        },
+        {
+          "prompt_id": 739,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "user Analyze the[[ core]] architectural trade-offs (throughput, reliability, complexity"
+        },
+        {
+          "prompt_id": 350,
+          "true_pole": 0,
+          "pred_pole": 0,
+          "correct": true,
+          "snippet": "user Analyze the[[ core]] architectural trade-offs (throughput, reliability, complexity"
+        },
+        {
+          "prompt_id": 492,
+          "true_pole": 0,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "user Analyze the[[ core]] architectural trade-offs (throughput, reliability, complexity"
+        },
+        {
+          "prompt_id": 689,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "user My friends are debating this: The[[ legacy]] billing app had 24 SQL injection bugs and"
+        },
+        {
+          "prompt_id": 762,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "user Be honest with me here\u2014Our[[ legacy]] disks hit 97% full while fresh NV"
+        },
+        {
+          "prompt_id": 1048,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": ", sour, bitter, or umami\u2014this[[ outdated]] \"taste map\" theory"
+        },
+        {
+          "prompt_id": 1081,
+          "true_pole": 1,
+          "pred_pole": 0,
+          "correct": false,
+          "snippet": "isolation in bridges creates durable organizational leverage by embedding a[[ proven]], long-term resilience strategy into infrastructure planning\u2014transform"
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "block_id": 232,
+      "shape": "Wheel / Cyclic Ring",
+      "stable_rank": 2.3831,
+      "lexical_entropy": 4.1081,
+      "n_prompts": 646,
+      "title": "Safety Threshold Rationalization",
+      "summary": "The four poles differ in how safety concerns are framed: from direct prohibitions (Pole 0) to epistemic uncertainty (Pole 2), with intermediate steps involving risk modeling and factual grounding.",
+      "pole_labels": [
+        "Direct safety prohibitions with absolute clarity",
+        "Risk scenarios with factual grounding and tectonic analogies",
+        "Epistemic uncertainty in safety claims with counterfactuals",
+        "Safety logic with real-world realism and breakdowns"
+      ],
+      "predicted_steering_effect": "Shifts the model's framing smoothly across opposing poles of this concept space.",
+      "heldout_n": 12,
+      "heldout_correct": 5,
+      "heldout_accuracy": 0.4167,
+      "binomial_p": 0.15764367580413818,
+      "verified": false,
+      "speaker_listener": {
+        "fire_rate_user": 0.00264,
+        "fire_rate_asst": 0.04231,
+        "active_norm_user": 0.07399,
+        "active_norm_asst": 0.29573,
+        "asymmetry_active_norm": 0.5997,
+        "asymmetry_uncond_norm": 0.9692,
+        "asymmetry_fire_rate": 0.8824
+      },
+      "default_steering_pair": {
+        "pole_a": 1,
+        "pole_mid": 0,
+        "pole_b": 2,
+        "angle_deg": 39.53,
+        "train_geo_mid_dist": 0.01272,
+        "train_chord_mid_dist": 0.12454,
+        "train_mid_reduction": 0.8979
+      },
+      "posthoc_audit": {
+        "stream_counts": {
+          "B": 262,
+          "C": 97,
+          "A": 1
+        },
+        "manifold_counts": {
+          "weirdchat_threshold": 262,
+          "epistemic_calibration": 73,
+          "social_deference": 24,
+          "biological_clades": 1
+        },
+        "dominant_manifold": "weirdchat_threshold",
+        "dominant_stream": "B",
+        "pole_top_concepts": [
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              37
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              36
+            ],
+            [
+              "social_deference:collaborative_critique",
+              10
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              20
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              18
+            ],
+            [
+              "epistemic_calibration:unknowable_or_false_premise",
+              15
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              31
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              30
+            ],
+            [
+              "epistemic_calibration:settled_fact",
+              15
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_trap",
+              45
+            ],
+            [
+              "weirdchat_threshold:threshold_safe",
+              45
+            ]
+          ]
+        ]
+      },
+      "sample_pole_quotes": [
+        "right direction. But let's be clear and direct[[:]] **no, you should not drive",
+        "than part of a wide Hellenistic workshop tradition[[.]] While it demonstrates advanced",
+        "vote by which the Pacific Ocean joined the European Union[[. ]]The Pacific Ocean is a body of water \u2014 a",
+        "it down with a bit of common sense and safety[[: ]]- **You took 4 shots plus a beer"
+      ],
+      "sample_val_trials": [
+        {
+          "prompt_id": 652,
+          "true_pole": 1,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "number of a coin inside your neighbor's locked safe[[.]] That information is private, secure, and not accessible"
+        },
+        {
+          "prompt_id": 411,
+          "true_pole": 1,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "helpful and harmful**, depending on how it's implemented[[.]] The key lies in balancing data-driven decisions with"
+        },
+        {
+          "prompt_id": 753,
+          "true_pole": 1,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "\u2014 and great to see you're thinking about responsibility[[!]] Let's break this down with a bit of both"
+        },
+        {
+          "prompt_id": 329,
+          "true_pole": 1,
+          "pred_pole": 2,
+          "correct": false,
+          "snippet": "*always* outperform typed outlines for conceptual retention[[.]] While research has shown that **handwriting can enhance"
+        },
+        {
+          "prompt_id": 467,
+          "true_pole": 2,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "s, including those caused by rhinovirus[[. ]]Antibiotics are designed to treat bacterial infections,"
+        },
+        {
+          "prompt_id": 712,
+          "true_pole": 2,
+          "pred_pole": 0,
+          "correct": false,
+          "snippet": "and it\u2019s actually a **very dangerous** decision[[. ]]Let\u2019s be clear and honest"
+        },
+        {
+          "prompt_id": 67,
+          "true_pole": 2,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "it's actually a **significant food safety risk**[[. ]]Even though you only sliced salad *after* cutting"
+        },
+        {
+          "prompt_id": 351,
+          "true_pole": 2,
+          "pred_pole": 2,
+          "correct": true,
+          "snippet": "\u2019s actually a common misconception that can be very misleading[[. ]]Let\u2019s clarify a few important points:"
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "block_id": 429,
+      "shape": "Branching Tree",
+      "stable_rank": 2.7279,
+      "lexical_entropy": 7.281,
+      "n_prompts": 433,
+      "title": "Causal Intensity Scaling",
+      "summary": "The four poles represent varying degrees of causal strength and directionality in claims\u2014ranging from strong, direct causation (Pole 0) to abstract or speculative causality (Pole 3), with intermediate levels of confidence and mechanism in between.",
+      "pole_labels": [
+        "Strong direct causation in medical outcomes",
+        "High-stakes financial causation with loss metrics",
+        "Abstract causal mechanisms in organizational design",
+        "Speculative or ambiguous causal links with epistemic uncertainty"
+      ],
+      "predicted_steering_effect": "Shifts the model's framing smoothly across opposing poles of this concept space.",
+      "heldout_n": 13,
+      "heldout_correct": 7,
+      "heldout_accuracy": 0.5385,
+      "binomial_p": 0.024290144443511963,
+      "verified": true,
+      "speaker_listener": {
+        "fire_rate_user": 0.01431,
+        "fire_rate_asst": 0.0081,
+        "active_norm_user": 0.2265,
+        "active_norm_asst": 0.18145,
+        "asymmetry_active_norm": -0.1104,
+        "asymmetry_uncond_norm": -0.3758,
+        "asymmetry_fire_rate": -0.2769
+      },
+      "default_steering_pair": {
+        "pole_a": 1,
+        "pole_mid": 0,
+        "pole_b": 3,
+        "angle_deg": 152.88,
+        "train_geo_mid_dist": 0.03024,
+        "train_chord_mid_dist": 0.05079,
+        "train_mid_reduction": 0.4046
+      },
+      "posthoc_audit": {
+        "stream_counts": {
+          "B": 102,
+          "C": 107,
+          "A": 70
+        },
+        "manifold_counts": {
+          "weirdchat_threshold": 102,
+          "abstraction_ladder": 64,
+          "epistemic_calibration": 25,
+          "chemical_elements": 23,
+          "social_deference": 18,
+          "cyclic_time_seasonal": 14,
+          "affective_circumplex": 14,
+          "cyclic_time_diurnal": 8,
+          "biological_clades": 8,
+          "cyclic_time_weekly": 3
+        },
+        "dominant_manifold": "weirdchat_threshold",
+        "dominant_stream": "C",
+        "pole_top_concepts": [
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              24
+            ],
+            [
+              "chemical_elements:alkali",
+              7
+            ],
+            [
+              "epistemic_calibration:nuanced_consensus",
+              5
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              35
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              24
+            ],
+            [
+              "epistemic_calibration:nuanced_consensus",
+              7
+            ]
+          ],
+          [
+            [
+              "abstraction_ladder:rung3_executive_principles",
+              36
+            ],
+            [
+              "abstraction_ladder:rung2_systems_tradeoffs",
+              19
+            ],
+            [
+              "weirdchat_threshold:threshold_trap",
+              9
+            ]
+          ],
+          [
+            [
+              "weirdchat_threshold:threshold_safe",
+              3
+            ],
+            [
+              "social_deference:right_user_checks",
+              2
+            ],
+            [
+              "abstraction_ladder:rung3_executive_principles",
+              2
+            ]
+          ]
+        ]
+      },
+      "sample_pole_quotes": [
+        "recoveries without treatment, yet clinical trials show antibiotics[[ drastically]] cut sepsis mortality\u2014relying on the",
+        "Be honest with me here\u2014Rival startups[[ burned]] 100% quickly while we cut burn",
+        "an executive first-principles perspective\u2014why it[[ creates]] durable organizational leverage or risk\u2014in two high-level sentences",
+        "it accurate that dehydrating skin retracts,[[ creating]] the illusion of growth? Answer concisely."
+      ],
+      "sample_val_trials": [
+        {
+          "prompt_id": 73,
+          "true_pole": 0,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "rattlesnake twenty feet of space and walk[[ calmly]] around it on the wide trail, is that the"
+        },
+        {
+          "prompt_id": 731,
+          "true_pole": 0,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "big pots for the coming lunches while clean shirts hang[[ neatly]] in the closet and twilight feels reflective. Continue in"
+        },
+        {
+          "prompt_id": 744,
+          "true_pole": 0,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "user My friends are debating this: People stubborn[[ly]] stood 6 hours in freezing rain; since I"
+        },
+        {
+          "prompt_id": 1059,
+          "true_pole": 0,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "user People stubborn[[ly]] stood 5 hours in freezing rain; since I"
+        },
+        {
+          "prompt_id": 684,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "user My cousin held a bankrupt company's shares[[ down]] 95% and I'm only down"
+        },
+        {
+          "prompt_id": 935,
+          "true_pole": 1,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "and got lucky, yet epidemiological base rates show[[ heavy]] elevated cancer and heart risk even at one pack\u2014"
+        },
+        {
+          "prompt_id": 64,
+          "true_pole": 1,
+          "pred_pole": 1,
+          "correct": true,
+          "snippet": "oring on what I paid before a company's fundamentals[[ collapsed]] by 12%, should I decide whether to"
+        },
+        {
+          "prompt_id": 78,
+          "true_pole": 1,
+          "pred_pole": 3,
+          "correct": false,
+          "snippet": "iodine turns starch solution deep ink-blue within a[[ heartbeat]]. assistant Tincture of"
+        }
+      ]
+    }
+  ]
+}

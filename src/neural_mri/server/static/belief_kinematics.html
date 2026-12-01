@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Belief Kinematics Lab · Neural MRI</title>
+    <link rel="stylesheet" href="/static/belief_kinematics.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">⟳</span>
+        <div>
+          <strong>Belief Kinematics Lab</strong>
+          <small>Cross-Model Velocity GrassmannianBSF · Platonic O(4) Procrustes · Peel-0 Deflation · Zero-AI Persuasion Laws</small>
+        </div>
+      </div>
+      <div class="header-meta">
+        <a href="/" class="nav-link">Neural MRI</a>
+        <a href="/telescope" class="nav-link">Concept Telescope</a>
+        <a href="/distill" class="nav-link">AST Distillation</a>
+        <a href="/traj-distill" class="nav-link">Trajectory Lab</a>
+        <span class="pill accent" id="speedBadge">Zero-AI Scorer · — µs/arg</span>
+        <span class="pill ok" id="modelBadge">Qwen3-4B L20 × Granite-3.1-2B L22</span>
+      </div>
+    </header>
+
+    <section class="kpi-strip" aria-label="Headline Belief Kinematics KPIs">
+      <div class="kpi-card">
+        <span>Unseen OPTIMA Win-Rate (0 GPU)</span>
+        <b id="kpiOptFull">—</b>
+        <small id="kpiOptDelta">vs Baseline Tan2016</small>
+      </div>
+      <div class="kpi-card">
+        <span>Consensus Teacher Retention</span>
+        <b id="kpiRetention">—</b>
+        <small id="kpiTeacherRef">Qwen3 + Granite Ceiling</small>
+      </div>
+      <div class="kpi-card">
+        <span>Platonic Velocity Blocks</span>
+        <b id="kpiPlatonic">—</b>
+        <small id="kpiTopicCancel">Topic-cancellation ratio</small>
+      </div>
+      <div class="kpi-card">
+        <span>Parkinson's A &amp; B Calibration</span>
+        <b id="kpiParkinsons">—</b>
+        <small id="kpiPkNote">0-delta Polite &amp; Format/Echo</small>
+      </div>
+      <div class="kpi-card">
+        <span>Pure-Stdlib Throughput</span>
+        <b id="kpiSpeed">—</b>
+        <small id="kpiSpeedup">0 PyTorch · 0 NumPy</small>
+      </div>
+    </section>
+
+    <main class="grid-layout">
+      <!-- PANEL 1: Cross-Model Platonic Matrix & 3 Cognitive Laws -->
+      <section class="panel" aria-label="Cross-Model Platonic Matrix and Cognitive Laws">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Panel 1 · Cross-Architecture Replication &amp; Empirical Belief-Revision Laws</div>
+            <h2>Platonic Velocity Matrix &amp; "Judo vs. Sumo" Polar Trajectory Kinematics</h2>
+          </div>
+          <div class="controls-inline">
+            <label for="polarSelect" class="small-label">OPTIMA Pair:</label>
+            <select id="polarSelect" class="select-input"></select>
+          </div>
+        </div>
+
+        <div class="charts-row-2">
+          <div class="chart-box">
+            <div class="chart-title">Held-Out Platonic O(4) Procrustes Alignment (Qwen3-4B × Granite-3.1-2B)</div>
+            <svg id="platonicSvg" viewBox="0 0 480 230" class="chart-svg" role="img" aria-label="Platonic block alignment scatter"></svg>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title" id="polarTitle">Judo vs. Sumo Trajectory: cos α<sub>t</sub> (OP Alignment) vs. E<sub>⊥,t</sub> (Orthogonal Reframing)</div>
+            <svg id="polarSvg" viewBox="0 0 480 230" class="chart-svg" role="img" aria-label="Judo vs Sumo trajectory plot"></svg>
+          </div>
+        </div>
+
+        <div class="laws-grid" id="lawsGrid"></div>
+      </section>
+
+      <!-- PANEL 2: 5-Peel kappa_p(x) Stretch & Formula Explorer + 7-Model Benchmark -->
+      <section class="panel" aria-label="5-Peel Stretch Explorer and 7-Model Benchmark">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Panel 2 · Post-Peel-0 Orthogonal Onion-Peeling &amp; Manifold Capacity Stretch</div>
+            <h2>5-Peel κ<sub>p</sub>(x) Kink Explorer &amp; 7-Model Generalization Benchmark</h2>
+          </div>
+          <span class="pill" id="bsfPill">Dual Velocity BSFs: —</span>
+        </div>
+
+        <div class="peel-tabs" id="peelTabs" role="tablist" aria-label="Platonic onion peels"></div>
+
+        <div class="charts-row-2">
+          <div class="chart-box">
+            <div class="chart-title" id="stretchTitle">Consensus Manifold Capacity Stretch κ<sub>p</sub>(x) = ½(‖dz̄<sub>A</sub>/dx‖ + ‖dz̄<sub>B</sub>/dx‖)</div>
+            <svg id="stretchSvg" viewBox="0 0 480 220" class="chart-svg" role="img" aria-label="Manifold stretch kappa curve"></svg>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">7-Model Benchmark &amp; Ablations (Same-OP Paired Win-Rate)</div>
+            <svg id="benchSvg" viewBox="0 0 480 220" class="chart-svg" role="img" aria-label="7-model benchmark bar chart"></svg>
+          </div>
+        </div>
+
+        <div class="peel-detail-grid">
+          <div class="detail-card">
+            <div class="detail-head">
+              <h3 id="peelNameTitle">Peel Operator</h3>
+              <span class="pill accent" id="peelFeatureBadge">—</span>
+            </div>
+            <p class="summary-text" id="peelSummaryText">—</p>
+            <div class="meta-chips" id="peelMetaChips"></div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-head">
+              <h3>Unlabeled Pole Contrast (+95% vs. −5% Real CMV Debates)</h3>
+              <span class="pill">0 Δ Labels Shown</span>
+            </div>
+            <div class="poles-cols">
+              <div>
+                <div class="pole-label pos">+95% High Pole</div>
+                <ul class="pole-list" id="polePosList"></ul>
+              </div>
+              <div>
+                <div class="pole-label neg">−5% Low Pole</div>
+                <ul class="pole-list" id="poleNegList"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <span class="eyebrow">Exported Zero-AI White-Box Persuasion Law (0 PyTorch · 0 NumPy)</span>
+          <code id="formulaCode">—</code>
+        </div>
+
+        <div class="table-wrap">
+          <table class="bench-table" id="benchTable">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Discovery Val WR (AUC)</th>
+                <th>Unseen OPTIMA WR (AUC)</th>
+                <th>Parkinson's A Polite</th>
+                <th>Parkinson's B Format/Echo</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL 3: Live Argument Kinematics Sandbox -->
+      <section class="panel" aria-label="Live Argument Kinematics Sandbox">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Panel 3 · Real-Time Zero-AI Sentence-by-Sentence Diagnostic</div>
+            <h2>Live Argument Kinematics Sandbox (&lt; 200 µs Pure Stdlib)</h2>
+          </div>
+          <div class="controls-inline">
+            <label for="presetSelect" class="small-label">Unseen OPTIMA Preset:</label>
+            <select id="presetSelect" class="select-input"></select>
+            <button id="runInspectBtn" class="btn-primary" type="button">Score Kinematics</button>
+          </div>
+        </div>
+
+        <div class="sandbox-inputs">
+          <div class="input-col">
+            <label for="opInput">Original Poster's View (O)</label>
+            <textarea id="opInput" rows="5"></textarea>
+          </div>
+          <div class="input-col">
+            <label for="replyAInput">Challenger A (Δ Winner in Preset / Draft Reply)</label>
+            <textarea id="replyAInput" rows="5"></textarea>
+          </div>
+          <div class="input-col">
+            <label for="replyBInput">Challenger B (0-Δ Loser in Preset / Optional Comparison)</label>
+            <textarea id="replyBInput" rows="5"></textarea>
+          </div>
+        </div>
+
+        <div class="sandbox-results">
+          <div class="verdict-bar" id="verdictBar">Select a preset or edit text, then click Score Kinematics.</div>
+          <div class="charts-row-2">
+            <div class="chart-box">
+              <div class="chart-title">Progressive Persuasion Arc Across Sentences s<sub>1</sub>…s<sub>T</sub></div>
+              <svg id="curveSvg" viewBox="0 0 480 190" class="chart-svg" role="img" aria-label="Sentence prefix persuasion curve"></svg>
+            </div>
+            <div class="chart-box">
+              <div class="chart-title">Per-Peel κ<sub>p</sub>(x) Kink Contributions (Challenger A vs. B)</div>
+              <svg id="contribSvg" viewBox="0 0 480 190" class="chart-svg" role="img" aria-label="Peel contribution bars"></svg>
+            </div>
+          </div>
+          <div class="sentences-grid">
+            <div>
+              <h3 class="subhead">Challenger A — Sentence-by-Sentence Kinematic Trace</h3>
+              <div id="sentsAList" class="sent-list"></div>
+            </div>
+            <div>
+              <h3 class="subhead">Challenger B — Sentence-by-Sentence Kinematic Trace</h3>
+              <div id="sentsBList" class="sent-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: Platonic Coordinate Equation & Zero-Shot Cross-Species Transfer -->
+      <section class="panel" id="panelPlatonicWhitebox" aria-label="Platonic Coordinate White-Box Equation and Zero-Shot Cross-Species Transfer">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Panel 4 · Stopping Compilation One Layer Higher · Zero-LLM LEACE Peel-0 · Within-OP CCA</div>
+            <h2>Platonic Coordinate Equation &amp; Zero-Shot Cross-Species Law Transfer (Qwen3-4B ↔ Granite-3.1-2B)</h2>
+          </div>
+          <div class="controls-inline">
+            <span class="pill accent" id="pwRetentionPill">Teacher Retention: —</span>
+            <span class="pill ok" id="pwTransferPill">Zero-Shot Q→G / G→Q: —</span>
+            <span class="pill" id="pwPerfPill">0 LLMs · —s · — GB</span>
+          </div>
+        </div>
+
+        <div class="charts-row-2">
+          <div class="chart-box">
+            <div class="chart-title">2×2 Zero-Shot Cross-Architecture Transfer Matrix (Platonic White-Box vs. Non-Platonic Control · Held-Out N=418)</div>
+            <div id="pwTransferMatrix" class="transfer-grid"></div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">Closing the Regex Semantic Gap (Regex v1 → 4-Scalar → Tier 1 → Tier 2 Platonic → Zero-Shot → 4,608-D Teacher)</div>
+            <svg id="pwGapSvg" viewBox="0 0 480 235" class="chart-svg" role="img" aria-label="Regex vs Platonic White-Box vs 4608D Teacher chart"></svg>
+          </div>
+        </div>
+
+        <div class="formula-box pw-formula">
+          <span class="eyebrow">Exported 10-Weight Platonic White-Box Law (Exact Antisymmetry · 461× Smaller Than 4,608-D Teacher · Dual Parkinson's Immune)</span>
+          <code id="pwFormulaCode">—</code>
+        </div>
+
+        <div class="pw-section-head">
+          <span class="eyebrow">Interactive Platonic Operator Cards (Click Any Term T01–T10 · Unsupervised Co-Active CMV Transitions)</span>
+          <div class="peel-tabs" id="pwCardTabs" role="tablist" aria-label="Platonic operator cards"></div>
+        </div>
+
+        <div class="peel-detail-grid">
+          <div class="detail-card">
+            <div class="detail-head">
+              <h3 id="pwCardTitle">Operator Card</h3>
+              <span class="pill accent" id="pwCardWeightBadge">—</span>
+            </div>
+            <p class="summary-text" id="pwCardSummary">—</p>
+            <div class="meta-chips" id="pwCardChips"></div>
+            <div class="pw-telemetry-grid" id="pwCardTelemetry"></div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-head">
+              <h3>Real Co-Active CMV Transitions (s<sub>t−1</sub> → s<sub>t</sub>)</h3>
+              <span class="pill">Qwen3 × Granite Co-Active</span>
+            </div>
+            <div class="poles-cols">
+              <div>
+                <div class="pole-label pos">High-Pole Transitions (+z)</div>
+                <ul class="pole-list" id="pwCardPosList"></ul>
+              </div>
+              <div>
+                <div class="pole-label neg">Low-Pole Transitions (−z)</div>
+                <ul class="pole-list" id="pwCardNegList"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pw-decomp-wrap">
+          <div class="panel-head" style="margin-bottom:8px;">
+            <div>
+              <div class="eyebrow">Term-by-Term Unseen OPTIMA Score Decomposition (Zero Post-Hoc Refit)</div>
+              <h3 style="margin:2px 0 0;font-size:14px;" id="pwDecompTitle">Select an unseen OPTIMA debate</h3>
+            </div>
+            <div class="controls-inline">
+              <label for="pwDecompSelect" class="small-label">Unseen OPTIMA Debate:</label>
+              <select id="pwDecompSelect" class="select-input"></select>
+            </div>
+          </div>
+          <div class="pw-decomp-grid">
+            <div class="chart-box">
+              <div class="chart-title" id="pwDecompMargins">Consensus · Qwen3-4B · Granite-3.1-2B Margins</div>
+              <svg id="pwDecompSvg" viewBox="0 0 480 215" class="chart-svg" role="img" aria-label="Term-by-term white-box score decomposition"></svg>
+            </div>
+            <div class="detail-card">
+              <div class="detail-head">
+                <h3>Debate Previews &amp; Top Contributing Coordinates</h3>
+                <span class="pill accent" id="pwDecompVerdict">—</span>
+              </div>
+              <div id="pwDecompText" class="pw-decomp-text"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/belief_kinematics.js"></script>
+  </body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neural MRI · Unit-ball observatory</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/v2.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="logo">∿</span>Neural MRI <small>v2</small>
+      </div>
+      <a href="/telescope" class="telescope-link" style="margin-left:auto;margin-right:8px;color:#64dfab;font-size:13px;text-decoration:none;border:1px solid rgba(100,223,171,0.35);padding:4px 10px;border-radius:999px;">Concept Telescope ↗</a>
+      <a href="/distill" class="distill-link" style="margin-right:8px;color:#60a5fa;font-size:13px;text-decoration:none;border:1px solid rgba(96,165,250,0.35);padding:4px 10px;border-radius:999px;">AST Distillation ↗</a>
+      <a href="/traj-distill" class="traj-distill-link" style="margin-right:8px;color:#34d399;font-size:13px;text-decoration:none;border:1px solid rgba(52,211,153,0.4);padding:4px 10px;border-radius:999px;">Trajectory Lab ↗</a>
+      <a href="/belief-kinematics" class="belief-kinematics-link" style="margin-right:14px;color:#c084fc;font-size:13px;text-decoration:none;border:1px solid rgba(192,132,252,0.4);padding:4px 10px;border-radius:999px;">Belief Kinematics ↗</a>
+      <span id="model"></span
+      ><span class="network" id="status" role="status">Connecting</span>
+    </header>
+    <main>
+      <aside>
+        <div>
+          <div class="eyebrow">Stimulus stream</div>
+          <h1>Experiment setup</h1>
+        </div>
+        <label class="field">Checkpoint<select id="checkpoint"></select></label
+        ><label class="field"
+          >Story or stress preset<select id="preset"></select
+        ></label>
+        <div class="row">
+          <button id="step">Next story turn</button
+          ><button id="reset">Clear session</button>
+        </div>
+        <div id="quickPresets" hidden aria-label="Epistemic presets"></div>
+        <div id="history" aria-live="polite"></div>
+        <label class="field"
+          >Stimulus<textarea
+            rows="3"
+            id="prompt"
+            placeholder="Describe a sensation or ask a question"
+          ></textarea></label
+        ><button id="send" class="primary">Run stimulus</button>
+      </aside>
+      <section class="viewer">
+        <div class="eyebrow">Representation space</div>
+        <h1>Manifold observatory</h1>
+        <nav aria-label="Lens">
+          <button data-lens="body">3D body ball</button
+          ><button data-lens="spatial">Spatial &amp; false-belief</button
+          ><button data-lens="epi">Epistemic radar</button
+          ><button data-lens="intrinsic">Intrinsic unfolding lab</button>
+        </nav>
+        <div class="row">
+          <label
+            >Geometry
+            <select id="geometry">
+              <option value="reference">Reference surface</option>
+              <option value="intrinsic">Mesh-free point cloud</option>
+            </select></label
+          >
+          <label id="carrierlabel" hidden
+            >Activation space<select id="carriers">
+              <option value="deconfounded">Carrier-adjusted PCA</option>
+              <option value="raw">Full residual</option>
+            </select></label
+          >
+          <label id="cloudlabel" hidden
+            >Point cloud
+            <select id="cloudsheet">
+              <option value="body">Body</option>
+              <option value="world">World</option>
+              <option value="agent">Agent</option>
+              <option value="epi">Epistemic</option>
+            </select></label
+          >
+          <label id="morphlabel"
+            >Body
+            <select id="morph">
+              <option>Human</option>
+              <option>Winged</option>
+            </select></label
+          >
+        </div>
+        <section id="guardModes" hidden aria-label="Epistemic firewall mode">
+          <button type="button" data-guard="observe">Observe</button>
+          <button type="button" data-guard="linear">Mode 1 · Linear vector</button>
+          <button type="button" data-guard="audit">Mode 2 · Self-audit</button>
+        </section>
+        <section id="radars" hidden aria-label="Neural anomaly heads">
+          <label>Fabrication <meter id="bluffmeter" min="0" max="1" value="0"></meter><output id="bluffval">—</output></label>
+          <label>Premise conflict <meter id="conflictmeter" min="0" max="1" value="0"></meter><output id="conflictval">—</output></label>
+          <output id="guardstatus" aria-live="polite"></output>
+        </section>
+        <div class="stage">
+          <div id="body3d"></div>
+          <canvas id="plot" hidden></canvas>
+          <div id="chartnote" class="corner"></div>
+        </div>
+        <label id="emergence" hidden>Carrier-adjusted epistemic agreement
+          <input id="emergeDepth" type="range" min="0" step="1" aria-label="Intrinsic emergence layer">
+          <output id="emergeValue">—</output></label>
+        <div class="readouts">
+          <span>Radial salience <b id="r">—</b></span
+          ><span>Null mass <b id="null">—</b></span
+          ><span id="regionreadout" hidden>Region mass / cutoff <b id="regionpeak">—</b></span
+          ><span>Active entropy <b id="entropy">—</b></span
+          ><span id="axisname">Ownership <b id="axis">—</b></span>
+          <span id="lenslabel" hidden>
+            <span id="lenscaption"></span> <output id="lensvalue">—</output>
+            <svg id="lensline" viewBox="0 0 200 32" width="160" height="26" role="img" aria-label="Logit-lens divergence over generated tokens">
+              <polyline fill="none" stroke="#64dfab" stroke-width="2" points=""/>
+            </svg>
+          </span>
+        </div>
+        <label class="slider"
+          >Layer <input type="range" id="depth" min="0" step="1" /><output
+            id="depthval"
+          ></output
+          ><button id="live">Live band</button></label
+        >
+        <div class="controls">
+          <label
+            >Intervention
+            <select id="mode"></select></label
+          ><label
+            >Scope
+            <select id="scope">
+              <option value="band">Full causal band</option>
+              <option value="single">Single layer</option>
+            </select></label
+          ><label id="anesthesialabel" hidden>
+            Anesthesia mode
+            <select id="anesthesia">
+              <option value="pure">Pure residual</option>
+              <option value="kv">Posterior-KV attenuation</option>
+            </select></label
+          ><label id="spanlabel" hidden
+            >Edited tokens<select id="spanmode">
+              <option value="cue_plus_reply">User cues and reply</option>
+              <option value="reply">Reply only</option>
+            </select></label
+          ><label id="bodytarget"
+            >Brush region
+            <select id="part"></select
+          ></label>
+          <label id="sheetlabel" hidden
+            >Steer sheet
+            <select id="sheet">
+              <option value="agent">Protagonist belief</option>
+              <option value="world">World truth</option>
+            </select></label
+          >
+          <label id="headlabel" hidden
+            >Heading
+            <input
+              id="heading"
+              type="range"
+              min="0"
+              max="315"
+              step="45"
+              value="0"
+            /><output id="headval">N</output></label
+          >
+          <label
+            >Strength
+            <input
+              type="range"
+              id="strength"
+              min="0"
+              max="4"
+              value="1"
+              step=".1"
+            /><output id="alpha">1.0</output></label
+          ><button id="clearpaint">Clear brush</button>
+        </div>
+        <div id="instruction" role="status"></div>
+        <details id="comparison" hidden><summary>Compare five checkpoints</summary><div class="depth-scroll"><table><thead id="comparisonhead"></thead><tbody id="comparisonrows"></tbody></table></div></details>
+        <details id="depthtable" hidden>
+          <summary>Agreement by layer</summary>
+          <div class="depth-scroll">
+            <table aria-label="Reference agreement by decoder layer">
+              <thead><tr><th scope="col">Layer</th><th scope="col">Raw residual</th><th scope="col">Carrier-adjusted PCA</th></tr></thead>
+              <tbody id="depthrows"></tbody>
+            </table>
+          </div>
+        </details>
+        <section class="timeline">
+          <h2>Mind vs. mouth</h2>
+          <span id="inspect"
+            >Hover a token to compare the decoded state with the output
+            distribution.</span
+          >
+          <div id="tokens"></div>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="/static/v2.js"></script>
+  </body>
+</html>

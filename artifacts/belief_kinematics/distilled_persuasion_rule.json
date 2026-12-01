@@ -1,0 +1,98 @@
+{
+  "version": "belief_kinematics_v1",
+  "intercept": 0.006108,
+  "cv_win_rate": 0.544,
+  "C": 4.0,
+  "peel1_weight_share": 0.339,
+  "peel_terms": [
+    {
+      "peel": 1,
+      "block_a": 240,
+      "block_b": 240,
+      "operator_name": "Counter-Example Shift",
+      "operator_summary": "The high-pole operator introduces a counter-example to undermine the opponent's premise by reframing the issue through a morally or pragmatically superior alternative scenario.",
+      "feature": "chain_lag1_vs_lag3_ratio",
+      "basis": "sigmoid",
+      "kink_x": 2.713792,
+      "scale": 0.400866,
+      "median_x": 1.291706,
+      "kappa_peak_ratio": 1.8836,
+      "weight": 0.588462,
+      "weight_std": 0.23782
+    },
+    {
+      "peel": 2,
+      "block_a": 342,
+      "block_b": 304,
+      "operator_name": "fairness framing",
+      "operator_summary": "The +95% replies establish a moral baseline of inherent fairness rooted in historical or religious traditions, while the -5% replies invoke personal rights or risks without anchoring to such ethical frameworks.",
+      "feature": "concrete_rise_arc",
+      "basis": "sigmoid",
+      "kink_x": -0.008639,
+      "scale": 0.008418,
+      "median_x": 0.0,
+      "kappa_peak_ratio": 1.6271,
+      "weight": -0.510832,
+      "weight_std": -0.23874
+    },
+    {
+      "peel": 3,
+      "block_a": 139,
+      "block_b": 83,
+      "operator_name": "Conditional Universality Shift",
+      "operator_summary": "The high-pole replies assume universal applicability of a moral or social norm in specific contexts, while low-pole replies challenge or deconstruct that universality by introducing counterexamples or conditional limitations.",
+      "feature": "op_univ_to_reply_cond_shift",
+      "basis": "sigmoid",
+      "kink_x": -0.008881,
+      "scale": 0.008277,
+      "median_x": 0.00714,
+      "kappa_peak_ratio": 1.4128,
+      "weight": -0.411467,
+      "weight_std": -0.15964
+    },
+    {
+      "peel": 4,
+      "block_a": 244,
+      "block_b": 193,
+      "operator_name": "shift_to_self",
+      "operator_summary": "The high-pole replies narrow scope to internal moral or personal experience, attributing judgment to self-reflection or personal values, while low-pole replies deflect or externalize blame, often through interpersonal conflict or normative ",
+      "feature": "scope_narrowing_velocity",
+      "basis": "sigmoid",
+      "kink_x": 0.050699,
+      "scale": 0.02451,
+      "median_x": 0.002253,
+      "kappa_peak_ratio": 1.3733,
+      "weight": 0.005291,
+      "weight_std": 0.00217
+    },
+    {
+      "peel": 5,
+      "block_a": 355,
+      "block_b": 200,
+      "operator_name": "feeling-to-action",
+      "operator_summary": "The +95% replies shift from abstract values to personal emotional experiences as a basis for action, while the -5% replies focus on institutional power and systemic responsibility.",
+      "feature": "causal_rise_arc",
+      "basis": "sigmoid",
+      "kink_x": -0.012365,
+      "scale": 0.009431,
+      "median_x": 0.003259,
+      "kappa_peak_ratio": 1.7035,
+      "weight": 0.142506,
+      "weight_std": 0.06318
+    }
+  ],
+  "interactions": [
+    {
+      "peel_a": 2,
+      "peel_b": 3,
+      "weight": 1.162016,
+      "weight_std": 0.53334
+    },
+    {
+      "peel_a": 1,
+      "peel_b": 2,
+      "weight": -1.24017,
+      "weight_std": -0.38904
+    }
+  ]
+}

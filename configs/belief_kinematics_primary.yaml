@@ -1,0 +1,100 @@
+name: belief_kinematics
+seed: 42
+memory_limit_gb: 10.2
+
+models:
+  qwen:
+    name: Qwen/Qwen3-4B-Instruct-2507
+    layer_frac: 0.56
+    expected_layer: 20
+    batch_size: 4
+    max_tokens: 896
+    lm_head_chunk_tokens: 256
+  granite:
+    name: ibm-granite/granite-3.1-2b-instruct
+    fallbacks:
+      - Qwen/Qwen2.5-3B-Instruct
+      - meta-llama/Llama-3.2-3B-Instruct
+    layer_frac: 0.55
+    expected_layer: 22
+    batch_size: 4
+    max_tokens: 896
+    lm_head_chunk_tokens: 256
+
+cohorts:
+  primary_url: https://zissou.infosci.cornell.edu/convokit/datasets/winning-args-corpus/winning-args-corpus.zip
+  fallback_url: https://chenhaot.com/data/cmv/cmv.tar.bz2
+  hf_fallback_repo: stanfordnlp/SHP
+  min_sentences: 4
+  max_sentences: 18
+  min_words: 60
+  max_words: 420
+  op_max_words: 380
+  rel_word_gap_max: 0.22
+  word_win_rate_lo: 0.46
+  word_win_rate_hi: 0.54
+  val_fraction: 0.20
+  target_discovery_pairs: 856
+  min_discovery_pairs: 850
+  target_optima_pairs: 246
+  min_optima_pairs: 240
+  target_parkinsons_a_pairs: 184
+  min_parkinsons_a_pairs: 180
+  target_parkinsons_b_pairs: 184
+  min_parkinsons_b_pairs: 180
+  discovery_domains:
+    - Politics_Law_Governance
+    - Society_Ethics_Gender
+    - Media_Culture_Sports
+    - Lifestyle_Relationships_Education
+  optima_domains:
+    - Science_Tech_Health_Environment
+    - Economics_Finance_Labor
+
+harvest:
+  buckets: [384, 512, 640, 768, 896]
+  empty_cache_every: 8
+
+bsf:
+  n_blocks: 384
+  block_dim: 4
+  k_blocks: 6
+  epochs: 30
+  batch_size: 2048
+  lr: 2.0e-3
+  auxk_weight: 0.0625
+  dead_window: 1024
+  min_val_fve: 0.58
+  min_live_frac: 0.90
+
+platonic:
+  top_k_candidates_per_a: 12
+  min_coactive_train: 25
+  min_coactive_val: 12
+  min_val_act_corr: 0.20
+  max_val_p: 1.0e-4
+  n_permutations: 1000
+  min_platonic_blocks: 25
+
+peel:
+  n_peels: 5
+  min_stable_rank: 1.65
+  deflation_tol: 1.0e-5
+  c_grid: [0.1, 0.5, 2.0, 8.0, 20.0]
+  max_cross_peel_corr: 0.45
+  max_word_count_corr: 0.25
+  min_bind_train_r: 0.14
+
+kink:
+  n_grid: 64
+  bw_frac: 0.15
+  q_lo: 0.10
+  q_hi: 0.90
+  min_peak_ratio: 1.35
+  max_weights: 8
+  max_interactions: 2
+  bootstrap_resamples: 2000
+
+server:
+  host: 127.0.0.1
+  port: 8000

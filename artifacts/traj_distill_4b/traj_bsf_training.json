@@ -1,0 +1,96 @@
+{
+  "bsf_config": {
+    "d_model": 2560,
+    "n_blocks": 512,
+    "block_size": 4,
+    "k_blocks": 6,
+    "k_aux": 16,
+    "aux_alpha": 0.0625,
+    "dead_window": 200
+  },
+  "n_train_boundaries": 20558,
+  "n_val_boundaries": 4726,
+  "val_fve": 0.94417,
+  "live_blocks": 474,
+  "live_frac": 0.92578,
+  "block_orth_error": 2.9876216167679104e-07,
+  "train_seconds": 79.0,
+  "peak_memory_gb": 1.6942,
+  "gate_bsf_passed": true,
+  "bsf": {
+    "train": {
+      "fve": 0.96959,
+      "l0_scalars": 24.0,
+      "n_units": 512,
+      "live_units": 496,
+      "live_fraction": 0.96875,
+      "max_orth_error": 4.76837158203125e-07
+    },
+    "val": {
+      "fve": 0.94417,
+      "l0_scalars": 24.0,
+      "n_units": 512,
+      "live_units": 474,
+      "live_fraction": 0.92578,
+      "max_orth_error": 4.76837158203125e-07
+    },
+    "elapsed_seconds": 73.27,
+    "n_params": 10490368,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.96949,
+        "train_main": 1.36661,
+        "train_aux": 9.64613,
+        "val_fve": 0.84559,
+        "val_live_fraction": 0.75977,
+        "elapsed_s": 2.2
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.23384,
+        "train_main": 0.21635,
+        "train_aux": 0.27987,
+        "val_fve": 0.88809,
+        "val_live_fraction": 0.91211,
+        "elapsed_s": 20.78
+      },
+      {
+        "epoch": 17,
+        "train_loss": 0.15526,
+        "train_main": 0.14379,
+        "train_aux": 0.18357,
+        "val_fve": 0.94019,
+        "val_live_fraction": 0.90625,
+        "elapsed_s": 35.25
+      },
+      {
+        "epoch": 20,
+        "train_loss": 0.14533,
+        "train_main": 0.13439,
+        "train_aux": 0.17499,
+        "val_fve": 0.94313,
+        "val_live_fraction": 0.92188,
+        "elapsed_s": 41.52
+      },
+      {
+        "epoch": 30,
+        "train_loss": 0.12833,
+        "train_main": 0.12043,
+        "train_aux": 0.12648,
+        "val_fve": 0.94417,
+        "val_live_fraction": 0.92773,
+        "elapsed_s": 62.3
+      },
+      {
+        "epoch": 35,
+        "train_loss": 0.12605,
+        "train_main": 0.11848,
+        "train_aux": 0.121,
+        "val_fve": 0.94417,
+        "val_live_fraction": 0.92578,
+        "elapsed_s": 72.71
+      }
+    ]
+  }
+}

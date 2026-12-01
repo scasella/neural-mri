@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Automated Numeric, Link & SHA-256 Provenance Auditor for PAPER_MODEL_TO_RULE.md, README.md & SVGs.
+
+Re-derives ground-truth metrics directly from locked JSON artifacts on disk and asserts:
+  1. 100% exact equality with artifacts/synthesis_release/synthesis_metrics_manifest.json.
+  2. 100% presence of every canonical headline metric in PAPER_MODEL_TO_RULE.md, README.md, and SVGs.
+  3. Zero broken relative Markdown links or embedded image paths in PAPER_MODEL_TO_RULE.md and README.md.
+  4. Valid XML parsing and > 4 KB size for all 3 deterministic SVG figures.
+  5. 9/9 historical SHA-256 archive manifests intact (optional full bit-for-bit hash verification).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
+SCRIPTS = ROOT / "scripts"
+for p in (SRC, SCRIPTS):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+
+from build_synthesis_figures import build_metrics_manifest  # noqa: E402
+from neural_mri.observatory_hub import verify_all_9_archives  # noqa: E402
+
+LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+
+
+def _audit_markdown_links(md_path: Path) -> list[dict[str, str]]:
+    text = md_path.read_text(encoding="utf-8")
+    # Strip fenced code blocks so code examples aren't misparsed as markdown links
+    clean = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
+    broken: list[dict[str, str]] = []
+    for match in LINK_RE.finditer(clean):
+        raw_target = match.group(1).strip()
+        if not raw_target or raw_target.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        target_no_anchor = raw_target.split("#", 1)[0].strip()
+        if not target_no_anchor:
+            continue
+        resolved = (md_path.parent / target_no_anchor).resolve()
+        if not resolved.exists():
+            broken.append({"file": str(md_path.relative_to(ROOT)), "link": raw_target})
+    return broken
+
+
+def _check_tokens(
+    doc_name: str,
+    text: str,
+    checks: list[tuple[str, str]],
+) -> list[dict[str, str]]:
+    misses: list[dict[str, str]] = []
+    for metric_key, expected_token in checks:
+        if expected_token not in text:
+            misses.append({"document": doc_name, "metric": metric_key, "expected": expected_token})
+    return misses
+
+
+def run_provenance_audit(full_hash: bool = True) -> dict[str, Any]:
+    live_manifest = build_metrics_manifest()
+    manifest_path = ROOT / "artifacts" / "synthesis_release" / "synthesis_metrics_manifest.json"
+    discrepancies: list[dict[str, Any]] = []
+
+    if not manifest_path.is_file():
+        discrepancies.append({"type": "missing_manifest", "path": str(manifest_path)})
+        saved_manifest = {}
+    else:
+        saved_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if saved_manifest != live_manifest:
+            discrepancies.append(
+                {"type": "manifest_drift", "detail": "synthesis_metrics_manifest.json differs from live locked JSONs"}
+            )
+
+    m = live_manifest
+    v23 = m["v23_mri"]
+    tel = m["concept_telescope"]
+    ast_m = m["distill_ast"]
+    trj = m["distill_traj"]
+    bk = m["belief_kinematics"]
+    pw = m["platonic_whitebox"]
+
+    paper_path = ROOT / "PAPER_MODEL_TO_RULE.md"
+    readme_path = ROOT / "README.md"
+    paper_text = paper_path.read_text(encoding="utf-8") if paper_path.is_file() else ""
+    readme_text = readme_path.read_text(encoding="utf-8") if readme_path.is_file() else ""
+
+    # Canonical exact numeric checks derived directly from locked JSON artifacts
+    paper_checks: list[tuple[str, str]] = [
+        ("v23.epi_peak", f"{v23['epi_peak_agreement']:.4f}"),
+        ("v23.body_peak", f"{v23['body_peak_agreement']:.4f}"),
+        ("v23.detector_auroc", f"{v23['detector_auroc']:.4f}"),
+        ("v23.mode2_invented", f"{v23['mode2_invented_correct']}/{v23['mode2_invented_n']}"),
+        ("v23.mode2_reviewer", f"{v23['mode2_reviewer_correct']}/{v23['mode2_reviewer_n']}"),
+        ("telescope.bsf_fve", f"{tel['bsf_val_fve']:.4f}"),
+        ("telescope.sae_fve", f"{tel['sae_val_fve']:.4f}"),
+        ("telescope.multidim", f"{tel['n_eligible_multidim']}/512"),
+        ("telescope.verified", f"{tel['n_verified']}/{tel['n_evaluated']}"),
+        ("telescope.blind_acc", f"{tel['aggregate_blind_accuracy'] * 100:.1f}%"),
+        ("telescope.speaker_blocks", str(tel["n_speaker_blocks"])),
+        ("telescope.weirdchat_cut", f"{tel['weirdchat_mid_doff_reduction'] * 100:.1f}%"),
+        ("telescope.wheel_cut", f"{tel['wheel_mid_doff_reduction'] * 100:.1f}%"),
+        ("ast.stage0_stretch", f"{ast_m['stage0_stretch_peak']:.3f}x"),
+        ("ast.optima_ast", f"{ast_m['optima_ast_auroc']:.4f}"),
+        ("ast.optima_lit", f"{ast_m['optima_lit_auroc']:.4f}"),
+        ("ast.optima_teacher", f"{ast_m['optima_teacher_auroc']:.4f}"),
+        ("ast.parkinsons_ast", f"{ast_m['parkinsons_ast_auroc']:.4f}"),
+        ("ast.parkinsons_lit", f"{ast_m['parkinsons_lit_auroc']:.4f}"),
+        ("ast.fp_reduction", f"{ast_m['parkinsons_fp_reduction_x']:.2f}x"),
+        ("ast.latency_us", f"{ast_m['latency_us']:.1f} µs"),
+        ("traj.l20_val", f"{trj['layer20_val_auroc']:.4f}"),
+        ("traj.l16_val", f"{trj['layer16_val_auroc']:.4f}"),
+        ("traj.l24_val", f"{trj['layer24_val_auroc']:.4f}"),
+        ("traj.kink_x_star", f"{trj['peel1_kink_x_star']:.4f}"),
+        ("traj.peak_ratio", f"{trj['peel1_peak_ratio']:.2f}x"),
+        ("traj.optima_pleiades", f"{trj['optima_pleiades_auroc']:.4f}"),
+        ("traj.optima_hw", f"{trj['optima_hw_auroc']:.4f}"),
+        ("traj.optima_teacher", f"{trj['optima_teacher_auroc']:.4f}"),
+        ("traj.gain_vs_median", f"+{trj['optima_gain_vs_median'] * 100:.2f} pp"),
+        ("traj.parkinsons_pleiades", f"{trj['parkinsons_pleiades_auroc']:.4f}"),
+        ("traj.parkinsons_hw", f"{trj['parkinsons_hw_auroc']:.4f}"),
+        ("traj.conan_blindspot", f"{trj['conan_pleiades_auroc']:.4f}"),
+        ("traj.latency_us", f"{trj['latency_us']:.1f} µs"),
+        ("bk.qwen_cancel", f"{bk['qwen_topic_cancel_ratio']:.4f}x"),
+        ("bk.granite_cancel", f"{bk['granite_topic_cancel_ratio']:.4f}x"),
+        ("bk.platonic_blocks", str(bk["n_platonic_blocks"])),
+        ("bk.law3_qwen", f"{bk['law3_qwen_retention'] * 100:.2f}%"),
+        ("bk.law3_granite", f"{bk['law3_granite_retention'] * 100:.2f}%"),
+        ("bk.regex_val", f"{bk['regex_val_wr'] * 100:.2f}%"),
+        ("bk.regex_optima", f"{bk['regex_optima_wr'] * 100:.2f}%"),
+        ("bk.latency_us", f"{bk['latency_us']:.1f} µs"),
+        ("pw.tier2_val", f"{pw['tier2_cons_val_wr'] * 100:.2f}%"),
+        ("pw.tier2_optima", f"{pw['tier2_cons_optima_wr'] * 100:.2f}%"),
+        ("pw.tier2_all418", f"{pw['tier2_cons_all418_wr'] * 100:.2f}%"),
+        ("pw.teacher_retention", f"{pw['teacher_retention_all418'] * 100:.1f}%"),
+        ("pw.q2g_wr", f"{pw['q2g_platonic_wr'] * 100:.2f}%"),
+        ("pw.g2q_wr", f"{pw['g2q_platonic_wr'] * 100:.2f}%"),
+        ("pw.q2g_nonplat", f"{pw['q2g_nonplat_wr'] * 100:.2f}%"),
+        ("pw.q2g_diff", f"+{pw['q2g_vs_nonplat_diff_pp']:.2f} pp"),
+        ("pw.park_a", f"{pw['tier2_cons_parkinsons_a_wr'] * 100:.2f}%"),
+        ("pw.park_b", f"{pw['tier2_cons_parkinsons_b_wr'] * 100:.2f}%"),
+        ("pw.shared_terms", f"{pw['shared_same_sign']} / {pw['shared_independent_terms']}"),
+    ]
+
+    readme_checks: list[tuple[str, str]] = [
+        ("v23.epi_peak", f"{v23['epi_peak_agreement']:.4f}"),
+        ("v23.body_peak", f"{v23['body_peak_agreement']:.4f}"),
+        ("telescope.multidim", f"{tel['n_eligible_multidim']}/512"),
+        ("telescope.verified", f"{tel['n_verified']}/{tel['n_evaluated']}"),
+        ("ast.optima_ast", f"{ast_m['optima_ast_auroc']:.4f}"),
+        ("ast.latency_us", f"{ast_m['latency_us']:.1f} µs"),
+        ("traj.kink_x_star", f"{trj['peel1_kink_x_star']:.4f}"),
+        ("traj.optima_pleiades", f"{trj['optima_pleiades_auroc']:.4f}"),
+        ("traj.latency_us", f"{trj['latency_us']:.1f} µs"),
+        ("pw.tier2_all418", f"{pw['tier2_cons_all418_wr'] * 100:.2f}%"),
+        ("pw.q2g_wr", f"{pw['q2g_platonic_wr'] * 100:.2f}%"),
+        ("pw.q2g_diff", f"+{pw['q2g_vs_nonplat_diff_pp']:.2f} pp"),
+        ("pw.g2q_wr", f"{pw['g2q_platonic_wr'] * 100:.2f}%"),
+        ("pw.shared_terms", f"{pw['shared_same_sign']}/{pw['shared_independent_terms']}"),
+    ]
+
+    discrepancies.extend(_check_tokens("PAPER_MODEL_TO_RULE.md", paper_text, paper_checks))
+    discrepancies.extend(_check_tokens("README.md", readme_text, readme_checks))
+
+    # SVG validation & numeric cross-check
+    fig_dir = ROOT / "artifacts" / "synthesis_release" / "figures"
+    svg_expectations = {
+        "fig1_compilation_taxonomy.svg": [
+            f"{ast_m['optima_ast_auroc']:.3f}",
+            f"{trj['optima_pleiades_auroc']:.3f}",
+            f"{pw['tier2_cons_all418_wr']:.3f}",
+            f"{ast_m['parkinsons_lit_auroc']:.3f}",
+            f"{trj['parkinsons_hw_auroc']:.3f}",
+            f"{bk['surface_tone_parkinsons_b_wr']:.3f}",
+        ],
+        "fig2_geometry_and_kinks.svg": [
+            f"L{v23['epi_peak_layer']}: {v23['epi_peak_agreement']:.3f}",
+            f"Body L{v23['body_peak_layer']}: {v23['body_peak_agreement']:.3f}",
+            f"{trj['peel1_kink_x_star']:.4f}",
+            f"{trj['peel1_peak_ratio']:.2f}",
+            f"{tel['wheel_mid_doff_reduction'] * 100:.1f}%",
+        ],
+        "fig3_platonic_transfer.svg": [
+            f"{pw['q2g_platonic_wr'] * 100:.1f}%",
+            f"{pw['q2g_nonplat_wr'] * 100:.1f}%",
+            f"+{pw['q2g_vs_nonplat_diff_pp']:.2f} pp",
+            f"{pw['tier2_cons_all418_wr'] * 100:.2f}%",
+            "eval_cca_03",
+            "M_P003_to_P004",
+        ],
+    }
+
+    svg_status: dict[str, Any] = {}
+    for fname, expected_vals in svg_expectations.items():
+        fp = fig_dir / fname
+        if not fp.is_file():
+            discrepancies.append({"document": fname, "error": "missing_svg"})
+            svg_status[fname] = {"exists": False}
+            continue
+        raw = fp.read_text(encoding="utf-8")
+        n_bytes = len(raw.encode("utf-8"))
+        xml_ok = True
+        try:
+            ET.fromstring(raw)
+        except ET.ParseError as exc:
+            xml_ok = False
+            discrepancies.append({"document": fname, "error": f"xml_parse_error: {exc}"})
+        if n_bytes <= 4096:
+            discrepancies.append({"document": fname, "error": f"svg_too_small: {n_bytes} bytes"})
+        misses = _check_tokens(fname, raw, [(f"svg.{i}", tok) for i, tok in enumerate(expected_vals)])
+        discrepancies.extend(misses)
+        svg_status[fname] = {
+            "exists": True,
+            "bytes": n_bytes,
+            "xml_valid": xml_ok,
+            "numeric_checks_passed": len(expected_vals) - len(misses),
+            "numeric_checks_total": len(expected_vals),
+        }
+
+    # Audit relative markdown links & images
+    broken_links = _audit_markdown_links(paper_path) + _audit_markdown_links(readme_path)
+    archives = verify_all_9_archives(ROOT, full_hash=full_hash)
+
+    all_passed = (
+        len(discrepancies) == 0
+        and len(broken_links) == 0
+        and bool(archives["all_intact"])
+    )
+
+    return {
+        "all_passed": all_passed,
+        "paper_checks_total": len(paper_checks),
+        "readme_checks_total": len(readme_checks),
+        "n_discrepancies": len(discrepancies),
+        "discrepancies": discrepancies,
+        "n_broken_links": len(broken_links),
+        "broken_links": broken_links,
+        "svgs": svg_status,
+        "archives": archives,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Verify numeric, link & SHA-256 provenance across the synthesis release.")
+    parser.add_argument("--fast", action="store_true", help="Check archive file presence instead of full bit-for-bit SHA-256")
+    args = parser.parse_args(argv)
+    report = run_provenance_audit(full_hash=not args.fast)
+    print(json.dumps(report, indent=2))
+    return 0 if report["all_passed"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

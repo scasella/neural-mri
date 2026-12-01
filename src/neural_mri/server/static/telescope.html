@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Concept Telescope · Grassmannian BSF &amp; SO(4) Geodesic Observatory</title>
+    <link rel="stylesheet" href="/static/telescope.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">◎</span>
+        <div>
+          <strong>Concept Telescope</strong>
+          <small>Grassmannian BSF · Blind Manifold Mining · SO(4) Geodesic Steering</small>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="pill" id="modelBadge">Loading model…</span>
+        <span class="pill" id="layerBadge">L—</span>
+        <span class="pill accent" id="verifiedBadge">— Verified</span>
+        <a href="/distill" class="btn-ghost" style="text-decoration:none;color:#60a5fa;border-color:rgba(96,165,250,0.4);">AST Distillation ↗</a>
+        <a href="/traj-distill" class="btn-ghost" style="text-decoration:none;color:#34d399;border-color:rgba(52,211,153,0.4);">Trajectory Lab ↗</a>
+        <a href="/belief-kinematics" class="btn-ghost" style="text-decoration:none;color:#c084fc;border-color:rgba(192,132,252,0.4);">Belief Kinematics ↗</a>
+        <button id="toggleBench" class="btn-ghost" type="button">4D BSF vs 1D SAE Telemetry</button>
+        <span class="status-dot" id="wsStatus" role="status">Connecting</span>
+      </div>
+    </header>
+
+    <section id="benchDrawer" class="bench-drawer" hidden aria-label="Featurizer and asymmetry benchmarks">
+      <div class="bench-grid">
+        <div class="bench-card">
+          <h3>Matched Reconstruction (Held-Out Val)</h3>
+          <table class="mini-table" id="reconTable">
+            <thead>
+              <tr><th>Model</th><th>Dictionary</th><th>Active L0</th><th>Val FVE</th><th>Live %</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="bench-card">
+          <h3>Stream A Compact Capture vs. Shattering (Zero Training Labels)</h3>
+          <table class="mini-table" id="streamATable">
+            <thead>
+              <tr><th>Manifold</th><th>BSF 1-Block</th><th>SAE 4-Atom</th><th>BSF N80</th><th>SAE N80</th><th>BSF RSA</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="bench-card">
+          <h3>Speaker vs. Listener &amp; SO(4) Geodesic Lift</h3>
+          <div id="asymmetryStats" class="stat-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="cockpit">
+      <!-- LEFT PANEL: Top-16 Discovered Manifold Catalog -->
+      <aside class="panel catalog-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Unsupervised discovery</div>
+            <h2>Top-16 BSF Manifolds</h2>
+          </div>
+          <span class="muted" id="eligibleCount">—</span>
+        </div>
+        <div id="catalogList" class="catalog-list" role="listbox" aria-label="Discovered manifold blocks"></div>
+      </aside>
+
+      <!-- CENTER VIEWPORT: 3D/2D Interactive Block Subspace Projector -->
+      <section class="panel viewport-panel">
+        <div class="viewport-head">
+          <div>
+            <div class="eyebrow" id="blockMetaLine">Block #— · —</div>
+            <h1 id="blockTitle">Select a discovered manifold</h1>
+            <p id="blockSummary" class="block-summary"></p>
+          </div>
+          <div class="view-controls">
+            <div class="seg-group" role="group" aria-label="Projection dimension">
+              <button type="button" class="seg active" data-proj="3d">3D Orbit</button>
+              <button type="button" class="seg" data-proj="2d">2D PCA</button>
+            </div>
+            <button type="button" id="resetCam" class="btn-ghost">Reset View</button>
+          </div>
+        </div>
+
+        <div class="legend-bar" id="poleLegend"></div>
+
+        <div class="stage-wrap">
+          <div id="stage3d" class="stage3d" aria-label="Interactive 4D block subspace point cloud"></div>
+          <div class="arc-overlay">
+            <span><i class="swatch geo"></i> SO(4) Geodesic Arc</span>
+            <span><i class="swatch chord"></i> Linear Chord (Off-Manifold)</span>
+            <span><i class="swatch comet"></i> Live Token Comet-Trail</span>
+            <span id="midReductionBadge" class="reduction-pill">Midpoint d_off: —</span>
+          </div>
+          <div class="inspector-box" id="pointInspector">
+            <span class="muted">Click any corpus point in the cloud to inspect its exact source passage and [[trigger token]].</span>
+          </div>
+        </div>
+
+        <div class="telemetry-strip">
+          <div class="metric-cell"><span>Stable Rank</span><b id="mSR">—</b></div>
+          <div class="metric-cell"><span>Lexical Entropy</span><b id="mLex">—</b></div>
+          <div class="metric-cell"><span>Blind Val Acc</span><b id="mAcc">—</b></div>
+          <div class="metric-cell"><span>Speaker Asym</span><b id="mAsym">—</b></div>
+          <div class="metric-cell"><span>Geodesic Angle</span><b id="mAngle">—</b></div>
+          <div class="metric-cell"><span>Live Mean d_off</span><b id="mLiveDoff">—</b></div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: Live SO(4) Geodesic Steering Wheel & Token Trajectory -->
+      <aside class="panel steer-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">On-manifold intervention</div>
+            <h2>SO(4) Geodesic Steering</h2>
+          </div>
+        </div>
+
+        <div class="presets-wrap">
+          <div class="eyebrow">One-click presets</div>
+          <div id="presetPills" class="preset-pills"></div>
+        </div>
+
+        <div class="mode-row">
+          <div class="seg-group full" role="group" aria-label="Steering law">
+            <button type="button" class="seg" data-mode="observe">Observe</button>
+            <button type="button" class="seg active" data-mode="geodesic">SO(4) Geodesic</button>
+            <button type="button" class="seg" data-mode="chord">Linear Chord</button>
+          </div>
+        </div>
+
+        <div class="pole-selectors">
+          <label>Start Pole A
+            <select id="poleA"></select>
+          </label>
+          <label>End Pole B
+            <select id="poleB"></select>
+          </label>
+        </div>
+
+        <div class="wheel-box">
+          <canvas id="steerWheel" width="210" height="210" aria-label="Circular SO(4) geodesic steering wheel"></canvas>
+          <div class="sliders-col">
+            <label class="slider-field">
+              <div class="slider-top"><span>Arc parameter t</span><output id="tVal">0.50</output></div>
+              <input id="tSlider" type="range" min="0" max="1.25" step="0.05" value="0.50" />
+            </label>
+            <label class="slider-field">
+              <div class="slider-top"><span>Rotation θ</span><output id="thetaVal">90°</output></div>
+              <input id="thetaSlider" type="range" min="0" max="360" step="5" value="90" />
+            </label>
+            <label class="slider-field">
+              <div class="slider-top"><span>Gain η</span><output id="etaVal">1.00</output></div>
+              <input id="etaSlider" type="range" min="0" max="2.0" step="0.1" value="1.0" />
+            </label>
+            <label class="slider-field">
+              <div class="slider-top"><span>Max tokens</span><output id="tokVal">44</output></div>
+              <input id="tokSlider" type="range" min="8" max="80" step="4" value="44" />
+            </label>
+          </div>
+        </div>
+
+        <label class="prompt-field">
+          <span class="eyebrow">Prompt</span>
+          <textarea id="promptInput" rows="3" placeholder="Enter a WeirdChat trap, open scene, or epistemic question…"></textarea>
+        </label>
+
+        <button type="button" id="runSteer" class="btn-primary">Steer &amp; Stream</button>
+
+        <div class="stream-out">
+          <div class="stream-head">
+            <span class="eyebrow">Live streamed reply &amp; token comet-trail</span>
+            <span class="muted" id="streamStats">Ready</span>
+          </div>
+          <div id="tokenStream" class="token-stream" aria-live="polite"></div>
+          <div id="tokenDetail" class="token-detail muted">Hover a generated token for its live 4D block norm and off-manifold distance.</div>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="/static/telescope.js"></script>
+  </body>
+</html>

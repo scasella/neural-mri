@@ -1,0 +1,19 @@
+name: primary_4b_v2
+legacy: primary_4b
+model: Qwen/Qwen3-4B-Instruct-2507
+seed: 71
+steps: 200
+pairs: 16
+teacher_tokens: 24
+calibration_n: 110
+heldout_n: 110
+probe_batch: 8
+bank_lr: 0.00025
+lr: 0.00006
+lambda_anna: 0.12
+iia_weight: 2.5
+eval_targets: 8
+eval_tokens: 40
+fallback_model: Qwen/Qwen3-4B
+development_strengths: [1.0, 2.5, 4.0]
+prefix_kl_emphasis: 2.0

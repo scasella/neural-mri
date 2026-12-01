@@ -1,0 +1,74 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_source": "/Users/scasella/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554",
+  "n_layers": 36,
+  "d_model": 2560,
+  "target_layer": 20,
+  "candidate_layers": [
+    20
+  ],
+  "n_discovery": 1268,
+  "n_optima": 312,
+  "n_parkinsons": 240,
+  "discovery_token_summary": {
+    "total_code_tokens": 99801,
+    "train_code_tokens": 79840,
+    "val_code_tokens": 19961,
+    "disk_mb": 487.31
+  },
+  "preflight_discovery_val": {
+    "literature_baseline_val_auroc": 0.49126,
+    "l20_val_auroc": 0.5463,
+    "locked_teacher_spec": "L20_reply",
+    "locked_teacher_layers": [
+      20
+    ],
+    "locked_teacher_view_keys": [
+      "L20_reply"
+    ],
+    "locked_teacher_val_auroc": 0.5463,
+    "margin_over_literature": 0.05504,
+    "preflight_gate_ge_0p07": false,
+    "all_layer_benchmarks": {
+      "L20_reply": {
+        "layers": [
+          20
+        ],
+        "view_keys": [
+          "L20_reply"
+        ],
+        "cv_auroc": 0.591,
+        "train_auroc": 0.64956,
+        "val_auroc": 0.5463,
+        "margin_over_literature": 0.05504,
+        "best_c": 0.1
+      },
+      "L20_mean_p90_reply": {
+        "layers": [
+          20
+        ],
+        "view_keys": [
+          "L20_mean",
+          "L20_p90",
+          "L20_reply"
+        ],
+        "cv_auroc": 0.57388,
+        "train_auroc": 0.6415,
+        "val_auroc": 0.534,
+        "margin_over_literature": 0.04274,
+        "best_c": 0.005
+      }
+    }
+  },
+  "elapsed_seconds": 457.49,
+  "memory_profile": {
+    "peak_bytes": 9178053888,
+    "peak_gb": 9.1781,
+    "rss_at_peak_bytes": 1133117440,
+    "mps_at_peak_bytes": 8044936448,
+    "limit_bytes": 10800000000,
+    "within_limit": true,
+    "seconds": 457.492,
+    "status": "complete"
+  }
+}

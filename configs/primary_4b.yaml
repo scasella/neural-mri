@@ -1,0 +1,16 @@
+name: primary_4b
+model: Qwen/Qwen3-4B-Instruct-2507
+seed: 71
+steps: 250
+batch: 16
+probe_batch: 8
+discovery_samples: 256
+calibration_positions: [0.0, 0.5, 1.0]
+eval_regions: [left_forearm, right_forearm, left_shin, right_shin, left_hand, right_hand, left_foot, right_foot]
+max_new_tokens: 24
+alpha: 1.2
+lambda_max: 0.12
+lr: 0.00015
+anchor_kl: 0.15
+uniformity: 0.04
+ownership: 0.08

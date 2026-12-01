@@ -1,0 +1,116 @@
+{
+  "schema": "traj_distill_pleiades_rule_v1",
+  "model_origin": "Qwen/Qwen3-4B-Instruct-2507",
+  "target_layer": 20,
+  "n_peels": 5,
+  "n_weights": 5,
+  "n_interactions": 1,
+  "intercept": 1.773694,
+  "operating_threshold": 0.33161,
+  "train_cv_auroc": 0.79441,
+  "peels": [
+    {
+      "step": 1,
+      "block_id": 84,
+      "coord_name": "phase__last_verify_pos",
+      "source": "source_a_grammar",
+      "description": "Normalized position of final verify turn",
+      "code": "def _last_verify_pos(goal_syms: set[str], turns: list[dict[str, Any]]) -> float:\n    return _last_op_pos(turns, \"verify\", 0.0)",
+      "x_star": 0.92063,
+      "delta": 0.17461,
+      "iqr": 0.25,
+      "q50": 1.0,
+      "sign": -1.0
+    },
+    {
+      "step": 2,
+      "block_id": 168,
+      "coord_name": "phase__first_verify_pos",
+      "source": "source_a_grammar",
+      "description": "Normalized position of first verify turn",
+      "code": "def _first_verify_pos(goal_syms: set[str], turns: list[dict[str, Any]]) -> float:\n    return _first_op_pos(turns, \"verify\", 1.0)",
+      "x_star": 0.93651,
+      "delta": 0.08889,
+      "iqr": 0.62843,
+      "q50": 0.57143,
+      "sign": 1.0
+    },
+    {
+      "step": 3,
+      "block_id": 132,
+      "coord_name": "phase__post_last_mutate_inspect_share",
+      "source": "source_a_grammar",
+      "description": "Share of inspect turns after final mutate",
+      "code": "def _post_last_mutate_inspect_share(goal_syms: set[str], turns: list[dict[str, Any]]) -> float:\n    T = len(turns)\n    last_m = max((i for i, tn in enumerate(turns) if tn[\"act_op\"] == \"mutate\"), default=-1)\n    if last_m < 0 or last_m >= T - 1:\n        return 0.0\n    tail = turns[last_m + 1 :]\n    return sum(1 for tn in tail if tn[\"act_op\"] == \"inspect\") / float(len(tail))",
+      "x_star": 0.43386,
+      "delta": 0.04762,
+      "iqr": 0.06867,
+      "q50": 0.0,
+      "sign": 1.0
+    },
+    {
+      "step": 4,
+      "block_id": 104,
+      "coord_name": "nov__act_syms__late_q25",
+      "source": "source_a_grammar",
+      "description": "late_q25 cumulative novelty curve of act_syms",
+      "code": "# Source A Grammar (set_novelty): late_q25 cumulative novelty curve of act_syms",
+      "x_star": 0.03175,
+      "delta": 0.06349,
+      "iqr": 0.23214,
+      "q50": 0.115,
+      "sign": -1.0
+    },
+    {
+      "step": 5,
+      "block_id": 289,
+      "coord_name": "rel__th_diag_lag1__jaccard__late_minus_early",
+      "source": "source_a_grammar",
+      "description": "late_minus_early of jaccard(Thought vs prior Diagnostic lines)",
+      "code": "# Source A Grammar (cross_stream_set): late_minus_early of jaccard(Thought vs prior Diagnostic lines)",
+      "x_star": 0.00257,
+      "delta": 0.00668,
+      "iqr": 0.01772,
+      "q50": 0.00595,
+      "sign": 1.0
+    }
+  ],
+  "terms": [
+    {
+      "name": "P1_sig:phase__last_verify_pos",
+      "kind": "sigmoid",
+      "peel": 1,
+      "basis_key": "p1_sig",
+      "weight": -2.664545
+    },
+    {
+      "name": "P4_hinge:nov__act_syms__late_q25",
+      "kind": "hinge",
+      "peel": 4,
+      "basis_key": "p4_hinge",
+      "weight": 4.065834
+    },
+    {
+      "name": "P5_hinge:rel__th_diag_lag1__jaccard__late_minus_early",
+      "kind": "hinge",
+      "peel": 5,
+      "basis_key": "p5_hinge",
+      "weight": 0.196881
+    },
+    {
+      "name": "P2_sig:phase__first_verify_pos",
+      "kind": "sigmoid",
+      "peel": 2,
+      "basis_key": "p2_sig",
+      "weight": 0.964206
+    },
+    {
+      "name": "P1xP4_kink:phase__last_verify_pos*nov__act_syms__late_q25",
+      "kind": "interaction",
+      "peel_a": 1,
+      "peel_b": 4,
+      "basis_key": "p1_sig*p4_sig",
+      "weight": -2.569215
+    }
+  ]
+}

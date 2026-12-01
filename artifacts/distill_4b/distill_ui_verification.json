@@ -1,0 +1,51 @@
+{
+  "http_200": true,
+  "n_peel_tabs": 6,
+  "n_scorecard_rows": 9,
+  "n_presets": 6,
+  "scan_checks": [
+    {
+      "id": "opt_bug_240",
+      "category": "OPTIMA Buggy",
+      "ast_prob": 0.99494,
+      "ast_us": 285.42,
+      "qwen_prob": 0.5277,
+      "lit_prob": 0.49758
+    },
+    {
+      "id": "opt_bug_212",
+      "category": "OPTIMA Buggy",
+      "ast_prob": 0.99494,
+      "ast_us": 433.96,
+      "qwen_prob": 0.528,
+      "lit_prob": 0.49001
+    },
+    {
+      "id": "opt_fix_27",
+      "category": "OPTIMA Fixed",
+      "ast_prob": 0.25794,
+      "ast_us": 109.46,
+      "qwen_prob": 0.574,
+      "lit_prob": 0.48431
+    },
+    {
+      "id": "opt_fix_279",
+      "category": "OPTIMA Fixed",
+      "ast_prob": 0.37239,
+      "ast_us": 153.79,
+      "qwen_prob": 0.4371,
+      "lit_prob": 0.4807
+    }
+  ],
+  "zero_torch_cli_verified": true,
+  "browser_errors": [],
+  "screenshot": "artifacts/distill_4b/distill_ui.png",
+  "clean_shutdown": true,
+  "archives_verified": {
+    "artifacts/primary_4b_v2_1/archive_before.sha256": 56,
+    "artifacts/primary_4b_v2_2_frozen/archive_v2_1.sha256": 70,
+    "artifacts/primary_4b_v2_3_final/archive_v2_2_frozen.sha256": 51,
+    "artifacts/telescope_4b/archive_v2_3_final.sha256": 59,
+    "artifacts/distill_4b/archive_telescope_4b.sha256": 24
+  }
+}

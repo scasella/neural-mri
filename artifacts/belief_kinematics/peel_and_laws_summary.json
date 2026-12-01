@@ -1,0 +1,3397 @@
+{
+  "teachers": {
+    "qwen": {
+      "view": "he_plus_v_phases",
+      "cv_wr": 0.5908,
+      "pca_dim": 64,
+      "C": 1.0,
+      "discovery_train_wr": 0.6637,
+      "discovery_val_wr": 0.6628,
+      "discovery_val_auc": 0.5784,
+      "optima_wr": 0.6057,
+      "optima_auc": 0.5498,
+      "parkinsons_a_wr": 0.5054,
+      "parkinsons_a_auc": 0.4867,
+      "parkinsons_b_wr": 0.4891,
+      "parkinsons_b_auc": 0.481
+    },
+    "granite": {
+      "view": "he_plus_v_phases",
+      "cv_wr": 0.5922,
+      "pca_dim": null,
+      "C": 0.05,
+      "discovery_train_wr": 0.6345,
+      "discovery_val_wr": 0.6163,
+      "discovery_val_auc": 0.5693,
+      "optima_wr": 0.5285,
+      "optima_auc": 0.5394,
+      "parkinsons_a_wr": 0.5,
+      "parkinsons_a_auc": 0.5224,
+      "parkinsons_b_wr": 0.4674,
+      "parkinsons_b_auc": 0.4658
+    },
+    "consensus": {
+      "discovery_train_wr": 0.6506,
+      "discovery_val_wr": 0.6453,
+      "discovery_val_auc": 0.591,
+      "optima_wr": 0.5894,
+      "optima_auc": 0.5535,
+      "parkinsons_a_wr": 0.4946,
+      "parkinsons_a_auc": 0.5055,
+      "parkinsons_b_wr": 0.4511,
+      "parkinsons_b_auc": 0.4647
+    }
+  },
+  "laws": {
+    "peel0_annihilation": {
+      "vel_qwen_max_resid": 6.78859294874936e-09,
+      "vel_granite_max_resid": 6.373178342115025e-09,
+      "traj_qwen_max_resid": 1.3290839667087415e-07,
+      "traj_granite_max_resid": 4.476568817451405e-08,
+      "confounds": [
+        "log_word_count",
+        "sentence_count",
+        "politeness_deference_rate",
+        "hedging_rate",
+        "formatting_quote_bullet_density",
+        "mean_token_entropy_confidence"
+      ]
+    },
+    "law1_judo_vs_sumo": {
+      "qwen": {
+        "cos_alpha_open": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.0096,
+            "mean_lose": 0.00305,
+            "mean_diff": 0.00654,
+            "mean_diff_ci95": [
+              -0.00566,
+              0.01885
+            ],
+            "cohen_d": 0.0782,
+            "paired_win_rate": 0.5291,
+            "win_rate_ci95": [
+              0.4535,
+              0.6047
+            ],
+            "t_stat": 1.026,
+            "p_ttest": 0.30648777536594235,
+            "p_wilcoxon": 0.2763076891647772
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.0231,
+            "mean_lose": 0.01523,
+            "mean_diff": 0.00788,
+            "mean_diff_ci95": [
+              -0.00093,
+              0.01602
+            ],
+            "cohen_d": 0.1148,
+            "paired_win_rate": 0.5528,
+            "win_rate_ci95": [
+              0.4878,
+              0.6138
+            ],
+            "t_stat": 1.801,
+            "p_ttest": 0.07290880550349527,
+            "p_wilcoxon": 0.1282087914957006
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.01755,
+            "mean_lose": 0.01022,
+            "mean_diff": 0.00733,
+            "mean_diff_ci95": [
+              -0.00018,
+              0.01452
+            ],
+            "cohen_d": 0.0976,
+            "paired_win_rate": 0.5431,
+            "win_rate_ci95": [
+              0.4952,
+              0.5909
+            ],
+            "t_stat": 1.996,
+            "p_ttest": 0.04659994702841819,
+            "p_wilcoxon": 0.0614903413581939
+          }
+        },
+        "cos_alpha_mid": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": -0.00623,
+            "mean_lose": -0.00464,
+            "mean_diff": -0.00159,
+            "mean_diff_ci95": [
+              -0.01048,
+              0.00757
+            ],
+            "cohen_d": -0.0268,
+            "paired_win_rate": 0.4651,
+            "win_rate_ci95": [
+              0.3953,
+              0.5349
+            ],
+            "t_stat": -0.351,
+            "p_ttest": 0.7257014796213993,
+            "p_wilcoxon": 0.5591666475844954
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.02268,
+            "mean_lose": 0.01765,
+            "mean_diff": 0.00504,
+            "mean_diff_ci95": [
+              -0.00396,
+              0.01348
+            ],
+            "cohen_d": 0.0727,
+            "paired_win_rate": 0.5488,
+            "win_rate_ci95": [
+              0.4878,
+              0.6098
+            ],
+            "t_stat": 1.14,
+            "p_ttest": 0.2552032679892493,
+            "p_wilcoxon": 0.09656644408339735
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.01079,
+            "mean_lose": 0.00848,
+            "mean_diff": 0.00231,
+            "mean_diff_ci95": [
+              -0.00381,
+              0.00839
+            ],
+            "cohen_d": 0.0354,
+            "paired_win_rate": 0.5144,
+            "win_rate_ci95": [
+              0.4689,
+              0.5598
+            ],
+            "t_stat": 0.723,
+            "p_ttest": 0.47010087601765227,
+            "p_wilcoxon": 0.3234093402432622
+          }
+        },
+        "cos_alpha_late": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.00194,
+            "mean_lose": 0.00242,
+            "mean_diff": -0.00048,
+            "mean_diff_ci95": [
+              -0.0131,
+              0.01183
+            ],
+            "cohen_d": -0.0058,
+            "paired_win_rate": 0.5233,
+            "win_rate_ci95": [
+              0.4477,
+              0.5988
+            ],
+            "t_stat": -0.076,
+            "p_ttest": 0.9397050589407239,
+            "p_wilcoxon": 0.6977443328273216
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.03441,
+            "mean_lose": 0.02371,
+            "mean_diff": 0.0107,
+            "mean_diff_ci95": [
+              0.00095,
+              0.02049
+            ],
+            "cohen_d": 0.1347,
+            "paired_win_rate": 0.5366,
+            "win_rate_ci95": [
+              0.4756,
+              0.6016
+            ],
+            "t_stat": 2.113,
+            "p_ttest": 0.03561054850816632,
+            "p_wilcoxon": 0.0637139153105426
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.02105,
+            "mean_lose": 0.01495,
+            "mean_diff": 0.0061,
+            "mean_diff_ci95": [
+              -0.00164,
+              0.01384
+            ],
+            "cohen_d": 0.0752,
+            "paired_win_rate": 0.5311,
+            "win_rate_ci95": [
+              0.4833,
+              0.5766
+            ],
+            "t_stat": 1.538,
+            "p_ttest": 0.12490981285175817,
+            "p_wilcoxon": 0.09442610550482343
+          }
+        },
+        "e_perp_open": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.8242,
+            "mean_lose": 0.80674,
+            "mean_diff": 0.01746,
+            "mean_diff_ci95": [
+              0.00345,
+              0.03235
+            ],
+            "cohen_d": 0.18,
+            "paired_win_rate": 0.5756,
+            "win_rate_ci95": [
+              0.5,
+              0.6512
+            ],
+            "t_stat": 2.36,
+            "p_ttest": 0.019382890926752442,
+            "p_wilcoxon": 0.010297670743800169
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.83808,
+            "mean_lose": 0.83062,
+            "mean_diff": 0.00746,
+            "mean_diff_ci95": [
+              -0.00324,
+              0.01829
+            ],
+            "cohen_d": 0.0887,
+            "paired_win_rate": 0.5772,
+            "win_rate_ci95": [
+              0.5122,
+              0.6423
+            ],
+            "t_stat": 1.391,
+            "p_ttest": 0.16554959136511824,
+            "p_wilcoxon": 0.03123772230643331
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.83237,
+            "mean_lose": 0.82079,
+            "mean_diff": 0.01157,
+            "mean_diff_ci95": [
+              0.0031,
+              0.02057
+            ],
+            "cohen_d": 0.1291,
+            "paired_win_rate": 0.5766,
+            "win_rate_ci95": [
+              0.5287,
+              0.622
+            ],
+            "t_stat": 2.639,
+            "p_ttest": 0.008626449369614963,
+            "p_wilcoxon": 0.0009370240402126823
+          }
+        },
+        "e_perp_mid": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.99341,
+            "mean_lose": 0.99517,
+            "mean_diff": -0.00176,
+            "mean_diff_ci95": [
+              -0.00328,
+              -0.00042
+            ],
+            "cohen_d": -0.1837,
+            "paired_win_rate": 0.4477,
+            "win_rate_ci95": [
+              0.3721,
+              0.5233
+            ],
+            "t_stat": -2.41,
+            "p_ttest": 0.017031010885881714,
+            "p_wilcoxon": 0.03420290647529185
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.99371,
+            "mean_lose": 0.99467,
+            "mean_diff": -0.00095,
+            "mean_diff_ci95": [
+              -0.00225,
+              0.00028
+            ],
+            "cohen_d": -0.0927,
+            "paired_win_rate": 0.4715,
+            "win_rate_ci95": [
+              0.4106,
+              0.5366
+            ],
+            "t_stat": -1.454,
+            "p_ttest": 0.14722322227324852,
+            "p_wilcoxon": 0.3390950183965198
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.99359,
+            "mean_lose": 0.99487,
+            "mean_diff": -0.00128,
+            "mean_diff_ci95": [
+              -0.00229,
+              -0.00032
+            ],
+            "cohen_d": -0.1286,
+            "paired_win_rate": 0.4617,
+            "win_rate_ci95": [
+              0.4162,
+              0.5096
+            ],
+            "t_stat": -2.629,
+            "p_ttest": 0.00887246409437019,
+            "p_wilcoxon": 0.03615994601548528
+          }
+        },
+        "open_vel_align": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": -0.28577,
+            "mean_lose": -0.31736,
+            "mean_diff": 0.0316,
+            "mean_diff_ci95": [
+              0.00949,
+              0.05541
+            ],
+            "cohen_d": 0.2062,
+            "paired_win_rate": 0.5988,
+            "win_rate_ci95": [
+              0.5233,
+              0.6686
+            ],
+            "t_stat": 2.704,
+            "p_ttest": 0.007540329362988152,
+            "p_wilcoxon": 0.004833050484596122
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": -0.27327,
+            "mean_lose": -0.2821,
+            "mean_diff": 0.00883,
+            "mean_diff_ci95": [
+              -0.00903,
+              0.0266
+            ],
+            "cohen_d": 0.0615,
+            "paired_win_rate": 0.5366,
+            "win_rate_ci95": [
+              0.4756,
+              0.5976
+            ],
+            "t_stat": 0.964,
+            "p_ttest": 0.33604673638493615,
+            "p_wilcoxon": 0.10822187267592538
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": -0.27841,
+            "mean_lose": -0.29661,
+            "mean_diff": 0.0182,
+            "mean_diff_ci95": [
+              0.00378,
+              0.03255
+            ],
+            "cohen_d": 0.123,
+            "paired_win_rate": 0.5622,
+            "win_rate_ci95": [
+              0.5144,
+              0.6101
+            ],
+            "t_stat": 2.515,
+            "p_ttest": 0.012277295056469503,
+            "p_wilcoxon": 0.0021811265607459937
+          }
+        },
+        "late_reint_vel": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.00697,
+            "mean_lose": 0.00702,
+            "mean_diff": -4e-05,
+            "mean_diff_ci95": [
+              -0.00907,
+              0.00833
+            ],
+            "cohen_d": -0.0007,
+            "paired_win_rate": 0.5116,
+            "win_rate_ci95": [
+              0.4419,
+              0.5872
+            ],
+            "t_stat": -0.01,
+            "p_ttest": 0.9922600907604793,
+            "p_wilcoxon": 0.7159303696123034
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": -0.00123,
+            "mean_lose": -0.00187,
+            "mean_diff": 0.00064,
+            "mean_diff_ci95": [
+              -0.00624,
+              0.00772
+            ],
+            "cohen_d": 0.0113,
+            "paired_win_rate": 0.5203,
+            "win_rate_ci95": [
+              0.4593,
+              0.5813
+            ],
+            "t_stat": 0.177,
+            "p_ttest": 0.8594774140433009,
+            "p_wilcoxon": 0.7146309010059773
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.00215,
+            "mean_lose": 0.00179,
+            "mean_diff": 0.00036,
+            "mean_diff_ci95": [
+              -0.00537,
+              0.00577
+            ],
+            "cohen_d": 0.0063,
+            "paired_win_rate": 0.5167,
+            "win_rate_ci95": [
+              0.4665,
+              0.5622
+            ],
+            "t_stat": 0.129,
+            "p_ttest": 0.8972758709897154,
+            "p_wilcoxon": 0.6177094852748561
+          }
+        },
+        "turn_curvature": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 2.00722,
+            "mean_lose": 2.00402,
+            "mean_diff": 0.00319,
+            "mean_diff_ci95": [
+              -0.00972,
+              0.01591
+            ],
+            "cohen_d": 0.0368,
+            "paired_win_rate": 0.4942,
+            "win_rate_ci95": [
+              0.4186,
+              0.564
+            ],
+            "t_stat": 0.483,
+            "p_ttest": 0.6298830079368049,
+            "p_wilcoxon": 0.7045444406655488
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 2.00461,
+            "mean_lose": 2.00957,
+            "mean_diff": -0.00496,
+            "mean_diff_ci95": [
+              -0.01474,
+              0.00516
+            ],
+            "cohen_d": -0.0621,
+            "paired_win_rate": 0.4715,
+            "win_rate_ci95": [
+              0.4065,
+              0.5366
+            ],
+            "t_stat": -0.974,
+            "p_ttest": 0.3308442955515718,
+            "p_wilcoxon": 0.31935398404447524
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 2.00568,
+            "mean_lose": 2.00729,
+            "mean_diff": -0.00161,
+            "mean_diff_ci95": [
+              -0.00908,
+              0.0062
+            ],
+            "cohen_d": -0.0194,
+            "paired_win_rate": 0.4809,
+            "win_rate_ci95": [
+              0.433,
+              0.5311
+            ],
+            "t_stat": -0.397,
+            "p_ttest": 0.6918587158725225,
+            "p_wilcoxon": 0.5939731269085198
+          }
+        },
+        "turn_mid_curvature": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 2.007,
+            "mean_lose": 1.99811,
+            "mean_diff": 0.00889,
+            "mean_diff_ci95": [
+              -0.01161,
+              0.02826
+            ],
+            "cohen_d": 0.0668,
+            "paired_win_rate": 0.5523,
+            "win_rate_ci95": [
+              0.4709,
+              0.6279
+            ],
+            "t_stat": 0.876,
+            "p_ttest": 0.38201943158494545,
+            "p_wilcoxon": 0.4265655697346694
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 2.00524,
+            "mean_lose": 2.01149,
+            "mean_diff": -0.00625,
+            "mean_diff_ci95": [
+              -0.02356,
+              0.01088
+            ],
+            "cohen_d": -0.045,
+            "paired_win_rate": 0.4268,
+            "win_rate_ci95": [
+              0.3659,
+              0.4878
+            ],
+            "t_stat": -0.706,
+            "p_ttest": 0.481027430712669,
+            "p_wilcoxon": 0.18540877408290835
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 2.00596,
+            "mean_lose": 2.00599,
+            "mean_diff": -2e-05,
+            "mean_diff_ci95": [
+              -0.01331,
+              0.01273
+            ],
+            "cohen_d": -0.0002,
+            "paired_win_rate": 0.4785,
+            "win_rate_ci95": [
+              0.4282,
+              0.5263
+            ],
+            "t_stat": -0.004,
+            "p_ttest": 0.9972090596464873,
+            "p_wilcoxon": 0.5917344417610437
+          }
+        },
+        "judo_product": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.00934,
+            "mean_lose": 0.00298,
+            "mean_diff": 0.00635,
+            "mean_diff_ci95": [
+              -0.00573,
+              0.01845
+            ],
+            "cohen_d": 0.0766,
+            "paired_win_rate": 0.5291,
+            "win_rate_ci95": [
+              0.4535,
+              0.6047
+            ],
+            "t_stat": 1.005,
+            "p_ttest": 0.3164397155368155,
+            "p_wilcoxon": 0.2824238679383232
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.02278,
+            "mean_lose": 0.01512,
+            "mean_diff": 0.00766,
+            "mean_diff_ci95": [
+              -0.00107,
+              0.01572
+            ],
+            "cohen_d": 0.1126,
+            "paired_win_rate": 0.5569,
+            "win_rate_ci95": [
+              0.4919,
+              0.622
+            ],
+            "t_stat": 1.767,
+            "p_ttest": 0.0785246632318467,
+            "p_wilcoxon": 0.1362570179170064
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.01725,
+            "mean_lose": 0.01013,
+            "mean_diff": 0.00712,
+            "mean_diff_ci95": [
+              -0.00033,
+              0.01424
+            ],
+            "cohen_d": 0.0957,
+            "paired_win_rate": 0.5455,
+            "win_rate_ci95": [
+              0.4952,
+              0.5957
+            ],
+            "t_stat": 1.957,
+            "p_ttest": 0.05104777251513462,
+            "p_wilcoxon": 0.06624324277244895
+          }
+        },
+        "judo_composite": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": -0.20799,
+            "mean_lose": -0.00459,
+            "mean_diff": -0.20339,
+            "mean_diff_ci95": [
+              -0.4513,
+              0.02378
+            ],
+            "cohen_d": -0.1313,
+            "paired_win_rate": 0.4477,
+            "win_rate_ci95": [
+              0.3721,
+              0.5233
+            ],
+            "t_stat": -1.722,
+            "p_ttest": 0.08694123114930308,
+            "p_wilcoxon": 0.2445972941889314
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": -0.04578,
+            "mean_lose": 0.02682,
+            "mean_diff": -0.07261,
+            "mean_diff_ci95": [
+              -0.27013,
+              0.11407
+            ],
+            "cohen_d": -0.0469,
+            "paired_win_rate": 0.5203,
+            "win_rate_ci95": [
+              0.4553,
+              0.5813
+            ],
+            "t_stat": -0.735,
+            "p_ttest": 0.4628962132751222,
+            "p_wilcoxon": 0.8163240030557126
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": -0.11253,
+            "mean_lose": 0.0139,
+            "mean_diff": -0.12642,
+            "mean_diff_ci95": [
+              -0.28246,
+              0.02461
+            ],
+            "cohen_d": -0.0816,
+            "paired_win_rate": 0.4904,
+            "win_rate_ci95": [
+              0.4426,
+              0.5383
+            ],
+            "t_stat": -1.669,
+            "p_ttest": 0.09584455388196243,
+            "p_wilcoxon": 0.34860267920843413
+          }
+        },
+        "judo_full_arc": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": -0.27264,
+            "mean_lose": -0.01279,
+            "mean_diff": -0.25985,
+            "mean_diff_ci95": [
+              -0.64584,
+              0.0963
+            ],
+            "cohen_d": -0.1045,
+            "paired_win_rate": 0.5058,
+            "win_rate_ci95": [
+              0.436,
+              0.5814
+            ],
+            "t_stat": -1.371,
+            "p_ttest": 0.1722662701633111,
+            "p_wilcoxon": 0.42478901176436457
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": -0.06438,
+            "mean_lose": -0.07947,
+            "mean_diff": 0.01509,
+            "mean_diff_ci95": [
+              -0.28006,
+              0.27668
+            ],
+            "cohen_d": 0.0067,
+            "paired_win_rate": 0.5041,
+            "win_rate_ci95": [
+              0.439,
+              0.565
+            ],
+            "t_stat": 0.104,
+            "p_ttest": 0.9169550482014278,
+            "p_wilcoxon": 0.9183695996201559
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": -0.15007,
+            "mean_lose": -0.05203,
+            "mean_diff": -0.09804,
+            "mean_diff_ci95": [
+              -0.33623,
+              0.12946
+            ],
+            "cohen_d": -0.0415,
+            "paired_win_rate": 0.5048,
+            "win_rate_ci95": [
+              0.4545,
+              0.5526
+            ],
+            "t_stat": -0.849,
+            "p_ttest": 0.39640089079408103,
+            "p_wilcoxon": 0.6610918764100625
+          }
+        }
+      },
+      "granite": {
+        "cos_alpha_open": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.02598,
+            "mean_lose": 0.02435,
+            "mean_diff": 0.00164,
+            "mean_diff_ci95": [
+              -0.01507,
+              0.01798
+            ],
+            "cohen_d": 0.0149,
+            "paired_win_rate": 0.4709,
+            "win_rate_ci95": [
+              0.3953,
+              0.5465
+            ],
+            "t_stat": 0.195,
+            "p_ttest": 0.8455712865766268,
+            "p_wilcoxon": 0.947579094504586
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.06023,
+            "mean_lose": 0.05538,
+            "mean_diff": 0.00485,
+            "mean_diff_ci95": [
+              -0.00794,
+              0.01817
+            ],
+            "cohen_d": 0.0464,
+            "paired_win_rate": 0.4919,
+            "win_rate_ci95": [
+              0.4309,
+              0.5569
+            ],
+            "t_stat": 0.727,
+            "p_ttest": 0.4678984557883134,
+            "p_wilcoxon": 0.8038348775435804
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.04614,
+            "mean_lose": 0.04261,
+            "mean_diff": 0.00353,
+            "mean_diff_ci95": [
+              -0.00645,
+              0.01358
+            ],
+            "cohen_d": 0.033,
+            "paired_win_rate": 0.4833,
+            "win_rate_ci95": [
+              0.4377,
+              0.5311
+            ],
+            "t_stat": 0.676,
+            "p_ttest": 0.49966208231314846,
+            "p_wilcoxon": 0.880195738519157
+          }
+        },
+        "cos_alpha_mid": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.00033,
+            "mean_lose": 0.01378,
+            "mean_diff": -0.01344,
+            "mean_diff_ci95": [
+              -0.02537,
+              -0.00175
+            ],
+            "cohen_d": -0.1677,
+            "paired_win_rate": 0.4593,
+            "win_rate_ci95": [
+              0.3894,
+              0.5349
+            ],
+            "t_stat": -2.2,
+            "p_ttest": 0.029146622144122603,
+            "p_wilcoxon": 0.033687923382241185
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.05852,
+            "mean_lose": 0.05538,
+            "mean_diff": 0.00314,
+            "mean_diff_ci95": [
+              -0.00851,
+              0.01433
+            ],
+            "cohen_d": 0.0335,
+            "paired_win_rate": 0.5285,
+            "win_rate_ci95": [
+              0.4675,
+              0.5894
+            ],
+            "t_stat": 0.526,
+            "p_ttest": 0.5993809196565871,
+            "p_wilcoxon": 0.49153102519889846
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.03458,
+            "mean_lose": 0.03826,
+            "mean_diff": -0.00368,
+            "mean_diff_ci95": [
+              -0.01269,
+              0.00455
+            ],
+            "cohen_d": -0.0416,
+            "paired_win_rate": 0.5,
+            "win_rate_ci95": [
+              0.4498,
+              0.5479
+            ],
+            "t_stat": -0.85,
+            "p_ttest": 0.39566358066948876,
+            "p_wilcoxon": 0.4508431849224964
+          }
+        },
+        "cos_alpha_late": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.01285,
+            "mean_lose": 0.01764,
+            "mean_diff": -0.00479,
+            "mean_diff_ci95": [
+              -0.01929,
+              0.01104
+            ],
+            "cohen_d": -0.0475,
+            "paired_win_rate": 0.4942,
+            "win_rate_ci95": [
+              0.4244,
+              0.5698
+            ],
+            "t_stat": -0.623,
+            "p_ttest": 0.5339366714623924,
+            "p_wilcoxon": 0.7170724947605962
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.0573,
+            "mean_lose": 0.05572,
+            "mean_diff": 0.00158,
+            "mean_diff_ci95": [
+              -0.01162,
+              0.01445
+            ],
+            "cohen_d": 0.0155,
+            "paired_win_rate": 0.5325,
+            "win_rate_ci95": [
+              0.4675,
+              0.5935
+            ],
+            "t_stat": 0.243,
+            "p_ttest": 0.8081118264858068,
+            "p_wilcoxon": 0.6522222034599654
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.03901,
+            "mean_lose": 0.04005,
+            "mean_diff": -0.00104,
+            "mean_diff_ci95": [
+              -0.01072,
+              0.00835
+            ],
+            "cohen_d": -0.0102,
+            "paired_win_rate": 0.5167,
+            "win_rate_ci95": [
+              0.4713,
+              0.5646
+            ],
+            "t_stat": -0.209,
+            "p_ttest": 0.834300529156869,
+            "p_wilcoxon": 0.9224792633110481
+          }
+        },
+        "e_perp_open": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.7861,
+            "mean_lose": 0.76931,
+            "mean_diff": 0.01679,
+            "mean_diff_ci95": [
+              -2e-05,
+              0.03499
+            ],
+            "cohen_d": 0.1437,
+            "paired_win_rate": 0.564,
+            "win_rate_ci95": [
+              0.4884,
+              0.6395
+            ],
+            "t_stat": 1.884,
+            "p_ttest": 0.06121070212694178,
+            "p_wilcoxon": 0.02235197343219803
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.80009,
+            "mean_lose": 0.79244,
+            "mean_diff": 0.00765,
+            "mean_diff_ci95": [
+              -0.00517,
+              0.02085
+            ],
+            "cohen_d": 0.0741,
+            "paired_win_rate": 0.5772,
+            "win_rate_ci95": [
+              0.5163,
+              0.6341
+            ],
+            "t_stat": 1.162,
+            "p_ttest": 0.2465225445299656,
+            "p_wilcoxon": 0.08036779705105038
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.79433,
+            "mean_lose": 0.78293,
+            "mean_diff": 0.01141,
+            "mean_diff_ci95": [
+              0.00101,
+              0.02214
+            ],
+            "cohen_d": 0.1047,
+            "paired_win_rate": 0.5718,
+            "win_rate_ci95": [
+              0.5239,
+              0.6196
+            ],
+            "t_stat": 2.14,
+            "p_ttest": 0.03295417900034694,
+            "p_wilcoxon": 0.004999689160301522
+          }
+        },
+        "e_perp_mid": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.99169,
+            "mean_lose": 0.99126,
+            "mean_diff": 0.00043,
+            "mean_diff_ci95": [
+              -0.00174,
+              0.00245
+            ],
+            "cohen_d": 0.0301,
+            "paired_win_rate": 0.5349,
+            "win_rate_ci95": [
+              0.4593,
+              0.6105
+            ],
+            "t_stat": 0.395,
+            "p_ttest": 0.6930805017308542,
+            "p_wilcoxon": 0.601030217776845
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.99154,
+            "mean_lose": 0.99063,
+            "mean_diff": 0.00091,
+            "mean_diff_ci95": [
+              -0.00108,
+              0.00287
+            ],
+            "cohen_d": 0.0587,
+            "paired_win_rate": 0.5244,
+            "win_rate_ci95": [
+              0.4593,
+              0.5854
+            ],
+            "t_stat": 0.921,
+            "p_ttest": 0.3580085691347588,
+            "p_wilcoxon": 0.4695374848310122
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.9916,
+            "mean_lose": 0.99089,
+            "mean_diff": 0.00071,
+            "mean_diff_ci95": [
+              -0.00071,
+              0.00211
+            ],
+            "cohen_d": 0.0476,
+            "paired_win_rate": 0.5287,
+            "win_rate_ci95": [
+              0.4809,
+              0.5789
+            ],
+            "t_stat": 0.973,
+            "p_ttest": 0.331145395953027,
+            "p_wilcoxon": 0.36754070003976114
+          }
+        },
+        "open_vel_align": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": -0.31889,
+            "mean_lose": -0.34708,
+            "mean_diff": 0.02819,
+            "mean_diff_ci95": [
+              0.00426,
+              0.05357
+            ],
+            "cohen_d": 0.1696,
+            "paired_win_rate": 0.564,
+            "win_rate_ci95": [
+              0.4884,
+              0.6337
+            ],
+            "t_stat": 2.224,
+            "p_ttest": 0.027436254462373612,
+            "p_wilcoxon": 0.029686772566245995
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": -0.30087,
+            "mean_lose": -0.30873,
+            "mean_diff": 0.00786,
+            "mean_diff_ci95": [
+              -0.01164,
+              0.0278
+            ],
+            "cohen_d": 0.049,
+            "paired_win_rate": 0.5285,
+            "win_rate_ci95": [
+              0.4634,
+              0.5894
+            ],
+            "t_stat": 0.769,
+            "p_ttest": 0.44252937714834606,
+            "p_wilcoxon": 0.17351920540893495
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": -0.30829,
+            "mean_lose": -0.32451,
+            "mean_diff": 0.01623,
+            "mean_diff_ci95": [
+              0.00102,
+              0.03219
+            ],
+            "cohen_d": 0.0996,
+            "paired_win_rate": 0.5431,
+            "win_rate_ci95": [
+              0.4952,
+              0.5909
+            ],
+            "t_stat": 2.037,
+            "p_ttest": 0.04231316199299399,
+            "p_wilcoxon": 0.01456995686292853
+          }
+        },
+        "late_reint_vel": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.00659,
+            "mean_lose": 0.00722,
+            "mean_diff": -0.00064,
+            "mean_diff_ci95": [
+              -0.01395,
+              0.01313
+            ],
+            "cohen_d": -0.0071,
+            "paired_win_rate": 0.4767,
+            "win_rate_ci95": [
+              0.4012,
+              0.5523
+            ],
+            "t_stat": -0.093,
+            "p_ttest": 0.925748819759366,
+            "p_wilcoxon": 0.601030217776845
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": -0.00864,
+            "mean_lose": -0.00784,
+            "mean_diff": -0.0008,
+            "mean_diff_ci95": [
+              -0.01155,
+              0.00939
+            ],
+            "cohen_d": -0.0098,
+            "paired_win_rate": 0.5122,
+            "win_rate_ci95": [
+              0.4512,
+              0.5732
+            ],
+            "t_stat": -0.153,
+            "p_ttest": 0.8783589118040064,
+            "p_wilcoxon": 0.757809862936751
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": -0.00238,
+            "mean_lose": -0.00164,
+            "mean_diff": -0.00073,
+            "mean_diff_ci95": [
+              -0.00892,
+              0.00776
+            ],
+            "cohen_d": -0.0086,
+            "paired_win_rate": 0.4976,
+            "win_rate_ci95": [
+              0.4498,
+              0.5478
+            ],
+            "t_stat": -0.176,
+            "p_ttest": 0.8601617926386099,
+            "p_wilcoxon": 0.9035454553772069
+          }
+        },
+        "turn_curvature": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 1.97976,
+            "mean_lose": 1.98001,
+            "mean_diff": -0.00025,
+            "mean_diff_ci95": [
+              -0.016,
+              0.01502
+            ],
+            "cohen_d": -0.0023,
+            "paired_win_rate": 0.4884,
+            "win_rate_ci95": [
+              0.4128,
+              0.564
+            ],
+            "t_stat": -0.031,
+            "p_ttest": 0.9755992686568081,
+            "p_wilcoxon": 0.9269043956225351
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 1.97583,
+            "mean_lose": 1.98407,
+            "mean_diff": -0.00824,
+            "mean_diff_ci95": [
+              -0.02014,
+              0.00399
+            ],
+            "cohen_d": -0.0845,
+            "paired_win_rate": 0.4431,
+            "win_rate_ci95": [
+              0.3821,
+              0.5042
+            ],
+            "t_stat": -1.326,
+            "p_ttest": 0.1861086598778928,
+            "p_wilcoxon": 0.21195732794076483
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 1.97745,
+            "mean_lose": 1.9824,
+            "mean_diff": -0.00495,
+            "mean_diff_ci95": [
+              -0.0145,
+              0.0046
+            ],
+            "cohen_d": -0.0486,
+            "paired_win_rate": 0.4617,
+            "win_rate_ci95": [
+              0.4139,
+              0.5072
+            ],
+            "t_stat": -0.994,
+            "p_ttest": 0.32090476038255256,
+            "p_wilcoxon": 0.3291923260607923
+          }
+        },
+        "turn_mid_curvature": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 1.98293,
+            "mean_lose": 1.97622,
+            "mean_diff": 0.00671,
+            "mean_diff_ci95": [
+              -0.0182,
+              0.03165
+            ],
+            "cohen_d": 0.0415,
+            "paired_win_rate": 0.5233,
+            "win_rate_ci95": [
+              0.4419,
+              0.5988
+            ],
+            "t_stat": 0.544,
+            "p_ttest": 0.5871088737286337,
+            "p_wilcoxon": 0.5736570955624749
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 1.96979,
+            "mean_lose": 1.98305,
+            "mean_diff": -0.01326,
+            "mean_diff_ci95": [
+              -0.03333,
+              0.00664
+            ],
+            "cohen_d": -0.0806,
+            "paired_win_rate": 0.4553,
+            "win_rate_ci95": [
+              0.3943,
+              0.5163
+            ],
+            "t_stat": -1.264,
+            "p_ttest": 0.20751422255788815,
+            "p_wilcoxon": 0.10782925260480268
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 1.9752,
+            "mean_lose": 1.98024,
+            "mean_diff": -0.00504,
+            "mean_diff_ci95": [
+              -0.02065,
+              0.01035
+            ],
+            "cohen_d": -0.0308,
+            "paired_win_rate": 0.4833,
+            "win_rate_ci95": [
+              0.433,
+              0.5311
+            ],
+            "t_stat": -0.63,
+            "p_ttest": 0.5287836712357045,
+            "p_wilcoxon": 0.3678634669459788
+          }
+        },
+        "judo_product": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.0254,
+            "mean_lose": 0.02379,
+            "mean_diff": 0.00161,
+            "mean_diff_ci95": [
+              -0.01495,
+              0.01758
+            ],
+            "cohen_d": 0.0148,
+            "paired_win_rate": 0.4709,
+            "win_rate_ci95": [
+              0.3953,
+              0.5465
+            ],
+            "t_stat": 0.194,
+            "p_ttest": 0.8461525242300838,
+            "p_wilcoxon": 0.9585397234882671
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.05914,
+            "mean_lose": 0.05461,
+            "mean_diff": 0.00453,
+            "mean_diff_ci95": [
+              -0.0081,
+              0.01772
+            ],
+            "cohen_d": 0.0441,
+            "paired_win_rate": 0.4959,
+            "win_rate_ci95": [
+              0.435,
+              0.561
+            ],
+            "t_stat": 0.692,
+            "p_ttest": 0.4894302542444462,
+            "p_wilcoxon": 0.8204976023362294
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.04525,
+            "mean_lose": 0.04193,
+            "mean_diff": 0.00333,
+            "mean_diff_ci95": [
+              -0.00657,
+              0.01322
+            ],
+            "cohen_d": 0.0317,
+            "paired_win_rate": 0.4856,
+            "win_rate_ci95": [
+              0.4378,
+              0.5335
+            ],
+            "t_stat": 0.648,
+            "p_ttest": 0.517494949436517,
+            "p_wilcoxon": 0.8795573892526235
+          }
+        },
+        "judo_composite": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": -0.14252,
+            "mean_lose": -0.19685,
+            "mean_diff": 0.05433,
+            "mean_diff_ci95": [
+              -0.19655,
+              0.2859
+            ],
+            "cohen_d": 0.0338,
+            "paired_win_rate": 0.4651,
+            "win_rate_ci95": [
+              0.3895,
+              0.5407
+            ],
+            "t_stat": 0.443,
+            "p_ttest": 0.6585234788556571,
+            "p_wilcoxon": 0.7737655848237284
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.0416,
+            "mean_lose": -0.0823,
+            "mean_diff": 0.1239,
+            "mean_diff_ci95": [
+              -0.083,
+              0.34162
+            ],
+            "cohen_d": 0.0762,
+            "paired_win_rate": 0.5366,
+            "win_rate_ci95": [
+              0.4715,
+              0.5976
+            ],
+            "t_stat": 1.196,
+            "p_ttest": 0.23292943731862914,
+            "p_wilcoxon": 0.46926263922141553
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": -0.03416,
+            "mean_lose": -0.12943,
+            "mean_diff": 0.09527,
+            "mean_diff_ci95": [
+              -0.05793,
+              0.24821
+            ],
+            "cohen_d": 0.0589,
+            "paired_win_rate": 0.5072,
+            "win_rate_ci95": [
+              0.4593,
+              0.5526
+            ],
+            "t_stat": 1.205,
+            "p_ttest": 0.2290568136681763,
+            "p_wilcoxon": 0.4187258150993307
+          }
+        },
+        "judo_full_arc": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": -0.22064,
+            "mean_lose": -0.27871,
+            "mean_diff": 0.05807,
+            "mean_diff_ci95": [
+              -0.28607,
+              0.40393
+            ],
+            "cohen_d": 0.0249,
+            "paired_win_rate": 0.5291,
+            "win_rate_ci95": [
+              0.4535,
+              0.6047
+            ],
+            "t_stat": 0.327,
+            "p_ttest": 0.743924208422416,
+            "p_wilcoxon": 0.425676749777783
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.02179,
+            "mean_lose": -0.22444,
+            "mean_diff": 0.24624,
+            "mean_diff_ci95": [
+              -0.05466,
+              0.52869
+            ],
+            "cohen_d": 0.105,
+            "paired_win_rate": 0.5163,
+            "win_rate_ci95": [
+              0.4553,
+              0.5772
+            ],
+            "t_stat": 1.646,
+            "p_ttest": 0.10101580537845956,
+            "p_wilcoxon": 0.28458389463148903
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": -0.07796,
+            "mean_lose": -0.24677,
+            "mean_diff": 0.16881,
+            "mean_diff_ci95": [
+              -0.04467,
+              0.38642
+            ],
+            "cohen_d": 0.0722,
+            "paired_win_rate": 0.5215,
+            "win_rate_ci95": [
+              0.4761,
+              0.5718
+            ],
+            "t_stat": 1.476,
+            "p_ttest": 0.1405849636356154,
+            "p_wilcoxon": 0.1768811470109366
+          }
+        }
+      }
+    },
+    "law2_crux_concentration": {
+      "qwen": {
+        "platonic_dir_coherence": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.15297,
+            "mean_lose": 0.16069,
+            "mean_diff": -0.00773,
+            "mean_diff_ci95": [
+              -0.01663,
+              0.00101
+            ],
+            "cohen_d": -0.1297,
+            "paired_win_rate": 0.4302,
+            "win_rate_ci95": [
+              0.3547,
+              0.5058
+            ],
+            "t_stat": -1.701,
+            "p_ttest": 0.09069649918072523,
+            "p_wilcoxon": 0.07215966725398902
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.14504,
+            "mean_lose": 0.15084,
+            "mean_diff": -0.0058,
+            "mean_diff_ci95": [
+              -0.01388,
+              0.00141
+            ],
+            "cohen_d": -0.0965,
+            "paired_win_rate": 0.4431,
+            "win_rate_ci95": [
+              0.378,
+              0.5081
+            ],
+            "t_stat": -1.514,
+            "p_ttest": 0.13126858868625582,
+            "p_wilcoxon": 0.14842393094799122
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.1483,
+            "mean_lose": 0.15489,
+            "mean_diff": -0.00659,
+            "mean_diff_ci95": [
+              -0.01218,
+              -0.00069
+            ],
+            "cohen_d": -0.1102,
+            "paired_win_rate": 0.4378,
+            "win_rate_ci95": [
+              0.39,
+              0.4856
+            ],
+            "t_stat": -2.254,
+            "p_ttest": 0.024727973530590815,
+            "p_wilcoxon": 0.021883916018551743
+          }
+        },
+        "platonic_sustained_momentum": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.39894,
+            "mean_lose": 0.40631,
+            "mean_diff": -0.00737,
+            "mean_diff_ci95": [
+              -0.02219,
+              0.00759
+            ],
+            "cohen_d": -0.0714,
+            "paired_win_rate": 0.4419,
+            "win_rate_ci95": [
+              0.3663,
+              0.5174
+            ],
+            "t_stat": -0.937,
+            "p_ttest": 0.3502935396067541,
+            "p_wilcoxon": 0.310711574136762
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.38855,
+            "mean_lose": 0.39611,
+            "mean_diff": -0.00755,
+            "mean_diff_ci95": [
+              -0.02066,
+              0.0049
+            ],
+            "cohen_d": -0.0766,
+            "paired_win_rate": 0.4593,
+            "win_rate_ci95": [
+              0.3943,
+              0.5203
+            ],
+            "t_stat": -1.201,
+            "p_ttest": 0.23089270799262487,
+            "p_wilcoxon": 0.21064941647482516
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.39283,
+            "mean_lose": 0.4003,
+            "mean_diff": -0.00748,
+            "mean_diff_ci95": [
+              -0.01719,
+              0.00239
+            ],
+            "cohen_d": -0.0745,
+            "paired_win_rate": 0.4522,
+            "win_rate_ci95": [
+              0.4043,
+              0.5
+            ],
+            "t_stat": -1.523,
+            "p_ttest": 0.1286400246104285,
+            "p_wilcoxon": 0.10735709315731204
+          }
+        },
+        "platonic_hhi_concentration": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.00934,
+            "mean_lose": 0.00923,
+            "mean_diff": 0.00012,
+            "mean_diff_ci95": [
+              -0.00027,
+              0.00055
+            ],
+            "cohen_d": 0.0433,
+            "paired_win_rate": 0.5058,
+            "win_rate_ci95": [
+              0.436,
+              0.5756
+            ],
+            "t_stat": 0.568,
+            "p_ttest": 0.5709235454002459,
+            "p_wilcoxon": 0.6344160696300636
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.008,
+            "mean_lose": 0.00808,
+            "mean_diff": -8e-05,
+            "mean_diff_ci95": [
+              -0.00028,
+              8e-05
+            ],
+            "cohen_d": -0.0594,
+            "paired_win_rate": 0.5163,
+            "win_rate_ci95": [
+              0.4512,
+              0.5772
+            ],
+            "t_stat": -0.931,
+            "p_ttest": 0.35266862382812036,
+            "p_wilcoxon": 0.849147416932237
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.00855,
+            "mean_lose": 0.00855,
+            "mean_diff": -0.0,
+            "mean_diff_ci95": [
+              -0.0002,
+              0.00019
+            ],
+            "cohen_d": -0.001,
+            "paired_win_rate": 0.512,
+            "win_rate_ci95": [
+              0.4641,
+              0.5574
+            ],
+            "t_stat": -0.02,
+            "p_ttest": 0.9838766994579398,
+            "p_wilcoxon": 0.6540687191090229
+          }
+        },
+        "platonic_inv_part_ratio": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 2.5412,
+            "mean_lose": 2.50956,
+            "mean_diff": 0.03164,
+            "mean_diff_ci95": [
+              -0.07378,
+              0.15056
+            ],
+            "cohen_d": 0.0433,
+            "paired_win_rate": 0.5058,
+            "win_rate_ci95": [
+              0.436,
+              0.5756
+            ],
+            "t_stat": 0.568,
+            "p_ttest": 0.5709235454002463,
+            "p_wilcoxon": 0.6344160696300636
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 2.17478,
+            "mean_lose": 2.19783,
+            "mean_diff": -0.02306,
+            "mean_diff_ci95": [
+              -0.07561,
+              0.02281
+            ],
+            "cohen_d": -0.0594,
+            "paired_win_rate": 0.5163,
+            "win_rate_ci95": [
+              0.4512,
+              0.5772
+            ],
+            "t_stat": -0.931,
+            "p_ttest": 0.3526686238281199,
+            "p_wilcoxon": 0.849147416932237
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 2.32555,
+            "mean_lose": 2.3261,
+            "mean_diff": -0.00055,
+            "mean_diff_ci95": [
+              -0.05309,
+              0.05152
+            ],
+            "cohen_d": -0.001,
+            "paired_win_rate": 0.512,
+            "win_rate_ci95": [
+              0.4641,
+              0.5574
+            ],
+            "t_stat": -0.02,
+            "p_ttest": 0.983876699457939,
+            "p_wilcoxon": 0.6540687191090229
+          }
+        },
+        "platonic_top3_energy_share": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.08596,
+            "mean_lose": 0.08582,
+            "mean_diff": 0.00014,
+            "mean_diff_ci95": [
+              -0.002,
+              0.00246
+            ],
+            "cohen_d": 0.0093,
+            "paired_win_rate": 0.5,
+            "win_rate_ci95": [
+              0.4244,
+              0.5756
+            ],
+            "t_stat": 0.122,
+            "p_ttest": 0.902712372215694,
+            "p_wilcoxon": 0.9099145352211605
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.07712,
+            "mean_lose": 0.07703,
+            "mean_diff": 8e-05,
+            "mean_diff_ci95": [
+              -0.00155,
+              0.00175
+            ],
+            "cohen_d": 0.0063,
+            "paired_win_rate": 0.5041,
+            "win_rate_ci95": [
+              0.4431,
+              0.565
+            ],
+            "t_stat": 0.099,
+            "p_ttest": 0.921398393137838,
+            "p_wilcoxon": 0.5011641007144955
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.08076,
+            "mean_lose": 0.08065,
+            "mean_diff": 0.00011,
+            "mean_diff_ci95": [
+              -0.00122,
+              0.00145
+            ],
+            "cohen_d": 0.0076,
+            "paired_win_rate": 0.5024,
+            "win_rate_ci95": [
+              0.4545,
+              0.5502
+            ],
+            "t_stat": 0.156,
+            "p_ttest": 0.8760965760680077,
+            "p_wilcoxon": 0.6035304684663418
+          }
+        }
+      },
+      "granite": {
+        "platonic_dir_coherence": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.19317,
+            "mean_lose": 0.20268,
+            "mean_diff": -0.00952,
+            "mean_diff_ci95": [
+              -0.02117,
+              0.0014
+            ],
+            "cohen_d": -0.124,
+            "paired_win_rate": 0.4477,
+            "win_rate_ci95": [
+              0.3721,
+              0.5176
+            ],
+            "t_stat": -1.627,
+            "p_ttest": 0.10562312087367916,
+            "p_wilcoxon": 0.10540081920718891
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.1881,
+            "mean_lose": 0.19275,
+            "mean_diff": -0.00465,
+            "mean_diff_ci95": [
+              -0.01538,
+              0.00499
+            ],
+            "cohen_d": -0.058,
+            "paired_win_rate": 0.4715,
+            "win_rate_ci95": [
+              0.4106,
+              0.5325
+            ],
+            "t_stat": -0.909,
+            "p_ttest": 0.36411939255894427,
+            "p_wilcoxon": 0.31201508085070595
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.19018,
+            "mean_lose": 0.19684,
+            "mean_diff": -0.00665,
+            "mean_diff_ci95": [
+              -0.01433,
+              0.00091
+            ],
+            "cohen_d": -0.0845,
+            "paired_win_rate": 0.4617,
+            "win_rate_ci95": [
+              0.4139,
+              0.5096
+            ],
+            "t_stat": -1.727,
+            "p_ttest": 0.08486468558938397,
+            "p_wilcoxon": 0.06558859624078299
+          }
+        },
+        "platonic_sustained_momentum": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.50679,
+            "mean_lose": 0.51565,
+            "mean_diff": -0.00886,
+            "mean_diff_ci95": [
+              -0.03144,
+              0.01155
+            ],
+            "cohen_d": -0.0598,
+            "paired_win_rate": 0.5058,
+            "win_rate_ci95": [
+              0.4302,
+              0.5756
+            ],
+            "t_stat": -0.784,
+            "p_ttest": 0.4341257151055721,
+            "p_wilcoxon": 0.42923851361793186
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.50482,
+            "mean_lose": 0.50742,
+            "mean_diff": -0.00261,
+            "mean_diff_ci95": [
+              -0.02285,
+              0.0158
+            ],
+            "cohen_d": -0.017,
+            "paired_win_rate": 0.4756,
+            "win_rate_ci95": [
+              0.4106,
+              0.5366
+            ],
+            "t_stat": -0.267,
+            "p_ttest": 0.7894804517855649,
+            "p_wilcoxon": 0.552584731451512
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.50563,
+            "mean_lose": 0.51081,
+            "mean_diff": -0.00518,
+            "mean_diff_ci95": [
+              -0.0195,
+              0.00936
+            ],
+            "cohen_d": -0.0343,
+            "paired_win_rate": 0.488,
+            "win_rate_ci95": [
+              0.4426,
+              0.5359
+            ],
+            "t_stat": -0.702,
+            "p_ttest": 0.48320552285131435,
+            "p_wilcoxon": 0.3285909974470086
+          }
+        },
+        "platonic_hhi_concentration": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.00753,
+            "mean_lose": 0.00741,
+            "mean_diff": 0.00013,
+            "mean_diff_ci95": [
+              -3e-05,
+              0.0003
+            ],
+            "cohen_d": 0.1131,
+            "paired_win_rate": 0.5233,
+            "win_rate_ci95": [
+              0.4477,
+              0.5988
+            ],
+            "t_stat": 1.484,
+            "p_ttest": 0.13966951218812776,
+            "p_wilcoxon": 0.19794727796333877
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.00735,
+            "mean_lose": 0.00727,
+            "mean_diff": 8e-05,
+            "mean_diff_ci95": [
+              -9e-05,
+              0.00029
+            ],
+            "cohen_d": 0.0547,
+            "paired_win_rate": 0.4919,
+            "win_rate_ci95": [
+              0.4309,
+              0.5569
+            ],
+            "t_stat": 0.858,
+            "p_ttest": 0.39158827306882715,
+            "p_wilcoxon": 0.8639017788126796
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.00743,
+            "mean_lose": 0.00733,
+            "mean_diff": 0.0001,
+            "mean_diff_ci95": [
+              -3e-05,
+              0.00023
+            ],
+            "cohen_d": 0.0742,
+            "paired_win_rate": 0.5048,
+            "win_rate_ci95": [
+              0.4545,
+              0.5526
+            ],
+            "t_stat": 1.517,
+            "p_ttest": 0.12995160621564444,
+            "p_wilcoxon": 0.33301728791244334
+          }
+        },
+        "platonic_inv_part_ratio": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 2.04872,
+            "mean_lose": 2.01451,
+            "mean_diff": 0.03421,
+            "mean_diff_ci95": [
+              -0.00938,
+              0.08094
+            ],
+            "cohen_d": 0.1131,
+            "paired_win_rate": 0.5233,
+            "win_rate_ci95": [
+              0.4477,
+              0.5988
+            ],
+            "t_stat": 1.484,
+            "p_ttest": 0.13966951218812787,
+            "p_wilcoxon": 0.19794727796333877
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 1.99962,
+            "mean_lose": 1.97759,
+            "mean_diff": 0.02204,
+            "mean_diff_ci95": [
+              -0.02414,
+              0.07839
+            ],
+            "cohen_d": 0.0547,
+            "paired_win_rate": 0.4919,
+            "win_rate_ci95": [
+              0.4309,
+              0.5569
+            ],
+            "t_stat": 0.858,
+            "p_ttest": 0.391588273068827,
+            "p_wilcoxon": 0.8639017788126796
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 2.01983,
+            "mean_lose": 1.99278,
+            "mean_diff": 0.02705,
+            "mean_diff_ci95": [
+              -0.00707,
+              0.06366
+            ],
+            "cohen_d": 0.0742,
+            "paired_win_rate": 0.5048,
+            "win_rate_ci95": [
+              0.4545,
+              0.5526
+            ],
+            "t_stat": 1.517,
+            "p_ttest": 0.12995160621564447,
+            "p_wilcoxon": 0.33301728791244334
+          }
+        },
+        "platonic_top3_energy_share": {
+          "discovery_val": {
+            "n_pairs": 172,
+            "mean_win": 0.07414,
+            "mean_lose": 0.07277,
+            "mean_diff": 0.00138,
+            "mean_diff_ci95": [
+              -0.00077,
+              0.00361
+            ],
+            "cohen_d": 0.0939,
+            "paired_win_rate": 0.4884,
+            "win_rate_ci95": [
+              0.4126,
+              0.5698
+            ],
+            "t_stat": 1.231,
+            "p_ttest": 0.22003451125738768,
+            "p_wilcoxon": 0.39695690772014647
+          },
+          "optima": {
+            "n_pairs": 246,
+            "mean_win": 0.07141,
+            "mean_lose": 0.07042,
+            "mean_diff": 0.00099,
+            "mean_diff_ci95": [
+              -0.00106,
+              0.0032
+            ],
+            "cohen_d": 0.0574,
+            "paired_win_rate": 0.4715,
+            "win_rate_ci95": [
+              0.4106,
+              0.5366
+            ],
+            "t_stat": 0.9,
+            "p_ttest": 0.3691222934649658,
+            "p_wilcoxon": 0.9860742449108559
+          },
+          "heldout_all": {
+            "n_pairs": 418,
+            "mean_win": 0.07253,
+            "mean_lose": 0.07139,
+            "mean_diff": 0.00115,
+            "mean_diff_ci95": [
+              -0.00044,
+              0.00269
+            ],
+            "cohen_d": 0.0708,
+            "paired_win_rate": 0.4785,
+            "win_rate_ci95": [
+              0.4306,
+              0.5264
+            ],
+            "t_stat": 1.448,
+            "p_ttest": 0.14834651603289953,
+            "p_wilcoxon": 0.5811539989272585
+          }
+        }
+      }
+    },
+    "law3_post_peel0_persistence": {
+      "qwen": {
+        "discovery_val": {
+          "wr_before_peel0": 0.6628,
+          "wr_after_peel0": 0.6628,
+          "excess_retention": 1.0,
+          "p_after_peel0": 4.596105023907442e-06,
+          "win_rate_ci95_after": [
+            0.593,
+            0.7326
+          ]
+        },
+        "optima": {
+          "wr_before_peel0": 0.6057,
+          "wr_after_peel0": 0.6016,
+          "excess_retention": 0.9615,
+          "p_after_peel0": 0.001091817019660721,
+          "win_rate_ci95_after": [
+            0.5407,
+            0.6626
+          ]
+        },
+        "heldout_all": {
+          "wr_before_peel0": 0.6292,
+          "wr_after_peel0": 0.6268,
+          "excess_retention": 0.9815,
+          "p_after_peel0": 4.6927118080815154e-08,
+          "win_rate_ci95_after": [
+            0.5789,
+            0.6722
+          ]
+        }
+      },
+      "granite": {
+        "discovery_val": {
+          "wr_before_peel0": 0.6163,
+          "wr_after_peel0": 0.6047,
+          "excess_retention": 0.9,
+          "p_after_peel0": 0.0014327310288732575,
+          "win_rate_ci95_after": [
+            0.5291,
+            0.6802
+          ]
+        },
+        "optima": {
+          "wr_before_peel0": 0.5285,
+          "wr_after_peel0": 0.5325,
+          "excess_retention": 1.1429,
+          "p_after_peel0": 0.1336866075482058,
+          "win_rate_ci95_after": [
+            0.4675,
+            0.5935
+          ]
+        },
+        "heldout_all": {
+          "wr_before_peel0": 0.5646,
+          "wr_after_peel0": 0.5622,
+          "excess_retention": 0.963,
+          "p_after_peel0": 0.0011195941384818382,
+          "win_rate_ci95_after": [
+            0.5144,
+            0.6077
+          ]
+        }
+      },
+      "consensus": {
+        "discovery_val": {
+          "wr_before_peel0": 0.6453,
+          "wr_after_peel0": 0.6337,
+          "excess_retention": 0.92,
+          "p_after_peel0": 2.595951088644368e-05,
+          "win_rate_ci95_after": [
+            0.564,
+            0.7093
+          ]
+        },
+        "optima": {
+          "wr_before_peel0": 0.5894,
+          "wr_after_peel0": 0.5772,
+          "excess_retention": 0.8636,
+          "p_after_peel0": 0.004390926896830374,
+          "win_rate_ci95_after": [
+            0.5122,
+            0.6382
+          ]
+        },
+        "heldout_all": {
+          "wr_before_peel0": 0.6124,
+          "wr_after_peel0": 0.6005,
+          "excess_retention": 0.8936,
+          "p_after_peel0": 8.983150553485379e-07,
+          "win_rate_ci95_after": [
+            0.555,
+            0.6483
+          ]
+        }
+      }
+    }
+  },
+  "platonic_peels": {
+    "peels": [
+      {
+        "peel": 1,
+        "block_a": 240,
+        "block_b": 240,
+        "rho_act_val": 0.46,
+        "subspace_cos_val": 0.7301,
+        "p_sub_val": 9.999000099990002e-05,
+        "Q_procrustes": [
+          [
+            0.9661668341794426,
+            0.1999996688084886,
+            0.13579988745317284,
+            0.08988977459018813
+          ],
+          [
+            0.0356771639159351,
+            0.4232828618682493,
+            -0.31556522028075557,
+            -0.8485147910158664
+          ],
+          [
+            -0.25354936093538477,
+            0.7682848990735931,
+            0.5648297721040811,
+            0.16253726947869446
+          ],
+          [
+            -0.03100822593841485,
+            0.43654331420902515,
+            -0.7502961487717474,
+            0.49550389895725033
+          ]
+        ],
+        "stable_rank_a": 1.737,
+        "stable_rank_b": 2.312,
+        "train_win_rate_a": 0.5482,
+        "train_win_rate_b": 0.5629,
+        "train_win_rate_consensus": 0.5541,
+        "train_t_a": 2.105,
+        "train_t_b": 3.402,
+        "train_t_consensus": 3.635,
+        "train_logit_var_a": 3.8088341414186214e-05,
+        "train_logit_var_b": 0.00011817366668904454,
+        "deflation_residual": 1.2858363946863373e-07
+      },
+      {
+        "peel": 2,
+        "block_a": 342,
+        "block_b": 304,
+        "rho_act_val": 0.3848,
+        "subspace_cos_val": 0.5471,
+        "p_sub_val": 9.999000099990002e-05,
+        "Q_procrustes": [
+          [
+            -0.4139322532639164,
+            0.426535963875576,
+            -0.5958974133533348,
+            -0.5400309565084164
+          ],
+          [
+            0.7528251487011115,
+            -0.20568970667072384,
+            -0.62309532375387,
+            -0.051944754970262075
+          ],
+          [
+            -0.1326438813012098,
+            0.408775517227526,
+            -0.3640852837980275,
+            0.8262869255836189
+          ],
+          [
+            -0.49428735159252923,
+            -0.7801675413690409,
+            -0.35227886169421874,
+            0.15138766479887084
+          ]
+        ],
+        "stable_rank_a": 3.262,
+        "stable_rank_b": 2.515,
+        "train_win_rate_a": 0.5819,
+        "train_win_rate_b": 0.5219,
+        "train_win_rate_consensus": 0.5482,
+        "train_t_a": 3.263,
+        "train_t_b": 0.72,
+        "train_t_consensus": 3.015,
+        "train_logit_var_a": 4.422488591445333e-06,
+        "train_logit_var_b": 1.0471691326414821e-05,
+        "deflation_residual": 8.40321640312419e-08
+      },
+      {
+        "peel": 3,
+        "block_a": 139,
+        "block_b": 83,
+        "rho_act_val": 0.3733,
+        "subspace_cos_val": 0.6235,
+        "p_sub_val": 9.999000099990002e-05,
+        "Q_procrustes": [
+          [
+            0.43023273473477097,
+            -0.0350636512225137,
+            -0.7113479558853497,
+            -0.5546660436544874
+          ],
+          [
+            0.4223675810313348,
+            0.8069747712459325,
+            0.3654076923945591,
+            -0.19202750689731124
+          ],
+          [
+            0.6835026650539753,
+            -0.5691477868025898,
+            0.4566349168619429,
+            -0.019479639224431036
+          ],
+          [
+            -0.41149669174914716,
+            -0.15373046449300376,
+            0.3898023302894747,
+            -0.8093772669572376
+          ]
+        ],
+        "stable_rank_a": 2.513,
+        "stable_rank_b": 2.592,
+        "train_win_rate_a": 0.5307,
+        "train_win_rate_b": 0.5409,
+        "train_win_rate_consensus": 0.5395,
+        "train_t_a": 0.677,
+        "train_t_b": 2.648,
+        "train_t_consensus": 2.568,
+        "train_logit_var_a": 4.02058708956977e-06,
+        "train_logit_var_b": 5.19195561289671e-06,
+        "deflation_residual": 8.872157001065045e-08
+      },
+      {
+        "peel": 4,
+        "block_a": 244,
+        "block_b": 193,
+        "rho_act_val": 0.2818,
+        "subspace_cos_val": 0.5506,
+        "p_sub_val": 9.999000099990002e-05,
+        "Q_procrustes": [
+          [
+            0.4707306982217281,
+            -0.47822633469178444,
+            0.25846237513252124,
+            -0.6949168174679632
+          ],
+          [
+            0.6857672866944325,
+            -0.32253368681070627,
+            -0.32565063870613065,
+            0.5653732491746831
+          ],
+          [
+            -0.4443237597529039,
+            -0.5569786117776423,
+            -0.6805704228597965,
+            -0.1708072658575524
+          ],
+          [
+            0.3327344808860133,
+            0.5975336138677095,
+            -0.6033015511993842,
+            -0.41020553853906727
+          ]
+        ],
+        "stable_rank_a": 2.748,
+        "stable_rank_b": 2.896,
+        "train_win_rate_a": 0.5175,
+        "train_win_rate_b": 0.5453,
+        "train_win_rate_consensus": 0.5322,
+        "train_t_a": 0.44,
+        "train_t_b": 3.051,
+        "train_t_consensus": 2.466,
+        "train_logit_var_a": 1.4089723757398113e-06,
+        "train_logit_var_b": 5.062277715839586e-06,
+        "deflation_residual": 1.6229819227467793e-07
+      },
+      {
+        "peel": 5,
+        "block_a": 355,
+        "block_b": 200,
+        "rho_act_val": 0.3048,
+        "subspace_cos_val": 0.7538,
+        "p_sub_val": 9.999000099990002e-05,
+        "Q_procrustes": [
+          [
+            -0.5031503574418492,
+            0.18258721465713917,
+            -0.8431353296592332,
+            -0.05122931514576777
+          ],
+          [
+            0.537178076743476,
+            -0.6225745271187213,
+            -0.47447988267873786,
+            0.3141807011613735
+          ],
+          [
+            0.17192508454485206,
+            -0.2532725043470781,
+            -0.09992205632036877,
+            -0.9467367038975061
+          ],
+          [
+            0.6547680482251452,
+            0.7175764111008723,
+            -0.23239457711895367,
+            -0.048535119045175434
+          ]
+        ],
+        "stable_rank_a": 2.599,
+        "stable_rank_b": 2.33,
+        "train_win_rate_a": 0.538,
+        "train_win_rate_b": 0.5146,
+        "train_win_rate_consensus": 0.5365,
+        "train_t_a": 1.992,
+        "train_t_b": 0.914,
+        "train_t_consensus": 2.185,
+        "train_logit_var_a": 9.990770093727217e-06,
+        "train_logit_var_b": 1.5038681989441216e-05,
+        "deflation_residual": 6.389576506468243e-08
+      }
+    ],
+    "max_deflation_residual": 1.6229819227467793e-07
+  },
+  "non_platonic_peels": {
+    "peels": [
+      {
+        "peel": 1,
+        "block_a": 285,
+        "block_b": -1,
+        "rho_act_val": null,
+        "subspace_cos_val": null,
+        "p_sub_val": null,
+        "Q_procrustes": null,
+        "stable_rank_a": 2.593,
+        "stable_rank_b": 0.0,
+        "train_win_rate_a": 0.5556,
+        "train_win_rate_b": 0.5,
+        "train_win_rate_consensus": 0.5556,
+        "train_t_a": 3.594,
+        "train_t_b": 0.0,
+        "train_t_consensus": 3.594,
+        "train_logit_var_a": 1.382280527146978e-05,
+        "train_logit_var_b": 0.0,
+        "deflation_residual": 4.410861488589315e-08
+      },
+      {
+        "peel": 2,
+        "block_a": 282,
+        "block_b": -1,
+        "rho_act_val": null,
+        "subspace_cos_val": null,
+        "p_sub_val": null,
+        "Q_procrustes": null,
+        "stable_rank_a": 3.201,
+        "stable_rank_b": 0.0,
+        "train_win_rate_a": 0.5468,
+        "train_win_rate_b": 0.5,
+        "train_win_rate_consensus": 0.5468,
+        "train_t_a": 2.47,
+        "train_t_b": 0.0,
+        "train_t_consensus": 2.47,
+        "train_logit_var_a": 1.9292999346849503e-05,
+        "train_logit_var_b": 0.0,
+        "deflation_residual": 4.869010804409447e-08
+      },
+      {
+        "peel": 3,
+        "block_a": 137,
+        "block_b": -1,
+        "rho_act_val": null,
+        "subspace_cos_val": null,
+        "p_sub_val": null,
+        "Q_procrustes": null,
+        "stable_rank_a": 2.145,
+        "stable_rank_b": 0.0,
+        "train_win_rate_a": 0.5468,
+        "train_win_rate_b": 0.5,
+        "train_win_rate_consensus": 0.5468,
+        "train_t_a": 1.99,
+        "train_t_b": 0.0,
+        "train_t_consensus": 1.99,
+        "train_logit_var_a": 9.079995483430542e-06,
+        "train_logit_var_b": 0.0,
+        "deflation_residual": 9.645907150554781e-08
+      },
+      {
+        "peel": 4,
+        "block_a": 73,
+        "block_b": -1,
+        "rho_act_val": null,
+        "subspace_cos_val": null,
+        "p_sub_val": null,
+        "Q_procrustes": null,
+        "stable_rank_a": 2.388,
+        "stable_rank_b": 0.0,
+        "train_win_rate_a": 0.5365,
+        "train_win_rate_b": 0.5,
+        "train_win_rate_consensus": 0.5365,
+        "train_t_a": 2.361,
+        "train_t_b": 0.0,
+        "train_t_consensus": 2.361,
+        "train_logit_var_a": 9.724935952198247e-06,
+        "train_logit_var_b": 0.0,
+        "deflation_residual": 4.1846476286749434e-08
+      },
+      {
+        "peel": 5,
+        "block_a": 326,
+        "block_b": -1,
+        "rho_act_val": null,
+        "subspace_cos_val": null,
+        "p_sub_val": null,
+        "Q_procrustes": null,
+        "stable_rank_a": 2.384,
+        "stable_rank_b": 0.0,
+        "train_win_rate_a": 0.5336,
+        "train_win_rate_b": 0.5,
+        "train_win_rate_consensus": 0.5336,
+        "train_t_a": 1.808,
+        "train_t_b": 0.0,
+        "train_t_consensus": 1.808,
+        "train_logit_var_a": 2.9279408433462865e-06,
+        "train_logit_var_b": 0.0,
+        "deflation_residual": 1.6290682749304914e-07
+      }
+    ],
+    "max_deflation_residual": 1.6290682749304914e-07
+  },
+  "ui_polar_traces": [
+    {
+      "pair_id": "t3_1e4v4u__t1_c9wtome__t1_c9wv444",
+      "domain": "Economics_Finance_Labor",
+      "op_title": "I think people who think they shouldn't have to watch ads are immature and self-centered. CMV",
+      "win": {
+        "reply_id": "t1_c9wtome",
+        "n_sentences": 8,
+        "cos_alpha": [
+          -0.0276,
+          0.0063,
+          0.0245,
+          -0.0056,
+          -0.0051,
+          -0.0054,
+          -0.0949,
+          0.101
+        ],
+        "e_perp": [
+          0.73275,
+          0.99969,
+          0.99992,
+          0.99516,
+          0.99891,
+          0.99945,
+          0.98607,
+          0.96872
+        ],
+        "sentences": [
+          "It's a principle of lost business.",
+          "If you go into a website with the intention of using adblock, you probably don't like ads and don't plan on EVER buying from them, let alone pay attention.",
+          "So you were lost business anyway.",
+          "Watching the add doesn't make any difference.",
+          "Whether you watch the ad or don't watch it, the company hasn't gained a customer, you were always a lost customer.",
+          "There's no net gain profit.",
+          "People who use adblock aren't within the target demographic of an ad.",
+          "An ad has a target demographic of people who will actually look at and listen to said ad."
+        ]
+      },
+      "lose": {
+        "reply_id": "t1_c9wv444",
+        "n_sentences": 5,
+        "cos_alpha": [
+          0.0014,
+          -0.0338,
+          -0.1084,
+          0.0234,
+          0.28
+        ],
+        "e_perp": [
+          0.75993,
+          0.99743,
+          0.98944,
+          0.98855,
+          0.97381
+        ],
+        "sentences": [
+          "I'm surprised no one mentioned this in their arguments, but in general, ads, especially banner ads, are paid per click not per view.",
+          "That means going to a site and never clicking an ad, and going to a site and using ad block to hide the ads is exactly the same thing.",
+          "If you already know you won't click on any ads, then go ahead and use Adblock.",
+          "Not to mention that ads, which are served from 3rd party ad servers, are a common attack vector for malicious code.",
+          "So using Adblock and click-to-flash/java are good ideas in general from a security standpoint."
+        ]
+      }
+    },
+    {
+      "pair_id": "t3_2zhhcc__t1_cpj0ejq__t1_cpiyxlc",
+      "domain": "Economics_Finance_Labor",
+      "op_title": "CMV: Walmart is an evil corporation, which is bad for the USA and the world",
+      "win": {
+        "reply_id": "t1_cpj0ejq",
+        "n_sentences": 9,
+        "cos_alpha": [
+          -0.0693,
+          0.0002,
+          -0.0272,
+          -0.028,
+          -0.0222,
+          -0.0537,
+          -0.0657,
+          -0.0611,
+          -0.0753
+        ],
+        "e_perp": [
+          0.75912,
+          0.99717,
+          0.99944,
+          1.0,
+          0.99998,
+          0.99866,
+          0.99977,
+          1.0,
+          1.0
+        ],
+        "sentences": [
+          "> Overall, the they a net negative for the world",
+          "A few highlights from their Global Responsibility Report [URL]",
+          "Renewable Energy: Building on the momentum of becoming the largest on-site green power generator in the U.S., we pledged to increase our supply of renewable energy globally by 600% by the end of 2020.",
+          "Sustainability Index: We\u2019re expanding the Sustainability Index and measurement to international markets with the goal of improving product sustainability at a global level.",
+          "Associates: In addition to promoting about 190,000 U.S. associates in 2013, 51% of our new hires were women and 49% were people of color.",
+          "Fighting Hunger Together: Walmart and the Walmart Foundation delivered on their commitment of $2 billion in cash and in-kind giving to fight hunger in America one year ahead of schedule.",
+          "Volunteerism: Collectively, our U.S. associates volunteered more than 1.8 million hours, resulting in $17 million in donations in support of local organizations in FY 2014.",
+          "Veterans: We hired more than 32,000 U.S. military veterans within the first eight months of announcing our Welcome Home Commitment.",
+          "Emergency preparedness: We collaborated with the United Nations Office for Disaster Risk Reduction to leverage our best practices in helping build resiliency in communities around the world."
+        ]
+      },
+      "lose": {
+        "reply_id": "t1_cpiyxlc",
+        "n_sentences": 16,
+        "cos_alpha": [
+          -0.0789,
+          -0.1197,
+          0.0702,
+          -0.0255,
+          -0.0378,
+          -0.0512,
+          -0.1102,
+          -0.1006,
+          -0.065,
+          -0.0329,
+          -0.0045,
+          -0.0488,
+          -0.0555,
+          -0.0238,
+          -0.0432,
+          -0.0228
+        ],
+        "e_perp": [
+          0.67881,
+          0.99793,
+          0.942,
+          0.98695,
+          0.99978,
+          0.99992,
+          0.99537,
+          0.99997,
+          0.99768,
+          0.99975,
+          0.99931,
+          0.99669,
+          0.99984,
+          0.99931,
+          0.99951,
+          0.99917
+        ],
+        "sentences": [
+          "> Crime runs rampant in their parking lots with little care from them.",
+          "Walmart is not a police force.",
+          "Why should they have the obligation to stop crime in their parking lot?",
+          "They have cameras, and will release footage to *actual* police when necessary.",
+          "> They ruthlessly crush and destroy smaller companies that work with them",
+          "Those companies are at fault for being bad at negotiation.",
+          "If you want your product to sell at Walmart, then you play by Walmart rules.",
+          "They are free to sell their product elsewhere.",
+          "Walmart wanting good deals is not evil.",
+          "> they don't pay their employees a living wage",
+          "They pay at least the minimum wage, which is what you should expect for that type of job.",
+          "Nobody is forced to work at Walmart, so these people are voluntarily working for that wage.",
+          "It is not evil to not have competitive wages.",
+          "> Overall, the they a net negative for the world - their deals are deceiving as they use loss leaders to lure in shoppers who then purchase items that are actually more expensive than competitors, etc.",
+          "Basic marketing (with loss leaders) is not evil.",
+          "Nobody is forcing you to shop there, and many people enjoy the savings."
+        ]
+      }
+    },
+    {
+      "pair_id": "t3_1gf3p8__t1_cajmk48__t1_cajlq76",
+      "domain": "Science_Tech_Health_Environment",
+      "op_title": "I believe people should be given psychoactive drugs that increases their productivity, like stimulants (Adderall, etc). CMV",
+      "win": {
+        "reply_id": "t1_cajmk48",
+        "n_sentences": 18,
+        "cos_alpha": [
+          0.1492,
+          0.1665,
+          0.0961,
+          0.1267,
+          0.1957,
+          0.1511,
+          0.0758,
+          0.1617,
+          0.1547,
+          0.0651,
+          0.1072,
+          0.1571,
+          0.1639,
+          0.2478,
+          0.193,
+          0.1788,
+          0.2633,
+          0.0179
+        ],
+        "e_perp": [
+          0.77231,
+          0.99999,
+          0.99368,
+          0.99948,
+          0.994,
+          0.99831,
+          0.99223,
+          0.99411,
+          0.99909,
+          0.99648,
+          0.99925,
+          0.99854,
+          0.99974,
+          0.99502,
+          0.99821,
+          0.99975,
+          0.99571,
+          0.94681
+        ],
+        "sentences": [
+          "I think what you're forgetting here is the possibility of dependence.",
+          "Some people with ADHD don't take these medications specifically because they've already developed coping mechanisms to help increase their productivity.",
+          "If you start on these meds young, these mechanisms never develop.",
+          "This means that if they go off meds, they lose all productivity.",
+          "Now a second thing to consider is this: due to the way that adderall and other stimulants interact with the brain, they create a dependency.",
+          "As part of that dependency, the receptors in the the synapse get saturated, and are removed due to their redundancy.",
+          "This essentially means that if you don't have ADHD and are on these drugs, you will get ADHD.",
+          "So now assuming that we can supply the entire country with stimulants (which I imagine our current industry couldn't handle), once they become dependent, they essentially turn from super productive to regularly productive people, unless you increase the dosage.",
+          "And if there is any sort of disruption in the supplytrain, like a natural disaster, or other problems, you suddenly have a nation of people who have severe ADHD, and have no idea how to deal with it because they haven't spent the past 30 years learning how to deal with it.",
+          "If you need an analogy think of coffee.",
+          "Coffee has a stimulant that people use to be more productive, and a lot of people drink it everyday.",
+          "But when someone doesn't get their morning cuppa, or misses a day, they can go into withdrawal, being cranky and tired, and most likely unproductive.",
+          "You say that government regulation will help, but what do you propose?",
+          "Already there is an underground market for these drugs.",
+          "Do you propose limiting the amount one person can buy?",
+          "Then there are proxy buyers willing to sell.",
+          "There will always be a way around the system.",
+          "Now compared with those side effects, do we really think that the trade off for a little more productivity is worth it?"
+        ]
+      },
+      "lose": {
+        "reply_id": "t1_cajlq76",
+        "n_sentences": 9,
+        "cos_alpha": [
+          0.0356,
+          0.2211,
+          0.2124,
+          0.2041,
+          0.1964,
+          0.2446,
+          0.2965,
+          0.1978,
+          0.2349
+        ],
+        "e_perp": [
+          0.67306,
+          0.97228,
+          0.99677,
+          0.99995,
+          1.0,
+          0.99977,
+          0.99582,
+          0.98401,
+          0.99964
+        ],
+        "sentences": [
+          "People shouldn't be given these drugs at all.",
+          "If they want to use them, they should have to buy them.",
+          "There is no reason the government should give people psychoactive drugs and there is no way we could afford them as is.",
+          "The cost to medicate the entire US with adderall for a year, assuming a population of 313.9 million people taking one 20mg tablet given to them in packs of 60, which would be enough for two months, would cost over 103 billion dollars at the current market price of around 55 dollars per 60 20 mg tablets.",
+          "Now eventually, this would wear off and the 20mg adderall would not be enough to give the same effects so we might bump the dosage to 30 mg and then bump it further to 40 mg tablets and since I'm not a doctor or somebody qualified, I couldn't tell you where that ends.",
+          "The costs are utterly ridiculous and I don't think we would see a growth in tax revenue that would allow us to recoup our losses.",
+          "Furthermore, there are some risks involved with adderall that could boost the cost of our healthcare across the country, and also the level of accidental death due to an adderall overdose.",
+          "There are simply too many variables involved in giving people these drugs.",
+          "However I would not discourage the purchase of these drugs by people willing to put their own money towards them as I support the legalization of all illegal and prescription drugs and their purchase without a prescription."
+        ]
+      }
+    },
+    {
+      "pair_id": "t3_1twegt__t1_cecdht1__t1_cec3tm1",
+      "domain": "Economics_Finance_Labor",
+      "op_title": "I think property tax should be attached to the owner and not the property, CMV",
+      "win": {
+        "reply_id": "t1_cecdht1",
+        "n_sentences": 4,
+        "cos_alpha": [
+          0.0704,
+          0.1015,
+          0.0753,
+          0.0806
+        ],
+        "e_perp": [
+          0.79556,
+          0.99947,
+          0.99897,
+          0.99947
+        ],
+        "sentences": [
+          "If the buyer knows about the lien then it shouldn't make much difference.",
+          "If I'm willing to pay $100,000 for the property and there's a $10,000 lien on it then I pay $90,000 to the current owner and $10,000 to pay off the lien.",
+          "If I'm willing to pay $100,000 and the owner has a personal debt of $10,000 then I give him $100,000 and he pays off the $10,000.",
+          "Either way, it costs me just as much and the money ends up in the same place."
+        ]
+      },
+      "lose": {
+        "reply_id": "t1_cec3tm1",
+        "n_sentences": 5,
+        "cos_alpha": [
+          0.1118,
+          0.1402,
+          0.1722,
+          0.1734,
+          0.1123
+        ],
+        "e_perp": [
+          0.79041,
+          0.99953,
+          0.99811,
+          1.0,
+          0.987
+        ],
+        "sentences": [
+          "It isn't particularly fair to ask your new neighbors to pay the back taxes either.",
+          "In effect that's what would happen if the debt followed the previous owner, because they're likely broke and won't pay it.",
+          "The shortfall would have to be covered by increasing taxes on everyone else in the area a bit.",
+          "On the other hand I think you should be able to pursue the debt against the previous owner.",
+          "You probably won't have any more success in collecting, but maybe you can sell the debt to a collections agency or write it off against tax."
+        ]
+      }
+    },
+    {
+      "pair_id": "t3_2df7cg__t1_cjp0py1__t1_cjoxaq9",
+      "domain": "Science_Tech_Health_Environment",
+      "op_title": "CMV: Life in the countryside better fosters social and environmental values.",
+      "win": {
+        "reply_id": "t1_cjp0py1",
+        "n_sentences": 8,
+        "cos_alpha": [
+          0.1311,
+          0.08,
+          0.0894,
+          0.0751,
+          0.0813,
+          0.1443,
+          0.0259,
+          0.0499
+        ],
+        "e_perp": [
+          0.73374,
+          0.996,
+          0.99996,
+          0.99892,
+          1.0,
+          0.99817,
+          0.99127,
+          0.99997
+        ],
+        "sentences": [
+          "From a purely practical view, urban areas have a lower environmental impact per capita than rural areas.",
+          "Urban dwellers consume less energy because they tend to live in much smaller homes and in the case of apartments, town homes, etc., benefit from the insulation of other units.",
+          "More efficient transportation and delivery networks exist requiring less fuel to deliver stuff.",
+          "Also, things are generally closer requiring shorter drives or are within walking distance.",
+          "Mass transit systems negate the need for cars.",
+          "So, in practical terms urban areas are much more environmentally sound as a whole.",
+          "As far as attitudes, I don't think you can generalize.",
+          "Every place has its own character."
+        ]
+      },
+      "lose": {
+        "reply_id": "t1_cjoxaq9",
+        "n_sentences": 4,
+        "cos_alpha": [
+          0.0577,
+          0.0706,
+          0.0566,
+          0.0755
+        ],
+        "e_perp": [
+          0.73934,
+          0.99997,
+          0.99862,
+          0.99993
+        ],
+        "sentences": [
+          "It really depends on your company.",
+          "Perhaps unlike rural communities, urban society generally allows for a very diverse cast of people.",
+          "If you really want to find people with strong social and environmental values, I promise not everybody in a city will have them, but because of the size of the city at least some group is bound to think that way.",
+          "So while life in the countryside may foster better social/environmental values on average, you certainly won't be alone in the city if those are ideals you treasure highly."
+        ]
+      }
+    },
+    {
+      "pair_id": "t3_1c7z1a__t1_c9dyhme__t1_c9dypb1",
+      "domain": "Science_Tech_Health_Environment",
+      "op_title": "I think that according to current standards, homosexuality/Tran sexuality must be considered mental illnesses. Please CMV",
+      "win": {
+        "reply_id": "t1_c9dyhme",
+        "n_sentences": 9,
+        "cos_alpha": [
+          -0.0082,
+          -0.05,
+          -0.0573,
+          -0.0861,
+          0.0075,
+          -0.0325,
+          -0.0825,
+          0.0089,
+          0.1055
+        ],
+        "e_perp": [
+          0.71311,
+          0.99711,
+          0.999,
+          0.9978,
+          0.99231,
+          0.99475,
+          0.99661,
+          0.99666,
+          0.99882
+        ],
+        "sentences": [
+          "It looks like left-handedness might also qualify as a mental illness under the definition you're using.",
+          "It's not statistically \"normal,\" and it can cause problems for a person living in a right handed society.",
+          "If you look at the history of left-handedness, in the past it was generally believed to be something awful.",
+          "Rather than an illness, don't modern folks look at left-handedness as a natural variation of the Human condition?",
+          "Gender-sex variance such as homosexuality, transsex and intersex are natural variants, like left-handedness.",
+          "Since gender-sex variances have resisted aggressive social efforts to eradicate them over thousands of years, they appear to be programmed into our biology and have some value for our species.",
+          "For a more thorough discussion:",
+          "* [Homosexuality as a Consequence of Epigenetically Canalized Sexual Development - Rice, et al, The Quarterly Review of Biology Vol.",
+          "87, No. 4, December 2012]([URL]"
+        ]
+      },
+      "lose": {
+        "reply_id": "t1_c9dypb1",
+        "n_sentences": 7,
+        "cos_alpha": [
+          0.0255,
+          0.0123,
+          0.0059,
+          0.0581,
+          0.0113,
+          -0.0703,
+          0.2207
+        ],
+        "e_perp": [
+          0.7183,
+          0.99881,
+          0.99896,
+          0.99946,
+          0.9927,
+          0.98463,
+          0.95514
+        ],
+        "sentences": [
+          "You're right that both personality disorders and homosexuality imply a certain permanent state of being outside traditional social expectations.",
+          "Personality disorders are notoriously tough to define, but they're usually associated with a certain lack of important social or behavioral skills.",
+          "Antisocial personality disorder (psychopathy) is characterized by a lack of ability to empathize.",
+          "Moreover, personality disorders are pervasive -- they affect all of a person's social interactions, whereas homosexuality only affects sexual relationships and desires -- family relationships, for example, shouldn't be affected at all (except indirectly through stigma).",
+          "Homosexuality just doesn't come with that sort of cognitive disability.",
+          "There's nothing that a \"normal\" person can do that a LGBT person cannot do.",
+          "All of the disadvantage comes from social stigma."
+        ]
+      }
+    },
+    {
+      "pair_id": "t3_32hhbc__t1_cqb9fec__t1_cqc0dzn",
+      "domain": "Economics_Finance_Labor",
+      "op_title": "CMV: Settlements from lawsuits against police departments should be paid at least partially out of police pension funds.",
+      "win": {
+        "reply_id": "t1_cqb9fec",
+        "n_sentences": 6,
+        "cos_alpha": [
+          0.0571,
+          0.2331,
+          0.3288,
+          0.2636,
+          0.2925,
+          0.1965
+        ],
+        "e_perp": [
+          0.64065,
+          0.97055,
+          0.98577,
+          0.99006,
+          0.999,
+          0.97285
+        ],
+        "sentences": [
+          "This misapprehends how a pension works.",
+          "The pension is an obligation by the employer to make payments according to a contractual schedule.",
+          "The pension fund is the pool of money set aside for that purpose.",
+          "If the fund goes dry, the obligation doesn't go away.",
+          "Rather, it reverts to the employer, who is obligated to make up the shortfall.",
+          "Taking the money from a pension fund would just make it come out of a municipal budget anyway, so it's just a circuitous route of what we're doing already where the money comes from the taxpayer."
+        ]
+      },
+      "lose": {
+        "reply_id": "t1_cqc0dzn",
+        "n_sentences": 4,
+        "cos_alpha": [
+          0.0788,
+          0.0437,
+          0.1126,
+          0.185
+        ],
+        "e_perp": [
+          0.64568,
+          0.99765,
+          0.99617,
+          0.99976
+        ],
+        "sentences": [
+          "You also assume that settlement means the officer was guilty.",
+          "For as many valid cases as there are against officers, there are cases without merit.",
+          "The only thing that a lawsuit settlement means is that the cost of going through the trial would be more expensive than just paying someone.",
+          "This could mean you pay someone $5000 so you don't have to spend $20,000 on legal fees even though you have an open and shut case."
+        ]
+      }
+    },
+    {
+      "pair_id": "t3_2jp9x4__t1_cldt2z1__t1_cldskot",
+      "domain": "Economics_Finance_Labor",
+      "op_title": "CMV: non-working housewives do as much work as their husbands that earn money. i.e. their work is equally as \"profitable\".",
+      "win": {
+        "reply_id": "t1_cldt2z1",
+        "n_sentences": 14,
+        "cos_alpha": [
+          -0.0274,
+          -0.0457,
+          -0.1113,
+          -0.0788,
+          0.0072,
+          -0.061,
+          -0.006,
+          -0.0403,
+          -0.0045,
+          -0.0546,
+          0.0459,
+          -0.0031,
+          -0.0498,
+          -0.0427
+        ],
+        "e_perp": [
+          0.59038,
+          0.99966,
+          0.99448,
+          0.99912,
+          0.98783,
+          0.99432,
+          0.99651,
+          0.99851,
+          0.99887,
+          0.99748,
+          0.99284,
+          0.99704,
+          0.99647,
+          0.99952
+        ],
+        "sentences": [
+          "I agree with you in part, but the word \"profitable\" doesn't apply here.",
+          "What you are essentially talking about is \"front office\" vs. \"back office\" work.",
+          "Front office work generates revenue, whereas back office work is a cost needed to run the front office.",
+          "Front office means sales, developing new products, and making relationships with clients.",
+          "Back office means IT, marketing, and operations.",
+          "Unfortunately for the back office, their work is never as highly valued as front office work.",
+          "A front office can get by without a back office, though they will be less efficient.",
+          "A back office has no purpose without a front office.",
+          "It's like playing defense in a basketball game.",
+          "It's important, but a fantastic offense can get by without much defense, but a great defense still needs offense to score points.",
+          "Everyone from car insurance companies to cable TV promises to save us money (\"Save 15% by switching to Geico.",
+          "Very few people offer to give us cash directly, and when they do, we value those relationships highly.",
+          "The non-working spouse is in the former category, whereas the working spouse is in the latter.",
+          "Luckily, most people base their relationships on love and mutual trust/respect, and not on rote financial value."
+        ]
+      },
+      "lose": {
+        "reply_id": "t1_cldskot",
+        "n_sentences": 10,
+        "cos_alpha": [
+          -0.0044,
+          -0.0474,
+          -0.0516,
+          -0.0088,
+          -0.0436,
+          -0.0301,
+          -0.076,
+          -0.069,
+          -0.103,
+          -0.0243
+        ],
+        "e_perp": [
+          0.62258,
+          0.99784,
+          1.0,
+          0.9962,
+          0.99857,
+          0.99982,
+          0.99763,
+          0.99987,
+          0.99689,
+          0.99305
+        ],
+        "sentences": [
+          "I think it really depends on the kind of people we're talking about here.",
+          "Some housewives will do considerably more work than others.",
+          "Some might not even have a lot that they necessarily need to do.",
+          "If it's a small two bedroom home then chores might not take the entire day to do.",
+          "If you're looking after school aged children then you have pretty much the majority of the day to yourself.",
+          "Then again, it also depends on the job that someone's doing as well.",
+          "If you're running a business then that's going to be all kinds of stress that a housewife wouldn't need to put up with.",
+          "Even just being held accountable by people higher up than you can make a job far more demanding than being a housewife.",
+          "There's a risk of someone nagging if the dishes aren't done by the time they come home, but I think that pales in significance if you have a job where people are dependent on you, or where you face the risk of being fired.",
+          "Not to say housework isn't important, but I think people who try to compare it to a job really just try to sway from the idea of it being easy or lazy, and in doing so go too far in the other direction."
+        ]
+      }
+    },
+    {
+      "pair_id": "t3_27arev__t1_chzar7e__t1_chyzift",
+      "domain": "Science_Tech_Health_Environment",
+      "op_title": "CMV: Wikipedia is the single most impressive collection of data mankind has ever put together.",
+      "win": {
+        "reply_id": "t1_chzar7e",
+        "n_sentences": 8,
+        "cos_alpha": [
+          0.0037,
+          -0.0362,
+          -0.039,
+          -0.0163,
+          -0.0493,
+          -0.0418,
+          -0.0755,
+          -0.1796
+        ],
+        "e_perp": [
+          0.41199,
+          0.99951,
+          0.99916,
+          0.99945,
+          0.99971,
+          0.99982,
+          0.99964,
+          0.99788
+        ],
+        "sentences": [
+          "There are 4 million articles in the English wikipedia, and 31 million total articles.",
+          "Meanwhile, the US Library of Congress (the largest library in the world, according to Google) holds 23 million books with 158 million total items, with numerous primary sources and rare items that are hundreds of years old.",
+          "It contains newspapers, periodicals, and other publications that can give a much broader scope of human knowledge and experience than the \"factual\" articles in Wikipedia ever can.",
+          "These already kind of blow Wikipedia out of the water, but there is still one more reason why I think the Library of Congress (or any suitably large library) would provide a better insight into mankind than Wikipedia could ever hope to achieve - it contains fiction.",
+          "Fiction provides insights into who we are, what we think, what we feel, what we fear, and what we hope for, and what we dream of.",
+          "These are the important insights about mankind.",
+          "Of what use is a detailed article about the Hundred Years war compared to Dante's contemporary Divine Allegory for an alien trying to find out who we were?",
+          "Technical and historical articles may be very useful for piecing together what we have done and what we have learned, but fiction captures the human spirit."
+        ]
+      },
+      "lose": {
+        "reply_id": "t1_chyzift",
+        "n_sentences": 12,
+        "cos_alpha": [
+          0.0446,
+          0.0018,
+          -0.0222,
+          -0.0394,
+          -0.0806,
+          -0.0584,
+          -0.1029,
+          -0.1121,
+          -0.0535,
+          -0.0813,
+          -0.0853,
+          -0.1534
+        ],
+        "e_perp": [
+          0.35458,
+          0.99929,
+          0.99982,
+          0.99999,
+          0.99914,
+          0.99948,
+          0.99933,
+          0.99999,
+          0.99208,
+          0.99942,
+          0.99882,
+          0.99853
+        ],
+        "sentences": [
+          "While impressive there is one major flaw.",
+          "It is online.",
+          "While the human race is around...this is a fine assumption.",
+          "When talking about aliens possibly gathering better insight about us...if the servers are down..that information is useless.",
+          "One can say that if you have it written it would be way too big and if destroyed, that too...is also useless.",
+          "The difference is the physical mobility of the information.",
+          "Online information is useless without electricity and the ability/know how to access it.",
+          "Where as books and words are there forever (figuratively).",
+          "I guess i'm not really trying to Change your view and apologize for that but to realize how fragile that data stored on a server can be, compared to that of physical manifestations of said information.",
+          "Wikipedia also doesn't go into detail about specific peoples books and writings.",
+          "While it is impressive to have the data of knowing what they have written, the actual knowledge and indepth discussion of said topics are not there.",
+          "I believe the Library of Congress could contest wikipedia in information."
+        ]
+      }
+    },
+    {
+      "pair_id": "t3_1vougq__t1_ceudqnw__t1_ceuhvyv",
+      "domain": "Economics_Finance_Labor",
+      "op_title": "I believe that in order to help combat poor parenting that is raising a generation of self-entitled assholes, a year of mandatory federal service should be imposed on all 18 year olds. CMV",
+      "win": {
+        "reply_id": "t1_ceudqnw",
+        "n_sentences": 6,
+        "cos_alpha": [
+          -0.1196,
+          -0.1434,
+          -0.1361,
+          -0.196,
+          -0.2007,
+          -0.0738
+        ],
+        "e_perp": [
+          0.65715,
+          0.99958,
+          0.99785,
+          0.99408,
+          0.99971,
+          0.9734
+        ],
+        "sentences": [
+          "Could you provide some evidence that the current generation is actually worse?",
+          "There's plenty of evidence that this generation is more responsible; they drink less, do fewer drugs, have fewer teen pregnancies [URL] So what if they utilize a new technology?",
+          "Is there any evidence that anything you've said is true other than just perception?",
+          "Is there evidence to show that young people are worse workers than previous generations?",
+          "It seems to me that our world is constantly improving due to constant integration of the youth, I don't think that's dropped off in any way in the last 5-10 years.",
+          "I agree facebook, twitter, reddit and any form of social media often gives an unpleasant view of people, but this is barely reflective of people at large."
+        ]
+      },
+      "lose": {
+        "reply_id": "t1_ceuhvyv",
+        "n_sentences": 5,
+        "cos_alpha": [
+          -0.2786,
+          -0.2559,
+          -0.2165,
+          -0.2066,
+          -0.0775
+        ],
+        "e_perp": [
+          0.55142,
+          0.99531,
+          0.99997,
+          0.9976,
+          0.96976
+        ],
+        "sentences": [
+          "The main problem I have with one year of mandatory service is that it means these jobs will necessarily be the most menial possible.",
+          "Even relatively low-skill jobs require enough training that the government will simply be unable to recoup that initial investment with the remainder of the year of service.",
+          "There's a reason military contracts usually require 3+ years of service.",
+          "That first year of learning usually comes at a large loss that needs to be paid back over the remaining years of experienced labor.",
+          "Unless you're suggesting a longer term of compulsory service, we can't actually use them for most of the things you suggested."
+        ]
+      }
+    },
+    {
+      "pair_id": "t3_2k6r90__t1_clifxg1__t1_clihrvg",
+      "domain": "Economics_Finance_Labor",
+      "op_title": "CMV: I consider the Nordic model the best socio-economic model to base a country around & the best compromise between the right and left",
+      "win": {
+        "reply_id": "t1_clifxg1",
+        "n_sentences": 6,
+        "cos_alpha": [
+          -0.0938,
+          -0.1264,
+          -0.1157,
+          -0.1433,
+          -0.1477,
+          -0.2017
+        ],
+        "e_perp": [
+          0.72198,
+          0.99988,
+          0.99926,
+          0.99861,
+          0.99806,
+          0.99909
+        ],
+        "sentences": [
+          "> My only doubt is whether such a model could adapt to a larger country because in all Nordic cases we deal with low populations",
+          "Assuming that population size does effect the viability of the Nordic model, consider that the median population [URL] in Nordic countries is 5.4 million while the median for all countries is 4.6 million, and (for reference) the median US state is also 4.6 million.",
+          "So assuming it doesn't scale up, half the countries in the world, or half of all US states, could use the Nordic model. > large areas",
+          "While true, its somewhat misleading as 51% of that is uninhabitable glacier [URL] so their effective density is likely much higher than simple statistics would suggest.",
+          "> decent levels of natural resources",
+          "According to this listing [URL] none of the Nordic countries are in the top 10 for natural resources, and in fact the median Nordic country is below the median overall country [URL] for %GDP from natural resources."
+        ]
+      },
+      "lose": {
+        "reply_id": "t1_clihrvg",
+        "n_sentences": 6,
+        "cos_alpha": [
+          -0.1762,
+          -0.1824,
+          -0.1814,
+          -0.1845,
+          -0.1619,
+          -0.007
+        ],
+        "e_perp": [
+          0.56636,
+          0.99947,
+          0.99737,
+          0.99997,
+          0.99878,
+          0.97054
+        ],
+        "sentences": [
+          "Two points: * Norway and Sweden have huge energy deposits that basically float their economies and social government without overburdening their population.",
+          "* Their population is a fraction of the USA, which helps control cost.",
+          "In the US, our population is huge, which would make having social programs like they have next to impossible to fund (we can't even fund what we currently have) and still provide basic services like roads and schools without taxing the public at unsustainable levels.",
+          "Also, we have a huge immigrant influx which makes these social programs that much more difficult to manage.",
+          "Lastly, while we have great resource deposits, they are expensive to access and extract mainly due to logistical and geographic problems (the US is huge, and most of the resources are in remote areas), and again the income generated from them pales in comparison to our budgeted expenditure needs.",
+          "Really, when you come down to it, the vast size of the US makes a social democracy like the Scandinavians practice next to impossible to implement."
+        ]
+      }
+    },
+    {
+      "pair_id": "t3_1uhj8f__t1_cei563f__t1_cel5qkt",
+      "domain": "Science_Tech_Health_Environment",
+      "op_title": "I believe that everyone is secretly a cyborg other than me CMV",
+      "win": {
+        "reply_id": "t1_cei563f",
+        "n_sentences": 7,
+        "cos_alpha": [
+          -0.0317,
+          -0.1365,
+          -0.1452,
+          -0.1369,
+          -0.1793,
+          -0.1954,
+          -0.1569
+        ],
+        "e_perp": [
+          0.55494,
+          0.98837,
+          0.99979,
+          0.99914,
+          0.9981,
+          0.99987,
+          0.99346
+        ],
+        "sentences": [
+          "The idea that this Earth is supposedly littered with billions of individual consciousnesses is, indeed, a mindblowing thought that's difficult to comprehend.",
+          "But let me counter that with something just as mindblowing.",
+          "Consider how small we are in the context of the entire universe [URL].",
+          "It's easy to consider human consciousness as significant when it's what we're exposed to our entire lives, but in the grand scheme of the universe, we are merely a speck.",
+          "Likewise, going small-scale on that interactive page also demonstrates how possible it is for small parts of matter and energy to create something as unique and cool as a human consciousness.",
+          "It's not impossible to imagine another person as having a mind of their own.",
+          "Hell, by some theologies of religion and philosophy, our minds are simply individual parts of a greater consciousness."
+        ]
+      },
+      "lose": {
+        "reply_id": "t1_cel5qkt",
+        "n_sentences": 8,
+        "cos_alpha": [
+          0.0689,
+          -0.1711,
+          -0.2427,
+          -0.1637,
+          -0.1891,
+          -0.1946,
+          -0.1771,
+          0.1126
+        ],
+        "e_perp": [
+          0.66105,
+          0.96095,
+          0.99507,
+          0.98585,
+          0.99586,
+          0.99998,
+          0.99782,
+          0.95189
+        ],
+        "sentences": [
+          ">...So, From this I came up with the concept that everyone is a secret cyborg without knowing they actually are themselves.",
+          "So you're suggesting that the cyborgs have some degree of awareness, and I'm going to venture a guess that this awareness is manifested as thought.",
+          "How does this change the equation of simultaneous awareness?",
+          "Even if I am a cyborg, just like everyone else, it really changes nothing.",
+          "There's still quadzillions of thoughts going around.",
+          "Or are you suggesting that the extent of the cyborg's thought is based around interacting with you, and they cease to exist or go out of order when not directly interfacing with you?",
+          "Do you believe once your awareness ceases to be in one individual life, all of life will cease to be with it, and the complexity you experience will go to rest and become somehow more managable, and finite?",
+          "I'm asking more questions than making statements, but I want to understand what fundamental assumptions you're making about reality ;)"
+        ]
+      }
+    }
+  ],
+  "elapsed_seconds": 88.48
+}

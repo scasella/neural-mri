@@ -1,0 +1,16 @@
+name: smoke_0p6b
+model: Qwen/Qwen3-0.6B
+seed: 71
+steps: 3
+batch: 16
+probe_batch: 12
+discovery_samples: 64
+calibration_positions: [0.0, 0.5, 1.0]
+eval_regions: [left_forearm, right_forearm, left_shin, right_shin]
+max_new_tokens: 12
+alpha: 1.2
+lambda_max: 0.12
+lr: 0.00015
+anchor_kl: 0.15
+uniformity: 0.04
+ownership: 0.08

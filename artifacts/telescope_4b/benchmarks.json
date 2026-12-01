@@ -1,0 +1,328 @@
+{
+  "reconstruction": {
+    "bsf_val": {
+      "fve": 0.66527,
+      "l0_scalars": 24.0,
+      "n_units": 512,
+      "live_units": 512,
+      "live_fraction": 1.0,
+      "max_orth_error": 2.384185791015625e-07
+    },
+    "sae_val": {
+      "fve": 0.70415,
+      "l0_scalars": 24.0,
+      "n_units": 2048,
+      "live_units": 2048,
+      "live_fraction": 1.0,
+      "max_orth_error": 1.1920928955078125e-07
+    },
+    "bsf_params": 10490368,
+    "sae_params": 10490368
+  },
+  "stream_a_manifolds": [
+    {
+      "manifold": "affective_circumplex",
+      "n_concepts": 8,
+      "n_val_prompts": 16,
+      "best_bsf_block": 60,
+      "best_bsf_block_rsa": 335,
+      "top4_sae_atoms": [
+        445,
+        1560,
+        819,
+        1949
+      ],
+      "bsf_compactness_1block": 0.17584,
+      "bsf_compactness_1block_oracle_val": 0.17584,
+      "sae_compactness_1atom": 0.00706,
+      "sae_compactness_4atoms": 0.10329,
+      "sae_compactness_4atoms_oracle_val": 0.18362,
+      "bsf_residual_r2_1block": 0.09067,
+      "sae_residual_r2_1atom": 0.00978,
+      "sae_residual_r2_4atoms": 0.06032,
+      "bsf_n80_blocks": 22,
+      "bsf_n80_scalars": 88,
+      "sae_n80_atoms": 89,
+      "bsf_rsa_sparse": 0.084,
+      "bsf_rsa_sparse_p": 0.6707552095290098,
+      "bsf_rsa_subspace": -0.1676,
+      "bsf_rsa_subspace_p": 0.39383500067591676,
+      "sae_rsa_1atom_sparse": 0.0147,
+      "sae_rsa_4atoms_sparse": -0.3262,
+      "sae_rsa_1atom_subspace": -0.0066,
+      "sae_rsa_4atoms_subspace": -0.1508,
+      "full_residual_rsa": -0.0414
+    },
+    {
+      "manifold": "cyclic_time_seasonal",
+      "n_concepts": 8,
+      "n_val_prompts": 8,
+      "best_bsf_block": 300,
+      "best_bsf_block_rsa": 17,
+      "top4_sae_atoms": [
+        1971,
+        651,
+        129,
+        202
+      ],
+      "bsf_compactness_1block": 0.13425,
+      "bsf_compactness_1block_oracle_val": 0.13425,
+      "sae_compactness_1atom": 0.12081,
+      "sae_compactness_4atoms": 0.23741,
+      "sae_compactness_4atoms_oracle_val": 0.24435,
+      "bsf_residual_r2_1block": 0.07582,
+      "sae_residual_r2_1atom": 0.02934,
+      "sae_residual_r2_4atoms": 0.08743,
+      "bsf_n80_blocks": 27,
+      "bsf_n80_scalars": 108,
+      "sae_n80_atoms": 102,
+      "bsf_rsa_sparse": 0.0344,
+      "bsf_rsa_sparse_p": 0.8622009153900961,
+      "bsf_rsa_subspace": 0.2469,
+      "bsf_rsa_subspace_p": 0.2052827404913718,
+      "sae_rsa_1atom_sparse": -0.0776,
+      "sae_rsa_4atoms_sparse": 0.0287,
+      "sae_rsa_1atom_subspace": -0.0969,
+      "sae_rsa_4atoms_subspace": 0.037,
+      "full_residual_rsa": -0.0149
+    },
+    {
+      "manifold": "cyclic_time_diurnal",
+      "n_concepts": 8,
+      "n_val_prompts": 8,
+      "best_bsf_block": 300,
+      "best_bsf_block_rsa": 174,
+      "top4_sae_atoms": [
+        1971,
+        13,
+        129,
+        186
+      ],
+      "bsf_compactness_1block": 0.14337,
+      "bsf_compactness_1block_oracle_val": 0.14776,
+      "sae_compactness_1atom": 0.17731,
+      "sae_compactness_4atoms": 0.26991,
+      "sae_compactness_4atoms_oracle_val": 0.30029,
+      "bsf_residual_r2_1block": 0.08115,
+      "sae_residual_r2_1atom": 0.04315,
+      "sae_residual_r2_4atoms": 0.0995,
+      "bsf_n80_blocks": 25,
+      "bsf_n80_scalars": 100,
+      "sae_n80_atoms": 87,
+      "bsf_rsa_sparse": -0.0213,
+      "bsf_rsa_sparse_p": 0.9143385607442021,
+      "bsf_rsa_subspace": 0.3622,
+      "bsf_rsa_subspace_p": 0.05823916342481695,
+      "sae_rsa_1atom_sparse": -0.0519,
+      "sae_rsa_4atoms_sparse": -0.0997,
+      "sae_rsa_1atom_subspace": -0.075,
+      "sae_rsa_4atoms_subspace": -0.0802,
+      "full_residual_rsa": 0.1903
+    },
+    {
+      "manifold": "chemical_elements",
+      "n_concepts": 5,
+      "n_val_prompts": 10,
+      "best_bsf_block": 76,
+      "best_bsf_block_rsa": 125,
+      "top4_sae_atoms": [
+        883,
+        289,
+        333,
+        1567
+      ],
+      "bsf_compactness_1block": 0.20472,
+      "bsf_compactness_1block_oracle_val": 0.20472,
+      "sae_compactness_1atom": 0.00267,
+      "sae_compactness_4atoms": 0.185,
+      "sae_compactness_4atoms_oracle_val": 0.37414,
+      "bsf_residual_r2_1block": 0.07744,
+      "sae_residual_r2_1atom": 0.00184,
+      "sae_residual_r2_4atoms": 0.08394,
+      "bsf_n80_blocks": 23,
+      "bsf_n80_scalars": 92,
+      "sae_n80_atoms": 63,
+      "bsf_rsa_sparse": 0.6687,
+      "bsf_rsa_sparse_p": 0.03450954165178537,
+      "bsf_rsa_subspace": 0.1824,
+      "bsf_rsa_subspace_p": 0.6140677514955035,
+      "sae_rsa_1atom_sparse": 0.1945,
+      "sae_rsa_4atoms_sparse": -0.2492,
+      "sae_rsa_1atom_subspace": 0.0547,
+      "sae_rsa_4atoms_subspace": 0.1033,
+      "full_residual_rsa": 0.2006
+    },
+    {
+      "manifold": "biological_clades",
+      "n_concepts": 6,
+      "n_val_prompts": 12,
+      "best_bsf_block": 167,
+      "best_bsf_block_rsa": 506,
+      "top4_sae_atoms": [
+        1413,
+        741,
+        682,
+        1659
+      ],
+      "bsf_compactness_1block": 0.00483,
+      "bsf_compactness_1block_oracle_val": 0.12483,
+      "sae_compactness_1atom": 0.19156,
+      "sae_compactness_4atoms": 0.22576,
+      "sae_compactness_4atoms_oracle_val": 0.29835,
+      "bsf_residual_r2_1block": 0.02595,
+      "sae_residual_r2_1atom": 0.06466,
+      "sae_residual_r2_4atoms": 0.09187,
+      "bsf_n80_blocks": 38,
+      "bsf_n80_scalars": 152,
+      "sae_n80_atoms": 98,
+      "bsf_rsa_sparse": 0.9305,
+      "bsf_rsa_sparse_p": 4.945885359105123e-07,
+      "bsf_rsa_subspace": 0.7069,
+      "bsf_rsa_subspace_p": 0.0032118076118230437,
+      "sae_rsa_1atom_sparse": 0.696,
+      "sae_rsa_4atoms_sparse": 0.767,
+      "sae_rsa_1atom_subspace": 0.7251,
+      "sae_rsa_4atoms_subspace": 0.7123,
+      "full_residual_rsa": 0.849
+    }
+  ],
+  "stream_a_aggregate": {
+    "mean_bsf_compactness_1block": 0.1326,
+    "mean_sae_compactness_1atom": 0.09988,
+    "mean_sae_compactness_4atoms": 0.20427,
+    "mean_bsf_r2_1block": 0.07021,
+    "mean_sae_r2_4atoms": 0.08461,
+    "mean_bsf_n80_blocks": 27.0,
+    "mean_bsf_n80_scalars": 108.0,
+    "mean_sae_n80_atoms": 87.8,
+    "n_manifolds_rsa_ge_0p35_subspace": 2,
+    "n_manifolds_rsa_ge_0p35_sparse": 2,
+    "n_manifolds_rsa_ge_0p35_any": 3
+  },
+  "speaker_listener": {
+    "n_val_user_tokens": 6431,
+    "n_val_asst_tokens": 6665,
+    "n_train_speaker_specialized": 226,
+    "n_train_listener_specialized": 250,
+    "all_blocks_test": {
+      "subset": "all_live_blocks",
+      "n_blocks": 512,
+      "n_both_live": 481,
+      "n_both_sr": 412,
+      "active_norm": {
+        "mean_asst": 0.20709,
+        "mean_user": 0.24118,
+        "median_diff": -0.02584,
+        "frac_asst_higher": 0.3534,
+        "wilcoxon_stat": 37127.0,
+        "wilcoxon_p_greater": 0.9999999999957719,
+        "wilcoxon_p_two_sided": 8.456192657275692e-12,
+        "mannwhitney_p_greater": 0.9999999999989143
+      },
+      "fire_rate": {
+        "mean_asst": 0.01172,
+        "mean_user": 0.01172,
+        "frac_asst_higher": 0.4785,
+        "wilcoxon_p_greater": 0.7331522651764243,
+        "wilcoxon_p_two_sided": 0.5336954696471514
+      },
+      "stable_rank": {
+        "mean_asst": 2.5134,
+        "mean_user": 2.6177,
+        "frac_asst_higher": 0.449,
+        "wilcoxon_p_greater": 0.9936606177635015,
+        "wilcoxon_p_two_sided": 0.012678764472997187
+      }
+    },
+    "stance_blocks_test": {
+      "subset": "stance_affect_judgment_blocks",
+      "n_blocks": 281,
+      "n_both_live": 257,
+      "n_both_sr": 217,
+      "active_norm": {
+        "mean_asst": 0.20519,
+        "mean_user": 0.24668,
+        "median_diff": -0.03943,
+        "frac_asst_higher": 0.2918,
+        "wilcoxon_stat": 8977.5,
+        "wilcoxon_p_greater": 0.9999999999058704,
+        "wilcoxon_p_two_sided": 1.8825918762871174e-10,
+        "mannwhitney_p_greater": 0.9999999999879492
+      },
+      "fire_rate": {
+        "mean_asst": 0.00926,
+        "mean_user": 0.01159,
+        "frac_asst_higher": 0.3879,
+        "wilcoxon_p_greater": 0.9979405614919913,
+        "wilcoxon_p_two_sided": 0.004118877016017358
+      },
+      "stable_rank": {
+        "mean_asst": 2.3764,
+        "mean_user": 2.6259,
+        "frac_asst_higher": 0.3456,
+        "wilcoxon_p_greater": 0.9999745467361564,
+        "wilcoxon_p_two_sided": 5.0906527687206685e-05
+      }
+    },
+    "speaker_specialized_test": {
+      "subset": "train_speaker_specialized_blocks",
+      "n_blocks": 226,
+      "n_both_live": 208,
+      "n_both_sr": 178,
+      "active_norm": {
+        "mean_asst": 0.22606,
+        "mean_user": 0.1915,
+        "median_diff": 0.02925,
+        "frac_asst_higher": 0.6731,
+        "wilcoxon_stat": 16140.0,
+        "wilcoxon_p_greater": 6.553464115424414e-10,
+        "wilcoxon_p_two_sided": 1.3106928230848827e-09,
+        "mannwhitney_p_greater": 2.8243083878461835e-10
+      },
+      "fire_rate": {
+        "mean_asst": 0.02099,
+        "mean_user": 0.00471,
+        "frac_asst_higher": 0.9823,
+        "wilcoxon_p_greater": 5.992847284107044e-39,
+        "wilcoxon_p_two_sided": 1.1985694568214089e-38
+      },
+      "stable_rank": {
+        "mean_asst": 2.7779,
+        "mean_user": 2.2687,
+        "frac_asst_higher": 0.7809,
+        "wilcoxon_p_greater": 5.570045807744711e-17,
+        "wilcoxon_p_two_sided": 1.1140091615489422e-16
+      }
+    },
+    "listener_specialized_test": {
+      "subset": "train_listener_specialized_blocks",
+      "n_blocks": 250,
+      "n_both_live": 237,
+      "n_both_sr": 198,
+      "active_norm": {
+        "mean_asst": 0.18689,
+        "mean_user": 0.28285,
+        "median_diff": -0.06944,
+        "frac_asst_higher": 0.0844,
+        "wilcoxon_stat": 559.0,
+        "wilcoxon_p_greater": 1.0,
+        "wilcoxon_p_two_sided": 1.3126547294104414e-37,
+        "mannwhitney_p_greater": 1.0
+      },
+      "fire_rate": {
+        "mean_asst": 0.00385,
+        "mean_user": 0.0186,
+        "frac_asst_higher": 0.008,
+        "wilcoxon_p_greater": 1.0,
+        "wilcoxon_p_two_sided": 1.0437082992979385e-42
+      },
+      "stable_rank": {
+        "mean_asst": 2.2941,
+        "mean_user": 2.9686,
+        "frac_asst_higher": 0.1364,
+        "wilcoxon_p_greater": 1.0,
+        "wilcoxon_p_two_sided": 3.243214432325321e-25
+      }
+    }
+  }
+}

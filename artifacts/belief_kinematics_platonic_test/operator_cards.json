@@ -1,0 +1,1154 @@
+{
+  "tier2": [
+    {
+      "term_idx": 1,
+      "feature": "eval_cca_03",
+      "family": "tier2_eval_cca",
+      "human_name": "Epistemic Shift CCA-03: Literal Stance",
+      "summary": "Unsupervised cross-model belief-shift canonical axis #03 (Delta h_eval). Co-active +pole differentiates via literal stance and static claim (\u0394cf_rate=-0.0071, \u0394causal_rate=-0.0048).",
+      "weight": 0.26459,
+      "basis": "linear",
+      "kink_x": 0.5595,
+      "median_x": -0.0072,
+      "scale": 0.6278,
+      "kappa_peak_ratio": 1.16,
+      "bootstrap_sign_stability": 1.0,
+      "bootstrap_select_freq": 1.0,
+      "train_ab_corr": 0.488,
+      "val_ab_corr": 0.5294,
+      "coactive_25sd_count": 3,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": -0.01696,
+        "cond_rate": -0.00016,
+        "causal_rate": -0.00483,
+        "concrete_rate": -0.00022,
+        "neg_rate": 0.0046,
+        "adv_flag": -0.00351,
+        "persp_rate": -0.00155,
+        "cf_rate": -0.00713,
+        "bridge_prev": 0.00715
+      },
+      "pos_transitions": [
+        {
+          "op_title": "The Nuremberg defense isn't that bad",
+          "step": "s2\u2192s3/5",
+          "prev_sentence": "At that level, they were the ones giving the orders.",
+          "curr_sentence": "No one was press-ganged into high-ranking positions in the SS.",
+          "z_qwen": 3.96,
+          "z_granite": 3.31
+        },
+        {
+          "op_title": "The Nuremberg defense isn't that bad",
+          "step": "s3\u2192s4/6",
+          "prev_sentence": "Those at the actual Nuremburg trials were not forced to be high officers in the Nazi regime.",
+          "curr_sentence": "If someone were coerced into committing atrocities, *that* would be their defense, not the \"Nuremburg Defense\".",
+          "z_qwen": 3.86,
+          "z_granite": 3.28
+        },
+        {
+          "op_title": "Todd Packer from \"The Office\" is not straight.",
+          "step": "s2\u2192s3/5",
+          "prev_sentence": "Packer is a misogynist and views women as being subordinate to him.",
+          "curr_sentence": "He is also a bully.",
+          "z_qwen": 3.12,
+          "z_granite": 3.6
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "Groups such as WISE (women in science and engineering) are sexist so long as they have no male for female domi",
+          "step": "s4\u2192s5/8",
+          "prev_sentence": "You can at some point say that about literally any charity or non-profit.",
+          "curr_sentence": "\"How come your scope doesn't include X, are you anti-X?\"",
+          "z_qwen": -2.67,
+          "z_granite": -2.81
+        },
+        {
+          "op_title": "Groups such as WISE (women in science and engineering) are sexist so long as they have no male for female domi",
+          "step": "s4\u2192s5/8",
+          "prev_sentence": "WISE would only count as sexist and hypocritical if they simultaneously denounced Male Nurse advocacy.",
+          "curr_sentence": "That would be discrimination based on sex, and a hypocritical stance.",
+          "z_qwen": -2.55,
+          "z_granite": -2.29
+        },
+        {
+          "op_title": "the purpose of society is not to provide a good quality of life for all individuals",
+          "step": "s4\u2192s5/9",
+          "prev_sentence": "There's certainly a negative.",
+          "curr_sentence": ">mechanisms to eliminate damaged individuals should be used",
+          "z_qwen": -2.06,
+          "z_granite": -3.15
+        }
+      ]
+    },
+    {
+      "term_idx": 2,
+      "feature": "close_cca_01",
+      "family": "tier2_close_cca",
+      "human_name": "Closing State CCA-01: Counterfactual Pivot",
+      "summary": "Unsupervised cross-model closing displacement canonical axis #01 (d_close). Co-active +pole shifts toward counterfactual pivot and unqualified assertion (\u0394cf_rate=+0.0088, \u0394cond_rate=-0.0057).",
+      "weight": -0.08711,
+      "basis": "linear",
+      "kink_x": -0.6773,
+      "median_x": -0.0481,
+      "scale": 0.4775,
+      "kappa_peak_ratio": 1.374,
+      "bootstrap_sign_stability": 0.995,
+      "bootstrap_select_freq": 0.975,
+      "train_ab_corr": 0.9454,
+      "val_ab_corr": 0.9341,
+      "coactive_25sd_count": 23,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": -0.00964,
+        "cond_rate": -0.00571,
+        "causal_rate": 0.00536,
+        "concrete_rate": 0.00534,
+        "neg_rate": 0.00305,
+        "adv_flag": 0.04829,
+        "persp_rate": -0.00026,
+        "cf_rate": 0.00875,
+        "bridge_prev": -0.0008
+      },
+      "pos_transitions": [
+        {
+          "op_title": "All states should adopt laws similar to the \"Idaho Stop Law\" with regards to people riding bikes",
+          "step": "s7\u2192s8/8",
+          "prev_sentence": "Do you support such changes for motorcycles, too?",
+          "curr_sentence": "If not, why not?",
+          "z_qwen": 3.29,
+          "z_granite": 3.29
+        },
+        {
+          "op_title": "Cheating is not a bad thing as long as there is absolutely no chance your partner could find out",
+          "step": "s6\u2192s7/7",
+          "prev_sentence": "Who's being hurt?",
+          "curr_sentence": "Or is it wrong to betray someone's trust, regardless of whether they find out about it?",
+          "z_qwen": 3.81,
+          "z_granite": 3.29
+        },
+        {
+          "op_title": "Nonwhite people should be grateful for the accomplishments that whites have made. African Americans should be ",
+          "step": "s7\u2192s8/8",
+          "prev_sentence": "Certainly, you owe your existence to a rapist, but are you *grateful* that your mother was raped?",
+          "curr_sentence": "Further, are you grateful for *all* rapists?",
+          "z_qwen": 3.24,
+          "z_granite": 3.53
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "Todd Packer from \"The Office\" is not straight.",
+          "step": "s4\u2192s5/5",
+          "prev_sentence": "When you see him \"acting gay\" what he is doing is placing other males in a subordinate role by treating them as females.",
+          "curr_sentence": "He is not attracted to men, his actions are an attempt to degrade them.",
+          "z_qwen": -3.02,
+          "z_granite": -2.89
+        },
+        {
+          "op_title": "People who decide to have biological children are selfish CMV",
+          "step": "s8\u2192s9/9",
+          "prev_sentence": "You, nor I, nor society can change that.",
+          "curr_sentence": "These desires are so deeply engrained into our DNA that they are all but impossible to ignore.",
+          "z_qwen": -3.16,
+          "z_granite": -2.72
+        },
+        {
+          "op_title": "I don't want to have kids when I'm an adult. I think they're useless especially since I am one and know. CMV",
+          "step": "s8\u2192s9/9",
+          "prev_sentence": "Ideally, kids should be looked at as an investment in the future.",
+          "curr_sentence": "If we as parents/educators/role models can make awesome adults that become the amazing creators/leaders of tomorrow, then we have made something incredibly useful.",
+          "z_qwen": -2.95,
+          "z_granite": -2.63
+        }
+      ]
+    },
+    {
+      "term_idx": 3,
+      "feature": "M_P003_to_P004",
+      "family": "tier1_markov",
+      "human_name": "Markov Transition: Topic Jump",
+      "summary": "Lag-1 sequential velocity operator transition (M_P003_to_P004) capturing step-to-step topic jump paired with literal stance (\u0394bridge_prev=-0.0779, \u0394cf_rate=-0.0175).",
+      "weight": 0.0628,
+      "basis": "linear",
+      "kink_x": 0.6013,
+      "median_x": -0.2535,
+      "scale": 0.4345,
+      "kappa_peak_ratio": 1.385,
+      "bootstrap_sign_stability": 0.99,
+      "bootstrap_select_freq": 0.875,
+      "train_ab_corr": 0.8644,
+      "val_ab_corr": 0.85,
+      "coactive_25sd_count": 129,
+      "diff_telemetry": {
+        "u_pos": -0.18853,
+        "op_grounding": -0.01323,
+        "cond_rate": -0.01511,
+        "causal_rate": 0.01207,
+        "concrete_rate": 0.02376,
+        "neg_rate": 0.01741,
+        "adv_flag": 0.125,
+        "persp_rate": 0.00909,
+        "cf_rate": -0.01755,
+        "bridge_prev": -0.07791
+      },
+      "pos_transitions": [
+        {
+          "op_title": "Our local bridge's rails should not be heightened to prevent suicide off the bridge into the water",
+          "step": "s4\u2192s5/6",
+          "prev_sentence": "From the linked article:",
+          "curr_sentence": "> A 1978 study of 515 people who were prevented from attempting suicide on the Golden Gate Bridge between 1937 and 1971 found after more than 26 years 94% were still alive or had died of natural causes.",
+          "z_qwen": 13.53,
+          "z_granite": 15.05
+        },
+        {
+          "op_title": "I believe torture to be perfectly ok if guilt is established beyond reasonable doubt.",
+          "step": "s2\u2192s3/10",
+          "prev_sentence": "In our justice system, we don't really have an analogue for physical punishment or retribution. we have:",
+          "curr_sentence": "a) Jailtime (timeout & loss of priviledges)",
+          "z_qwen": 12.32,
+          "z_granite": 12.88
+        },
+        {
+          "op_title": "There's no such thing as a person who's both sex-positive and anti-abortion",
+          "step": "s4\u2192s5/5",
+          "prev_sentence": "To quote Wikipedia [URL]:",
+          "curr_sentence": "> The basic Jewish positive attitude towards sex and sexuality within marriage is especially opposed to Western Christianity, which does not view the matter much in favor, due to a belief that sex has been cont",
+          "z_qwen": 11.73,
+          "z_granite": 13.44
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "I consider online dating and dating websites to be for quitters and people are taking the easy way out. CMV",
+          "step": "s3\u2192s4/13",
+          "prev_sentence": "If there is, maybe we'll hit it off, maybe we won't.",
+          "curr_sentence": "If we do, maybe we're compatible in the long term, maybe we aren't.",
+          "z_qwen": -0.57,
+          "z_granite": -0.58
+        },
+        {
+          "op_title": "America is not a democracy",
+          "step": "s4\u2192s5/12",
+          "prev_sentence": "American citizens have clearly been lied to in many situations.",
+          "curr_sentence": "These lies have led to events like the second gulf war.",
+          "z_qwen": -0.57,
+          "z_granite": -0.57
+        },
+        {
+          "op_title": "The reddit-famous \"Correlation does not equal causation\" cop-out needs to be revamped.",
+          "step": "s11\u2192s12/16",
+          "prev_sentence": "No one thinks that correlation is somehow evidence *against* causation.",
+          "curr_sentence": "That said, the phrase is certainly often used as a copout.",
+          "z_qwen": -0.56,
+          "z_granite": -0.56
+        }
+      ]
+    },
+    {
+      "term_idx": 4,
+      "feature": "eval_cca_13",
+      "family": "tier2_eval_cca",
+      "human_name": "Epistemic Shift CCA-13: Lateral Frame Shift",
+      "summary": "Unsupervised cross-model belief-shift canonical axis #13 (Delta h_eval). Co-active +pole differentiates via lateral frame shift and direct counter (\u0394op_grounding=-0.0447, \u0394persp_rate=-0.0046).",
+      "weight": -0.22991,
+      "basis": "linear",
+      "kink_x": 0.5778,
+      "median_x": -0.0071,
+      "scale": 0.6244,
+      "kappa_peak_ratio": 1.073,
+      "bootstrap_sign_stability": 0.995,
+      "bootstrap_select_freq": 0.95,
+      "train_ab_corr": 0.3551,
+      "val_ab_corr": 0.4061,
+      "coactive_25sd_count": 2,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": -0.04469,
+        "cond_rate": -0.00525,
+        "causal_rate": 0.00115,
+        "concrete_rate": 0.00212,
+        "neg_rate": 0.00032,
+        "adv_flag": -0.03068,
+        "persp_rate": -0.00465,
+        "cf_rate": 0.00188,
+        "bridge_prev": -0.01267
+      },
+      "pos_transitions": [
+        {
+          "op_title": "I don't believe subjective sports should be allowed at the Olympics, CMV.",
+          "step": "s2\u2192s3/5",
+          "prev_sentence": "While some sports are less susceptible to referees' and judges' tampering, I'd argue that none is safe from it.",
+          "curr_sentence": "And in the end, the spirit of the games, ultimately, is competition and camaraderie and even some of the more subjectively scored sports offer this in spades.",
+          "z_qwen": 4.47,
+          "z_granite": 3.35
+        },
+        {
+          "op_title": "I don't believe subjective sports should be allowed at the Olympics, CMV.",
+          "step": "s6\u2192s7/12",
+          "prev_sentence": "Judges must be certified.",
+          "curr_sentence": "In competition each feature is evaluated separately with different categories like technical difficulty, execution, personal style, ect... This forces the judges to take some of their biases out, and also help ",
+          "z_qwen": 3.93,
+          "z_granite": 3.01
+        },
+        {
+          "op_title": "There is no morally justifiable reason to consume animal products in the first world",
+          "step": "s3\u2192s4/7",
+          "prev_sentence": "There is a huge problem with food deserts especially in inner cities.",
+          "curr_sentence": "People often times find it prohibitively expensive (money and timewise) to prepare vegan foods.",
+          "z_qwen": 2.21,
+          "z_granite": 2.48
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "\"Vote with your wallet.\" Is generally ineffective and so it is ideologically an ok argument but a realisticall",
+          "step": "s4\u2192s5/8",
+          "prev_sentence": "There are many niche products that improved because of demand (votes).",
+          "curr_sentence": "> For companies like Wal-mart or EA or Mcdonalds, voting with your wallet is inconsequential because for every product you refuse to buy, not only are there sufficient people that will be satisfied with it, but",
+          "z_qwen": -2.12,
+          "z_granite": -2.02
+        },
+        {
+          "op_title": "I don't believe that there are any LOGICAL reasons why gay marriage shouldn't be allowed. CMV",
+          "step": "s8\u2192s9/16",
+          "prev_sentence": "Without them, issues of finances and custody relating to children may be far more difficult.",
+          "curr_sentence": "Also, there is a vested interest of society to help promote having children, which is furthered by helping promote marriage.",
+          "z_qwen": -1.9,
+          "z_granite": -2.1
+        },
+        {
+          "op_title": "Minorities can be racist, too",
+          "step": "s3\u2192s4/7",
+          "prev_sentence": "The people who say \"White people can't be racist\" or the like generally define \"racism\" as the result of \"prejudice + power\" (and are speaking on a societal, rather than individual",
+          "curr_sentence": "So there really isn't an inherent disagreement or view to change, just word definitions.",
+          "z_qwen": -1.88,
+          "z_granite": -1.82
+        }
+      ]
+    },
+    {
+      "term_idx": 5,
+      "feature": "eval_cca_01",
+      "family": "tier2_eval_cca",
+      "human_name": "Epistemic Shift CCA-01: Perspective Reframe",
+      "summary": "Unsupervised cross-model belief-shift canonical axis #01 (Delta h_eval). Co-active +pole differentiates via perspective reframe and op-premise anchoring (\u0394persp_rate=+0.0087, \u0394op_grounding=+0.0527).",
+      "weight": 0.13218,
+      "basis": "linear",
+      "kink_x": -0.7935,
+      "median_x": 0.0528,
+      "scale": 0.5775,
+      "kappa_peak_ratio": 1.285,
+      "bootstrap_sign_stability": 0.99,
+      "bootstrap_select_freq": 0.975,
+      "train_ab_corr": 0.4369,
+      "val_ab_corr": 0.4745,
+      "coactive_25sd_count": 0,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": 0.05265,
+        "cond_rate": 0.00525,
+        "causal_rate": -0.0013,
+        "concrete_rate": 0.0052,
+        "neg_rate": 0.00621,
+        "adv_flag": 0.06216,
+        "persp_rate": 0.0087,
+        "cf_rate": 0.00794,
+        "bridge_prev": 0.01196
+      },
+      "pos_transitions": [
+        {
+          "op_title": "I think that anyone who uses terms like \"sheeple\", \"libtard\", or others throughout the left-right spectrum has",
+          "step": "s5\u2192s6/11",
+          "prev_sentence": "Even if you reduce your initial premise to \"Arguments that use [term] are not worth reading,\" you are criticizing the tone of the argument (again, see Graham's Hierarchy of Disagre",
+          "curr_sentence": "One could make a perfectly valid point in text lingo and that makes it no less valid (though perhaps it would be harder to read).",
+          "z_qwen": 3.12,
+          "z_granite": 2.23
+        },
+        {
+          "op_title": "I believe that if you honour your personal heritage and familial culture you should only marry and have childr",
+          "step": "s3\u2192s4/7",
+          "prev_sentence": "Do you only eat Scottish food?",
+          "curr_sentence": "Do you only wear traditional Scottish clothing?",
+          "z_qwen": 2.1,
+          "z_granite": 3.36
+        },
+        {
+          "op_title": "There hasn't been a truly culturally significant band/ singer out of America in the last 15 years.",
+          "step": "s4\u2192s5/9",
+          "prev_sentence": "Saying that since an artist is capitalizing off of others invalidates their influence isn't a proper argument since basically every successful artist has capitalized off of other a",
+          "curr_sentence": "Post-modern art wouldn't have been possible without modern art, the LOTR movies wouldn't have been as influential if not for the success of the books, Mission Impossible wouldn't have been as iconic without Jam",
+          "z_qwen": 3.03,
+          "z_granite": 1.95
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "Long debate posts are ineffective at changing views.",
+          "step": "s2\u2192s3/5",
+          "prev_sentence": "I agree you should be able to sum up your point in a sentence or two, but that does not mean your entire argument needs to be short.",
+          "curr_sentence": "For a target audience with a high level of knowledge on the subject, you're going to need multiple sources to validate multiple points of fact to change all but the narrowest of views.",
+          "z_qwen": -2.84,
+          "z_granite": -3.29
+        },
+        {
+          "op_title": "I believe that taking a non-working pet to a vet is a waste of money.",
+          "step": "s3\u2192s4/7",
+          "prev_sentence": "No, they won't perpetuate your line of dna, but you invest a large amount of time (valuable) and effort into making their life as fulfilling as possible, fulfilling that portion of",
+          "curr_sentence": "You come to understand their emotions, their way of communication.",
+          "z_qwen": -2.43,
+          "z_granite": -2.55
+        },
+        {
+          "op_title": "I don't see how God could let so much horrible stuff happen, and the free will argument doesn't make sense to ",
+          "step": "s2\u2192s3/4",
+          "prev_sentence": "They also say that God loves us so much but wants us to find perfection on our own, kind of like a trial, I guess.",
+          "curr_sentence": "If he helped us out too much we wouldn't learn and wouldn't truly be \"perfect\" in the sense.",
+          "z_qwen": -2.29,
+          "z_granite": -2.32
+        }
+      ]
+    },
+    {
+      "term_idx": 6,
+      "feature": "eval_cca_17",
+      "family": "tier2_eval_cca",
+      "human_name": "Epistemic Shift CCA-17: Concrete Exemplar",
+      "summary": "Unsupervised cross-model belief-shift canonical axis #17 (Delta h_eval). Co-active +pole differentiates via concrete exemplar and constructive premise (\u0394concrete_rate=+0.0069, \u0394neg_rate=-0.0059).",
+      "weight": -0.16041,
+      "basis": "linear",
+      "kink_x": -0.6897,
+      "median_x": 0.0209,
+      "scale": 0.5747,
+      "kappa_peak_ratio": 1.082,
+      "bootstrap_sign_stability": 0.98,
+      "bootstrap_select_freq": 0.75,
+      "train_ab_corr": 0.1292,
+      "val_ab_corr": 0.0959,
+      "coactive_25sd_count": 1,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": -0.01744,
+        "cond_rate": 0.00028,
+        "causal_rate": 0.00072,
+        "concrete_rate": 0.00693,
+        "neg_rate": -0.00591,
+        "adv_flag": -0.05646,
+        "persp_rate": 0.00177,
+        "cf_rate": -0.00039,
+        "bridge_prev": 0.00685
+      },
+      "pos_transitions": [
+        {
+          "op_title": "r/changemyview is essentially \"Teach me How to Groupthink\".",
+          "step": "s3\u2192s4/7",
+          "prev_sentence": "In fact, people present mainstream views so often that the moderators created Fresh Topic Friday in order to promote more unique and nonconforming posts.",
+          "curr_sentence": "Furthermore, even though I think it's much more difficult to give a delta than to earn one, the system rewards earning them.",
+          "z_qwen": 3.05,
+          "z_granite": 2.59
+        },
+        {
+          "op_title": "Street lights are wasteful and often counterproductive.",
+          "step": "s4\u2192s5/8",
+          "prev_sentence": "The thing is, energy that isn't used is often times wasted.",
+          "curr_sentence": "One can't just keep energy bottled up in big quantities.",
+          "z_qwen": 2.47,
+          "z_granite": 2.14
+        },
+        {
+          "op_title": "r/changemyview is essentially \"Teach me How to Groupthink\".",
+          "step": "s4\u2192s5/8",
+          "prev_sentence": "Sure, there's an element of \"Is there something I'm missing that's causing me to disagree with everyone?\" which sounds close to your suggestion that they are discomforted by noncon",
+          "curr_sentence": "When you post in CMV you may also want to change the readers' views more than wanting them to change your own.",
+          "z_qwen": 3.01,
+          "z_granite": 2.07
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "I don't hear any musical quality in the screaming vocals found in many genres of metal music. CMV",
+          "step": "s8\u2192s9/16",
+          "prev_sentence": "By removing the melodic aspect from singing, it allows the vocalist, and thus the listener, to focus on one main aspect - the delivery of the lyrics.",
+          "curr_sentence": "Lyrics are very important to heavy metal music and growled vocals force the listener to really focus and get in tune with the music in order to truly understand its message.",
+          "z_qwen": -1.89,
+          "z_granite": -2.24
+        },
+        {
+          "op_title": "I believe being inspired by other tattoos makes you unoriginal",
+          "step": "s2\u2192s3/5",
+          "prev_sentence": "It's impossible not to be influenced by environment.",
+          "curr_sentence": "Every person saw 100s maybe 1000s tattoos, no new tattoo will be 100% original, it will be inspired by tattoos that you saw in the past consciously or unconsciously.",
+          "z_qwen": -1.76,
+          "z_granite": -2.77
+        },
+        {
+          "op_title": "I believe that Facebook (and other social media) is detracting from our advancement as human beings. CMV.",
+          "step": "s7\u2192s8/14",
+          "prev_sentence": "Do I not have better forms for all these nutrients?",
+          "curr_sentence": "And how expensive were these fats to make, in both money and social cost?",
+          "z_qwen": -1.66,
+          "z_granite": -1.69
+        }
+      ]
+    },
+    {
+      "term_idx": 7,
+      "feature": "close_cca_03",
+      "family": "tier2_close_cca",
+      "human_name": "Closing State CCA-03: Static Claim",
+      "summary": "Unsupervised cross-model closing displacement canonical axis #03 (d_close). Co-active +pole shifts toward static claim and direct counter (\u0394causal_rate=-0.0113, \u0394persp_rate=-0.0055).",
+      "weight": 0.05368,
+      "basis": "linear",
+      "kink_x": -0.7605,
+      "median_x": 0.0445,
+      "scale": 0.7194,
+      "kappa_peak_ratio": 1.133,
+      "bootstrap_sign_stability": 0.95,
+      "bootstrap_select_freq": 0.925,
+      "train_ab_corr": 0.8821,
+      "val_ab_corr": 0.8724,
+      "coactive_25sd_count": 6,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": 0.02339,
+        "cond_rate": -0.00033,
+        "causal_rate": -0.01133,
+        "concrete_rate": 0.01043,
+        "neg_rate": -0.01021,
+        "adv_flag": -0.05756,
+        "persp_rate": -0.0055,
+        "cf_rate": -0.00098,
+        "bridge_prev": 0.00203
+      },
+      "pos_transitions": [
+        {
+          "op_title": "If voter ID laws are unconstitutional, so are other things requiring a photo ID.",
+          "step": "s4\u2192s5/5",
+          "prev_sentence": "It is impossible to obtain the necessary ID for free, as found by a federal court here [URL] (Warning: long PDF) See page 22-23 of the Judge's ruling for the costs for various type",
+          "curr_sentence": "The discussion of the unconstitutionality as a poll tax begins on page 134.",
+          "z_qwen": 3.64,
+          "z_granite": 2.85
+        },
+        {
+          "op_title": "The decline in violent crime in the early-mid '90s is mainly the result of Abortion becoming legal 20 years ea",
+          "step": "s5\u2192s6/6",
+          "prev_sentence": "> According to CDC, the number of gunshot victims requiring inpatient care has increased by 47%, from 20,844 in 2001 to 30,759 in 2011.",
+          "curr_sentence": "Meanwhile, the number of people who experienced serious stabbings increased from 22,047 in 2001 to 23,550 in 2011.",
+          "z_qwen": 2.73,
+          "z_granite": 2.7
+        },
+        {
+          "op_title": "If all a modern art piece does is make you question whether it's art, it's terrible.",
+          "step": "s6\u2192s7/7",
+          "prev_sentence": "I have often chanted that same thing about not being able to tell the difference between a child's finger painting apart from an adult modernist, but I just got 18/20 on that test ",
+          "curr_sentence": "I was also surprised.",
+          "z_qwen": 2.88,
+          "z_granite": 2.61
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "Zoe Quinn is in the wrong.",
+          "step": "s3\u2192s4/4",
+          "prev_sentence": "She obviously isn't a great person, but I consume all sorts of media made by all sorts of not so great people.",
+          "curr_sentence": "The only reason why she is getting so much attention is because she is is in a field where women aren't *supposed* to be and the gaming community is using it as an excuse to say \"see? girls don't know video gam",
+          "z_qwen": -4.58,
+          "z_granite": -3.01
+        },
+        {
+          "op_title": "I think that diamond engagement rings are a sham. CMV",
+          "step": "s6\u2192s7/7",
+          "prev_sentence": "Your paying not for the rock, but for the status.",
+          "curr_sentence": "It's the same reason you buy the designer jeans instead of the $20 Walmart jeans.",
+          "z_qwen": -2.6,
+          "z_granite": -2.67
+        },
+        {
+          "op_title": "Alcohol is bad, please don't let me grow up boring",
+          "step": "s8\u2192s9/9",
+          "prev_sentence": "You're 16, so I'm not going to recommend you start drinking, that's against the law, but alcohol isn't really something to be fearful of.",
+          "curr_sentence": "When you understand the effects of alcohol, if you're responsible about when you drink and how much you have, it is simply a tool to help you have a good time.",
+          "z_qwen": -2.38,
+          "z_granite": -2.39
+        }
+      ]
+    },
+    {
+      "term_idx": 8,
+      "feature": "close_cca_07",
+      "family": "tier2_close_cca",
+      "human_name": "Closing State CCA-07: OP-Premise Anchoring",
+      "summary": "Unsupervised cross-model closing displacement canonical axis #07 (d_close). Co-active +pole shifts toward op-premise anchoring and unqualified assertion (\u0394op_grounding=+0.0171, \u0394cond_rate=-0.0030).",
+      "weight": 0.04764,
+      "basis": "linear",
+      "kink_x": -0.9616,
+      "median_x": 0.084,
+      "scale": 0.6259,
+      "kappa_peak_ratio": 1.471,
+      "bootstrap_sign_stability": 0.98,
+      "bootstrap_select_freq": 0.65,
+      "train_ab_corr": 0.8664,
+      "val_ab_corr": 0.85,
+      "coactive_25sd_count": 5,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": 0.01712,
+        "cond_rate": -0.003,
+        "causal_rate": 0.00124,
+        "concrete_rate": 0.00058,
+        "neg_rate": -0.00074,
+        "adv_flag": -0.01092,
+        "persp_rate": 0.00118,
+        "cf_rate": 0.00027,
+        "bridge_prev": 0.00559
+      },
+      "pos_transitions": [
+        {
+          "op_title": "Talent isn't needed to excel at something",
+          "step": "s5\u2192s6/6",
+          "prev_sentence": "A] Animals aren't mentally capable of human conversation",
+          "curr_sentence": "B] Given enough time and practice, a non-human animal could excel at human language",
+          "z_qwen": 4.43,
+          "z_granite": 4.58
+        },
+        {
+          "op_title": "I believe there are no valid arguments for eating meat, other than \"I like the taste\" - CMV",
+          "step": "s3\u2192s4/4",
+          "prev_sentence": "While most anemics are able to take iron pills or consume plants that are rich in iron, her body doesn't process either of those sources correctly.",
+          "curr_sentence": "Her only choices, at least according to her doctor, are to eat red meat at least twice a week, or recieve regular transfusions",
+          "z_qwen": 3.53,
+          "z_granite": 4.15
+        },
+        {
+          "op_title": "I don't think Incest is a big deal at all. CMV?",
+          "step": "s9\u2192s10/10",
+          "prev_sentence": "A stigma on incest (which is reasonable) can't really have exceptions.",
+          "curr_sentence": "In that sense, the few legitimate situations suffer from the many illegitimate situations.",
+          "z_qwen": 2.86,
+          "z_granite": 3.2
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "I don't think standardized tests should allot extra time for students with learning disabilities CMV",
+          "step": "s4\u2192s5/5",
+          "prev_sentence": "He was very smart -- he served on my House's House Committee, too -- but he was visually impaired, and needed large print, special lighting, and more time on tests.",
+          "curr_sentence": "If his teachers in grade school had depended on his scores on a regular test, *they* would have been unfairly graded on his progress!",
+          "z_qwen": -3.17,
+          "z_granite": -3.37
+        },
+        {
+          "op_title": "Isreal is commiting genocide",
+          "step": "s5\u2192s6/6",
+          "prev_sentence": ">They don't seem to care if the people they kill are Hamas, it starts to look like they kill purely based on one criterium and that is if the person is from palistina.",
+          "curr_sentence": "If this was the case then Israel wouldn't be warning Palestinian citizens about where and when their attacks are going to be and they would simply be carpet bombing Gaza instead.",
+          "z_qwen": -2.83,
+          "z_granite": -2.94
+        },
+        {
+          "op_title": "I don't believe subjective sports should be allowed at the Olympics, CMV.",
+          "step": "s11\u2192s12/12",
+          "prev_sentence": "The olympics are meant to be contest between exceptional athletes in sports that require immense skill.",
+          "curr_sentence": "I think slopestyle, gymnastics, figure skating.... all easily fall into that category.",
+          "z_qwen": -3.28,
+          "z_granite": -2.77
+        }
+      ]
+    },
+    {
+      "term_idx": 9,
+      "feature": "close_cca_08",
+      "family": "tier2_close_cca",
+      "human_name": "Closing State CCA-08: Literal Stance",
+      "summary": "Unsupervised cross-model closing displacement canonical axis #08 (d_close). Co-active +pole shifts toward literal stance and constructive premise (\u0394cf_rate=-0.0060, \u0394neg_rate=-0.0088).",
+      "weight": -0.0397,
+      "basis": "linear",
+      "kink_x": -0.5865,
+      "median_x": -0.0348,
+      "scale": 0.742,
+      "kappa_peak_ratio": 1.165,
+      "bootstrap_sign_stability": 0.955,
+      "bootstrap_select_freq": 0.7,
+      "train_ab_corr": 0.8342,
+      "val_ab_corr": 0.8401,
+      "coactive_25sd_count": 3,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": -0.03285,
+        "cond_rate": -0.00012,
+        "causal_rate": -0.00452,
+        "concrete_rate": -0.0012,
+        "neg_rate": -0.0088,
+        "adv_flag": 0.07543,
+        "persp_rate": -0.00231,
+        "cf_rate": -0.00601,
+        "bridge_prev": 0.00304
+      },
+      "pos_transitions": [
+        {
+          "op_title": "I think 'open' relationships are for commitment phobes waiting for something better to come along that don't w",
+          "step": "s7\u2192s8/8",
+          "prev_sentence": "It's like saying \"all blacks are gang members\".",
+          "curr_sentence": "Yes, there are shitty people that do shitty things for shitty reasons, but to condemn an entire style of life because of a few bad apples is, quite frankly, naive.",
+          "z_qwen": 3.6,
+          "z_granite": 2.93
+        },
+        {
+          "op_title": "People need to stop saying \"I'm probably going to get downvoted for this.\"",
+          "step": "s3\u2192s4/4",
+          "prev_sentence": "So, you include a disclaimer.",
+          "curr_sentence": "\"Look, guys, I know this isn't what you want to hear / I'm going to get downvoted for this / you're probably going to pummel me into submission for saying this... but Edward Snowden did not personally invent th",
+          "z_qwen": 3.01,
+          "z_granite": 2.72
+        },
+        {
+          "op_title": "Minecraft should not be the best selling PC game of all time",
+          "step": "s9\u2192s10/10",
+          "prev_sentence": "Jesus just the *thought* of more Skyrim makes me shudder.",
+          "curr_sentence": "Or... more WoW...",
+          "z_qwen": 2.58,
+          "z_granite": 2.8
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "I feel because of the futility of existence, life is not worth living, CMV.",
+          "step": "s4\u2192s5/5",
+          "prev_sentence": "And I see no reason to assume an extrinsic, divine telos is any more meaningful than an intrinsic telos.",
+          "curr_sentence": "The most meaningful things in life are the ones that may be said to have intrinsic value not the ones that are limited to having instrumental value.",
+          "z_qwen": -2.28,
+          "z_granite": -2.39
+        },
+        {
+          "op_title": "In ice hockey, goals that are scored via deflection, either off a stick or player, should be awarded to the sh",
+          "step": "s5\u2192s6/6",
+          "prev_sentence": "You need the same reaction time as the goalie, but without all the big pads to help you out.",
+          "curr_sentence": "You're using just a few square inches of stick blade, and angling it so precisely that the puck misses the goalie but still hits the net.",
+          "z_qwen": -2.24,
+          "z_granite": -2.75
+        },
+        {
+          "op_title": "The Pope driving around in fireproof glass is an admission of lack of faith",
+          "step": "s5\u2192s6/6",
+          "prev_sentence": "According to the Pope's beliefs, G-d created the material from which the bulletproof glass is made, and gave mankind the gift of intelligence.",
+          "curr_sentence": "By trusting in the glass which protects him, he's trusting in G-d's plan, which has given us, *inter alia*, bulletproof glass.",
+          "z_qwen": -2.15,
+          "z_granite": -2.51
+        }
+      ]
+    },
+    {
+      "term_idx": 10,
+      "feature": "eval_cca_04",
+      "family": "tier2_eval_cca",
+      "human_name": "Epistemic Shift CCA-04: Direct Refutation",
+      "summary": "Unsupervised cross-model belief-shift canonical axis #04 (Delta h_eval). Co-active +pole differentiates via direct refutation and literal stance (\u0394neg_rate=+0.0140, \u0394cf_rate=-0.0066).",
+      "weight": -0.09487,
+      "basis": "linear",
+      "kink_x": 0.7012,
+      "median_x": -0.0372,
+      "scale": 0.5902,
+      "kappa_peak_ratio": 1.055,
+      "bootstrap_sign_stability": 0.98,
+      "bootstrap_select_freq": 0.5,
+      "train_ab_corr": 0.4421,
+      "val_ab_corr": 0.3073,
+      "coactive_25sd_count": 3,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": -0.00588,
+        "cond_rate": -0.00177,
+        "causal_rate": 0.00402,
+        "concrete_rate": 0.00031,
+        "neg_rate": 0.01395,
+        "adv_flag": 0.00062,
+        "persp_rate": -0.00136,
+        "cf_rate": -0.00658,
+        "bridge_prev": 0.01054
+      },
+      "pos_transitions": [
+        {
+          "op_title": "I believe that college athletes should be held to the same admissions criteria as all other students.",
+          "step": "s2\u2192s3/4",
+          "prev_sentence": "Kids that play sports well bring colleges more money meaning they can afford to hire great professors, constantly update the campus with the latest technology and physical addition",
+          "curr_sentence": "If a kid who plays football is more likely to benefit the school, and therefore the student body of the college at large than a kid who doesn't plat sports but got slightly better grades than him, why shouldn't",
+          "z_qwen": 2.67,
+          "z_granite": 3.83
+        },
+        {
+          "op_title": "On a macro-histoical level, we are experiencing the death throes of Religion",
+          "step": "s4\u2192s5/9",
+          "prev_sentence": "Trying to wrap your head around the matter in the universe even *existing* given the Laws of Thermodynamics kind of boggles my mind.",
+          "curr_sentence": "These are fundamental questions that we can't even really attempt to answer with anything but religion for the foreseeable future.",
+          "z_qwen": 2.65,
+          "z_granite": 4.57
+        },
+        {
+          "op_title": "I believe that college athletes should be held to the same admissions criteria as all other students.",
+          "step": "s2\u2192s3/5",
+          "prev_sentence": "We could fairly assume that all the time they put into that job might result in lower grades but not be proof of lower academic ability, and we would probably assume that the dedic",
+          "curr_sentence": "It's the same idea with athletes, the college is acknowledging that they have put huge amounts of time into developing a skill they are passionate about, and this may mean lower grades without meaning they are ",
+          "z_qwen": 2.55,
+          "z_granite": 3.71
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "I believe that antidepressants mess you up and addict you in the long term because without them you are back t",
+          "step": "s3\u2192s4/7",
+          "prev_sentence": "This stuff is annoyingly subjective, different stuff works better for different people, and attitudes you bring to things like therapy really does affect how much it can help you.",
+          "curr_sentence": "I know a total of 6 people who have been/are on antidepressants, one of which being mum and another two being literally my closest friends.",
+          "z_qwen": -2.36,
+          "z_granite": -3.08
+        },
+        {
+          "op_title": "I do not think that gaming qualifies as a form of artistic expression. CVM",
+          "step": "s5\u2192s6/11",
+          "prev_sentence": "Although I think you can definitely make art in some games.",
+          "curr_sentence": "Minecraft [URL] being a really [URL] good example [URL].",
+          "z_qwen": -2.13,
+          "z_granite": -2.67
+        },
+        {
+          "op_title": "the purpose of society is not to provide a good quality of life for all individuals",
+          "step": "s2\u2192s3/4",
+          "prev_sentence": "You should probably read about it, because that approach is basically dead as a dodo in sociology.",
+          "curr_sentence": "Here are the criticisms of it that can help explain why [URL].",
+          "z_qwen": -2.06,
+          "z_granite": -2.14
+        }
+      ]
+    }
+  ],
+  "tier1": [
+    {
+      "term_idx": 1,
+      "feature": "P027_A272_B260_r_mid",
+      "family": "tier1_velocity",
+      "human_name": "Mid Velocity Op: Causal Mechanism",
+      "summary": "Procrustes-replicated 4D Platonic velocity operator (P027_A272_B260_r_mid) active in mid phase. Co-active Qwen3+Granite +pole emphasizes causal mechanism & topic jump (\u0394causal_rate=+0.0155, \u0394bridge_prev=-0.0228).",
+      "weight": 0.06134,
+      "basis": "linear",
+      "kink_x": -0.1567,
+      "median_x": -0.1732,
+      "scale": 0.4225,
+      "kappa_peak_ratio": 1.372,
+      "bootstrap_sign_stability": 1.0,
+      "bootstrap_select_freq": 1.0,
+      "train_ab_corr": 0.7631,
+      "val_ab_corr": 0.8169,
+      "coactive_25sd_count": 135,
+      "diff_telemetry": {
+        "u_pos": -0.10958,
+        "op_grounding": 0.00447,
+        "cond_rate": -0.00342,
+        "causal_rate": 0.01551,
+        "concrete_rate": -0.00509,
+        "neg_rate": 0.00724,
+        "adv_flag": 0.0,
+        "persp_rate": -0.00121,
+        "cf_rate": 0.0037,
+        "bridge_prev": -0.02282
+      },
+      "pos_transitions": [
+        {
+          "op_title": "I'm pro-choice, but I think 20 weeks is not an unreasonable limit on abortions. CMV.",
+          "step": "s1\u2192s2/10",
+          "prev_sentence": "We must keep in mind that many fetal abnormalities are not detected until later in pregnancy.",
+          "curr_sentence": "Here is a link where you can hear stories about pregnant women getting their 18-20 week scan and learning that something had gone terribly wrong in the development of the baby. ([URL]",
+          "z_qwen": 11.05,
+          "z_granite": 9.66
+        },
+        {
+          "op_title": "The Columbine massacre was a good thing.",
+          "step": "s5\u2192s6/7",
+          "prev_sentence": "[Even the FBI concluded the motives were the result of mental issues-- because one was a depressive and one was a pyschopath.]([URL]",
+          "curr_sentence": "It wasn't until much later when bullying became more of a focus, but even then, it's not like anything has been done about it.",
+          "z_qwen": 9.86,
+          "z_granite": 8.71
+        },
+        {
+          "op_title": "Bill O'Reiley is worse than Nancy Grace but the reddit hivemind hates Grace more because she's a woman.",
+          "step": "s4\u2192s5/7",
+          "prev_sentence": "\"[the conduct of the prosecuting attorney in this case \\[GRACE\\] had demonstrated her disregard of the notions of due process and fairness, and was inexcusable.]([URL]",
+          "curr_sentence": "The Federal 11th circuit Court of Appeals said she \u201cplayed fast and loose\u201d with her ethical duties.",
+          "z_qwen": 8.61,
+          "z_granite": 8.74
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "I believe passive voice is better than active. CMV.",
+          "step": "s4\u2192s5/6",
+          "prev_sentence": "The second sentence is much more straightforward and requires less mental processing.",
+          "curr_sentence": "Now, true, it isn't much, but when we're talking about a 5 page paper there is a noticeable difference in the effort required.",
+          "z_qwen": -1.16,
+          "z_granite": -1.13
+        },
+        {
+          "op_title": "I am a young gay but I don't think I should ever act on it",
+          "step": "s13\u2192s14/14",
+          "prev_sentence": ">I don't plan on being out because its none of anyone's business.",
+          "curr_sentence": "There's a difference between being \"out\" and not acting on your desires at all.",
+          "z_qwen": -1.13,
+          "z_granite": -1.07
+        },
+        {
+          "op_title": "There's nothing wrong with me smoking marijuana at the end of the day",
+          "step": "s3\u2192s4/6",
+          "prev_sentence": "If you are using it every night and need it to feel normal then you are addicted and even if its not having an effect on your life now it can do so in the future.",
+          "curr_sentence": "Much in the same way someone who gets drunk every day can have it effect their health and their life someone getting stoned everyday can often have problems stemming from an addiction to a mind altering substan",
+          "z_qwen": -1.15,
+          "z_granite": -1.06
+        }
+      ]
+    },
+    {
+      "term_idx": 2,
+      "feature": "M_P010_to_P004",
+      "family": "tier1_markov",
+      "human_name": "Markov Transition: OP-Premise Anchoring",
+      "summary": "Lag-1 sequential velocity operator transition (M_P010_to_P004) capturing step-to-step op-premise anchoring paired with topic jump (\u0394op_grounding=+0.1359, \u0394bridge_prev=-0.0419).",
+      "weight": 0.06476,
+      "basis": "linear",
+      "kink_x": 0.7523,
+      "median_x": -0.2705,
+      "scale": 0.4722,
+      "kappa_peak_ratio": 1.416,
+      "bootstrap_sign_stability": 1.0,
+      "bootstrap_select_freq": 0.625,
+      "train_ab_corr": 0.7542,
+      "val_ab_corr": 0.781,
+      "coactive_25sd_count": 172,
+      "diff_telemetry": {
+        "u_pos": -0.315,
+        "op_grounding": 0.13586,
+        "cond_rate": -0.00037,
+        "causal_rate": -0.00171,
+        "concrete_rate": 0.00861,
+        "neg_rate": 0.00888,
+        "adv_flag": 0.04167,
+        "persp_rate": 0.00387,
+        "cf_rate": -0.00323,
+        "bridge_prev": -0.04189
+      },
+      "pos_transitions": [
+        {
+          "op_title": "Country music is absolutely terrible.",
+          "step": "s1\u2192s2/6",
+          "prev_sentence": "I think this is the crux of your post:",
+          "curr_sentence": ">Although there may be a few exceptions to this, the majority of modern country is awful, redundant, and lacks any sort of meaning.",
+          "z_qwen": 10.37,
+          "z_granite": 10.12
+        },
+        {
+          "op_title": "The superior way to write an ASCII smiley face is (: and not :)",
+          "step": "s1\u2192s2/13",
+          "prev_sentence": "A few issues with what you've brought up:",
+          "curr_sentence": "1. Being right-handed does not denote a predilection for turning your head one way or another.",
+          "z_qwen": 8.35,
+          "z_granite": 9.66
+        },
+        {
+          "op_title": "Our local bridge's rails should not be heightened to prevent suicide off the bridge into the water",
+          "step": "s4\u2192s5/6",
+          "prev_sentence": "From the linked article:",
+          "curr_sentence": "> A 1978 study of 515 people who were prevented from attempting suicide on the Golden Gate Bridge between 1937 and 1971 found after more than 26 years 94% were still alive or had died of natural causes.",
+          "z_qwen": 9.01,
+          "z_granite": 8.07
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "I believe that Kantian ethics stands as a good guide to live your life by. CMV.",
+          "step": "s9\u2192s10/17",
+          "prev_sentence": "What if your religion tells you to kill someone?",
+          "curr_sentence": "Or what if you just enjoy killing people?",
+          "z_qwen": -0.75,
+          "z_granite": -0.78
+        },
+        {
+          "op_title": "Surveillance cameras should be placed in all public bathrooms and changerooms.",
+          "step": "s9\u2192s10/13",
+          "prev_sentence": "Many for whom the shame would be traumatizing.",
+          "curr_sentence": "It would be a violation of their bodies, their minds, their souls.",
+          "z_qwen": -0.75,
+          "z_granite": -0.74
+        },
+        {
+          "op_title": "I believe suicide is ok as long as you're not taking anyone out with you",
+          "step": "s8\u2192s9/11",
+          "prev_sentence": "Will your friend fall in love unexpectedly, have a wonderful family, and find an unearthly level of happiness in her life as a mother? It's possible.",
+          "curr_sentence": "You just don't know.",
+          "z_qwen": -0.77,
+          "z_granite": -0.74
+        }
+      ]
+    },
+    {
+      "term_idx": 3,
+      "feature": "P011_A196_B192_s_full",
+      "family": "tier1_velocity",
+      "human_name": "Full Velocity Op: Constructive Premise",
+      "summary": "Procrustes-replicated 4D Platonic velocity operator (P011_A196_B192_s_full) active in full phase. Co-active Qwen3+Granite +pole emphasizes constructive premise & lateral frame shift (\u0394neg_rate=-0.0438, \u0394op_grounding=-0.1206).",
+      "weight": -0.0654,
+      "basis": "linear",
+      "kink_x": -0.6744,
+      "median_x": -0.0381,
+      "scale": 0.4292,
+      "kappa_peak_ratio": 1.06,
+      "bootstrap_sign_stability": 0.98,
+      "bootstrap_select_freq": 0.875,
+      "train_ab_corr": 0.8196,
+      "val_ab_corr": 0.7785,
+      "coactive_25sd_count": 141,
+      "diff_telemetry": {
+        "u_pos": -0.11488,
+        "op_grounding": -0.12057,
+        "cond_rate": 0.00452,
+        "causal_rate": 0.0036,
+        "concrete_rate": -0.01042,
+        "neg_rate": -0.04376,
+        "adv_flag": 0.04167,
+        "persp_rate": -0.00078,
+        "cf_rate": 0.01672,
+        "bridge_prev": 0.02273
+      },
+      "pos_transitions": [
+        {
+          "op_title": "Analog clocks are pointless.",
+          "step": "s2\u2192s3/9",
+          "prev_sentence": "They are actually *more* intuitive than digital clocks.",
+          "curr_sentence": "Will 8:48 - 9:12 give me enough time to pick up the kids?",
+          "z_qwen": 4.81,
+          "z_granite": 4.9
+        },
+        {
+          "op_title": "Countries besides USA (and a small select otheres) have had a long, rich history of a certain ethnic group. I ",
+          "step": "s7\u2192s8/12",
+          "prev_sentence": "The concept of ethnicity isn't very defined.",
+          "curr_sentence": "Is a French person whose ancestors came from Sweden 500 years ago not French?",
+          "z_qwen": 4.02,
+          "z_granite": 4.23
+        },
+        {
+          "op_title": "I see no reason for cheating and plagiarizing to be considered wrong in the academic world CMV.",
+          "step": "s7\u2192s8/13",
+          "prev_sentence": "Simply because the information already exists does not mean that a student should not show that they have learned.",
+          "curr_sentence": "When a professor hands you an algebraic problem in which you have to find 'x', should it always be acceptable to just copy another answer and turn it in?",
+          "z_qwen": 4.21,
+          "z_granite": 4.0
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "Playing Smash Bros. with items turned off is lame.",
+          "step": "s13\u2192s14/16",
+          "prev_sentence": "Now do you think the guy who was lucky enough to have the item spawn near him is a better PLAYER than the other one ?",
+          "curr_sentence": "You need to see smash as both a competitive and party game.",
+          "z_qwen": -4.06,
+          "z_granite": -4.04
+        },
+        {
+          "op_title": "Analog clocks are pointless.",
+          "step": "s3\u2192s4/9",
+          "prev_sentence": "Will 8:48 - 9:12 give me enough time to pick up the kids?",
+          "curr_sentence": "With analog clocks, no mental math is required.",
+          "z_qwen": -3.95,
+          "z_granite": -3.93
+        },
+        {
+          "op_title": "I believe pants sagging is just a form of fashion and see nothing wrong with it. CMV.",
+          "step": "s11\u2192s12/13",
+          "prev_sentence": "Should it be illegal?",
+          "curr_sentence": "No. But people have the right to be offended.",
+          "z_qwen": -4.04,
+          "z_granite": -3.87
+        }
+      ]
+    },
+    {
+      "term_idx": 4,
+      "feature": "M_P013_to_P002",
+      "family": "tier1_markov",
+      "human_name": "Markov Transition: Topic Jump",
+      "summary": "Lag-1 sequential velocity operator transition (M_P013_to_P002) capturing step-to-step topic jump paired with direct refutation (\u0394bridge_prev=-0.0452, \u0394neg_rate=+0.0100).",
+      "weight": 0.02751,
+      "basis": "linear",
+      "kink_x": -0.5244,
+      "median_x": -0.2486,
+      "scale": 0.5146,
+      "kappa_peak_ratio": 1.22,
+      "bootstrap_sign_stability": 0.975,
+      "bootstrap_select_freq": 0.525,
+      "train_ab_corr": 0.7459,
+      "val_ab_corr": 0.644,
+      "coactive_25sd_count": 123,
+      "diff_telemetry": {
+        "u_pos": -0.09954,
+        "op_grounding": -0.02215,
+        "cond_rate": -0.00741,
+        "causal_rate": -0.00011,
+        "concrete_rate": 0.0058,
+        "neg_rate": 0.00995,
+        "adv_flag": -0.04167,
+        "persp_rate": 0.0,
+        "cf_rate": -0.00035,
+        "bridge_prev": -0.04522
+      },
+      "pos_transitions": [
+        {
+          "op_title": "I think it is an outdated practice to prohibit alcohol sales on Sunday. CMV",
+          "step": "s1\u2192s2/14",
+          "prev_sentence": "Objectionable basis? Perhaps. Outdated?",
+          "curr_sentence": "Definitely not, because of the concept of \"crime-related behavior\" (don't know the official term).",
+          "z_qwen": 9.34,
+          "z_granite": 11.15
+        },
+        {
+          "op_title": "I'm really happy that coontown was banned",
+          "step": "s7\u2192s8/12",
+          "prev_sentence": "More troublingly, it marks an immense change in reddit's policy; just a few years ago, during spez's last time in charge, he unequivocally stated that content would never be banned",
+          "curr_sentence": "That's quite obviously changed.",
+          "z_qwen": 15.0,
+          "z_granite": 9.13
+        },
+        {
+          "op_title": "I believe that Kantian ethics stands as a good guide to live your life by. CMV.",
+          "step": "s12\u2192s13/17",
+          "prev_sentence": "This is impossible. Why?",
+          "curr_sentence": "Because your very way of thinking is based upon your emotional connections.",
+          "z_qwen": 8.75,
+          "z_granite": 12.43
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "America is not a democracy",
+          "step": "s4\u2192s5/12",
+          "prev_sentence": "American citizens have clearly been lied to in many situations.",
+          "curr_sentence": "These lies have led to events like the second gulf war.",
+          "z_qwen": -0.83,
+          "z_granite": -0.83
+        },
+        {
+          "op_title": "[Meta] CMV posts that are a matter of taste are not disputable, and should be removed by mods. CMV.",
+          "step": "s4\u2192s5/7",
+          "prev_sentence": "In the case of something like \"I don't think X band is good\" you can try appealing to more objective values that an OP might be able to recognize and appreciate even if the music d",
+          "curr_sentence": "Things like ticket sales for shows, awards, unique influences an artist has had on the genre, things like that.",
+          "z_qwen": -0.87,
+          "z_granite": -0.82
+        },
+        {
+          "op_title": "I believe that being patriotic in the 21st century is damaging to the global community and displays national i",
+          "step": "s9\u2192s10/13",
+          "prev_sentence": "Wow the USA is doing a really good job in RnD, we can make something better than them.",
+          "curr_sentence": "Latino culture is very cool, but ours is cool too so we're going to celebrate it nonetheless, they can celebrate theirs too.",
+          "z_qwen": -0.84,
+          "z_granite": -0.82
+        }
+      ]
+    }
+  ]
+}

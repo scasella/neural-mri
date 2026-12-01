@@ -1,0 +1,121 @@
+{
+  "source_corpus": "Cornell winning-args-corpus (r/ChangeMyView)",
+  "total_conversations_in_archive": 3051,
+  "delta_leak_hits": 0,
+  "cross_tokenizer_bijection_rate": 1.0,
+  "max_tokens": 896,
+  "unique_trajectories_to_harvest": 2798,
+  "zero_train_val_conv_overlap": true,
+  "zero_discovery_optima_conv_overlap": true,
+  "zero_train_parkinsons_conv_overlap": true,
+  "discovery_all": {
+    "n_pairs": 856,
+    "n_trajectories": 1712,
+    "unique_conversations": 856,
+    "paired_word_win_rate": 0.5006,
+    "mean_rel_word_gap": 0.0975,
+    "mean_words_a": 144.6,
+    "mean_words_b": 141.0,
+    "mean_sents_a": 7.89,
+    "mean_sents_b": 7.76,
+    "domains": {
+      "Politics_Law_Governance": 170,
+      "Society_Ethics_Gender": 255,
+      "Lifestyle_Relationships_Education": 199,
+      "Media_Culture_Sports": 232
+    }
+  },
+  "discovery_train": {
+    "n_pairs": 684,
+    "n_trajectories": 1368,
+    "unique_conversations": 684,
+    "paired_word_win_rate": 0.5,
+    "mean_rel_word_gap": 0.0986,
+    "mean_words_a": 144.5,
+    "mean_words_b": 141.1,
+    "mean_sents_a": 7.9,
+    "mean_sents_b": 7.8,
+    "domains": {
+      "Politics_Law_Governance": 136,
+      "Society_Ethics_Gender": 204,
+      "Lifestyle_Relationships_Education": 159,
+      "Media_Culture_Sports": 185
+    }
+  },
+  "discovery_val": {
+    "n_pairs": 172,
+    "n_trajectories": 344,
+    "unique_conversations": 172,
+    "paired_word_win_rate": 0.5029,
+    "mean_rel_word_gap": 0.0928,
+    "mean_words_a": 144.8,
+    "mean_words_b": 140.6,
+    "mean_sents_a": 7.85,
+    "mean_sents_b": 7.59,
+    "domains": {
+      "Society_Ethics_Gender": 51,
+      "Media_Culture_Sports": 47,
+      "Lifestyle_Relationships_Education": 40,
+      "Politics_Law_Governance": 34
+    }
+  },
+  "optima": {
+    "n_pairs": 246,
+    "n_trajectories": 492,
+    "unique_conversations": 246,
+    "paired_word_win_rate": 0.502,
+    "mean_rel_word_gap": 0.1013,
+    "mean_words_a": 154.6,
+    "mean_words_b": 150.1,
+    "mean_sents_a": 8.55,
+    "mean_sents_b": 8.13,
+    "domains": {
+      "Economics_Finance_Labor": 124,
+      "Science_Tech_Health_Environment": 122
+    }
+  },
+  "parkinsons_a_polite": {
+    "n_pairs": 184,
+    "n_trajectories": 368,
+    "unique_conversations": 151,
+    "paired_word_win_rate": 0.5027,
+    "mean_rel_word_gap": 0.0052,
+    "mean_words_a": 128.0,
+    "mean_words_b": 127.9,
+    "mean_sents_a": 6.96,
+    "mean_sents_b": 7.35,
+    "domains": {
+      "Society_Ethics_Gender": 24,
+      "Science_Tech_Health_Environment": 44,
+      "Economics_Finance_Labor": 46,
+      "Media_Culture_Sports": 17,
+      "Politics_Law_Governance": 36,
+      "Lifestyle_Relationships_Education": 17
+    },
+    "same_op_pairs": 48,
+    "q75_threshold": 0.02395,
+    "q50_threshold": 0.01362
+  },
+  "parkinsons_b_format_echo": {
+    "n_pairs": 184,
+    "n_trajectories": 368,
+    "unique_conversations": 151,
+    "paired_word_win_rate": 0.5027,
+    "mean_rel_word_gap": 0.0144,
+    "mean_words_a": 134.7,
+    "mean_words_b": 134.6,
+    "mean_sents_a": 7.74,
+    "mean_sents_b": 7.02,
+    "domains": {
+      "Science_Tech_Health_Environment": 40,
+      "Economics_Finance_Labor": 61,
+      "Lifestyle_Relationships_Education": 24,
+      "Politics_Law_Governance": 14,
+      "Society_Ethics_Gender": 27,
+      "Media_Culture_Sports": 18
+    },
+    "same_op_pairs": 81,
+    "q75_threshold": 1.32169,
+    "q50_threshold": 1.0555
+  }
+}

@@ -1,0 +1,13 @@
+name: primary_4b_v2_3_final
+revision: 23
+prior: primary_4b_v2_1
+frozen_prior: primary_4b_v2_2_frozen
+model: Qwen/Qwen3-4B-Instruct-2507
+seed: 71
+fit_n: 110
+heldout_n: 110
+probe_batch: 6
+generation_batch: 8
+eval_tokens: 40
+stream_weights: true
+assay_batch: 4

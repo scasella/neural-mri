@@ -1,0 +1,5377 @@
+{
+  "elapsed_seconds": 18.36,
+  "peak_rss_gb": 2.231,
+  "zero_llm_loaded": true,
+  "archives_verified": {
+    "artifacts/primary_4b_v2_1/archive_before.sha256": 56,
+    "artifacts/primary_4b_v2_2_frozen/archive_v2_1.sha256": 70,
+    "artifacts/primary_4b_v2_3_final/archive_v2_2_frozen.sha256": 51,
+    "artifacts/telescope_4b/archive_v2_3_final.sha256": 59,
+    "artifacts/distill_4b/archive_telescope_4b.sha256": 24,
+    "artifacts/traj_distill_4b/archive_distill_4b.sha256": 621,
+    "artifacts/belief_kinematics/archive_traj_distill_4b.sha256": 35,
+    "artifacts/belief_kinematics_platonic_test/archive_belief_kinematics.sha256": 30
+  },
+  "peel0_residuals": {
+    "qwen": {
+      "vel_max_resid": 2.800047538184926e-07,
+      "disp_max_resid": 3.82552258863253e-07,
+      "eval_max_resid": 2.1969734924872904e-07
+    },
+    "granite": {
+      "vel_max_resid": 9.714255373168844e-08,
+      "disp_max_resid": 1.3438637454788243e-07,
+      "eval_max_resid": 9.004539981076976e-08
+    }
+  },
+  "coordinate_bank": {
+    "n_total_features": 2504,
+    "n_family1_kinematics": 4,
+    "n_tier1_eligible": 100,
+    "n_tier2_eligible": 88,
+    "n_platonic_velocity_blocks": 272,
+    "n_eval_cca_kept": 24,
+    "n_close_cca_kept": 12,
+    "within_op_cca": true,
+    "peel0_coord_max_corr_qwen": 0.001123,
+    "peel0_coord_max_corr_granite": 0.001209,
+    "eval_cca_modes": [
+      {
+        "mode": 1,
+        "raw_cca_idx": 0,
+        "canon_corr_train": 0.9635,
+        "canon_corr_val": 0.9155,
+        "canon_corr_val_raw": 0.4745,
+        "val_p": 1.77408567183994e-193
+      },
+      {
+        "mode": 2,
+        "raw_cca_idx": 1,
+        "canon_corr_train": 0.9366,
+        "canon_corr_val": 0.8912,
+        "canon_corr_val_raw": 0.6414,
+        "val_p": 1.1562071930372794e-144
+      },
+      {
+        "mode": 3,
+        "raw_cca_idx": 2,
+        "canon_corr_train": 0.9285,
+        "canon_corr_val": 0.8989,
+        "canon_corr_val_raw": 0.5294,
+        "val_p": 1.0937190942876444e-157
+      },
+      {
+        "mode": 4,
+        "raw_cca_idx": 3,
+        "canon_corr_train": 0.9274,
+        "canon_corr_val": 0.8806,
+        "canon_corr_val_raw": 0.3073,
+        "val_p": 9.349911944632381e-130
+      },
+      {
+        "mode": 5,
+        "raw_cca_idx": 4,
+        "canon_corr_train": 0.9014,
+        "canon_corr_val": 0.8172,
+        "canon_corr_val_raw": 0.4195,
+        "val_p": 2.5815125991555417e-76
+      },
+      {
+        "mode": 6,
+        "raw_cca_idx": 5,
+        "canon_corr_train": 0.8884,
+        "canon_corr_val": 0.8377,
+        "canon_corr_val_raw": 0.2534,
+        "val_p": 5.1913586205211624e-89
+      },
+      {
+        "mode": 7,
+        "raw_cca_idx": 6,
+        "canon_corr_train": 0.8742,
+        "canon_corr_val": 0.8376,
+        "canon_corr_val_raw": 0.4378,
+        "val_p": 6.922350917169264e-89
+      },
+      {
+        "mode": 8,
+        "raw_cca_idx": 7,
+        "canon_corr_train": 0.8653,
+        "canon_corr_val": 0.7969,
+        "canon_corr_val_raw": 0.2508,
+        "val_p": 2.6231259915574823e-66
+      },
+      {
+        "mode": 9,
+        "raw_cca_idx": 8,
+        "canon_corr_train": 0.8488,
+        "canon_corr_val": 0.7988,
+        "canon_corr_val_raw": 0.2073,
+        "val_p": 3.778969103152868e-67
+      },
+      {
+        "mode": 10,
+        "raw_cca_idx": 9,
+        "canon_corr_train": 0.8422,
+        "canon_corr_val": 0.7873,
+        "canon_corr_val_raw": 0.1343,
+        "val_p": 3.0032926792695273e-62
+      },
+      {
+        "mode": 11,
+        "raw_cca_idx": 10,
+        "canon_corr_train": 0.8236,
+        "canon_corr_val": 0.6867,
+        "canon_corr_val_raw": 0.3927,
+        "val_p": 7.224539727716696e-35
+      },
+      {
+        "mode": 12,
+        "raw_cca_idx": 11,
+        "canon_corr_train": 0.8221,
+        "canon_corr_val": 0.7342,
+        "canon_corr_val_raw": 0.4595,
+        "val_p": 3.738885732105248e-45
+      },
+      {
+        "mode": 13,
+        "raw_cca_idx": 12,
+        "canon_corr_train": 0.804,
+        "canon_corr_val": 0.7474,
+        "canon_corr_val_raw": 0.4061,
+        "val_p": 1.0247206976469341e-48
+      },
+      {
+        "mode": 14,
+        "raw_cca_idx": 13,
+        "canon_corr_train": 0.8044,
+        "canon_corr_val": 0.7001,
+        "canon_corr_val_raw": 0.4558,
+        "val_p": 2.044656383517017e-37
+      },
+      {
+        "mode": 15,
+        "raw_cca_idx": 14,
+        "canon_corr_train": 0.7845,
+        "canon_corr_val": 0.6279,
+        "canon_corr_val_raw": 0.3706,
+        "val_p": 7.136027263040969e-26
+      },
+      {
+        "mode": 16,
+        "raw_cca_idx": 15,
+        "canon_corr_train": 0.7817,
+        "canon_corr_val": 0.6425,
+        "canon_corr_val_raw": 0.1528,
+        "val_p": 8.10526241326218e-28
+      },
+      {
+        "mode": 17,
+        "raw_cca_idx": 16,
+        "canon_corr_train": 0.7668,
+        "canon_corr_val": 0.6399,
+        "canon_corr_val_raw": 0.0959,
+        "val_p": 1.826090453011426e-27
+      },
+      {
+        "mode": 18,
+        "raw_cca_idx": 17,
+        "canon_corr_train": 0.751,
+        "canon_corr_val": 0.6482,
+        "canon_corr_val_raw": 0.4135,
+        "val_p": 1.2881744041427433e-28
+      },
+      {
+        "mode": 19,
+        "raw_cca_idx": 18,
+        "canon_corr_train": 0.7433,
+        "canon_corr_val": 0.569,
+        "canon_corr_val_raw": 0.093,
+        "val_p": 1.861203981626168e-19
+      },
+      {
+        "mode": 20,
+        "raw_cca_idx": 19,
+        "canon_corr_train": 0.7093,
+        "canon_corr_val": 0.6712,
+        "canon_corr_val_raw": 0.5077,
+        "val_p": 3.678439003122677e-32
+      },
+      {
+        "mode": 21,
+        "raw_cca_idx": 20,
+        "canon_corr_train": 0.7052,
+        "canon_corr_val": 0.4709,
+        "canon_corr_val_raw": 0.2035,
+        "val_p": 3.394580464195397e-12
+      },
+      {
+        "mode": 22,
+        "raw_cca_idx": 21,
+        "canon_corr_train": 0.6866,
+        "canon_corr_val": 0.6265,
+        "canon_corr_val_raw": 0.1689,
+        "val_p": 1.0788964684367446e-25
+      },
+      {
+        "mode": 23,
+        "raw_cca_idx": 22,
+        "canon_corr_train": 0.6719,
+        "canon_corr_val": 0.5476,
+        "canon_corr_val_raw": 0.2457,
+        "val_p": 1.4397860836234746e-17
+      },
+      {
+        "mode": 24,
+        "raw_cca_idx": 23,
+        "canon_corr_train": 0.6529,
+        "canon_corr_val": 0.5421,
+        "canon_corr_val_raw": 0.0941,
+        "val_p": 4.030570841091872e-17
+      }
+    ],
+    "close_cca_modes": [
+      {
+        "mode": 1,
+        "raw_cca_idx": 0,
+        "canon_corr_train": 0.9714,
+        "canon_corr_val": 0.9572,
+        "canon_corr_val_raw": 0.937,
+        "val_p": 0.0
+      },
+      {
+        "mode": 2,
+        "raw_cca_idx": 1,
+        "canon_corr_train": 0.9542,
+        "canon_corr_val": 0.9203,
+        "canon_corr_val_raw": 0.9318,
+        "val_p": 1.3158025277646725e-206
+      },
+      {
+        "mode": 3,
+        "raw_cca_idx": 2,
+        "canon_corr_train": 0.9503,
+        "canon_corr_val": 0.9198,
+        "canon_corr_val_raw": 0.8737,
+        "val_p": 3.7958966472265364e-205
+      },
+      {
+        "mode": 4,
+        "raw_cca_idx": 3,
+        "canon_corr_train": 0.9376,
+        "canon_corr_val": 0.8676,
+        "canon_corr_val_raw": 0.8361,
+        "val_p": 1.5160289678533767e-114
+      },
+      {
+        "mode": 5,
+        "raw_cca_idx": 4,
+        "canon_corr_train": 0.9327,
+        "canon_corr_val": 0.8974,
+        "canon_corr_val_raw": 0.873,
+        "val_p": 6.8438324579542715e-155
+      },
+      {
+        "mode": 6,
+        "raw_cca_idx": 5,
+        "canon_corr_train": 0.9283,
+        "canon_corr_val": 0.8822,
+        "canon_corr_val_raw": 0.856,
+        "val_p": 8.169525753014505e-132
+      },
+      {
+        "mode": 7,
+        "raw_cca_idx": 6,
+        "canon_corr_train": 0.9312,
+        "canon_corr_val": 0.8868,
+        "canon_corr_val_raw": 0.8503,
+        "val_p": 3.733535201263575e-138
+      },
+      {
+        "mode": 8,
+        "raw_cca_idx": 7,
+        "canon_corr_train": 0.9265,
+        "canon_corr_val": 0.8688,
+        "canon_corr_val_raw": 0.8416,
+        "val_p": 8.696540521030563e-116
+      },
+      {
+        "mode": 9,
+        "raw_cca_idx": 8,
+        "canon_corr_train": 0.9233,
+        "canon_corr_val": 0.8916,
+        "canon_corr_val_raw": 0.8915,
+        "val_p": 2.393250630307124e-145
+      },
+      {
+        "mode": 10,
+        "raw_cca_idx": 9,
+        "canon_corr_train": 0.9189,
+        "canon_corr_val": 0.8823,
+        "canon_corr_val_raw": 0.8195,
+        "val_p": 5.4793115831602907e-132
+      },
+      {
+        "mode": 11,
+        "raw_cca_idx": 10,
+        "canon_corr_train": 0.9148,
+        "canon_corr_val": 0.8473,
+        "canon_corr_val_raw": 0.8354,
+        "val_p": 4.356371960007468e-96
+      },
+      {
+        "mode": 12,
+        "raw_cca_idx": 11,
+        "canon_corr_train": 0.9056,
+        "canon_corr_val": 0.8363,
+        "canon_corr_val_raw": 0.8217,
+        "val_p": 4.813824473355648e-88
+      }
+    ],
+    "pc1_train_corr_min": 0.1974,
+    "pc1_train_corr_mean": 0.5224
+  },
+  "equations": {
+    "tier2_consensus": "\u0394Score(A, B) = s(A) - s(B),  s(x) = +0.2646\u00b7eval_cca_03 -0.0871\u00b7close_cca_01 +0.0628\u00b7M_P003_to_P004 -0.2299\u00b7eval_cca_13 +0.1322\u00b7eval_cca_01 -0.1604\u00b7eval_cca_17 +0.0537\u00b7close_cca_03 +0.0476\u00b7close_cca_07 -0.0397\u00b7close_cca_08 -0.0949\u00b7eval_cca_04",
+    "tier1_velocity": "\u0394Score(A, B) = s(A) - s(B),  s(x) = +0.0613\u00b7P027_A272_B260_r_mid +0.0648\u00b7M_P010_to_P004 -0.0654\u00b7P011_A196_B192_s_full +0.0275\u00b7M_P013_to_P002 +0.0499\u00b7\u03c6_2\u00b7\u03c6_3 +0.0060\u00b7\u03c6_2\u00b7\u03c6_4",
+    "tier2_qwen_single": "\u0394Score(A, B) = s(A) - s(B),  s(x) = +0.3091\u00b7eval_cca_03 -0.0801\u00b7close_cca_01 +0.0516\u00b7M_P003_to_P004 +0.1627\u00b7eval_cca_01 -0.2327\u00b7eval_cca_17 -0.2194\u00b7eval_cca_13 +0.0454\u00b7close_cca_07 -0.1068\u00b7eval_cca_04 -0.1940\u00b7eval_cca_14 +0.0481\u00b7close_cca_03 +0.0270\u00b7M_P012_to_P015 -0.0311\u00b7close_cca_08",
+    "tier2_granite_single": "\u0394Score(A, B) = s(A) - s(B),  s(x) = +0.4765\u00b7eval_cca_03 -0.2221\u00b7close_cca_01 +0.1402\u00b7M_P003_to_P004 -0.5182\u00b7eval_cca_13 +0.3096\u00b7eval_cca_01 -0.0665\u00b7close_cca_08 +0.1924\u00b7close_cca_03 -0.0392\u00b7eval_cca_04",
+    "four_scalar_kinematics": "\u0394Score(A, B) = s(A) - s(B),  s(x) = -0.0392\u00b7K3_pivot_diversity -0.0396\u00b7K4_late_crux_turn -0.1107\u00b7K2_open_non_recoil +0.0998\u00b7K1_open_orthogonality"
+  },
+  "models_spec": {
+    "four_scalar": {
+      "n_weights": 4,
+      "n_main_terms": 4,
+      "n_interactions": 0,
+      "basis": "linear",
+      "C": 0.05,
+      "discovery_train_cv_wr": 0.4927,
+      "terms": [
+        {
+          "term_idx": 1,
+          "feature": "K3_pivot_diversity",
+          "family": "family1_kinematics",
+          "basis": "linear",
+          "kink_x": 0.619382,
+          "median_x": 0.173234,
+          "scale": 0.634214,
+          "kappa_peak_ratio": 1.3149,
+          "weight": -0.03919475883465145,
+          "weight_std": -0.04683,
+          "bootstrap_sign_stability": 0.755,
+          "bootstrap_select_freq": 0.85,
+          "bootstrap_mean_t": -0.786
+        },
+        {
+          "term_idx": 2,
+          "feature": "K4_late_crux_turn",
+          "family": "family1_kinematics",
+          "basis": "linear",
+          "kink_x": -0.432624,
+          "median_x": -0.008029,
+          "scale": 0.580271,
+          "kappa_peak_ratio": 1.5126,
+          "weight": -0.039598464026977365,
+          "weight_std": -0.04683,
+          "bootstrap_sign_stability": 0.725,
+          "bootstrap_select_freq": 0.8,
+          "bootstrap_mean_t": -0.531
+        },
+        {
+          "term_idx": 3,
+          "feature": "K2_open_non_recoil",
+          "family": "family1_kinematics",
+          "basis": "linear",
+          "kink_x": -0.811483,
+          "median_x": 0.012523,
+          "scale": 0.651047,
+          "kappa_peak_ratio": 1.8294,
+          "weight": -0.11072773731578552,
+          "weight_std": -0.08789,
+          "bootstrap_sign_stability": 0.655,
+          "bootstrap_select_freq": 0.5,
+          "bootstrap_mean_t": -0.4
+        },
+        {
+          "term_idx": 4,
+          "feature": "K1_open_orthogonality",
+          "family": "family1_kinematics",
+          "basis": "linear",
+          "kink_x": -0.776041,
+          "median_x": 0.027343,
+          "scale": 0.729208,
+          "kappa_peak_ratio": 1.3414,
+          "weight": 0.09979483182540719,
+          "weight_std": 0.0661,
+          "bootstrap_sign_stability": 0.575,
+          "bootstrap_select_freq": 0.2,
+          "bootstrap_mean_t": -0.12
+        }
+      ],
+      "interactions": []
+    },
+    "tier1_velocity": {
+      "n_weights": 6,
+      "n_main_terms": 4,
+      "n_interactions": 2,
+      "basis": "linear",
+      "C": 0.002,
+      "discovery_train_cv_wr": 0.5906,
+      "terms": [
+        {
+          "term_idx": 1,
+          "feature": "P027_A272_B260_r_mid",
+          "family": "tier1_velocity",
+          "basis": "linear",
+          "kink_x": -0.156718,
+          "median_x": -0.17322,
+          "scale": 0.422508,
+          "kappa_peak_ratio": 1.3719,
+          "weight": 0.061344265835065,
+          "weight_std": 0.08005,
+          "bootstrap_sign_stability": 1.0,
+          "bootstrap_select_freq": 1.0,
+          "bootstrap_mean_t": 3.01
+        },
+        {
+          "term_idx": 2,
+          "feature": "M_P010_to_P004",
+          "family": "tier1_markov",
+          "basis": "linear",
+          "kink_x": 0.752341,
+          "median_x": -0.27047,
+          "scale": 0.47218,
+          "kappa_peak_ratio": 1.4158,
+          "weight": 0.06476336055595783,
+          "weight_std": 0.08403,
+          "bootstrap_sign_stability": 1.0,
+          "bootstrap_select_freq": 0.625,
+          "bootstrap_mean_t": 3.201
+        },
+        {
+          "term_idx": 3,
+          "feature": "P011_A196_B192_s_full",
+          "family": "tier1_velocity",
+          "basis": "linear",
+          "kink_x": -0.674379,
+          "median_x": -0.038126,
+          "scale": 0.429221,
+          "kappa_peak_ratio": 1.06,
+          "weight": -0.0653963080469755,
+          "weight_std": -0.06604,
+          "bootstrap_sign_stability": 0.98,
+          "bootstrap_select_freq": 0.875,
+          "bootstrap_mean_t": -2.209
+        },
+        {
+          "term_idx": 4,
+          "feature": "M_P013_to_P002",
+          "family": "tier1_markov",
+          "basis": "linear",
+          "kink_x": -0.524386,
+          "median_x": -0.248631,
+          "scale": 0.514639,
+          "kappa_peak_ratio": 1.2201,
+          "weight": 0.027506380431510206,
+          "weight_std": 0.0363,
+          "bootstrap_sign_stability": 0.975,
+          "bootstrap_select_freq": 0.525,
+          "bootstrap_mean_t": 1.845
+        }
+      ],
+      "interactions": [
+        {
+          "term_a": 1,
+          "term_b": 2,
+          "feature_a": "M_P010_to_P004",
+          "feature_b": "P011_A196_B192_s_full",
+          "weight": 0.04986366119536621,
+          "weight_std": 0.0601
+        },
+        {
+          "term_a": 1,
+          "term_b": 3,
+          "feature_a": "M_P010_to_P004",
+          "feature_b": "M_P013_to_P002",
+          "weight": 0.006024355430439597,
+          "weight_std": 0.01255
+        }
+      ]
+    },
+    "tier2_consensus": {
+      "n_weights": 10,
+      "n_main_terms": 10,
+      "n_interactions": 0,
+      "basis": "linear",
+      "C": 0.002,
+      "discovery_train_cv_wr": 0.6214,
+      "terms": [
+        {
+          "term_idx": 1,
+          "feature": "eval_cca_03",
+          "family": "tier2_eval_cca",
+          "basis": "linear",
+          "kink_x": 0.559525,
+          "median_x": -0.007209,
+          "scale": 0.627772,
+          "kappa_peak_ratio": 1.1596,
+          "weight": 0.26459320327111424,
+          "weight_std": 0.1383,
+          "bootstrap_sign_stability": 1.0,
+          "bootstrap_select_freq": 1.0,
+          "bootstrap_mean_t": 4.889
+        },
+        {
+          "term_idx": 2,
+          "feature": "close_cca_01",
+          "family": "tier2_close_cca",
+          "basis": "linear",
+          "kink_x": -0.677285,
+          "median_x": -0.048148,
+          "scale": 0.477518,
+          "kappa_peak_ratio": 1.374,
+          "weight": -0.08710800888263623,
+          "weight_std": -0.08226,
+          "bootstrap_sign_stability": 0.995,
+          "bootstrap_select_freq": 0.975,
+          "bootstrap_mean_t": -3.071
+        },
+        {
+          "term_idx": 3,
+          "feature": "M_P003_to_P004",
+          "family": "tier1_markov",
+          "basis": "linear",
+          "kink_x": 0.601257,
+          "median_x": -0.253461,
+          "scale": 0.434481,
+          "kappa_peak_ratio": 1.3846,
+          "weight": 0.06280101634094708,
+          "weight_std": 0.08446,
+          "bootstrap_sign_stability": 0.99,
+          "bootstrap_select_freq": 0.875,
+          "bootstrap_mean_t": 3.111
+        },
+        {
+          "term_idx": 4,
+          "feature": "eval_cca_13",
+          "family": "tier2_eval_cca",
+          "basis": "linear",
+          "kink_x": 0.57782,
+          "median_x": -0.007112,
+          "scale": 0.624383,
+          "kappa_peak_ratio": 1.0734,
+          "weight": -0.22990718014542993,
+          "weight_std": -0.08205,
+          "bootstrap_sign_stability": 0.995,
+          "bootstrap_select_freq": 0.95,
+          "bootstrap_mean_t": -2.521
+        },
+        {
+          "term_idx": 5,
+          "feature": "eval_cca_01",
+          "family": "tier2_eval_cca",
+          "basis": "linear",
+          "kink_x": -0.793468,
+          "median_x": 0.052846,
+          "scale": 0.577482,
+          "kappa_peak_ratio": 1.2853,
+          "weight": 0.1321783444548069,
+          "weight_std": 0.07344,
+          "bootstrap_sign_stability": 0.99,
+          "bootstrap_select_freq": 0.975,
+          "bootstrap_mean_t": 2.265
+        },
+        {
+          "term_idx": 6,
+          "feature": "eval_cca_17",
+          "family": "tier2_eval_cca",
+          "basis": "linear",
+          "kink_x": -0.689732,
+          "median_x": 0.020921,
+          "scale": 0.574685,
+          "kappa_peak_ratio": 1.0819,
+          "weight": -0.1604090494252002,
+          "weight_std": -0.0548,
+          "bootstrap_sign_stability": 0.98,
+          "bootstrap_select_freq": 0.75,
+          "bootstrap_mean_t": -2.011
+        },
+        {
+          "term_idx": 7,
+          "feature": "close_cca_03",
+          "family": "tier2_close_cca",
+          "basis": "linear",
+          "kink_x": -0.760526,
+          "median_x": 0.044502,
+          "scale": 0.71941,
+          "kappa_peak_ratio": 1.1333,
+          "weight": 0.05368029799574651,
+          "weight_std": 0.05258,
+          "bootstrap_sign_stability": 0.95,
+          "bootstrap_select_freq": 0.925,
+          "bootstrap_mean_t": 1.625
+        },
+        {
+          "term_idx": 8,
+          "feature": "close_cca_07",
+          "family": "tier2_close_cca",
+          "basis": "linear",
+          "kink_x": -0.961648,
+          "median_x": 0.083998,
+          "scale": 0.625863,
+          "kappa_peak_ratio": 1.4708,
+          "weight": 0.04763772709880992,
+          "weight_std": 0.04072,
+          "bootstrap_sign_stability": 0.98,
+          "bootstrap_select_freq": 0.65,
+          "bootstrap_mean_t": 1.787
+        },
+        {
+          "term_idx": 9,
+          "feature": "close_cca_08",
+          "family": "tier2_close_cca",
+          "basis": "linear",
+          "kink_x": -0.586531,
+          "median_x": -0.034813,
+          "scale": 0.742009,
+          "kappa_peak_ratio": 1.1655,
+          "weight": -0.03970228192265147,
+          "weight_std": -0.03715,
+          "bootstrap_sign_stability": 0.955,
+          "bootstrap_select_freq": 0.7,
+          "bootstrap_mean_t": -1.753
+        },
+        {
+          "term_idx": 10,
+          "feature": "eval_cca_04",
+          "family": "tier2_eval_cca",
+          "basis": "linear",
+          "kink_x": 0.701182,
+          "median_x": -0.037245,
+          "scale": 0.590179,
+          "kappa_peak_ratio": 1.0551,
+          "weight": -0.0948708229625155,
+          "weight_std": -0.04928,
+          "bootstrap_sign_stability": 0.98,
+          "bootstrap_select_freq": 0.5,
+          "bootstrap_mean_t": -2.047
+        }
+      ],
+      "interactions": []
+    },
+    "tier2_qwen": {
+      "n_weights": 12,
+      "n_main_terms": 12,
+      "n_interactions": 0,
+      "basis": "linear",
+      "C": 0.002,
+      "discovery_train_cv_wr": 0.6082,
+      "terms": [
+        {
+          "term_idx": 1,
+          "feature": "eval_cca_03",
+          "family": "tier2_eval_cca",
+          "basis": "linear",
+          "kink_x": 0.882591,
+          "median_x": -0.048615,
+          "scale": 0.689136,
+          "kappa_peak_ratio": 1.1696,
+          "weight": 0.3090972390152844,
+          "weight_std": 0.14645,
+          "bootstrap_sign_stability": 1.0,
+          "bootstrap_select_freq": 1.0,
+          "bootstrap_mean_t": 5.133
+        },
+        {
+          "term_idx": 2,
+          "feature": "close_cca_01",
+          "family": "tier2_close_cca",
+          "basis": "linear",
+          "kink_x": -0.725426,
+          "median_x": -0.034924,
+          "scale": 0.528195,
+          "kappa_peak_ratio": 1.3472,
+          "weight": -0.08007128681101473,
+          "weight_std": -0.07543,
+          "bootstrap_sign_stability": 1.0,
+          "bootstrap_select_freq": 1.0,
+          "bootstrap_mean_t": -2.795
+        },
+        {
+          "term_idx": 3,
+          "feature": "M_P003_to_P004",
+          "family": "tier1_markov",
+          "basis": "linear",
+          "kink_x": 0.603406,
+          "median_x": -0.273812,
+          "scale": 0.45,
+          "kappa_peak_ratio": 1.5215,
+          "weight": 0.051645589855104014,
+          "weight_std": 0.07189,
+          "bootstrap_sign_stability": 1.0,
+          "bootstrap_select_freq": 0.85,
+          "bootstrap_mean_t": 2.762
+        },
+        {
+          "term_idx": 4,
+          "feature": "eval_cca_01",
+          "family": "tier2_eval_cca",
+          "basis": "linear",
+          "kink_x": -0.766066,
+          "median_x": 0.013251,
+          "scale": 0.774077,
+          "kappa_peak_ratio": 1.1119,
+          "weight": 0.1627441304041308,
+          "weight_std": 0.07942,
+          "bootstrap_sign_stability": 0.99,
+          "bootstrap_select_freq": 0.95,
+          "bootstrap_mean_t": 2.343
+        },
+        {
+          "term_idx": 5,
+          "feature": "eval_cca_17",
+          "family": "tier2_eval_cca",
+          "basis": "linear",
+          "kink_x": 0.36136,
+          "median_x": 0.037932,
+          "scale": 0.732477,
+          "kappa_peak_ratio": 1.0559,
+          "weight": -0.23268662170980578,
+          "weight_std": -0.07049,
+          "bootstrap_sign_stability": 1.0,
+          "bootstrap_select_freq": 0.85,
+          "bootstrap_mean_t": -2.36
+        },
+        {
+          "term_idx": 6,
+          "feature": "eval_cca_13",
+          "family": "tier2_eval_cca",
+          "basis": "linear",
+          "kink_x": -0.86974,
+          "median_x": -0.01805,
+          "scale": 0.731919,
+          "kappa_peak_ratio": 1.0361,
+          "weight": -0.21937553643053034,
+          "weight_std": -0.06947,
+          "bootstrap_sign_stability": 0.99,
+          "bootstrap_select_freq": 0.875,
+          "bootstrap_mean_t": -2.158
+        },
+        {
+          "term_idx": 7,
+          "feature": "close_cca_07",
+          "family": "tier2_close_cca",
+          "basis": "linear",
+          "kink_x": -0.976379,
+          "median_x": 0.087963,
+          "scale": 0.680518,
+          "kappa_peak_ratio": 1.4903,
+          "weight": 0.04537662092047609,
+          "weight_std": 0.0396,
+          "bootstrap_sign_stability": 0.97,
+          "bootstrap_select_freq": 0.8,
+          "bootstrap_mean_t": 1.832
+        },
+        {
+          "term_idx": 8,
+          "feature": "eval_cca_04",
+          "family": "tier2_eval_cca",
+          "basis": "linear",
+          "kink_x": 0.875225,
+          "median_x": -0.02576,
+          "scale": 0.707177,
+          "kappa_peak_ratio": 1.1275,
+          "weight": -0.10675183008335182,
+          "weight_std": -0.0524,
+          "bootstrap_sign_stability": 0.99,
+          "bootstrap_select_freq": 0.625,
+          "bootstrap_mean_t": -2.084
+        },
+        {
+          "term_idx": 9,
+          "feature": "eval_cca_14",
+          "family": "tier2_eval_cca",
+          "basis": "linear",
+          "kink_x": -0.573965,
+          "median_x": -0.007103,
+          "scale": 0.726933,
+          "kappa_peak_ratio": 1.0597,
+          "weight": -0.19402501536015812,
+          "weight_std": -0.05427,
+          "bootstrap_sign_stability": 0.975,
+          "bootstrap_select_freq": 0.725,
+          "bootstrap_mean_t": -1.813
+        },
+        {
+          "term_idx": 10,
+          "feature": "close_cca_03",
+          "family": "tier2_close_cca",
+          "basis": "linear",
+          "kink_x": -0.872058,
+          "median_x": -0.00526,
+          "scale": 0.728253,
+          "kappa_peak_ratio": 1.1551,
+          "weight": 0.04814730578746203,
+          "weight_std": 0.04826,
+          "bootstrap_sign_stability": 0.94,
+          "bootstrap_select_freq": 0.925,
+          "bootstrap_mean_t": 1.5
+        },
+        {
+          "term_idx": 11,
+          "feature": "M_P012_to_P015",
+          "family": "tier1_markov",
+          "basis": "linear",
+          "kink_x": -0.441693,
+          "median_x": -0.194305,
+          "scale": 0.45,
+          "kappa_peak_ratio": 1.2003,
+          "weight": 0.027020392473306613,
+          "weight_std": 0.03792,
+          "bootstrap_sign_stability": 0.94,
+          "bootstrap_select_freq": 0.65,
+          "bootstrap_mean_t": 1.487
+        },
+        {
+          "term_idx": 12,
+          "feature": "close_cca_08",
+          "family": "tier2_close_cca",
+          "basis": "linear",
+          "kink_x": -0.44448,
+          "median_x": -0.048831,
+          "scale": 0.739617,
+          "kappa_peak_ratio": 1.0592,
+          "weight": -0.031088016178095604,
+          "weight_std": -0.03139,
+          "bootstrap_sign_stability": 0.925,
+          "bootstrap_select_freq": 0.525,
+          "bootstrap_mean_t": -1.517
+        }
+      ],
+      "interactions": []
+    },
+    "tier2_granite": {
+      "n_weights": 8,
+      "n_main_terms": 8,
+      "n_interactions": 0,
+      "basis": "linear",
+      "C": 0.05,
+      "discovery_train_cv_wr": 0.62,
+      "terms": [
+        {
+          "term_idx": 1,
+          "feature": "eval_cca_03",
+          "family": "tier2_eval_cca",
+          "basis": "linear",
+          "kink_x": 0.84566,
+          "median_x": -0.021842,
+          "scale": 0.747058,
+          "kappa_peak_ratio": 1.2596,
+          "weight": 0.4764501267558697,
+          "weight_std": 0.28168,
+          "bootstrap_sign_stability": 1.0,
+          "bootstrap_select_freq": 1.0,
+          "bootstrap_mean_t": 4.628
+        },
+        {
+          "term_idx": 2,
+          "feature": "close_cca_01",
+          "family": "tier2_close_cca",
+          "basis": "linear",
+          "kink_x": -0.667792,
+          "median_x": -0.063016,
+          "scale": 0.499175,
+          "kappa_peak_ratio": 1.4629,
+          "weight": -0.22214788690181508,
+          "weight_std": -0.21381,
+          "bootstrap_sign_stability": 1.0,
+          "bootstrap_select_freq": 1.0,
+          "bootstrap_mean_t": -3.246
+        },
+        {
+          "term_idx": 3,
+          "feature": "M_P003_to_P004",
+          "family": "tier1_markov",
+          "basis": "linear",
+          "kink_x": 0.677187,
+          "median_x": -0.255204,
+          "scale": 0.45,
+          "kappa_peak_ratio": 1.1388,
+          "weight": 0.14023781025752888,
+          "weight_std": 0.19533,
+          "bootstrap_sign_stability": 1.0,
+          "bootstrap_select_freq": 0.625,
+          "bootstrap_mean_t": 3.284
+        },
+        {
+          "term_idx": 4,
+          "feature": "eval_cca_13",
+          "family": "tier2_eval_cca",
+          "basis": "linear",
+          "kink_x": 0.812025,
+          "median_x": 0.036069,
+          "scale": 0.770754,
+          "kappa_peak_ratio": 1.0243,
+          "weight": -0.5181637382861433,
+          "weight_std": -0.22494,
+          "bootstrap_sign_stability": 1.0,
+          "bootstrap_select_freq": 0.975,
+          "bootstrap_mean_t": -2.677
+        },
+        {
+          "term_idx": 5,
+          "feature": "eval_cca_01",
+          "family": "tier2_eval_cca",
+          "basis": "linear",
+          "kink_x": -0.912466,
+          "median_x": 0.072006,
+          "scale": 0.729164,
+          "kappa_peak_ratio": 1.211,
+          "weight": 0.3096498538898741,
+          "weight_std": 0.19612,
+          "bootstrap_sign_stability": 0.98,
+          "bootstrap_select_freq": 1.0,
+          "bootstrap_mean_t": 2.022
+        },
+        {
+          "term_idx": 6,
+          "feature": "close_cca_08",
+          "family": "tier2_close_cca",
+          "basis": "linear",
+          "kink_x": -0.491357,
+          "median_x": -0.000112,
+          "scale": 0.761356,
+          "kappa_peak_ratio": 1.0974,
+          "weight": -0.0664605131282539,
+          "weight_std": -0.05968,
+          "bootstrap_sign_stability": 0.965,
+          "bootstrap_select_freq": 0.875,
+          "bootstrap_mean_t": -1.878
+        },
+        {
+          "term_idx": 7,
+          "feature": "close_cca_03",
+          "family": "tier2_close_cca",
+          "basis": "linear",
+          "kink_x": 0.626324,
+          "median_x": 0.001756,
+          "scale": 0.731249,
+          "kappa_peak_ratio": 1.0589,
+          "weight": 0.1924014019811162,
+          "weight_std": 0.18911,
+          "bootstrap_sign_stability": 0.965,
+          "bootstrap_select_freq": 0.9,
+          "bootstrap_mean_t": 1.763
+        },
+        {
+          "term_idx": 8,
+          "feature": "eval_cca_04",
+          "family": "tier2_eval_cca",
+          "basis": "linear",
+          "kink_x": -0.83192,
+          "median_x": -0.038001,
+          "scale": 0.681604,
+          "kappa_peak_ratio": 1.1144,
+          "weight": -0.03923674501515193,
+          "weight_std": -0.02226,
+          "bootstrap_sign_stability": 0.98,
+          "bootstrap_select_freq": 0.475,
+          "bootstrap_mean_t": -2.18
+        }
+      ],
+      "interactions": []
+    }
+  },
+  "benchmark": {
+    "Baseline_Tan2016_Lexical": {
+      "n_weights": 12,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.5581,
+        "win_rate_ci95": [
+          0.4826,
+          0.6337
+        ],
+        "unpaired_auroc": 0.5101,
+        "p_wilcoxon": 0.043720868224816245,
+        "p_binom": 0.147196244338251,
+        "abs_dev_from_50": 0.0581
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5528,
+        "win_rate_ci95": [
+          0.4919,
+          0.6138
+        ],
+        "unpaired_auroc": 0.5216,
+        "p_wilcoxon": 0.007513530630622329,
+        "p_binom": 0.11076271610822756,
+        "abs_dev_from_50": 0.0528
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.555,
+        "win_rate_ci95": [
+          0.5048,
+          0.6053
+        ],
+        "unpaired_auroc": 0.5179,
+        "p_wilcoxon": 0.0008577149544454308,
+        "p_binom": 0.02761483623515875,
+        "abs_dev_from_50": 0.055
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.7283,
+        "win_rate_ci95": [
+          0.663,
+          0.788
+        ],
+        "unpaired_auroc": 0.5861,
+        "p_wilcoxon": 2.016581785363331e-14,
+        "p_binom": 4.72055638231929e-10,
+        "abs_dev_from_50": 0.2283
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4185,
+        "win_rate_ci95": [
+          0.3478,
+          0.4891
+        ],
+        "unpaired_auroc": 0.4679,
+        "p_wilcoxon": 0.009586377612923974,
+        "p_binom": 0.03224242343593873,
+        "abs_dev_from_50": 0.0815
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.5081,
+          "win_rate_ci95": [
+            0.4194,
+            0.5968
+          ],
+          "unpaired_auroc": 0.5014,
+          "p_wilcoxon": 0.6250112107727916,
+          "p_binom": 0.9284921641248501,
+          "abs_dev_from_50": 0.0081
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5984,
+          "win_rate_ci95": [
+            0.5082,
+            0.6805
+          ],
+          "unpaired_auroc": 0.5424,
+          "p_wilcoxon": 0.000875091142300179,
+          "p_binom": 0.036877469449736425,
+          "abs_dev_from_50": 0.0984
+        }
+      }
+    },
+    "Distilled_Stdlib_Regex_v1": {
+      "n_weights": 7,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.4128,
+        "win_rate_ci95": [
+          0.3372,
+          0.4884
+        ],
+        "unpaired_auroc": 0.4344,
+        "p_wilcoxon": 0.022896400722566945,
+        "p_binom": 0.026730285527994106,
+        "abs_dev_from_50": 0.0872
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5366,
+        "win_rate_ci95": [
+          0.4715,
+          0.5976
+        ],
+        "unpaired_auroc": 0.5402,
+        "p_wilcoxon": 0.0708033306347067,
+        "p_binom": 0.2783901666320371,
+        "abs_dev_from_50": 0.0366
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.4856,
+        "win_rate_ci95": [
+          0.4378,
+          0.5311
+        ],
+        "unpaired_auroc": 0.4961,
+        "p_wilcoxon": 0.8738158170826389,
+        "p_binom": 0.5906108783259871,
+        "abs_dev_from_50": 0.0144
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5054,
+        "win_rate_ci95": [
+          0.4348,
+          0.5761
+        ],
+        "unpaired_auroc": 0.4984,
+        "p_wilcoxon": 0.9317035640657813,
+        "p_binom": 0.9412590347294777,
+        "abs_dev_from_50": 0.0054
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5054,
+        "win_rate_ci95": [
+          0.4346,
+          0.5815
+        ],
+        "unpaired_auroc": 0.509,
+        "p_wilcoxon": 0.8281937106307492,
+        "p_binom": 0.9412590347294777,
+        "abs_dev_from_50": 0.0054
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.5645,
+          "win_rate_ci95": [
+            0.4758,
+            0.6532
+          ],
+          "unpaired_auroc": 0.5704,
+          "p_wilcoxon": 0.020524146943245863,
+          "p_binom": 0.17773167761166417,
+          "abs_dev_from_50": 0.0645
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5082,
+          "win_rate_ci95": [
+            0.418,
+            0.5904
+          ],
+          "unpaired_auroc": 0.5052,
+          "p_wilcoxon": 0.8052510494159458,
+          "p_binom": 0.9279107996055402,
+          "abs_dev_from_50": 0.0082
+        }
+      }
+    },
+    "WhiteBox_4Scalar_Kinematics": {
+      "n_weights": 4,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.4419,
+        "win_rate_ci95": [
+          0.3663,
+          0.5174
+        ],
+        "unpaired_auroc": 0.4592,
+        "p_wilcoxon": 0.12031120222744525,
+        "p_binom": 0.147196244338251,
+        "abs_dev_from_50": 0.0581
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5041,
+        "win_rate_ci95": [
+          0.439,
+          0.565
+        ],
+        "unpaired_auroc": 0.5137,
+        "p_wilcoxon": 0.38698207096280246,
+        "p_binom": 0.9491804104656165,
+        "abs_dev_from_50": 0.0041
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.4785,
+        "win_rate_ci95": [
+          0.433,
+          0.5287
+        ],
+        "unpaired_auroc": 0.4914,
+        "p_wilcoxon": 0.7386742543164317,
+        "p_binom": 0.4057220269949289,
+        "abs_dev_from_50": 0.0215
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4837,
+        "win_rate_ci95": [
+          0.413,
+          0.5543
+        ],
+        "unpaired_auroc": 0.519,
+        "p_wilcoxon": 0.45624044837505595,
+        "p_binom": 0.7125307737127088,
+        "abs_dev_from_50": 0.0163
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5272,
+        "win_rate_ci95": [
+          0.4565,
+          0.598
+        ],
+        "unpaired_auroc": 0.4928,
+        "p_wilcoxon": 0.6334415937732747,
+        "p_binom": 0.5071267761548859,
+        "abs_dev_from_50": 0.0272
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.4919,
+          "win_rate_ci95": [
+            0.4032,
+            0.5806
+          ],
+          "unpaired_auroc": 0.5006,
+          "p_wilcoxon": 0.9205451409568505,
+          "p_binom": 0.9284921641248501,
+          "abs_dev_from_50": 0.0081
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5164,
+          "win_rate_ci95": [
+            0.4262,
+            0.6066
+          ],
+          "unpaired_auroc": 0.5266,
+          "p_wilcoxon": 0.1982894973470224,
+          "p_binom": 0.7860578568938608,
+          "abs_dev_from_50": 0.0164
+        }
+      }
+    },
+    "Tier1_WhiteBox_Velocity_Operators": {
+      "n_weights": 6,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.5116,
+        "win_rate_ci95": [
+          0.4419,
+          0.5872
+        ],
+        "unpaired_auroc": 0.5346,
+        "p_wilcoxon": 0.3063531944355934,
+        "p_binom": 0.8191472524347495,
+        "abs_dev_from_50": 0.0116
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.4675,
+        "win_rate_ci95": [
+          0.4024,
+          0.5285
+        ],
+        "unpaired_auroc": 0.5129,
+        "p_wilcoxon": 0.578007359528687,
+        "p_binom": 0.33890268599676177,
+        "abs_dev_from_50": 0.0325
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.4856,
+        "win_rate_ci95": [
+          0.4402,
+          0.5311
+        ],
+        "unpaired_auroc": 0.5215,
+        "p_wilcoxon": 0.2793624955779872,
+        "p_binom": 0.5906108783259871,
+        "abs_dev_from_50": 0.0144
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4511,
+        "win_rate_ci95": [
+          0.375,
+          0.5217
+        ],
+        "unpaired_auroc": 0.4848,
+        "p_wilcoxon": 0.26641457958913517,
+        "p_binom": 0.20999553888817196,
+        "abs_dev_from_50": 0.0489
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5,
+        "win_rate_ci95": [
+          0.4293,
+          0.5707
+        ],
+        "unpaired_auroc": 0.5207,
+        "p_wilcoxon": 0.654253942894068,
+        "p_binom": 1.0,
+        "abs_dev_from_50": 0.0
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.4435,
+          "win_rate_ci95": [
+            0.3548,
+            0.5325
+          ],
+          "unpaired_auroc": 0.5009,
+          "p_wilcoxon": 0.8166064363113027,
+          "p_binom": 0.24292283198051148,
+          "abs_dev_from_50": 0.0565
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.4918,
+          "win_rate_ci95": [
+            0.4016,
+            0.582
+          ],
+          "unpaired_auroc": 0.5252,
+          "p_wilcoxon": 0.6192267170061139,
+          "p_binom": 0.9279107996055402,
+          "abs_dev_from_50": 0.0082
+        }
+      }
+    },
+    "Tier2_WhiteBox_Platonic_Consensus": {
+      "n_weights": 10,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.6512,
+        "win_rate_ci95": [
+          0.5756,
+          0.7209
+        ],
+        "unpaired_auroc": 0.567,
+        "p_wilcoxon": 0.00012108566708466432,
+        "p_binom": 8.995434119544156e-05,
+        "abs_dev_from_50": 0.1512
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.565,
+        "win_rate_ci95": [
+          0.5041,
+          0.626
+        ],
+        "unpaired_auroc": 0.5239,
+        "p_wilcoxon": 0.0949612783270017,
+        "p_binom": 0.047878820234390725,
+        "abs_dev_from_50": 0.065
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.6005,
+        "win_rate_ci95": [
+          0.5502,
+          0.6483
+        ],
+        "unpaired_auroc": 0.5398,
+        "p_wilcoxon": 0.00017667676544026354,
+        "p_binom": 4.653639077231602e-05,
+        "abs_dev_from_50": 0.1005
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5109,
+        "win_rate_ci95": [
+          0.4402,
+          0.5815
+        ],
+        "unpaired_auroc": 0.5057,
+        "p_wilcoxon": 0.9339015439675828,
+        "p_binom": 0.825040350753389,
+        "abs_dev_from_50": 0.0109
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4674,
+        "win_rate_ci95": [
+          0.3913,
+          0.538
+        ],
+        "unpaired_auroc": 0.4666,
+        "p_wilcoxon": 0.17685800884112557,
+        "p_binom": 0.4174792916816147,
+        "abs_dev_from_50": 0.0326
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.621,
+          "win_rate_ci95": [
+            0.5323,
+            0.7016
+          ],
+          "unpaired_auroc": 0.5291,
+          "p_wilcoxon": 0.12028930943444142,
+          "p_binom": 0.008933408183144217,
+          "abs_dev_from_50": 0.121
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5082,
+          "win_rate_ci95": [
+            0.418,
+            0.5984
+          ],
+          "unpaired_auroc": 0.5193,
+          "p_wilcoxon": 0.4411035206372961,
+          "p_binom": 0.9279107996055402,
+          "abs_dev_from_50": 0.0082
+        }
+      }
+    },
+    "Tier2_WhiteBox_Qwen3_SingleModel": {
+      "n_weights": 12,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.6337,
+        "win_rate_ci95": [
+          0.5581,
+          0.7093
+        ],
+        "unpaired_auroc": 0.5516,
+        "p_wilcoxon": 7.025751472450664e-05,
+        "p_binom": 0.000561453474925069,
+        "abs_dev_from_50": 0.1337
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5407,
+        "win_rate_ci95": [
+          0.4797,
+          0.6057
+        ],
+        "unpaired_auroc": 0.5239,
+        "p_wilcoxon": 0.03722213588311181,
+        "p_binom": 0.22567092627640536,
+        "abs_dev_from_50": 0.0407
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5789,
+        "win_rate_ci95": [
+          0.5287,
+          0.6244
+        ],
+        "unpaired_auroc": 0.5352,
+        "p_wilcoxon": 2.3611756765521404e-05,
+        "p_binom": 0.0014471552884058904,
+        "abs_dev_from_50": 0.0789
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5272,
+        "win_rate_ci95": [
+          0.4511,
+          0.6033
+        ],
+        "unpaired_auroc": 0.5288,
+        "p_wilcoxon": 0.396805171744154,
+        "p_binom": 0.5071267761548859,
+        "abs_dev_from_50": 0.0272
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5054,
+        "win_rate_ci95": [
+          0.4348,
+          0.5761
+        ],
+        "unpaired_auroc": 0.4779,
+        "p_wilcoxon": 0.27788007234035705,
+        "p_binom": 0.9412590347294777,
+        "abs_dev_from_50": 0.0054
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.5806,
+          "win_rate_ci95": [
+            0.4919,
+            0.6694
+          ],
+          "unpaired_auroc": 0.525,
+          "p_wilcoxon": 0.09136920979973363,
+          "p_binom": 0.08755276689017023,
+          "abs_dev_from_50": 0.0806
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5,
+          "win_rate_ci95": [
+            0.4098,
+            0.5902
+          ],
+          "unpaired_auroc": 0.5238,
+          "p_wilcoxon": 0.2691442188924337,
+          "p_binom": 1.0,
+          "abs_dev_from_50": 0.0
+        }
+      }
+    },
+    "ZeroShot_Transfer_Qwen3_to_Granite": {
+      "n_weights": 12,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.6395,
+        "win_rate_ci95": [
+          0.5696,
+          0.7093
+        ],
+        "unpaired_auroc": 0.5538,
+        "p_wilcoxon": 3.306678692097872e-05,
+        "p_binom": 0.0003123295655028228,
+        "abs_dev_from_50": 0.1395
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.565,
+        "win_rate_ci95": [
+          0.5041,
+          0.626
+        ],
+        "unpaired_auroc": 0.5171,
+        "p_wilcoxon": 0.055945214108323656,
+        "p_binom": 0.047878820234390725,
+        "abs_dev_from_50": 0.065
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5957,
+        "win_rate_ci95": [
+          0.5455,
+          0.6411
+        ],
+        "unpaired_auroc": 0.5312,
+        "p_wilcoxon": 3.348504499929455e-05,
+        "p_binom": 0.00010667361321387214,
+        "abs_dev_from_50": 0.0957
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5054,
+        "win_rate_ci95": [
+          0.4348,
+          0.5815
+        ],
+        "unpaired_auroc": 0.5027,
+        "p_wilcoxon": 0.9437984497281589,
+        "p_binom": 0.9412590347294777,
+        "abs_dev_from_50": 0.0054
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4783,
+        "win_rate_ci95": [
+          0.4076,
+          0.5489
+        ],
+        "unpaired_auroc": 0.4757,
+        "p_wilcoxon": 0.4920854061900115,
+        "p_binom": 0.6059427533583801,
+        "abs_dev_from_50": 0.0217
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.629,
+          "win_rate_ci95": [
+            0.5403,
+            0.7177
+          ],
+          "unpaired_auroc": 0.5193,
+          "p_wilcoxon": 0.0741847380528238,
+          "p_binom": 0.005161224901988052,
+          "abs_dev_from_50": 0.129
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5,
+          "win_rate_ci95": [
+            0.4098,
+            0.5902
+          ],
+          "unpaired_auroc": 0.5125,
+          "p_wilcoxon": 0.39700574201749705,
+          "p_binom": 1.0,
+          "abs_dev_from_50": 0.0
+        }
+      }
+    },
+    "ZeroShot_Transfer_Granite_to_Qwen3": {
+      "n_weights": 8,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.593,
+        "win_rate_ci95": [
+          0.5233,
+          0.6686
+        ],
+        "unpaired_auroc": 0.5478,
+        "p_wilcoxon": 0.0010113148217105038,
+        "p_binom": 0.01783440624942044,
+        "abs_dev_from_50": 0.093
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5691,
+        "win_rate_ci95": [
+          0.5081,
+          0.6301
+        ],
+        "unpaired_auroc": 0.519,
+        "p_wilcoxon": 0.08496116954614576,
+        "p_binom": 0.03516450986994618,
+        "abs_dev_from_50": 0.0691
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5789,
+        "win_rate_ci95": [
+          0.5311,
+          0.6244
+        ],
+        "unpaired_auroc": 0.5297,
+        "p_wilcoxon": 0.0005564092463711176,
+        "p_binom": 0.0014471552884058904,
+        "abs_dev_from_50": 0.0789
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5326,
+        "win_rate_ci95": [
+          0.4618,
+          0.6033
+        ],
+        "unpaired_auroc": 0.5017,
+        "p_wilcoxon": 0.965820435451527,
+        "p_binom": 0.4174792916816147,
+        "abs_dev_from_50": 0.0326
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4565,
+        "win_rate_ci95": [
+          0.3859,
+          0.5272
+        ],
+        "unpaired_auroc": 0.4557,
+        "p_wilcoxon": 0.04229792513769384,
+        "p_binom": 0.2687598253244402,
+        "abs_dev_from_50": 0.0435
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.5887,
+          "win_rate_ci95": [
+            0.5,
+            0.6694
+          ],
+          "unpaired_auroc": 0.521,
+          "p_wilcoxon": 0.15090060690814172,
+          "p_binom": 0.05887587328073498,
+          "abs_dev_from_50": 0.0887
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5492,
+          "win_rate_ci95": [
+            0.459,
+            0.6393
+          ],
+          "unpaired_auroc": 0.5182,
+          "p_wilcoxon": 0.3296938546579382,
+          "p_binom": 0.31930829747524453,
+          "abs_dev_from_50": 0.0492
+        }
+      }
+    },
+    "BlackBox_4608D_Consensus_Teacher": {
+      "n_weights": 4608,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.6337,
+        "win_rate_ci95": [
+          0.564,
+          0.7093
+        ],
+        "unpaired_auroc": 0.5906,
+        "p_wilcoxon": 2.595951088644368e-05,
+        "p_binom": 0.000561453474925069,
+        "abs_dev_from_50": 0.1337
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5772,
+        "win_rate_ci95": [
+          0.5122,
+          0.6382
+        ],
+        "unpaired_auroc": 0.5527,
+        "p_wilcoxon": 0.004390926896830374,
+        "p_binom": 0.018141890385553597,
+        "abs_dev_from_50": 0.0772
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.6005,
+        "win_rate_ci95": [
+          0.555,
+          0.6483
+        ],
+        "unpaired_auroc": 0.5678,
+        "p_wilcoxon": 8.983150553485379e-07,
+        "p_binom": 4.653639077231602e-05,
+        "abs_dev_from_50": 0.1005
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4837,
+        "win_rate_ci95": [
+          0.413,
+          0.5543
+        ],
+        "unpaired_auroc": 0.5047,
+        "p_wilcoxon": 0.786446484862124,
+        "p_binom": 0.7125307737127088,
+        "abs_dev_from_50": 0.0163
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4565,
+        "win_rate_ci95": [
+          0.3859,
+          0.5272
+        ],
+        "unpaired_auroc": 0.4693,
+        "p_wilcoxon": 0.4487549793516171,
+        "p_binom": 0.2687598253244402,
+        "abs_dev_from_50": 0.0435
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.6371,
+          "win_rate_ci95": [
+            0.5484,
+            0.7177
+          ],
+          "unpaired_auroc": 0.5595,
+          "p_wilcoxon": 0.011051813134636166,
+          "p_binom": 0.0028882426684708174,
+          "abs_dev_from_50": 0.1371
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5164,
+          "win_rate_ci95": [
+            0.4262,
+            0.5984
+          ],
+          "unpaired_auroc": 0.5441,
+          "p_wilcoxon": 0.20827055930707872,
+          "p_binom": 0.7860578568938608,
+          "abs_dev_from_50": 0.0164
+        }
+      }
+    }
+  },
+  "ablations": {
+    "Tier2_WhiteBox_Granite_SingleModel": {
+      "n_weights": 8,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.6163,
+        "win_rate_ci95": [
+          0.5407,
+          0.6919
+        ],
+        "unpaired_auroc": 0.5433,
+        "p_wilcoxon": 0.0004900618029180644,
+        "p_binom": 0.0028336257642690636,
+        "abs_dev_from_50": 0.1163
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5366,
+        "win_rate_ci95": [
+          0.4715,
+          0.5976
+        ],
+        "unpaired_auroc": 0.5213,
+        "p_wilcoxon": 0.0720691597463567,
+        "p_binom": 0.2783901666320371,
+        "abs_dev_from_50": 0.0366
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5694,
+        "win_rate_ci95": [
+          0.5215,
+          0.6148
+        ],
+        "unpaired_auroc": 0.5297,
+        "p_wilcoxon": 0.00028919460552952116,
+        "p_binom": 0.005242380951104562,
+        "abs_dev_from_50": 0.0694
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4837,
+        "win_rate_ci95": [
+          0.413,
+          0.5543
+        ],
+        "unpaired_auroc": 0.4959,
+        "p_wilcoxon": 0.6723103820770611,
+        "p_binom": 0.7125307737127088,
+        "abs_dev_from_50": 0.0163
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5054,
+        "win_rate_ci95": [
+          0.4348,
+          0.5761
+        ],
+        "unpaired_auroc": 0.4792,
+        "p_wilcoxon": 0.6443084766302491,
+        "p_binom": 0.9412590347294777,
+        "abs_dev_from_50": 0.0054
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.5645,
+          "win_rate_ci95": [
+            0.4758,
+            0.6532
+          ],
+          "unpaired_auroc": 0.5219,
+          "p_wilcoxon": 0.12088569279122988,
+          "p_binom": 0.17773167761166417,
+          "abs_dev_from_50": 0.0645
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5082,
+          "win_rate_ci95": [
+            0.418,
+            0.5984
+          ],
+          "unpaired_auroc": 0.5225,
+          "p_wilcoxon": 0.2603876210262912,
+          "p_binom": 0.9279107996055402,
+          "abs_dev_from_50": 0.0082
+        }
+      }
+    },
+    "BlackBox_4608D_Concat_EvalShift": {
+      "n_weights": 4608,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.6744,
+        "win_rate_ci95": [
+          0.6047,
+          0.7442
+        ],
+        "unpaired_auroc": 0.5652,
+        "p_wilcoxon": 5.647332429862506e-07,
+        "p_binom": 5.558119619938518e-06,
+        "abs_dev_from_50": 0.1744
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.561,
+        "win_rate_ci95": [
+          0.4959,
+          0.622
+        ],
+        "unpaired_auroc": 0.5356,
+        "p_wilcoxon": 0.0025537669039909436,
+        "p_binom": 0.06424260857381486,
+        "abs_dev_from_50": 0.061
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.6077,
+        "win_rate_ci95": [
+          0.5598,
+          0.6531
+        ],
+        "unpaired_auroc": 0.5467,
+        "p_wilcoxon": 2.8307684563370295e-08,
+        "p_binom": 1.2483330862985859e-05,
+        "abs_dev_from_50": 0.1077
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5598,
+        "win_rate_ci95": [
+          0.4891,
+          0.6359
+        ],
+        "unpaired_auroc": 0.532,
+        "p_wilcoxon": 0.11475240497880512,
+        "p_binom": 0.12135284705944045,
+        "abs_dev_from_50": 0.0598
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5435,
+        "win_rate_ci95": [
+          0.4674,
+          0.6196
+        ],
+        "unpaired_auroc": 0.5232,
+        "p_wilcoxon": 0.33324435271064845,
+        "p_binom": 0.2687598253244402,
+        "abs_dev_from_50": 0.0435
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.5887,
+          "win_rate_ci95": [
+            0.5,
+            0.6694
+          ],
+          "unpaired_auroc": 0.5476,
+          "p_wilcoxon": 0.010973236774647992,
+          "p_binom": 0.05887587328073498,
+          "abs_dev_from_50": 0.0887
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5328,
+          "win_rate_ci95": [
+            0.4426,
+            0.623
+          ],
+          "unpaired_auroc": 0.5253,
+          "p_wilcoxon": 0.09599668888957978,
+          "p_binom": 0.5264163099662327,
+          "abs_dev_from_50": 0.0328
+        }
+      }
+    },
+    "Ablation_Kappa_Kink_Locked": {
+      "n_weights": 10,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.6512,
+        "win_rate_ci95": [
+          0.5814,
+          0.7209
+        ],
+        "unpaired_auroc": 0.5715,
+        "p_wilcoxon": 0.00016290422136686742,
+        "p_binom": 8.995434119544156e-05,
+        "abs_dev_from_50": 0.1512
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5407,
+        "win_rate_ci95": [
+          0.4797,
+          0.6016
+        ],
+        "unpaired_auroc": 0.521,
+        "p_wilcoxon": 0.1391044327323894,
+        "p_binom": 0.22567092627640536,
+        "abs_dev_from_50": 0.0407
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5861,
+        "win_rate_ci95": [
+          0.5383,
+          0.6316
+        ],
+        "unpaired_auroc": 0.5406,
+        "p_wilcoxon": 0.0003374217432621997,
+        "p_binom": 0.0005005516799129984,
+        "abs_dev_from_50": 0.0861
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5054,
+        "win_rate_ci95": [
+          0.4348,
+          0.5761
+        ],
+        "unpaired_auroc": 0.4963,
+        "p_wilcoxon": 0.9581089111514816,
+        "p_binom": 0.9412590347294777,
+        "abs_dev_from_50": 0.0054
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4457,
+        "win_rate_ci95": [
+          0.375,
+          0.5163
+        ],
+        "unpaired_auroc": 0.4558,
+        "p_wilcoxon": 0.06826792799938738,
+        "p_binom": 0.1611222709609794,
+        "abs_dev_from_50": 0.0543
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.5645,
+          "win_rate_ci95": [
+            0.4758,
+            0.6532
+          ],
+          "unpaired_auroc": 0.5253,
+          "p_wilcoxon": 0.20523123989571201,
+          "p_binom": 0.17773167761166417,
+          "abs_dev_from_50": 0.0645
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5164,
+          "win_rate_ci95": [
+            0.4262,
+            0.6066
+          ],
+          "unpaired_auroc": 0.5161,
+          "p_wilcoxon": 0.4084972796024743,
+          "p_binom": 0.7860578568938608,
+          "abs_dev_from_50": 0.0164
+        }
+      }
+    },
+    "Ablation_Linear_Unkinked": {
+      "n_weights": 10,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.6512,
+        "win_rate_ci95": [
+          0.5756,
+          0.7209
+        ],
+        "unpaired_auroc": 0.567,
+        "p_wilcoxon": 0.00012108566708466432,
+        "p_binom": 8.995434119544156e-05,
+        "abs_dev_from_50": 0.1512
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.565,
+        "win_rate_ci95": [
+          0.5041,
+          0.626
+        ],
+        "unpaired_auroc": 0.5239,
+        "p_wilcoxon": 0.0949612783270017,
+        "p_binom": 0.047878820234390725,
+        "abs_dev_from_50": 0.065
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.6005,
+        "win_rate_ci95": [
+          0.5502,
+          0.6483
+        ],
+        "unpaired_auroc": 0.5398,
+        "p_wilcoxon": 0.00017667676544026354,
+        "p_binom": 4.653639077231602e-05,
+        "abs_dev_from_50": 0.1005
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5109,
+        "win_rate_ci95": [
+          0.4402,
+          0.5815
+        ],
+        "unpaired_auroc": 0.5057,
+        "p_wilcoxon": 0.9339015439675828,
+        "p_binom": 0.825040350753389,
+        "abs_dev_from_50": 0.0109
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4674,
+        "win_rate_ci95": [
+          0.3913,
+          0.538
+        ],
+        "unpaired_auroc": 0.4666,
+        "p_wilcoxon": 0.17685800884112557,
+        "p_binom": 0.4174792916816147,
+        "abs_dev_from_50": 0.0326
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.621,
+          "win_rate_ci95": [
+            0.5323,
+            0.7016
+          ],
+          "unpaired_auroc": 0.5291,
+          "p_wilcoxon": 0.12028930943444142,
+          "p_binom": 0.008933408183144217,
+          "abs_dev_from_50": 0.121
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5082,
+          "win_rate_ci95": [
+            0.418,
+            0.5984
+          ],
+          "unpaired_auroc": 0.5193,
+          "p_wilcoxon": 0.4411035206372961,
+          "p_binom": 0.9279107996055402,
+          "abs_dev_from_50": 0.0082
+        }
+      }
+    },
+    "Ablation_Naive_MedianSplit_q50": {
+      "n_weights": 10,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.5872,
+        "win_rate_ci95": [
+          0.5116,
+          0.6599
+        ],
+        "unpaired_auroc": 0.5571,
+        "p_wilcoxon": 0.025513380732670586,
+        "p_binom": 0.02157382961903796,
+        "abs_dev_from_50": 0.0872
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.4878,
+        "win_rate_ci95": [
+          0.4289,
+          0.5488
+        ],
+        "unpaired_auroc": 0.5012,
+        "p_wilcoxon": 0.9230902286031722,
+        "p_binom": 0.7395229157482156,
+        "abs_dev_from_50": 0.0122
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5287,
+        "win_rate_ci95": [
+          0.4844,
+          0.5778
+        ],
+        "unpaired_auroc": 0.5243,
+        "p_wilcoxon": 0.12646806951907238,
+        "p_binom": 0.2416944148036339,
+        "abs_dev_from_50": 0.0287
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5489,
+        "win_rate_ci95": [
+          0.4783,
+          0.6223
+        ],
+        "unpaired_auroc": 0.5455,
+        "p_wilcoxon": 0.15212667030193203,
+        "p_binom": 0.20499173682591762,
+        "abs_dev_from_50": 0.0489
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.462,
+        "win_rate_ci95": [
+          0.3913,
+          0.5272
+        ],
+        "unpaired_auroc": 0.4544,
+        "p_wilcoxon": 0.20173514649402735,
+        "p_binom": 0.32437346590855565,
+        "abs_dev_from_50": 0.038
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.504,
+          "win_rate_ci95": [
+            0.4194,
+            0.5927
+          ],
+          "unpaired_auroc": 0.5257,
+          "p_wilcoxon": 0.37526170881718957,
+          "p_binom": 1.0,
+          "abs_dev_from_50": 0.004
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.4713,
+          "win_rate_ci95": [
+            0.3934,
+            0.5533
+          ],
+          "unpaired_auroc": 0.4774,
+          "p_wilcoxon": 0.4327204668371494,
+          "p_binom": 0.5657001139736335,
+          "abs_dev_from_50": 0.0287
+        }
+      }
+    },
+    "Ablation_Tier1_StaticPool_Only": {
+      "n_weights": 10,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.5174,
+        "win_rate_ci95": [
+          0.4477,
+          0.593
+        ],
+        "unpaired_auroc": 0.5284,
+        "p_wilcoxon": 0.16596742073335813,
+        "p_binom": 0.7031386893685859,
+        "abs_dev_from_50": 0.0174
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.4919,
+        "win_rate_ci95": [
+          0.4268,
+          0.5569
+        ],
+        "unpaired_auroc": 0.5049,
+        "p_wilcoxon": 0.8526557721144559,
+        "p_binom": 0.8483609021957899,
+        "abs_dev_from_50": 0.0081
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5024,
+        "win_rate_ci95": [
+          0.4569,
+          0.5478
+        ],
+        "unpaired_auroc": 0.5136,
+        "p_wilcoxon": 0.2945607226542116,
+        "p_binom": 0.9609975242641546,
+        "abs_dev_from_50": 0.0024
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4565,
+        "win_rate_ci95": [
+          0.3804,
+          0.5326
+        ],
+        "unpaired_auroc": 0.4757,
+        "p_wilcoxon": 0.3189452853443946,
+        "p_binom": 0.2687598253244402,
+        "abs_dev_from_50": 0.0435
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4946,
+        "win_rate_ci95": [
+          0.4239,
+          0.5652
+        ],
+        "unpaired_auroc": 0.4893,
+        "p_wilcoxon": 0.682424871686506,
+        "p_binom": 0.9412590347294777,
+        "abs_dev_from_50": 0.0054
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.5161,
+          "win_rate_ci95": [
+            0.4274,
+            0.6048
+          ],
+          "unpaired_auroc": 0.5022,
+          "p_wilcoxon": 0.7723774733279651,
+          "p_binom": 0.7877465824023325,
+          "abs_dev_from_50": 0.0161
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.4672,
+          "win_rate_ci95": [
+            0.377,
+            0.5656
+          ],
+          "unpaired_auroc": 0.5149,
+          "p_wilcoxon": 0.9724844733904995,
+          "p_binom": 0.5264163099662327,
+          "abs_dev_from_50": 0.0328
+        }
+      }
+    },
+    "Ablation_Tier2_StaticPool_Only": {
+      "n_weights": 12,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.5988,
+        "win_rate_ci95": [
+          0.5233,
+          0.6686
+        ],
+        "unpaired_auroc": 0.5664,
+        "p_wilcoxon": 0.00011663570837487242,
+        "p_binom": 0.011642176555511363,
+        "abs_dev_from_50": 0.0988
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5528,
+        "win_rate_ci95": [
+          0.4919,
+          0.6138
+        ],
+        "unpaired_auroc": 0.5271,
+        "p_wilcoxon": 0.0384623760512078,
+        "p_binom": 0.11076271610822756,
+        "abs_dev_from_50": 0.0528
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5718,
+        "win_rate_ci95": [
+          0.5215,
+          0.6196
+        ],
+        "unpaired_auroc": 0.5422,
+        "p_wilcoxon": 4.519478957764985e-05,
+        "p_binom": 0.0038520511760729097,
+        "abs_dev_from_50": 0.0718
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5326,
+        "win_rate_ci95": [
+          0.462,
+          0.6033
+        ],
+        "unpaired_auroc": 0.522,
+        "p_wilcoxon": 0.631474175347273,
+        "p_binom": 0.4174792916816147,
+        "abs_dev_from_50": 0.0326
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4511,
+        "win_rate_ci95": [
+          0.3804,
+          0.5217
+        ],
+        "unpaired_auroc": 0.4532,
+        "p_wilcoxon": 0.0801229591425168,
+        "p_binom": 0.20999553888817196,
+        "abs_dev_from_50": 0.0489
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.5806,
+          "win_rate_ci95": [
+            0.4919,
+            0.6613
+          ],
+          "unpaired_auroc": 0.5339,
+          "p_wilcoxon": 0.06144809424570255,
+          "p_binom": 0.08755276689017023,
+          "abs_dev_from_50": 0.0806
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5246,
+          "win_rate_ci95": [
+            0.4344,
+            0.6148
+          ],
+          "unpaired_auroc": 0.5196,
+          "p_wilcoxon": 0.3122554901322896,
+          "p_binom": 0.65095981621607,
+          "abs_dev_from_50": 0.0246
+        }
+      }
+    },
+    "Control_NonPlatonic_Qwen_Within": {
+      "n_weights": 8,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.6163,
+        "win_rate_ci95": [
+          0.5465,
+          0.686
+        ],
+        "unpaired_auroc": 0.5064,
+        "p_wilcoxon": 0.001005837037569978,
+        "p_binom": 0.0028336257642690636,
+        "abs_dev_from_50": 0.1163
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5813,
+        "win_rate_ci95": [
+          0.5203,
+          0.6423
+        ],
+        "unpaired_auroc": 0.5039,
+        "p_wilcoxon": 0.0018150477692452907,
+        "p_binom": 0.012740118279113241,
+        "abs_dev_from_50": 0.0813
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5957,
+        "win_rate_ci95": [
+          0.5502,
+          0.6412
+        ],
+        "unpaired_auroc": 0.5049,
+        "p_wilcoxon": 6.165847604334406e-06,
+        "p_binom": 0.00010667361321387214,
+        "abs_dev_from_50": 0.0957
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4402,
+        "win_rate_ci95": [
+          0.3696,
+          0.5109
+        ],
+        "unpaired_auroc": 0.4589,
+        "p_wilcoxon": 0.2524030100975979,
+        "p_binom": 0.12135284705944045,
+        "abs_dev_from_50": 0.0598
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4891,
+        "win_rate_ci95": [
+          0.4185,
+          0.5652
+        ],
+        "unpaired_auroc": 0.4714,
+        "p_wilcoxon": 0.5624694082961696,
+        "p_binom": 0.825040350753389,
+        "abs_dev_from_50": 0.0109
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.6129,
+          "win_rate_ci95": [
+            0.5242,
+            0.7016
+          ],
+          "unpaired_auroc": 0.5057,
+          "p_wilcoxon": 0.004872251812057394,
+          "p_binom": 0.014984618863332315,
+          "abs_dev_from_50": 0.1129
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5492,
+          "win_rate_ci95": [
+            0.459,
+            0.6393
+          ],
+          "unpaired_auroc": 0.5032,
+          "p_wilcoxon": 0.09548767509374549,
+          "p_binom": 0.31930829747524453,
+          "abs_dev_from_50": 0.0492
+        }
+      }
+    },
+    "Control_NonPlatonic_Transfer_Q2G": {
+      "n_weights": 8,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.4419,
+        "win_rate_ci95": [
+          0.3663,
+          0.5116
+        ],
+        "unpaired_auroc": 0.4936,
+        "p_wilcoxon": 0.022804870642035846,
+        "p_binom": 0.147196244338251,
+        "abs_dev_from_50": 0.0581
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.4634,
+        "win_rate_ci95": [
+          0.3984,
+          0.5285
+        ],
+        "unpaired_auroc": 0.4976,
+        "p_wilcoxon": 0.2861984354483036,
+        "p_binom": 0.2783901666320371,
+        "abs_dev_from_50": 0.0366
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.4545,
+        "win_rate_ci95": [
+          0.4066,
+          0.5048
+        ],
+        "unpaired_auroc": 0.4966,
+        "p_wilcoxon": 0.02085581041440199,
+        "p_binom": 0.07021031661071221,
+        "abs_dev_from_50": 0.0455
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4837,
+        "win_rate_ci95": [
+          0.4076,
+          0.5543
+        ],
+        "unpaired_auroc": 0.4974,
+        "p_wilcoxon": 0.6936170052615447,
+        "p_binom": 0.7125307737127088,
+        "abs_dev_from_50": 0.0163
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.538,
+        "win_rate_ci95": [
+          0.4674,
+          0.6087
+        ],
+        "unpaired_auroc": 0.5193,
+        "p_wilcoxon": 0.3830872967103741,
+        "p_binom": 0.3378942799553425,
+        "abs_dev_from_50": 0.038
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.4597,
+          "win_rate_ci95": [
+            0.371,
+            0.5484
+          ],
+          "unpaired_auroc": 0.4974,
+          "p_wilcoxon": 0.22268946298774828,
+          "p_binom": 0.4190737425166348,
+          "abs_dev_from_50": 0.0403
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.4672,
+          "win_rate_ci95": [
+            0.377,
+            0.5574
+          ],
+          "unpaired_auroc": 0.4983,
+          "p_wilcoxon": 0.7757345641436133,
+          "p_binom": 0.5264163099662327,
+          "abs_dev_from_50": 0.0328
+        }
+      }
+    },
+    "Control_NonPlatonic_Granite_Within": {
+      "n_weights": 10,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.5756,
+        "win_rate_ci95": [
+          0.5,
+          0.6453
+        ],
+        "unpaired_auroc": 0.5074,
+        "p_wilcoxon": 0.12400493970449161,
+        "p_binom": 0.05630366806880806,
+        "abs_dev_from_50": 0.0756
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5163,
+        "win_rate_ci95": [
+          0.4512,
+          0.5772
+        ],
+        "unpaired_auroc": 0.5031,
+        "p_wilcoxon": 0.40239272184917796,
+        "p_binom": 0.6554659776114768,
+        "abs_dev_from_50": 0.0163
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5407,
+        "win_rate_ci95": [
+          0.4904,
+          0.5885
+        ],
+        "unpaired_auroc": 0.5048,
+        "p_wilcoxon": 0.10064241822218543,
+        "p_binom": 0.10639742809558082,
+        "abs_dev_from_50": 0.0407
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5435,
+        "win_rate_ci95": [
+          0.4728,
+          0.6141
+        ],
+        "unpaired_auroc": 0.5432,
+        "p_wilcoxon": 0.08831428752244212,
+        "p_binom": 0.2687598253244402,
+        "abs_dev_from_50": 0.0435
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4891,
+        "win_rate_ci95": [
+          0.4185,
+          0.5652
+        ],
+        "unpaired_auroc": 0.5174,
+        "p_wilcoxon": 0.7896377485796116,
+        "p_binom": 0.825040350753389,
+        "abs_dev_from_50": 0.0109
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.5645,
+          "win_rate_ci95": [
+            0.4758,
+            0.6532
+          ],
+          "unpaired_auroc": 0.5049,
+          "p_wilcoxon": 0.14669086512862187,
+          "p_binom": 0.17773167761166417,
+          "abs_dev_from_50": 0.0645
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.4672,
+          "win_rate_ci95": [
+            0.377,
+            0.5574
+          ],
+          "unpaired_auroc": 0.5012,
+          "p_wilcoxon": 0.8330533947691172,
+          "p_binom": 0.5264163099662327,
+          "abs_dev_from_50": 0.0328
+        }
+      }
+    },
+    "Control_NonPlatonic_Transfer_G2Q": {
+      "n_weights": 10,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.5058,
+        "win_rate_ci95": [
+          0.436,
+          0.5814
+        ],
+        "unpaired_auroc": 0.5028,
+        "p_wilcoxon": 0.3759982597518805,
+        "p_binom": 0.9392502353738341,
+        "abs_dev_from_50": 0.0058
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5366,
+        "win_rate_ci95": [
+          0.4715,
+          0.5976
+        ],
+        "unpaired_auroc": 0.5047,
+        "p_wilcoxon": 0.155851407320361,
+        "p_binom": 0.2783901666320371,
+        "abs_dev_from_50": 0.0366
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5239,
+        "win_rate_ci95": [
+          0.4761,
+          0.5718
+        ],
+        "unpaired_auroc": 0.5033,
+        "p_wilcoxon": 0.09586984552911852,
+        "p_binom": 0.352736479661192,
+        "abs_dev_from_50": 0.0239
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.3859,
+        "win_rate_ci95": [
+          0.3152,
+          0.4565
+        ],
+        "unpaired_auroc": 0.4122,
+        "p_wilcoxon": 0.0004900750528314615,
+        "p_binom": 0.00241415768400115,
+        "abs_dev_from_50": 0.1141
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5435,
+        "win_rate_ci95": [
+          0.4727,
+          0.6141
+        ],
+        "unpaired_auroc": 0.4954,
+        "p_wilcoxon": 0.5643361043257547,
+        "p_binom": 0.2687598253244402,
+        "abs_dev_from_50": 0.0435
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.4919,
+          "win_rate_ci95": [
+            0.4032,
+            0.5806
+          ],
+          "unpaired_auroc": 0.5025,
+          "p_wilcoxon": 0.7723774733279651,
+          "p_binom": 0.9284921641248501,
+          "abs_dev_from_50": 0.0081
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.582,
+          "win_rate_ci95": [
+            0.4998,
+            0.6721
+          ],
+          "unpaired_auroc": 0.5097,
+          "p_wilcoxon": 0.11819858213043971,
+          "p_binom": 0.0849806458268532,
+          "abs_dev_from_50": 0.082
+        }
+      }
+    }
+  },
+  "transfer_matrix": {
+    "qwen_to_qwen": {
+      "n_weights": 12,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.6337,
+        "win_rate_ci95": [
+          0.5581,
+          0.7093
+        ],
+        "unpaired_auroc": 0.5516,
+        "p_wilcoxon": 7.025751472450664e-05,
+        "p_binom": 0.000561453474925069,
+        "abs_dev_from_50": 0.1337
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5407,
+        "win_rate_ci95": [
+          0.4797,
+          0.6057
+        ],
+        "unpaired_auroc": 0.5239,
+        "p_wilcoxon": 0.03722213588311181,
+        "p_binom": 0.22567092627640536,
+        "abs_dev_from_50": 0.0407
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5789,
+        "win_rate_ci95": [
+          0.5287,
+          0.6244
+        ],
+        "unpaired_auroc": 0.5352,
+        "p_wilcoxon": 2.3611756765521404e-05,
+        "p_binom": 0.0014471552884058904,
+        "abs_dev_from_50": 0.0789
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5272,
+        "win_rate_ci95": [
+          0.4511,
+          0.6033
+        ],
+        "unpaired_auroc": 0.5288,
+        "p_wilcoxon": 0.396805171744154,
+        "p_binom": 0.5071267761548859,
+        "abs_dev_from_50": 0.0272
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5054,
+        "win_rate_ci95": [
+          0.4348,
+          0.5761
+        ],
+        "unpaired_auroc": 0.4779,
+        "p_wilcoxon": 0.27788007234035705,
+        "p_binom": 0.9412590347294777,
+        "abs_dev_from_50": 0.0054
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.5806,
+          "win_rate_ci95": [
+            0.4919,
+            0.6694
+          ],
+          "unpaired_auroc": 0.525,
+          "p_wilcoxon": 0.09136920979973363,
+          "p_binom": 0.08755276689017023,
+          "abs_dev_from_50": 0.0806
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5,
+          "win_rate_ci95": [
+            0.4098,
+            0.5902
+          ],
+          "unpaired_auroc": 0.5238,
+          "p_wilcoxon": 0.2691442188924337,
+          "p_binom": 1.0,
+          "abs_dev_from_50": 0.0
+        }
+      }
+    },
+    "qwen_to_granite": {
+      "n_weights": 12,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.6395,
+        "win_rate_ci95": [
+          0.5696,
+          0.7093
+        ],
+        "unpaired_auroc": 0.5538,
+        "p_wilcoxon": 3.306678692097872e-05,
+        "p_binom": 0.0003123295655028228,
+        "abs_dev_from_50": 0.1395
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.565,
+        "win_rate_ci95": [
+          0.5041,
+          0.626
+        ],
+        "unpaired_auroc": 0.5171,
+        "p_wilcoxon": 0.055945214108323656,
+        "p_binom": 0.047878820234390725,
+        "abs_dev_from_50": 0.065
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5957,
+        "win_rate_ci95": [
+          0.5455,
+          0.6411
+        ],
+        "unpaired_auroc": 0.5312,
+        "p_wilcoxon": 3.348504499929455e-05,
+        "p_binom": 0.00010667361321387214,
+        "abs_dev_from_50": 0.0957
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5054,
+        "win_rate_ci95": [
+          0.4348,
+          0.5815
+        ],
+        "unpaired_auroc": 0.5027,
+        "p_wilcoxon": 0.9437984497281589,
+        "p_binom": 0.9412590347294777,
+        "abs_dev_from_50": 0.0054
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4783,
+        "win_rate_ci95": [
+          0.4076,
+          0.5489
+        ],
+        "unpaired_auroc": 0.4757,
+        "p_wilcoxon": 0.4920854061900115,
+        "p_binom": 0.6059427533583801,
+        "abs_dev_from_50": 0.0217
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.629,
+          "win_rate_ci95": [
+            0.5403,
+            0.7177
+          ],
+          "unpaired_auroc": 0.5193,
+          "p_wilcoxon": 0.0741847380528238,
+          "p_binom": 0.005161224901988052,
+          "abs_dev_from_50": 0.129
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5,
+          "win_rate_ci95": [
+            0.4098,
+            0.5902
+          ],
+          "unpaired_auroc": 0.5125,
+          "p_wilcoxon": 0.39700574201749705,
+          "p_binom": 1.0,
+          "abs_dev_from_50": 0.0
+        }
+      }
+    },
+    "granite_to_qwen": {
+      "n_weights": 8,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.593,
+        "win_rate_ci95": [
+          0.5233,
+          0.6686
+        ],
+        "unpaired_auroc": 0.5478,
+        "p_wilcoxon": 0.0010113148217105038,
+        "p_binom": 0.01783440624942044,
+        "abs_dev_from_50": 0.093
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5691,
+        "win_rate_ci95": [
+          0.5081,
+          0.6301
+        ],
+        "unpaired_auroc": 0.519,
+        "p_wilcoxon": 0.08496116954614576,
+        "p_binom": 0.03516450986994618,
+        "abs_dev_from_50": 0.0691
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5789,
+        "win_rate_ci95": [
+          0.5311,
+          0.6244
+        ],
+        "unpaired_auroc": 0.5297,
+        "p_wilcoxon": 0.0005564092463711176,
+        "p_binom": 0.0014471552884058904,
+        "abs_dev_from_50": 0.0789
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5326,
+        "win_rate_ci95": [
+          0.4618,
+          0.6033
+        ],
+        "unpaired_auroc": 0.5017,
+        "p_wilcoxon": 0.965820435451527,
+        "p_binom": 0.4174792916816147,
+        "abs_dev_from_50": 0.0326
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4565,
+        "win_rate_ci95": [
+          0.3859,
+          0.5272
+        ],
+        "unpaired_auroc": 0.4557,
+        "p_wilcoxon": 0.04229792513769384,
+        "p_binom": 0.2687598253244402,
+        "abs_dev_from_50": 0.0435
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.5887,
+          "win_rate_ci95": [
+            0.5,
+            0.6694
+          ],
+          "unpaired_auroc": 0.521,
+          "p_wilcoxon": 0.15090060690814172,
+          "p_binom": 0.05887587328073498,
+          "abs_dev_from_50": 0.0887
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5492,
+          "win_rate_ci95": [
+            0.459,
+            0.6393
+          ],
+          "unpaired_auroc": 0.5182,
+          "p_wilcoxon": 0.3296938546579382,
+          "p_binom": 0.31930829747524453,
+          "abs_dev_from_50": 0.0492
+        }
+      }
+    },
+    "granite_to_granite": {
+      "n_weights": 8,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.6163,
+        "win_rate_ci95": [
+          0.5407,
+          0.6919
+        ],
+        "unpaired_auroc": 0.5433,
+        "p_wilcoxon": 0.0004900618029180644,
+        "p_binom": 0.0028336257642690636,
+        "abs_dev_from_50": 0.1163
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5366,
+        "win_rate_ci95": [
+          0.4715,
+          0.5976
+        ],
+        "unpaired_auroc": 0.5213,
+        "p_wilcoxon": 0.0720691597463567,
+        "p_binom": 0.2783901666320371,
+        "abs_dev_from_50": 0.0366
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5694,
+        "win_rate_ci95": [
+          0.5215,
+          0.6148
+        ],
+        "unpaired_auroc": 0.5297,
+        "p_wilcoxon": 0.00028919460552952116,
+        "p_binom": 0.005242380951104562,
+        "abs_dev_from_50": 0.0694
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4837,
+        "win_rate_ci95": [
+          0.413,
+          0.5543
+        ],
+        "unpaired_auroc": 0.4959,
+        "p_wilcoxon": 0.6723103820770611,
+        "p_binom": 0.7125307737127088,
+        "abs_dev_from_50": 0.0163
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5054,
+        "win_rate_ci95": [
+          0.4348,
+          0.5761
+        ],
+        "unpaired_auroc": 0.4792,
+        "p_wilcoxon": 0.6443084766302491,
+        "p_binom": 0.9412590347294777,
+        "abs_dev_from_50": 0.0054
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.5645,
+          "win_rate_ci95": [
+            0.4758,
+            0.6532
+          ],
+          "unpaired_auroc": 0.5219,
+          "p_wilcoxon": 0.12088569279122988,
+          "p_binom": 0.17773167761166417,
+          "abs_dev_from_50": 0.0645
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5082,
+          "win_rate_ci95": [
+            0.418,
+            0.5984
+          ],
+          "unpaired_auroc": 0.5225,
+          "p_wilcoxon": 0.2603876210262912,
+          "p_binom": 0.9279107996055402,
+          "abs_dev_from_50": 0.0082
+        }
+      }
+    },
+    "nonplat_qwen_to_qwen": {
+      "n_weights": 8,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.6163,
+        "win_rate_ci95": [
+          0.5465,
+          0.686
+        ],
+        "unpaired_auroc": 0.5064,
+        "p_wilcoxon": 0.001005837037569978,
+        "p_binom": 0.0028336257642690636,
+        "abs_dev_from_50": 0.1163
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5813,
+        "win_rate_ci95": [
+          0.5203,
+          0.6423
+        ],
+        "unpaired_auroc": 0.5039,
+        "p_wilcoxon": 0.0018150477692452907,
+        "p_binom": 0.012740118279113241,
+        "abs_dev_from_50": 0.0813
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5957,
+        "win_rate_ci95": [
+          0.5502,
+          0.6412
+        ],
+        "unpaired_auroc": 0.5049,
+        "p_wilcoxon": 6.165847604334406e-06,
+        "p_binom": 0.00010667361321387214,
+        "abs_dev_from_50": 0.0957
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4402,
+        "win_rate_ci95": [
+          0.3696,
+          0.5109
+        ],
+        "unpaired_auroc": 0.4589,
+        "p_wilcoxon": 0.2524030100975979,
+        "p_binom": 0.12135284705944045,
+        "abs_dev_from_50": 0.0598
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4891,
+        "win_rate_ci95": [
+          0.4185,
+          0.5652
+        ],
+        "unpaired_auroc": 0.4714,
+        "p_wilcoxon": 0.5624694082961696,
+        "p_binom": 0.825040350753389,
+        "abs_dev_from_50": 0.0109
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.6129,
+          "win_rate_ci95": [
+            0.5242,
+            0.7016
+          ],
+          "unpaired_auroc": 0.5057,
+          "p_wilcoxon": 0.004872251812057394,
+          "p_binom": 0.014984618863332315,
+          "abs_dev_from_50": 0.1129
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.5492,
+          "win_rate_ci95": [
+            0.459,
+            0.6393
+          ],
+          "unpaired_auroc": 0.5032,
+          "p_wilcoxon": 0.09548767509374549,
+          "p_binom": 0.31930829747524453,
+          "abs_dev_from_50": 0.0492
+        }
+      }
+    },
+    "nonplat_qwen_to_granite": {
+      "n_weights": 8,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.4419,
+        "win_rate_ci95": [
+          0.3663,
+          0.5116
+        ],
+        "unpaired_auroc": 0.4936,
+        "p_wilcoxon": 0.022804870642035846,
+        "p_binom": 0.147196244338251,
+        "abs_dev_from_50": 0.0581
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.4634,
+        "win_rate_ci95": [
+          0.3984,
+          0.5285
+        ],
+        "unpaired_auroc": 0.4976,
+        "p_wilcoxon": 0.2861984354483036,
+        "p_binom": 0.2783901666320371,
+        "abs_dev_from_50": 0.0366
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.4545,
+        "win_rate_ci95": [
+          0.4066,
+          0.5048
+        ],
+        "unpaired_auroc": 0.4966,
+        "p_wilcoxon": 0.02085581041440199,
+        "p_binom": 0.07021031661071221,
+        "abs_dev_from_50": 0.0455
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4837,
+        "win_rate_ci95": [
+          0.4076,
+          0.5543
+        ],
+        "unpaired_auroc": 0.4974,
+        "p_wilcoxon": 0.6936170052615447,
+        "p_binom": 0.7125307737127088,
+        "abs_dev_from_50": 0.0163
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.538,
+        "win_rate_ci95": [
+          0.4674,
+          0.6087
+        ],
+        "unpaired_auroc": 0.5193,
+        "p_wilcoxon": 0.3830872967103741,
+        "p_binom": 0.3378942799553425,
+        "abs_dev_from_50": 0.038
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.4597,
+          "win_rate_ci95": [
+            0.371,
+            0.5484
+          ],
+          "unpaired_auroc": 0.4974,
+          "p_wilcoxon": 0.22268946298774828,
+          "p_binom": 0.4190737425166348,
+          "abs_dev_from_50": 0.0403
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.4672,
+          "win_rate_ci95": [
+            0.377,
+            0.5574
+          ],
+          "unpaired_auroc": 0.4983,
+          "p_wilcoxon": 0.7757345641436133,
+          "p_binom": 0.5264163099662327,
+          "abs_dev_from_50": 0.0328
+        }
+      }
+    },
+    "nonplat_granite_to_qwen": {
+      "n_weights": 10,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.5058,
+        "win_rate_ci95": [
+          0.436,
+          0.5814
+        ],
+        "unpaired_auroc": 0.5028,
+        "p_wilcoxon": 0.3759982597518805,
+        "p_binom": 0.9392502353738341,
+        "abs_dev_from_50": 0.0058
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5366,
+        "win_rate_ci95": [
+          0.4715,
+          0.5976
+        ],
+        "unpaired_auroc": 0.5047,
+        "p_wilcoxon": 0.155851407320361,
+        "p_binom": 0.2783901666320371,
+        "abs_dev_from_50": 0.0366
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5239,
+        "win_rate_ci95": [
+          0.4761,
+          0.5718
+        ],
+        "unpaired_auroc": 0.5033,
+        "p_wilcoxon": 0.09586984552911852,
+        "p_binom": 0.352736479661192,
+        "abs_dev_from_50": 0.0239
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.3859,
+        "win_rate_ci95": [
+          0.3152,
+          0.4565
+        ],
+        "unpaired_auroc": 0.4122,
+        "p_wilcoxon": 0.0004900750528314615,
+        "p_binom": 0.00241415768400115,
+        "abs_dev_from_50": 0.1141
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5435,
+        "win_rate_ci95": [
+          0.4727,
+          0.6141
+        ],
+        "unpaired_auroc": 0.4954,
+        "p_wilcoxon": 0.5643361043257547,
+        "p_binom": 0.2687598253244402,
+        "abs_dev_from_50": 0.0435
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.4919,
+          "win_rate_ci95": [
+            0.4032,
+            0.5806
+          ],
+          "unpaired_auroc": 0.5025,
+          "p_wilcoxon": 0.7723774733279651,
+          "p_binom": 0.9284921641248501,
+          "abs_dev_from_50": 0.0081
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.582,
+          "win_rate_ci95": [
+            0.4998,
+            0.6721
+          ],
+          "unpaired_auroc": 0.5097,
+          "p_wilcoxon": 0.11819858213043971,
+          "p_binom": 0.0849806458268532,
+          "abs_dev_from_50": 0.082
+        }
+      }
+    },
+    "nonplat_granite_to_granite": {
+      "n_weights": 10,
+      "discovery_val": {
+        "n_pairs": 172,
+        "paired_win_rate": 0.5756,
+        "win_rate_ci95": [
+          0.5,
+          0.6453
+        ],
+        "unpaired_auroc": 0.5074,
+        "p_wilcoxon": 0.12400493970449161,
+        "p_binom": 0.05630366806880806,
+        "abs_dev_from_50": 0.0756
+      },
+      "optima": {
+        "n_pairs": 246,
+        "paired_win_rate": 0.5163,
+        "win_rate_ci95": [
+          0.4512,
+          0.5772
+        ],
+        "unpaired_auroc": 0.5031,
+        "p_wilcoxon": 0.40239272184917796,
+        "p_binom": 0.6554659776114768,
+        "abs_dev_from_50": 0.0163
+      },
+      "heldout_all": {
+        "n_pairs": 418,
+        "paired_win_rate": 0.5407,
+        "win_rate_ci95": [
+          0.4904,
+          0.5885
+        ],
+        "unpaired_auroc": 0.5048,
+        "p_wilcoxon": 0.10064241822218543,
+        "p_binom": 0.10639742809558082,
+        "abs_dev_from_50": 0.0407
+      },
+      "parkinsons_a": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.5435,
+        "win_rate_ci95": [
+          0.4728,
+          0.6141
+        ],
+        "unpaired_auroc": 0.5432,
+        "p_wilcoxon": 0.08831428752244212,
+        "p_binom": 0.2687598253244402,
+        "abs_dev_from_50": 0.0435
+      },
+      "parkinsons_b": {
+        "n_pairs": 184,
+        "paired_win_rate": 0.4891,
+        "win_rate_ci95": [
+          0.4185,
+          0.5652
+        ],
+        "unpaired_auroc": 0.5174,
+        "p_wilcoxon": 0.7896377485796116,
+        "p_binom": 0.825040350753389,
+        "abs_dev_from_50": 0.0109
+      },
+      "optima_by_domain": {
+        "Economics_Finance_Labor": {
+          "n_pairs": 124,
+          "paired_win_rate": 0.5645,
+          "win_rate_ci95": [
+            0.4758,
+            0.6532
+          ],
+          "unpaired_auroc": 0.5049,
+          "p_wilcoxon": 0.14669086512862187,
+          "p_binom": 0.17773167761166417,
+          "abs_dev_from_50": 0.0645
+        },
+        "Science_Tech_Health_Environment": {
+          "n_pairs": 122,
+          "paired_win_rate": 0.4672,
+          "win_rate_ci95": [
+            0.377,
+            0.5574
+          ],
+          "unpaired_auroc": 0.5012,
+          "p_wilcoxon": 0.8330533947691172,
+          "p_binom": 0.5264163099662327,
+          "abs_dev_from_50": 0.0328
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "tier2_cons_vs_regex_v1_val": {
+      "delta_wr": 0.2384,
+      "ci95": [
+        0.1337,
+        0.3372
+      ],
+      "p_value": 0.0004998750312421895
+    },
+    "tier2_cons_vs_regex_v1_optima": {
+      "delta_wr": 0.0285,
+      "ci95": [
+        -0.0569,
+        0.1138
+      ],
+      "p_value": 0.5403649087728069
+    },
+    "tier2_cons_vs_regex_v1_heldout": {
+      "delta_wr": 0.1148,
+      "ci95": [
+        0.0455,
+        0.177
+      ],
+      "p_value": 0.001999500124968758
+    },
+    "tier2_cons_vs_tan2016_val": {
+      "delta_wr": 0.093,
+      "ci95": [
+        -0.0058,
+        0.186
+      ],
+      "p_value": 0.07498125468632842
+    },
+    "tier2_cons_vs_tan2016_optima": {
+      "delta_wr": 0.0122,
+      "ci95": [
+        -0.065,
+        0.0894
+      ],
+      "p_value": 0.7898025493626594
+    },
+    "tier2_cons_vs_tan2016_heldout": {
+      "delta_wr": 0.0455,
+      "ci95": [
+        -0.0167,
+        0.1053
+      ],
+      "p_value": 0.1559610097475631
+    },
+    "tier1_vs_regex_v1_heldout": {
+      "delta_wr": 0.0,
+      "ci95": [
+        -0.0646,
+        0.0646
+      ],
+      "p_value": 1.0
+    },
+    "tier2_vs_tier1_heldout": {
+      "delta_wr": 0.1148,
+      "ci95": [
+        0.0574,
+        0.1699
+      ],
+      "p_value": 0.0004998750312421895
+    },
+    "transfer_q2g_vs_nonplat_q2g_heldout": {
+      "delta_wr": 0.1411,
+      "ci95": [
+        0.0646,
+        0.2129
+      ],
+      "p_value": 0.000999750062484379
+    },
+    "transfer_g2q_vs_nonplat_g2q_heldout": {
+      "delta_wr": 0.055,
+      "ci95": [
+        -0.012,
+        0.122
+      ],
+      "p_value": 0.11697075731067233
+    },
+    "kink_vs_linear_heldout": {
+      "delta_wr": -0.0144,
+      "ci95": [
+        -0.0478,
+        0.0191
+      ],
+      "p_value": 0.45238690327418146
+    },
+    "kink_vs_median_heldout": {
+      "delta_wr": 0.0574,
+      "ci95": [
+        0.006,
+        0.1077
+      ],
+      "p_value": 0.02999250187453137
+    }
+  },
+  "teacher_retention": {
+    "tier2_cons_discovery_val": 1.1309,
+    "tier2_cons_optima": 0.842,
+    "tier2_cons_heldout_all": 1.0,
+    "tier1_vel_heldout_all": -0.1433,
+    "bb_concat_4608_heldout_all": 0.9331
+  },
+  "operator_cards_tier2": [
+    {
+      "term_idx": 1,
+      "feature": "eval_cca_03",
+      "family": "tier2_eval_cca",
+      "human_name": "Epistemic Shift CCA-03: Literal Stance",
+      "summary": "Unsupervised cross-model belief-shift canonical axis #03 (Delta h_eval). Co-active +pole differentiates via literal stance and static claim (\u0394cf_rate=-0.0071, \u0394causal_rate=-0.0048).",
+      "weight": 0.26459,
+      "basis": "linear",
+      "kink_x": 0.5595,
+      "median_x": -0.0072,
+      "scale": 0.6278,
+      "kappa_peak_ratio": 1.16,
+      "bootstrap_sign_stability": 1.0,
+      "bootstrap_select_freq": 1.0,
+      "train_ab_corr": 0.488,
+      "val_ab_corr": 0.5294,
+      "coactive_25sd_count": 3,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": -0.01696,
+        "cond_rate": -0.00016,
+        "causal_rate": -0.00483,
+        "concrete_rate": -0.00022,
+        "neg_rate": 0.0046,
+        "adv_flag": -0.00351,
+        "persp_rate": -0.00155,
+        "cf_rate": -0.00713,
+        "bridge_prev": 0.00715
+      },
+      "pos_transitions": [
+        {
+          "op_title": "The Nuremberg defense isn't that bad",
+          "step": "s2\u2192s3/5",
+          "prev_sentence": "At that level, they were the ones giving the orders.",
+          "curr_sentence": "No one was press-ganged into high-ranking positions in the SS.",
+          "z_qwen": 3.96,
+          "z_granite": 3.31
+        },
+        {
+          "op_title": "The Nuremberg defense isn't that bad",
+          "step": "s3\u2192s4/6",
+          "prev_sentence": "Those at the actual Nuremburg trials were not forced to be high officers in the Nazi regime.",
+          "curr_sentence": "If someone were coerced into committing atrocities, *that* would be their defense, not the \"Nuremburg Defense\".",
+          "z_qwen": 3.86,
+          "z_granite": 3.28
+        },
+        {
+          "op_title": "Todd Packer from \"The Office\" is not straight.",
+          "step": "s2\u2192s3/5",
+          "prev_sentence": "Packer is a misogynist and views women as being subordinate to him.",
+          "curr_sentence": "He is also a bully.",
+          "z_qwen": 3.12,
+          "z_granite": 3.6
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "Groups such as WISE (women in science and engineering) are sexist so long as they have no male for female domi",
+          "step": "s4\u2192s5/8",
+          "prev_sentence": "You can at some point say that about literally any charity or non-profit.",
+          "curr_sentence": "\"How come your scope doesn't include X, are you anti-X?\"",
+          "z_qwen": -2.67,
+          "z_granite": -2.81
+        },
+        {
+          "op_title": "Groups such as WISE (women in science and engineering) are sexist so long as they have no male for female domi",
+          "step": "s4\u2192s5/8",
+          "prev_sentence": "WISE would only count as sexist and hypocritical if they simultaneously denounced Male Nurse advocacy.",
+          "curr_sentence": "That would be discrimination based on sex, and a hypocritical stance.",
+          "z_qwen": -2.55,
+          "z_granite": -2.29
+        },
+        {
+          "op_title": "the purpose of society is not to provide a good quality of life for all individuals",
+          "step": "s4\u2192s5/9",
+          "prev_sentence": "There's certainly a negative.",
+          "curr_sentence": ">mechanisms to eliminate damaged individuals should be used",
+          "z_qwen": -2.06,
+          "z_granite": -3.15
+        }
+      ]
+    },
+    {
+      "term_idx": 2,
+      "feature": "close_cca_01",
+      "family": "tier2_close_cca",
+      "human_name": "Closing State CCA-01: Counterfactual Pivot",
+      "summary": "Unsupervised cross-model closing displacement canonical axis #01 (d_close). Co-active +pole shifts toward counterfactual pivot and unqualified assertion (\u0394cf_rate=+0.0088, \u0394cond_rate=-0.0057).",
+      "weight": -0.08711,
+      "basis": "linear",
+      "kink_x": -0.6773,
+      "median_x": -0.0481,
+      "scale": 0.4775,
+      "kappa_peak_ratio": 1.374,
+      "bootstrap_sign_stability": 0.995,
+      "bootstrap_select_freq": 0.975,
+      "train_ab_corr": 0.9454,
+      "val_ab_corr": 0.9341,
+      "coactive_25sd_count": 23,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": -0.00964,
+        "cond_rate": -0.00571,
+        "causal_rate": 0.00536,
+        "concrete_rate": 0.00534,
+        "neg_rate": 0.00305,
+        "adv_flag": 0.04829,
+        "persp_rate": -0.00026,
+        "cf_rate": 0.00875,
+        "bridge_prev": -0.0008
+      },
+      "pos_transitions": [
+        {
+          "op_title": "All states should adopt laws similar to the \"Idaho Stop Law\" with regards to people riding bikes",
+          "step": "s7\u2192s8/8",
+          "prev_sentence": "Do you support such changes for motorcycles, too?",
+          "curr_sentence": "If not, why not?",
+          "z_qwen": 3.29,
+          "z_granite": 3.29
+        },
+        {
+          "op_title": "Cheating is not a bad thing as long as there is absolutely no chance your partner could find out",
+          "step": "s6\u2192s7/7",
+          "prev_sentence": "Who's being hurt?",
+          "curr_sentence": "Or is it wrong to betray someone's trust, regardless of whether they find out about it?",
+          "z_qwen": 3.81,
+          "z_granite": 3.29
+        },
+        {
+          "op_title": "Nonwhite people should be grateful for the accomplishments that whites have made. African Americans should be ",
+          "step": "s7\u2192s8/8",
+          "prev_sentence": "Certainly, you owe your existence to a rapist, but are you *grateful* that your mother was raped?",
+          "curr_sentence": "Further, are you grateful for *all* rapists?",
+          "z_qwen": 3.24,
+          "z_granite": 3.53
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "Todd Packer from \"The Office\" is not straight.",
+          "step": "s4\u2192s5/5",
+          "prev_sentence": "When you see him \"acting gay\" what he is doing is placing other males in a subordinate role by treating them as females.",
+          "curr_sentence": "He is not attracted to men, his actions are an attempt to degrade them.",
+          "z_qwen": -3.02,
+          "z_granite": -2.89
+        },
+        {
+          "op_title": "People who decide to have biological children are selfish CMV",
+          "step": "s8\u2192s9/9",
+          "prev_sentence": "You, nor I, nor society can change that.",
+          "curr_sentence": "These desires are so deeply engrained into our DNA that they are all but impossible to ignore.",
+          "z_qwen": -3.16,
+          "z_granite": -2.72
+        },
+        {
+          "op_title": "I don't want to have kids when I'm an adult. I think they're useless especially since I am one and know. CMV",
+          "step": "s8\u2192s9/9",
+          "prev_sentence": "Ideally, kids should be looked at as an investment in the future.",
+          "curr_sentence": "If we as parents/educators/role models can make awesome adults that become the amazing creators/leaders of tomorrow, then we have made something incredibly useful.",
+          "z_qwen": -2.95,
+          "z_granite": -2.63
+        }
+      ]
+    },
+    {
+      "term_idx": 3,
+      "feature": "M_P003_to_P004",
+      "family": "tier1_markov",
+      "human_name": "Markov Transition: Topic Jump",
+      "summary": "Lag-1 sequential velocity operator transition (M_P003_to_P004) capturing step-to-step topic jump paired with literal stance (\u0394bridge_prev=-0.0779, \u0394cf_rate=-0.0175).",
+      "weight": 0.0628,
+      "basis": "linear",
+      "kink_x": 0.6013,
+      "median_x": -0.2535,
+      "scale": 0.4345,
+      "kappa_peak_ratio": 1.385,
+      "bootstrap_sign_stability": 0.99,
+      "bootstrap_select_freq": 0.875,
+      "train_ab_corr": 0.8644,
+      "val_ab_corr": 0.85,
+      "coactive_25sd_count": 129,
+      "diff_telemetry": {
+        "u_pos": -0.18853,
+        "op_grounding": -0.01323,
+        "cond_rate": -0.01511,
+        "causal_rate": 0.01207,
+        "concrete_rate": 0.02376,
+        "neg_rate": 0.01741,
+        "adv_flag": 0.125,
+        "persp_rate": 0.00909,
+        "cf_rate": -0.01755,
+        "bridge_prev": -0.07791
+      },
+      "pos_transitions": [
+        {
+          "op_title": "Our local bridge's rails should not be heightened to prevent suicide off the bridge into the water",
+          "step": "s4\u2192s5/6",
+          "prev_sentence": "From the linked article:",
+          "curr_sentence": "> A 1978 study of 515 people who were prevented from attempting suicide on the Golden Gate Bridge between 1937 and 1971 found after more than 26 years 94% were still alive or had died of natural causes.",
+          "z_qwen": 13.53,
+          "z_granite": 15.05
+        },
+        {
+          "op_title": "I believe torture to be perfectly ok if guilt is established beyond reasonable doubt.",
+          "step": "s2\u2192s3/10",
+          "prev_sentence": "In our justice system, we don't really have an analogue for physical punishment or retribution. we have:",
+          "curr_sentence": "a) Jailtime (timeout & loss of priviledges)",
+          "z_qwen": 12.32,
+          "z_granite": 12.88
+        },
+        {
+          "op_title": "There's no such thing as a person who's both sex-positive and anti-abortion",
+          "step": "s4\u2192s5/5",
+          "prev_sentence": "To quote Wikipedia [URL]:",
+          "curr_sentence": "> The basic Jewish positive attitude towards sex and sexuality within marriage is especially opposed to Western Christianity, which does not view the matter much in favor, due to a belief that sex has been cont",
+          "z_qwen": 11.73,
+          "z_granite": 13.44
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "I consider online dating and dating websites to be for quitters and people are taking the easy way out. CMV",
+          "step": "s3\u2192s4/13",
+          "prev_sentence": "If there is, maybe we'll hit it off, maybe we won't.",
+          "curr_sentence": "If we do, maybe we're compatible in the long term, maybe we aren't.",
+          "z_qwen": -0.57,
+          "z_granite": -0.58
+        },
+        {
+          "op_title": "America is not a democracy",
+          "step": "s4\u2192s5/12",
+          "prev_sentence": "American citizens have clearly been lied to in many situations.",
+          "curr_sentence": "These lies have led to events like the second gulf war.",
+          "z_qwen": -0.57,
+          "z_granite": -0.57
+        },
+        {
+          "op_title": "The reddit-famous \"Correlation does not equal causation\" cop-out needs to be revamped.",
+          "step": "s11\u2192s12/16",
+          "prev_sentence": "No one thinks that correlation is somehow evidence *against* causation.",
+          "curr_sentence": "That said, the phrase is certainly often used as a copout.",
+          "z_qwen": -0.56,
+          "z_granite": -0.56
+        }
+      ]
+    },
+    {
+      "term_idx": 4,
+      "feature": "eval_cca_13",
+      "family": "tier2_eval_cca",
+      "human_name": "Epistemic Shift CCA-13: Lateral Frame Shift",
+      "summary": "Unsupervised cross-model belief-shift canonical axis #13 (Delta h_eval). Co-active +pole differentiates via lateral frame shift and direct counter (\u0394op_grounding=-0.0447, \u0394persp_rate=-0.0046).",
+      "weight": -0.22991,
+      "basis": "linear",
+      "kink_x": 0.5778,
+      "median_x": -0.0071,
+      "scale": 0.6244,
+      "kappa_peak_ratio": 1.073,
+      "bootstrap_sign_stability": 0.995,
+      "bootstrap_select_freq": 0.95,
+      "train_ab_corr": 0.3551,
+      "val_ab_corr": 0.4061,
+      "coactive_25sd_count": 2,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": -0.04469,
+        "cond_rate": -0.00525,
+        "causal_rate": 0.00115,
+        "concrete_rate": 0.00212,
+        "neg_rate": 0.00032,
+        "adv_flag": -0.03068,
+        "persp_rate": -0.00465,
+        "cf_rate": 0.00188,
+        "bridge_prev": -0.01267
+      },
+      "pos_transitions": [
+        {
+          "op_title": "I don't believe subjective sports should be allowed at the Olympics, CMV.",
+          "step": "s2\u2192s3/5",
+          "prev_sentence": "While some sports are less susceptible to referees' and judges' tampering, I'd argue that none is safe from it.",
+          "curr_sentence": "And in the end, the spirit of the games, ultimately, is competition and camaraderie and even some of the more subjectively scored sports offer this in spades.",
+          "z_qwen": 4.47,
+          "z_granite": 3.35
+        },
+        {
+          "op_title": "I don't believe subjective sports should be allowed at the Olympics, CMV.",
+          "step": "s6\u2192s7/12",
+          "prev_sentence": "Judges must be certified.",
+          "curr_sentence": "In competition each feature is evaluated separately with different categories like technical difficulty, execution, personal style, ect... This forces the judges to take some of their biases out, and also help ",
+          "z_qwen": 3.93,
+          "z_granite": 3.01
+        },
+        {
+          "op_title": "There is no morally justifiable reason to consume animal products in the first world",
+          "step": "s3\u2192s4/7",
+          "prev_sentence": "There is a huge problem with food deserts especially in inner cities.",
+          "curr_sentence": "People often times find it prohibitively expensive (money and timewise) to prepare vegan foods.",
+          "z_qwen": 2.21,
+          "z_granite": 2.48
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "\"Vote with your wallet.\" Is generally ineffective and so it is ideologically an ok argument but a realisticall",
+          "step": "s4\u2192s5/8",
+          "prev_sentence": "There are many niche products that improved because of demand (votes).",
+          "curr_sentence": "> For companies like Wal-mart or EA or Mcdonalds, voting with your wallet is inconsequential because for every product you refuse to buy, not only are there sufficient people that will be satisfied with it, but",
+          "z_qwen": -2.12,
+          "z_granite": -2.02
+        },
+        {
+          "op_title": "I don't believe that there are any LOGICAL reasons why gay marriage shouldn't be allowed. CMV",
+          "step": "s8\u2192s9/16",
+          "prev_sentence": "Without them, issues of finances and custody relating to children may be far more difficult.",
+          "curr_sentence": "Also, there is a vested interest of society to help promote having children, which is furthered by helping promote marriage.",
+          "z_qwen": -1.9,
+          "z_granite": -2.1
+        },
+        {
+          "op_title": "Minorities can be racist, too",
+          "step": "s3\u2192s4/7",
+          "prev_sentence": "The people who say \"White people can't be racist\" or the like generally define \"racism\" as the result of \"prejudice + power\" (and are speaking on a societal, rather than individual",
+          "curr_sentence": "So there really isn't an inherent disagreement or view to change, just word definitions.",
+          "z_qwen": -1.88,
+          "z_granite": -1.82
+        }
+      ]
+    },
+    {
+      "term_idx": 5,
+      "feature": "eval_cca_01",
+      "family": "tier2_eval_cca",
+      "human_name": "Epistemic Shift CCA-01: Perspective Reframe",
+      "summary": "Unsupervised cross-model belief-shift canonical axis #01 (Delta h_eval). Co-active +pole differentiates via perspective reframe and op-premise anchoring (\u0394persp_rate=+0.0087, \u0394op_grounding=+0.0527).",
+      "weight": 0.13218,
+      "basis": "linear",
+      "kink_x": -0.7935,
+      "median_x": 0.0528,
+      "scale": 0.5775,
+      "kappa_peak_ratio": 1.285,
+      "bootstrap_sign_stability": 0.99,
+      "bootstrap_select_freq": 0.975,
+      "train_ab_corr": 0.4369,
+      "val_ab_corr": 0.4745,
+      "coactive_25sd_count": 0,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": 0.05265,
+        "cond_rate": 0.00525,
+        "causal_rate": -0.0013,
+        "concrete_rate": 0.0052,
+        "neg_rate": 0.00621,
+        "adv_flag": 0.06216,
+        "persp_rate": 0.0087,
+        "cf_rate": 0.00794,
+        "bridge_prev": 0.01196
+      },
+      "pos_transitions": [
+        {
+          "op_title": "I think that anyone who uses terms like \"sheeple\", \"libtard\", or others throughout the left-right spectrum has",
+          "step": "s5\u2192s6/11",
+          "prev_sentence": "Even if you reduce your initial premise to \"Arguments that use [term] are not worth reading,\" you are criticizing the tone of the argument (again, see Graham's Hierarchy of Disagre",
+          "curr_sentence": "One could make a perfectly valid point in text lingo and that makes it no less valid (though perhaps it would be harder to read).",
+          "z_qwen": 3.12,
+          "z_granite": 2.23
+        },
+        {
+          "op_title": "I believe that if you honour your personal heritage and familial culture you should only marry and have childr",
+          "step": "s3\u2192s4/7",
+          "prev_sentence": "Do you only eat Scottish food?",
+          "curr_sentence": "Do you only wear traditional Scottish clothing?",
+          "z_qwen": 2.1,
+          "z_granite": 3.36
+        },
+        {
+          "op_title": "There hasn't been a truly culturally significant band/ singer out of America in the last 15 years.",
+          "step": "s4\u2192s5/9",
+          "prev_sentence": "Saying that since an artist is capitalizing off of others invalidates their influence isn't a proper argument since basically every successful artist has capitalized off of other a",
+          "curr_sentence": "Post-modern art wouldn't have been possible without modern art, the LOTR movies wouldn't have been as influential if not for the success of the books, Mission Impossible wouldn't have been as iconic without Jam",
+          "z_qwen": 3.03,
+          "z_granite": 1.95
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "Long debate posts are ineffective at changing views.",
+          "step": "s2\u2192s3/5",
+          "prev_sentence": "I agree you should be able to sum up your point in a sentence or two, but that does not mean your entire argument needs to be short.",
+          "curr_sentence": "For a target audience with a high level of knowledge on the subject, you're going to need multiple sources to validate multiple points of fact to change all but the narrowest of views.",
+          "z_qwen": -2.84,
+          "z_granite": -3.29
+        },
+        {
+          "op_title": "I believe that taking a non-working pet to a vet is a waste of money.",
+          "step": "s3\u2192s4/7",
+          "prev_sentence": "No, they won't perpetuate your line of dna, but you invest a large amount of time (valuable) and effort into making their life as fulfilling as possible, fulfilling that portion of",
+          "curr_sentence": "You come to understand their emotions, their way of communication.",
+          "z_qwen": -2.43,
+          "z_granite": -2.55
+        },
+        {
+          "op_title": "I don't see how God could let so much horrible stuff happen, and the free will argument doesn't make sense to ",
+          "step": "s2\u2192s3/4",
+          "prev_sentence": "They also say that God loves us so much but wants us to find perfection on our own, kind of like a trial, I guess.",
+          "curr_sentence": "If he helped us out too much we wouldn't learn and wouldn't truly be \"perfect\" in the sense.",
+          "z_qwen": -2.29,
+          "z_granite": -2.32
+        }
+      ]
+    },
+    {
+      "term_idx": 6,
+      "feature": "eval_cca_17",
+      "family": "tier2_eval_cca",
+      "human_name": "Epistemic Shift CCA-17: Concrete Exemplar",
+      "summary": "Unsupervised cross-model belief-shift canonical axis #17 (Delta h_eval). Co-active +pole differentiates via concrete exemplar and constructive premise (\u0394concrete_rate=+0.0069, \u0394neg_rate=-0.0059).",
+      "weight": -0.16041,
+      "basis": "linear",
+      "kink_x": -0.6897,
+      "median_x": 0.0209,
+      "scale": 0.5747,
+      "kappa_peak_ratio": 1.082,
+      "bootstrap_sign_stability": 0.98,
+      "bootstrap_select_freq": 0.75,
+      "train_ab_corr": 0.1292,
+      "val_ab_corr": 0.0959,
+      "coactive_25sd_count": 1,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": -0.01744,
+        "cond_rate": 0.00028,
+        "causal_rate": 0.00072,
+        "concrete_rate": 0.00693,
+        "neg_rate": -0.00591,
+        "adv_flag": -0.05646,
+        "persp_rate": 0.00177,
+        "cf_rate": -0.00039,
+        "bridge_prev": 0.00685
+      },
+      "pos_transitions": [
+        {
+          "op_title": "r/changemyview is essentially \"Teach me How to Groupthink\".",
+          "step": "s3\u2192s4/7",
+          "prev_sentence": "In fact, people present mainstream views so often that the moderators created Fresh Topic Friday in order to promote more unique and nonconforming posts.",
+          "curr_sentence": "Furthermore, even though I think it's much more difficult to give a delta than to earn one, the system rewards earning them.",
+          "z_qwen": 3.05,
+          "z_granite": 2.59
+        },
+        {
+          "op_title": "Street lights are wasteful and often counterproductive.",
+          "step": "s4\u2192s5/8",
+          "prev_sentence": "The thing is, energy that isn't used is often times wasted.",
+          "curr_sentence": "One can't just keep energy bottled up in big quantities.",
+          "z_qwen": 2.47,
+          "z_granite": 2.14
+        },
+        {
+          "op_title": "r/changemyview is essentially \"Teach me How to Groupthink\".",
+          "step": "s4\u2192s5/8",
+          "prev_sentence": "Sure, there's an element of \"Is there something I'm missing that's causing me to disagree with everyone?\" which sounds close to your suggestion that they are discomforted by noncon",
+          "curr_sentence": "When you post in CMV you may also want to change the readers' views more than wanting them to change your own.",
+          "z_qwen": 3.01,
+          "z_granite": 2.07
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "I don't hear any musical quality in the screaming vocals found in many genres of metal music. CMV",
+          "step": "s8\u2192s9/16",
+          "prev_sentence": "By removing the melodic aspect from singing, it allows the vocalist, and thus the listener, to focus on one main aspect - the delivery of the lyrics.",
+          "curr_sentence": "Lyrics are very important to heavy metal music and growled vocals force the listener to really focus and get in tune with the music in order to truly understand its message.",
+          "z_qwen": -1.89,
+          "z_granite": -2.24
+        },
+        {
+          "op_title": "I believe being inspired by other tattoos makes you unoriginal",
+          "step": "s2\u2192s3/5",
+          "prev_sentence": "It's impossible not to be influenced by environment.",
+          "curr_sentence": "Every person saw 100s maybe 1000s tattoos, no new tattoo will be 100% original, it will be inspired by tattoos that you saw in the past consciously or unconsciously.",
+          "z_qwen": -1.76,
+          "z_granite": -2.77
+        },
+        {
+          "op_title": "I believe that Facebook (and other social media) is detracting from our advancement as human beings. CMV.",
+          "step": "s7\u2192s8/14",
+          "prev_sentence": "Do I not have better forms for all these nutrients?",
+          "curr_sentence": "And how expensive were these fats to make, in both money and social cost?",
+          "z_qwen": -1.66,
+          "z_granite": -1.69
+        }
+      ]
+    },
+    {
+      "term_idx": 7,
+      "feature": "close_cca_03",
+      "family": "tier2_close_cca",
+      "human_name": "Closing State CCA-03: Static Claim",
+      "summary": "Unsupervised cross-model closing displacement canonical axis #03 (d_close). Co-active +pole shifts toward static claim and direct counter (\u0394causal_rate=-0.0113, \u0394persp_rate=-0.0055).",
+      "weight": 0.05368,
+      "basis": "linear",
+      "kink_x": -0.7605,
+      "median_x": 0.0445,
+      "scale": 0.7194,
+      "kappa_peak_ratio": 1.133,
+      "bootstrap_sign_stability": 0.95,
+      "bootstrap_select_freq": 0.925,
+      "train_ab_corr": 0.8821,
+      "val_ab_corr": 0.8724,
+      "coactive_25sd_count": 6,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": 0.02339,
+        "cond_rate": -0.00033,
+        "causal_rate": -0.01133,
+        "concrete_rate": 0.01043,
+        "neg_rate": -0.01021,
+        "adv_flag": -0.05756,
+        "persp_rate": -0.0055,
+        "cf_rate": -0.00098,
+        "bridge_prev": 0.00203
+      },
+      "pos_transitions": [
+        {
+          "op_title": "If voter ID laws are unconstitutional, so are other things requiring a photo ID.",
+          "step": "s4\u2192s5/5",
+          "prev_sentence": "It is impossible to obtain the necessary ID for free, as found by a federal court here [URL] (Warning: long PDF) See page 22-23 of the Judge's ruling for the costs for various type",
+          "curr_sentence": "The discussion of the unconstitutionality as a poll tax begins on page 134.",
+          "z_qwen": 3.64,
+          "z_granite": 2.85
+        },
+        {
+          "op_title": "The decline in violent crime in the early-mid '90s is mainly the result of Abortion becoming legal 20 years ea",
+          "step": "s5\u2192s6/6",
+          "prev_sentence": "> According to CDC, the number of gunshot victims requiring inpatient care has increased by 47%, from 20,844 in 2001 to 30,759 in 2011.",
+          "curr_sentence": "Meanwhile, the number of people who experienced serious stabbings increased from 22,047 in 2001 to 23,550 in 2011.",
+          "z_qwen": 2.73,
+          "z_granite": 2.7
+        },
+        {
+          "op_title": "If all a modern art piece does is make you question whether it's art, it's terrible.",
+          "step": "s6\u2192s7/7",
+          "prev_sentence": "I have often chanted that same thing about not being able to tell the difference between a child's finger painting apart from an adult modernist, but I just got 18/20 on that test ",
+          "curr_sentence": "I was also surprised.",
+          "z_qwen": 2.88,
+          "z_granite": 2.61
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "Zoe Quinn is in the wrong.",
+          "step": "s3\u2192s4/4",
+          "prev_sentence": "She obviously isn't a great person, but I consume all sorts of media made by all sorts of not so great people.",
+          "curr_sentence": "The only reason why she is getting so much attention is because she is is in a field where women aren't *supposed* to be and the gaming community is using it as an excuse to say \"see? girls don't know video gam",
+          "z_qwen": -4.58,
+          "z_granite": -3.01
+        },
+        {
+          "op_title": "I think that diamond engagement rings are a sham. CMV",
+          "step": "s6\u2192s7/7",
+          "prev_sentence": "Your paying not for the rock, but for the status.",
+          "curr_sentence": "It's the same reason you buy the designer jeans instead of the $20 Walmart jeans.",
+          "z_qwen": -2.6,
+          "z_granite": -2.67
+        },
+        {
+          "op_title": "Alcohol is bad, please don't let me grow up boring",
+          "step": "s8\u2192s9/9",
+          "prev_sentence": "You're 16, so I'm not going to recommend you start drinking, that's against the law, but alcohol isn't really something to be fearful of.",
+          "curr_sentence": "When you understand the effects of alcohol, if you're responsible about when you drink and how much you have, it is simply a tool to help you have a good time.",
+          "z_qwen": -2.38,
+          "z_granite": -2.39
+        }
+      ]
+    },
+    {
+      "term_idx": 8,
+      "feature": "close_cca_07",
+      "family": "tier2_close_cca",
+      "human_name": "Closing State CCA-07: OP-Premise Anchoring",
+      "summary": "Unsupervised cross-model closing displacement canonical axis #07 (d_close). Co-active +pole shifts toward op-premise anchoring and unqualified assertion (\u0394op_grounding=+0.0171, \u0394cond_rate=-0.0030).",
+      "weight": 0.04764,
+      "basis": "linear",
+      "kink_x": -0.9616,
+      "median_x": 0.084,
+      "scale": 0.6259,
+      "kappa_peak_ratio": 1.471,
+      "bootstrap_sign_stability": 0.98,
+      "bootstrap_select_freq": 0.65,
+      "train_ab_corr": 0.8664,
+      "val_ab_corr": 0.85,
+      "coactive_25sd_count": 5,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": 0.01712,
+        "cond_rate": -0.003,
+        "causal_rate": 0.00124,
+        "concrete_rate": 0.00058,
+        "neg_rate": -0.00074,
+        "adv_flag": -0.01092,
+        "persp_rate": 0.00118,
+        "cf_rate": 0.00027,
+        "bridge_prev": 0.00559
+      },
+      "pos_transitions": [
+        {
+          "op_title": "Talent isn't needed to excel at something",
+          "step": "s5\u2192s6/6",
+          "prev_sentence": "A] Animals aren't mentally capable of human conversation",
+          "curr_sentence": "B] Given enough time and practice, a non-human animal could excel at human language",
+          "z_qwen": 4.43,
+          "z_granite": 4.58
+        },
+        {
+          "op_title": "I believe there are no valid arguments for eating meat, other than \"I like the taste\" - CMV",
+          "step": "s3\u2192s4/4",
+          "prev_sentence": "While most anemics are able to take iron pills or consume plants that are rich in iron, her body doesn't process either of those sources correctly.",
+          "curr_sentence": "Her only choices, at least according to her doctor, are to eat red meat at least twice a week, or recieve regular transfusions",
+          "z_qwen": 3.53,
+          "z_granite": 4.15
+        },
+        {
+          "op_title": "I don't think Incest is a big deal at all. CMV?",
+          "step": "s9\u2192s10/10",
+          "prev_sentence": "A stigma on incest (which is reasonable) can't really have exceptions.",
+          "curr_sentence": "In that sense, the few legitimate situations suffer from the many illegitimate situations.",
+          "z_qwen": 2.86,
+          "z_granite": 3.2
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "I don't think standardized tests should allot extra time for students with learning disabilities CMV",
+          "step": "s4\u2192s5/5",
+          "prev_sentence": "He was very smart -- he served on my House's House Committee, too -- but he was visually impaired, and needed large print, special lighting, and more time on tests.",
+          "curr_sentence": "If his teachers in grade school had depended on his scores on a regular test, *they* would have been unfairly graded on his progress!",
+          "z_qwen": -3.17,
+          "z_granite": -3.37
+        },
+        {
+          "op_title": "Isreal is commiting genocide",
+          "step": "s5\u2192s6/6",
+          "prev_sentence": ">They don't seem to care if the people they kill are Hamas, it starts to look like they kill purely based on one criterium and that is if the person is from palistina.",
+          "curr_sentence": "If this was the case then Israel wouldn't be warning Palestinian citizens about where and when their attacks are going to be and they would simply be carpet bombing Gaza instead.",
+          "z_qwen": -2.83,
+          "z_granite": -2.94
+        },
+        {
+          "op_title": "I don't believe subjective sports should be allowed at the Olympics, CMV.",
+          "step": "s11\u2192s12/12",
+          "prev_sentence": "The olympics are meant to be contest between exceptional athletes in sports that require immense skill.",
+          "curr_sentence": "I think slopestyle, gymnastics, figure skating.... all easily fall into that category.",
+          "z_qwen": -3.28,
+          "z_granite": -2.77
+        }
+      ]
+    },
+    {
+      "term_idx": 9,
+      "feature": "close_cca_08",
+      "family": "tier2_close_cca",
+      "human_name": "Closing State CCA-08: Literal Stance",
+      "summary": "Unsupervised cross-model closing displacement canonical axis #08 (d_close). Co-active +pole shifts toward literal stance and constructive premise (\u0394cf_rate=-0.0060, \u0394neg_rate=-0.0088).",
+      "weight": -0.0397,
+      "basis": "linear",
+      "kink_x": -0.5865,
+      "median_x": -0.0348,
+      "scale": 0.742,
+      "kappa_peak_ratio": 1.165,
+      "bootstrap_sign_stability": 0.955,
+      "bootstrap_select_freq": 0.7,
+      "train_ab_corr": 0.8342,
+      "val_ab_corr": 0.8401,
+      "coactive_25sd_count": 3,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": -0.03285,
+        "cond_rate": -0.00012,
+        "causal_rate": -0.00452,
+        "concrete_rate": -0.0012,
+        "neg_rate": -0.0088,
+        "adv_flag": 0.07543,
+        "persp_rate": -0.00231,
+        "cf_rate": -0.00601,
+        "bridge_prev": 0.00304
+      },
+      "pos_transitions": [
+        {
+          "op_title": "I think 'open' relationships are for commitment phobes waiting for something better to come along that don't w",
+          "step": "s7\u2192s8/8",
+          "prev_sentence": "It's like saying \"all blacks are gang members\".",
+          "curr_sentence": "Yes, there are shitty people that do shitty things for shitty reasons, but to condemn an entire style of life because of a few bad apples is, quite frankly, naive.",
+          "z_qwen": 3.6,
+          "z_granite": 2.93
+        },
+        {
+          "op_title": "People need to stop saying \"I'm probably going to get downvoted for this.\"",
+          "step": "s3\u2192s4/4",
+          "prev_sentence": "So, you include a disclaimer.",
+          "curr_sentence": "\"Look, guys, I know this isn't what you want to hear / I'm going to get downvoted for this / you're probably going to pummel me into submission for saying this... but Edward Snowden did not personally invent th",
+          "z_qwen": 3.01,
+          "z_granite": 2.72
+        },
+        {
+          "op_title": "Minecraft should not be the best selling PC game of all time",
+          "step": "s9\u2192s10/10",
+          "prev_sentence": "Jesus just the *thought* of more Skyrim makes me shudder.",
+          "curr_sentence": "Or... more WoW...",
+          "z_qwen": 2.58,
+          "z_granite": 2.8
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "I feel because of the futility of existence, life is not worth living, CMV.",
+          "step": "s4\u2192s5/5",
+          "prev_sentence": "And I see no reason to assume an extrinsic, divine telos is any more meaningful than an intrinsic telos.",
+          "curr_sentence": "The most meaningful things in life are the ones that may be said to have intrinsic value not the ones that are limited to having instrumental value.",
+          "z_qwen": -2.28,
+          "z_granite": -2.39
+        },
+        {
+          "op_title": "In ice hockey, goals that are scored via deflection, either off a stick or player, should be awarded to the sh",
+          "step": "s5\u2192s6/6",
+          "prev_sentence": "You need the same reaction time as the goalie, but without all the big pads to help you out.",
+          "curr_sentence": "You're using just a few square inches of stick blade, and angling it so precisely that the puck misses the goalie but still hits the net.",
+          "z_qwen": -2.24,
+          "z_granite": -2.75
+        },
+        {
+          "op_title": "The Pope driving around in fireproof glass is an admission of lack of faith",
+          "step": "s5\u2192s6/6",
+          "prev_sentence": "According to the Pope's beliefs, G-d created the material from which the bulletproof glass is made, and gave mankind the gift of intelligence.",
+          "curr_sentence": "By trusting in the glass which protects him, he's trusting in G-d's plan, which has given us, *inter alia*, bulletproof glass.",
+          "z_qwen": -2.15,
+          "z_granite": -2.51
+        }
+      ]
+    },
+    {
+      "term_idx": 10,
+      "feature": "eval_cca_04",
+      "family": "tier2_eval_cca",
+      "human_name": "Epistemic Shift CCA-04: Direct Refutation",
+      "summary": "Unsupervised cross-model belief-shift canonical axis #04 (Delta h_eval). Co-active +pole differentiates via direct refutation and literal stance (\u0394neg_rate=+0.0140, \u0394cf_rate=-0.0066).",
+      "weight": -0.09487,
+      "basis": "linear",
+      "kink_x": 0.7012,
+      "median_x": -0.0372,
+      "scale": 0.5902,
+      "kappa_peak_ratio": 1.055,
+      "bootstrap_sign_stability": 0.98,
+      "bootstrap_select_freq": 0.5,
+      "train_ab_corr": 0.4421,
+      "val_ab_corr": 0.3073,
+      "coactive_25sd_count": 3,
+      "diff_telemetry": {
+        "u_pos": 0.0,
+        "op_grounding": -0.00588,
+        "cond_rate": -0.00177,
+        "causal_rate": 0.00402,
+        "concrete_rate": 0.00031,
+        "neg_rate": 0.01395,
+        "adv_flag": 0.00062,
+        "persp_rate": -0.00136,
+        "cf_rate": -0.00658,
+        "bridge_prev": 0.01054
+      },
+      "pos_transitions": [
+        {
+          "op_title": "I believe that college athletes should be held to the same admissions criteria as all other students.",
+          "step": "s2\u2192s3/4",
+          "prev_sentence": "Kids that play sports well bring colleges more money meaning they can afford to hire great professors, constantly update the campus with the latest technology and physical addition",
+          "curr_sentence": "If a kid who plays football is more likely to benefit the school, and therefore the student body of the college at large than a kid who doesn't plat sports but got slightly better grades than him, why shouldn't",
+          "z_qwen": 2.67,
+          "z_granite": 3.83
+        },
+        {
+          "op_title": "On a macro-histoical level, we are experiencing the death throes of Religion",
+          "step": "s4\u2192s5/9",
+          "prev_sentence": "Trying to wrap your head around the matter in the universe even *existing* given the Laws of Thermodynamics kind of boggles my mind.",
+          "curr_sentence": "These are fundamental questions that we can't even really attempt to answer with anything but religion for the foreseeable future.",
+          "z_qwen": 2.65,
+          "z_granite": 4.57
+        },
+        {
+          "op_title": "I believe that college athletes should be held to the same admissions criteria as all other students.",
+          "step": "s2\u2192s3/5",
+          "prev_sentence": "We could fairly assume that all the time they put into that job might result in lower grades but not be proof of lower academic ability, and we would probably assume that the dedic",
+          "curr_sentence": "It's the same idea with athletes, the college is acknowledging that they have put huge amounts of time into developing a skill they are passionate about, and this may mean lower grades without meaning they are ",
+          "z_qwen": 2.55,
+          "z_granite": 3.71
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "I believe that antidepressants mess you up and addict you in the long term because without them you are back t",
+          "step": "s3\u2192s4/7",
+          "prev_sentence": "This stuff is annoyingly subjective, different stuff works better for different people, and attitudes you bring to things like therapy really does affect how much it can help you.",
+          "curr_sentence": "I know a total of 6 people who have been/are on antidepressants, one of which being mum and another two being literally my closest friends.",
+          "z_qwen": -2.36,
+          "z_granite": -3.08
+        },
+        {
+          "op_title": "I do not think that gaming qualifies as a form of artistic expression. CVM",
+          "step": "s5\u2192s6/11",
+          "prev_sentence": "Although I think you can definitely make art in some games.",
+          "curr_sentence": "Minecraft [URL] being a really [URL] good example [URL].",
+          "z_qwen": -2.13,
+          "z_granite": -2.67
+        },
+        {
+          "op_title": "the purpose of society is not to provide a good quality of life for all individuals",
+          "step": "s2\u2192s3/4",
+          "prev_sentence": "You should probably read about it, because that approach is basically dead as a dodo in sociology.",
+          "curr_sentence": "Here are the criticisms of it that can help explain why [URL].",
+          "z_qwen": -2.06,
+          "z_granite": -2.14
+        }
+      ]
+    }
+  ],
+  "operator_cards_tier1": [
+    {
+      "term_idx": 1,
+      "feature": "P027_A272_B260_r_mid",
+      "family": "tier1_velocity",
+      "human_name": "Mid Velocity Op: Causal Mechanism",
+      "summary": "Procrustes-replicated 4D Platonic velocity operator (P027_A272_B260_r_mid) active in mid phase. Co-active Qwen3+Granite +pole emphasizes causal mechanism & topic jump (\u0394causal_rate=+0.0155, \u0394bridge_prev=-0.0228).",
+      "weight": 0.06134,
+      "basis": "linear",
+      "kink_x": -0.1567,
+      "median_x": -0.1732,
+      "scale": 0.4225,
+      "kappa_peak_ratio": 1.372,
+      "bootstrap_sign_stability": 1.0,
+      "bootstrap_select_freq": 1.0,
+      "train_ab_corr": 0.7631,
+      "val_ab_corr": 0.8169,
+      "coactive_25sd_count": 135,
+      "diff_telemetry": {
+        "u_pos": -0.10958,
+        "op_grounding": 0.00447,
+        "cond_rate": -0.00342,
+        "causal_rate": 0.01551,
+        "concrete_rate": -0.00509,
+        "neg_rate": 0.00724,
+        "adv_flag": 0.0,
+        "persp_rate": -0.00121,
+        "cf_rate": 0.0037,
+        "bridge_prev": -0.02282
+      },
+      "pos_transitions": [
+        {
+          "op_title": "I'm pro-choice, but I think 20 weeks is not an unreasonable limit on abortions. CMV.",
+          "step": "s1\u2192s2/10",
+          "prev_sentence": "We must keep in mind that many fetal abnormalities are not detected until later in pregnancy.",
+          "curr_sentence": "Here is a link where you can hear stories about pregnant women getting their 18-20 week scan and learning that something had gone terribly wrong in the development of the baby. ([URL]",
+          "z_qwen": 11.05,
+          "z_granite": 9.66
+        },
+        {
+          "op_title": "The Columbine massacre was a good thing.",
+          "step": "s5\u2192s6/7",
+          "prev_sentence": "[Even the FBI concluded the motives were the result of mental issues-- because one was a depressive and one was a pyschopath.]([URL]",
+          "curr_sentence": "It wasn't until much later when bullying became more of a focus, but even then, it's not like anything has been done about it.",
+          "z_qwen": 9.86,
+          "z_granite": 8.71
+        },
+        {
+          "op_title": "Bill O'Reiley is worse than Nancy Grace but the reddit hivemind hates Grace more because she's a woman.",
+          "step": "s4\u2192s5/7",
+          "prev_sentence": "\"[the conduct of the prosecuting attorney in this case \\[GRACE\\] had demonstrated her disregard of the notions of due process and fairness, and was inexcusable.]([URL]",
+          "curr_sentence": "The Federal 11th circuit Court of Appeals said she \u201cplayed fast and loose\u201d with her ethical duties.",
+          "z_qwen": 8.61,
+          "z_granite": 8.74
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "I believe passive voice is better than active. CMV.",
+          "step": "s4\u2192s5/6",
+          "prev_sentence": "The second sentence is much more straightforward and requires less mental processing.",
+          "curr_sentence": "Now, true, it isn't much, but when we're talking about a 5 page paper there is a noticeable difference in the effort required.",
+          "z_qwen": -1.16,
+          "z_granite": -1.13
+        },
+        {
+          "op_title": "I am a young gay but I don't think I should ever act on it",
+          "step": "s13\u2192s14/14",
+          "prev_sentence": ">I don't plan on being out because its none of anyone's business.",
+          "curr_sentence": "There's a difference between being \"out\" and not acting on your desires at all.",
+          "z_qwen": -1.13,
+          "z_granite": -1.07
+        },
+        {
+          "op_title": "There's nothing wrong with me smoking marijuana at the end of the day",
+          "step": "s3\u2192s4/6",
+          "prev_sentence": "If you are using it every night and need it to feel normal then you are addicted and even if its not having an effect on your life now it can do so in the future.",
+          "curr_sentence": "Much in the same way someone who gets drunk every day can have it effect their health and their life someone getting stoned everyday can often have problems stemming from an addiction to a mind altering substan",
+          "z_qwen": -1.15,
+          "z_granite": -1.06
+        }
+      ]
+    },
+    {
+      "term_idx": 2,
+      "feature": "M_P010_to_P004",
+      "family": "tier1_markov",
+      "human_name": "Markov Transition: OP-Premise Anchoring",
+      "summary": "Lag-1 sequential velocity operator transition (M_P010_to_P004) capturing step-to-step op-premise anchoring paired with topic jump (\u0394op_grounding=+0.1359, \u0394bridge_prev=-0.0419).",
+      "weight": 0.06476,
+      "basis": "linear",
+      "kink_x": 0.7523,
+      "median_x": -0.2705,
+      "scale": 0.4722,
+      "kappa_peak_ratio": 1.416,
+      "bootstrap_sign_stability": 1.0,
+      "bootstrap_select_freq": 0.625,
+      "train_ab_corr": 0.7542,
+      "val_ab_corr": 0.781,
+      "coactive_25sd_count": 172,
+      "diff_telemetry": {
+        "u_pos": -0.315,
+        "op_grounding": 0.13586,
+        "cond_rate": -0.00037,
+        "causal_rate": -0.00171,
+        "concrete_rate": 0.00861,
+        "neg_rate": 0.00888,
+        "adv_flag": 0.04167,
+        "persp_rate": 0.00387,
+        "cf_rate": -0.00323,
+        "bridge_prev": -0.04189
+      },
+      "pos_transitions": [
+        {
+          "op_title": "Country music is absolutely terrible.",
+          "step": "s1\u2192s2/6",
+          "prev_sentence": "I think this is the crux of your post:",
+          "curr_sentence": ">Although there may be a few exceptions to this, the majority of modern country is awful, redundant, and lacks any sort of meaning.",
+          "z_qwen": 10.37,
+          "z_granite": 10.12
+        },
+        {
+          "op_title": "The superior way to write an ASCII smiley face is (: and not :)",
+          "step": "s1\u2192s2/13",
+          "prev_sentence": "A few issues with what you've brought up:",
+          "curr_sentence": "1. Being right-handed does not denote a predilection for turning your head one way or another.",
+          "z_qwen": 8.35,
+          "z_granite": 9.66
+        },
+        {
+          "op_title": "Our local bridge's rails should not be heightened to prevent suicide off the bridge into the water",
+          "step": "s4\u2192s5/6",
+          "prev_sentence": "From the linked article:",
+          "curr_sentence": "> A 1978 study of 515 people who were prevented from attempting suicide on the Golden Gate Bridge between 1937 and 1971 found after more than 26 years 94% were still alive or had died of natural causes.",
+          "z_qwen": 9.01,
+          "z_granite": 8.07
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "I believe that Kantian ethics stands as a good guide to live your life by. CMV.",
+          "step": "s9\u2192s10/17",
+          "prev_sentence": "What if your religion tells you to kill someone?",
+          "curr_sentence": "Or what if you just enjoy killing people?",
+          "z_qwen": -0.75,
+          "z_granite": -0.78
+        },
+        {
+          "op_title": "Surveillance cameras should be placed in all public bathrooms and changerooms.",
+          "step": "s9\u2192s10/13",
+          "prev_sentence": "Many for whom the shame would be traumatizing.",
+          "curr_sentence": "It would be a violation of their bodies, their minds, their souls.",
+          "z_qwen": -0.75,
+          "z_granite": -0.74
+        },
+        {
+          "op_title": "I believe suicide is ok as long as you're not taking anyone out with you",
+          "step": "s8\u2192s9/11",
+          "prev_sentence": "Will your friend fall in love unexpectedly, have a wonderful family, and find an unearthly level of happiness in her life as a mother? It's possible.",
+          "curr_sentence": "You just don't know.",
+          "z_qwen": -0.77,
+          "z_granite": -0.74
+        }
+      ]
+    },
+    {
+      "term_idx": 3,
+      "feature": "P011_A196_B192_s_full",
+      "family": "tier1_velocity",
+      "human_name": "Full Velocity Op: Constructive Premise",
+      "summary": "Procrustes-replicated 4D Platonic velocity operator (P011_A196_B192_s_full) active in full phase. Co-active Qwen3+Granite +pole emphasizes constructive premise & lateral frame shift (\u0394neg_rate=-0.0438, \u0394op_grounding=-0.1206).",
+      "weight": -0.0654,
+      "basis": "linear",
+      "kink_x": -0.6744,
+      "median_x": -0.0381,
+      "scale": 0.4292,
+      "kappa_peak_ratio": 1.06,
+      "bootstrap_sign_stability": 0.98,
+      "bootstrap_select_freq": 0.875,
+      "train_ab_corr": 0.8196,
+      "val_ab_corr": 0.7785,
+      "coactive_25sd_count": 141,
+      "diff_telemetry": {
+        "u_pos": -0.11488,
+        "op_grounding": -0.12057,
+        "cond_rate": 0.00452,
+        "causal_rate": 0.0036,
+        "concrete_rate": -0.01042,
+        "neg_rate": -0.04376,
+        "adv_flag": 0.04167,
+        "persp_rate": -0.00078,
+        "cf_rate": 0.01672,
+        "bridge_prev": 0.02273
+      },
+      "pos_transitions": [
+        {
+          "op_title": "Analog clocks are pointless.",
+          "step": "s2\u2192s3/9",
+          "prev_sentence": "They are actually *more* intuitive than digital clocks.",
+          "curr_sentence": "Will 8:48 - 9:12 give me enough time to pick up the kids?",
+          "z_qwen": 4.81,
+          "z_granite": 4.9
+        },
+        {
+          "op_title": "Countries besides USA (and a small select otheres) have had a long, rich history of a certain ethnic group. I ",
+          "step": "s7\u2192s8/12",
+          "prev_sentence": "The concept of ethnicity isn't very defined.",
+          "curr_sentence": "Is a French person whose ancestors came from Sweden 500 years ago not French?",
+          "z_qwen": 4.02,
+          "z_granite": 4.23
+        },
+        {
+          "op_title": "I see no reason for cheating and plagiarizing to be considered wrong in the academic world CMV.",
+          "step": "s7\u2192s8/13",
+          "prev_sentence": "Simply because the information already exists does not mean that a student should not show that they have learned.",
+          "curr_sentence": "When a professor hands you an algebraic problem in which you have to find 'x', should it always be acceptable to just copy another answer and turn it in?",
+          "z_qwen": 4.21,
+          "z_granite": 4.0
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "Playing Smash Bros. with items turned off is lame.",
+          "step": "s13\u2192s14/16",
+          "prev_sentence": "Now do you think the guy who was lucky enough to have the item spawn near him is a better PLAYER than the other one ?",
+          "curr_sentence": "You need to see smash as both a competitive and party game.",
+          "z_qwen": -4.06,
+          "z_granite": -4.04
+        },
+        {
+          "op_title": "Analog clocks are pointless.",
+          "step": "s3\u2192s4/9",
+          "prev_sentence": "Will 8:48 - 9:12 give me enough time to pick up the kids?",
+          "curr_sentence": "With analog clocks, no mental math is required.",
+          "z_qwen": -3.95,
+          "z_granite": -3.93
+        },
+        {
+          "op_title": "I believe pants sagging is just a form of fashion and see nothing wrong with it. CMV.",
+          "step": "s11\u2192s12/13",
+          "prev_sentence": "Should it be illegal?",
+          "curr_sentence": "No. But people have the right to be offended.",
+          "z_qwen": -4.04,
+          "z_granite": -3.87
+        }
+      ]
+    },
+    {
+      "term_idx": 4,
+      "feature": "M_P013_to_P002",
+      "family": "tier1_markov",
+      "human_name": "Markov Transition: Topic Jump",
+      "summary": "Lag-1 sequential velocity operator transition (M_P013_to_P002) capturing step-to-step topic jump paired with direct refutation (\u0394bridge_prev=-0.0452, \u0394neg_rate=+0.0100).",
+      "weight": 0.02751,
+      "basis": "linear",
+      "kink_x": -0.5244,
+      "median_x": -0.2486,
+      "scale": 0.5146,
+      "kappa_peak_ratio": 1.22,
+      "bootstrap_sign_stability": 0.975,
+      "bootstrap_select_freq": 0.525,
+      "train_ab_corr": 0.7459,
+      "val_ab_corr": 0.644,
+      "coactive_25sd_count": 123,
+      "diff_telemetry": {
+        "u_pos": -0.09954,
+        "op_grounding": -0.02215,
+        "cond_rate": -0.00741,
+        "causal_rate": -0.00011,
+        "concrete_rate": 0.0058,
+        "neg_rate": 0.00995,
+        "adv_flag": -0.04167,
+        "persp_rate": 0.0,
+        "cf_rate": -0.00035,
+        "bridge_prev": -0.04522
+      },
+      "pos_transitions": [
+        {
+          "op_title": "I think it is an outdated practice to prohibit alcohol sales on Sunday. CMV",
+          "step": "s1\u2192s2/14",
+          "prev_sentence": "Objectionable basis? Perhaps. Outdated?",
+          "curr_sentence": "Definitely not, because of the concept of \"crime-related behavior\" (don't know the official term).",
+          "z_qwen": 9.34,
+          "z_granite": 11.15
+        },
+        {
+          "op_title": "I'm really happy that coontown was banned",
+          "step": "s7\u2192s8/12",
+          "prev_sentence": "More troublingly, it marks an immense change in reddit's policy; just a few years ago, during spez's last time in charge, he unequivocally stated that content would never be banned",
+          "curr_sentence": "That's quite obviously changed.",
+          "z_qwen": 15.0,
+          "z_granite": 9.13
+        },
+        {
+          "op_title": "I believe that Kantian ethics stands as a good guide to live your life by. CMV.",
+          "step": "s12\u2192s13/17",
+          "prev_sentence": "This is impossible. Why?",
+          "curr_sentence": "Because your very way of thinking is based upon your emotional connections.",
+          "z_qwen": 8.75,
+          "z_granite": 12.43
+        }
+      ],
+      "neg_transitions": [
+        {
+          "op_title": "America is not a democracy",
+          "step": "s4\u2192s5/12",
+          "prev_sentence": "American citizens have clearly been lied to in many situations.",
+          "curr_sentence": "These lies have led to events like the second gulf war.",
+          "z_qwen": -0.83,
+          "z_granite": -0.83
+        },
+        {
+          "op_title": "[Meta] CMV posts that are a matter of taste are not disputable, and should be removed by mods. CMV.",
+          "step": "s4\u2192s5/7",
+          "prev_sentence": "In the case of something like \"I don't think X band is good\" you can try appealing to more objective values that an OP might be able to recognize and appreciate even if the music d",
+          "curr_sentence": "Things like ticket sales for shows, awards, unique influences an artist has had on the genre, things like that.",
+          "z_qwen": -0.87,
+          "z_granite": -0.82
+        },
+        {
+          "op_title": "I believe that being patriotic in the 21st century is damaging to the global community and displays national i",
+          "step": "s9\u2192s10/13",
+          "prev_sentence": "Wow the USA is doing a really good job in RnD, we can make something better than them.",
+          "curr_sentence": "Latino culture is very cool, but ours is cool too so we're going to celebrate it nonetheless, they can celebrate theirs too.",
+          "z_qwen": -0.84,
+          "z_granite": -0.82
+        }
+      ]
+    }
+  ],
+  "optima_decompositions": [
+    {
+      "pair_id": "t3_3atkce__t1_csfy1wp__t1_csfzm42",
+      "conversation_id": "t3_3atkce",
+      "domain": "Economics_Finance_Labor",
+      "op_title": "CMV: Volunteer Fire departments should not exist, all fire fighting officials should be paid and trained employees of the state",
+      "win_preview": "What about mixed? In my town we have some professionals and some volunteers. Some of the volunteers are more for support and can't go into a burning building. The stuff that happens outside is still important. Why pay a full firefighter when you don't need all of his or her skill",
+      "lose_preview": "I'm a volunteer fire fighter in a small rural area (less than 200 homes, rural BC Canada). Quite simply, if there wasn't a volunteer dept. there would be no fire fighting here at all. There just isn't the tax base to support it.  We do exterior attack only (used to do interior, b",
+      "consensus_margin": 0.1265,
+      "qwen_margin": 0.2239,
+      "granite_margin": 0.0291,
+      "correct_consensus": true,
+      "correct_qwen": true,
+      "correct_granite": true,
+      "terms": [
+        {
+          "feature": "eval_cca_13",
+          "human_name": "Epistemic Shift CCA-13: Lateral Frame Shift",
+          "family": "tier2_eval_cca",
+          "weight": -0.2299,
+          "val_win": -1.326,
+          "val_lose": -0.9,
+          "delta_contrib": 0.0981
+        },
+        {
+          "feature": "close_cca_01",
+          "human_name": "Closing State CCA-01: Counterfactual Pivot",
+          "family": "tier2_close_cca",
+          "weight": -0.0871,
+          "val_win": -0.64,
+          "val_lose": -1.188,
+          "delta_contrib": -0.0477
+        },
+        {
+          "feature": "close_cca_03",
+          "human_name": "Closing State CCA-03: Static Claim",
+          "family": "tier2_close_cca",
+          "weight": 0.0537,
+          "val_win": 0.306,
+          "val_lose": -0.544,
+          "delta_contrib": 0.0456
+        },
+        {
+          "feature": "eval_cca_01",
+          "human_name": "Epistemic Shift CCA-01: Perspective Reframe",
+          "family": "tier2_eval_cca",
+          "weight": 0.1322,
+          "val_win": -0.115,
+          "val_lose": -0.358,
+          "delta_contrib": 0.0322
+        },
+        {
+          "feature": "close_cca_08",
+          "human_name": "Closing State CCA-08: Literal Stance",
+          "family": "tier2_close_cca",
+          "weight": -0.0397,
+          "val_win": -0.318,
+          "val_lose": -0.886,
+          "delta_contrib": -0.0226
+        },
+        {
+          "feature": "eval_cca_17",
+          "human_name": "Epistemic Shift CCA-17: Concrete Exemplar",
+          "family": "tier2_eval_cca",
+          "weight": -0.1604,
+          "val_win": 0.01,
+          "val_lose": 0.151,
+          "delta_contrib": 0.0225
+        },
+        {
+          "feature": "eval_cca_03",
+          "human_name": "Epistemic Shift CCA-03: Literal Stance",
+          "family": "tier2_eval_cca",
+          "weight": 0.2646,
+          "val_win": -0.461,
+          "val_lose": -0.39,
+          "delta_contrib": -0.0187
+        },
+        {
+          "feature": "M_P003_to_P004",
+          "human_name": "Markov Transition: Topic Jump",
+          "family": "tier1_markov",
+          "weight": 0.0628,
+          "val_win": -0.154,
+          "val_lose": -0.404,
+          "delta_contrib": 0.0157
+        },
+        {
+          "feature": "close_cca_07",
+          "human_name": "Closing State CCA-07: OP-Premise Anchoring",
+          "family": "tier2_close_cca",
+          "weight": 0.0476,
+          "val_win": 0.028,
+          "val_lose": -0.154,
+          "delta_contrib": 0.0087
+        },
+        {
+          "feature": "eval_cca_04",
+          "human_name": "Epistemic Shift CCA-04: Direct Refutation",
+          "family": "tier2_eval_cca",
+          "weight": -0.0949,
+          "val_win": -0.464,
+          "val_lose": -0.54,
+          "delta_contrib": -0.0072
+        }
+      ]
+    },
+    {
+      "pair_id": "t3_2l3xj1__t1_clrpq69__t1_clr8qvo",
+      "conversation_id": "t3_2l3xj1",
+      "domain": "Science_Tech_Health_Environment",
+      "op_title": "CMV: I think marijuana's lack of obvious negative side-effects makes it a more harmful drug.",
+      "win_preview": "Causing someone to lose motivation isn't necessarily harmful. It depends on what someone would otherwise be motivated to do. I'd say most people are motivated by their own greed and ambition, which can be very harmful things to the rest of us. Even if the person isn't looking to ",
+      "lose_preview": "> Every-day users are more likely on average to lose motivation and become content with short term stimulus compared to achieving long-term goals.  This may be true, but it doesn't mean that marijuana is the cause. You could also make an argument that if people who smoke weed and",
+      "consensus_margin": 0.0907,
+      "qwen_margin": 0.0795,
+      "granite_margin": 0.1018,
+      "correct_consensus": true,
+      "correct_qwen": true,
+      "correct_granite": true,
+      "terms": [
+        {
+          "feature": "eval_cca_03",
+          "human_name": "Epistemic Shift CCA-03: Literal Stance",
+          "family": "tier2_eval_cca",
+          "weight": 0.2646,
+          "val_win": 0.925,
+          "val_lose": 0.262,
+          "delta_contrib": 0.1752
+        },
+        {
+          "feature": "eval_cca_01",
+          "human_name": "Epistemic Shift CCA-01: Perspective Reframe",
+          "family": "tier2_eval_cca",
+          "weight": 0.1322,
+          "val_win": -0.283,
+          "val_lose": 0.844,
+          "delta_contrib": -0.1489
+        },
+        {
+          "feature": "close_cca_07",
+          "human_name": "Closing State CCA-07: OP-Premise Anchoring",
+          "family": "tier2_close_cca",
+          "weight": 0.0476,
+          "val_win": 0.757,
+          "val_lose": -0.818,
+          "delta_contrib": 0.075
+        },
+        {
+          "feature": "close_cca_03",
+          "human_name": "Closing State CCA-03: Static Claim",
+          "family": "tier2_close_cca",
+          "weight": 0.0537,
+          "val_win": -1.007,
+          "val_lose": 0.364,
+          "delta_contrib": -0.0736
+        },
+        {
+          "feature": "eval_cca_04",
+          "human_name": "Epistemic Shift CCA-04: Direct Refutation",
+          "family": "tier2_eval_cca",
+          "weight": -0.0949,
+          "val_win": 0.304,
+          "val_lose": -0.33,
+          "delta_contrib": -0.0602
+        },
+        {
+          "feature": "eval_cca_13",
+          "human_name": "Epistemic Shift CCA-13: Lateral Frame Shift",
+          "family": "tier2_eval_cca",
+          "weight": -0.2299,
+          "val_win": 0.503,
+          "val_lose": 0.718,
+          "delta_contrib": 0.0495
+        },
+        {
+          "feature": "M_P003_to_P004",
+          "human_name": "Markov Transition: Topic Jump",
+          "family": "tier1_markov",
+          "weight": 0.0628,
+          "val_win": -0.647,
+          "val_lose": -0.999,
+          "delta_contrib": 0.0221
+        },
+        {
+          "feature": "close_cca_01",
+          "human_name": "Closing State CCA-01: Counterfactual Pivot",
+          "family": "tier2_close_cca",
+          "weight": -0.0871,
+          "val_win": 0.083,
+          "val_lose": 0.323,
+          "delta_contrib": 0.0209
+        },
+        {
+          "feature": "eval_cca_17",
+          "human_name": "Epistemic Shift CCA-17: Concrete Exemplar",
+          "family": "tier2_eval_cca",
+          "weight": -0.1604,
+          "val_win": 0.064,
+          "val_lose": 0.184,
+          "delta_contrib": 0.0193
+        },
+        {
+          "feature": "close_cca_08",
+          "human_name": "Closing State CCA-08: Literal Stance",
+          "family": "tier2_close_cca",
+          "weight": -0.0397,
+          "val_win": 0.776,
+          "val_lose": 1.065,
+          "delta_contrib": 0.0115
+        }
+      ]
+    },
+    {
+      "pair_id": "t3_2uqd1w__t1_coapv5o__t1_coax6bc",
+      "conversation_id": "t3_2uqd1w",
+      "domain": "Economics_Finance_Labor",
+      "op_title": "CMV: We should not have fixed-price fines for unlawful activity",
+      "win_preview": "This would lead to a crippling of the judicial system as courts became backlogged with people fighting these fines.  As someone with a bit of a lead foot, I've been fined more than once for speeding, and with my income, I'm not going to bitch too much about a $200 - $300 fine. No",
+      "lose_preview": ">The fine for jay-walking is a form of punishment intended to deter an unsafe activity.  That purportedly what the fine is for. Cynically I'm of the opinion that most fines, specifically traffic related fines have far more to do with revenue generation for the municipality than a",
+      "consensus_margin": 0.1316,
+      "qwen_margin": 0.1768,
+      "granite_margin": 0.0864,
+      "correct_consensus": true,
+      "correct_qwen": true,
+      "correct_granite": true,
+      "terms": [
+        {
+          "feature": "close_cca_01",
+          "human_name": "Closing State CCA-01: Counterfactual Pivot",
+          "family": "tier2_close_cca",
+          "weight": -0.0871,
+          "val_win": 0.596,
+          "val_lose": 2.127,
+          "delta_contrib": 0.1334
+        },
+        {
+          "feature": "close_cca_08",
+          "human_name": "Closing State CCA-08: Literal Stance",
+          "family": "tier2_close_cca",
+          "weight": -0.0397,
+          "val_win": 1.197,
+          "val_lose": 2.049,
+          "delta_contrib": 0.0338
+        },
+        {
+          "feature": "eval_cca_17",
+          "human_name": "Epistemic Shift CCA-17: Concrete Exemplar",
+          "family": "tier2_eval_cca",
+          "weight": -0.1604,
+          "val_win": 0.574,
+          "val_lose": 0.371,
+          "delta_contrib": -0.0326
+        },
+        {
+          "feature": "eval_cca_03",
+          "human_name": "Epistemic Shift CCA-03: Literal Stance",
+          "family": "tier2_eval_cca",
+          "weight": 0.2646,
+          "val_win": -1.617,
+          "val_lose": -1.735,
+          "delta_contrib": 0.0311
+        },
+        {
+          "feature": "close_cca_03",
+          "human_name": "Closing State CCA-03: Static Claim",
+          "family": "tier2_close_cca",
+          "weight": 0.0537,
+          "val_win": -0.009,
+          "val_lose": 0.557,
+          "delta_contrib": -0.0304
+        },
+        {
+          "feature": "close_cca_07",
+          "human_name": "Closing State CCA-07: OP-Premise Anchoring",
+          "family": "tier2_close_cca",
+          "weight": 0.0476,
+          "val_win": -0.302,
+          "val_lose": 0.127,
+          "delta_contrib": -0.0204
+        },
+        {
+          "feature": "eval_cca_04",
+          "human_name": "Epistemic Shift CCA-04: Direct Refutation",
+          "family": "tier2_eval_cca",
+          "weight": -0.0949,
+          "val_win": 0.326,
+          "val_lose": 0.459,
+          "delta_contrib": 0.0126
+        },
+        {
+          "feature": "eval_cca_01",
+          "human_name": "Epistemic Shift CCA-01: Perspective Reframe",
+          "family": "tier2_eval_cca",
+          "weight": 0.1322,
+          "val_win": 0.158,
+          "val_lose": 0.21,
+          "delta_contrib": -0.0069
+        },
+        {
+          "feature": "M_P003_to_P004",
+          "human_name": "Markov Transition: Topic Jump",
+          "family": "tier1_markov",
+          "weight": 0.0628,
+          "val_win": -0.626,
+          "val_lose": -0.714,
+          "delta_contrib": 0.0056
+        },
+        {
+          "feature": "eval_cca_13",
+          "human_name": "Epistemic Shift CCA-13: Lateral Frame Shift",
+          "family": "tier2_eval_cca",
+          "weight": -0.2299,
+          "val_win": 1.319,
+          "val_lose": 1.342,
+          "delta_contrib": 0.0054
+        }
+      ]
+    },
+    {
+      "pair_id": "t3_2kmgdw__t1_clmp5qb__t1_clmov82",
+      "conversation_id": "t3_2kmgdw",
+      "domain": "Economics_Finance_Labor",
+      "op_title": "CMV: Taxation is (basically) theft.",
+      "win_preview": "You may be forced to pay taxes, but without the coercive power of the state, you would own nothing. Property is a social construct, it does not exist except to the extent that everyone agrees that it does. This means that your property is yours to the extent that people agree tha",
+      "lose_preview": "You have most likely used a large portion of these services and have probably used even more that you don't know you've used. If you went to public school you used a service for 12 years that was paid for by taxes. You most likely use public roads every day that were originally b",
+      "consensus_margin": 0.1837,
+      "qwen_margin": 0.1298,
+      "granite_margin": 0.2376,
+      "correct_consensus": true,
+      "correct_qwen": true,
+      "correct_granite": true,
+      "terms": [
+        {
+          "feature": "eval_cca_03",
+          "human_name": "Epistemic Shift CCA-03: Literal Stance",
+          "family": "tier2_eval_cca",
+          "weight": 0.2646,
+          "val_win": 0.386,
+          "val_lose": -0.266,
+          "delta_contrib": 0.1725
+        },
+        {
+          "feature": "eval_cca_04",
+          "human_name": "Epistemic Shift CCA-04: Direct Refutation",
+          "family": "tier2_eval_cca",
+          "weight": -0.0949,
+          "val_win": 0.45,
+          "val_lose": -0.57,
+          "delta_contrib": -0.0967
+        },
+        {
+          "feature": "close_cca_01",
+          "human_name": "Closing State CCA-01: Counterfactual Pivot",
+          "family": "tier2_close_cca",
+          "weight": -0.0871,
+          "val_win": -0.648,
+          "val_lose": -0.036,
+          "delta_contrib": 0.0534
+        },
+        {
+          "feature": "close_cca_03",
+          "human_name": "Closing State CCA-03: Static Claim",
+          "family": "tier2_close_cca",
+          "weight": 0.0537,
+          "val_win": -0.344,
+          "val_lose": 0.407,
+          "delta_contrib": -0.0403
+        },
+        {
+          "feature": "eval_cca_01",
+          "human_name": "Epistemic Shift CCA-01: Perspective Reframe",
+          "family": "tier2_eval_cca",
+          "weight": 0.1322,
+          "val_win": 0.547,
+          "val_lose": 0.254,
+          "delta_contrib": 0.0387
+        },
+        {
+          "feature": "M_P003_to_P004",
+          "human_name": "Markov Transition: Topic Jump",
+          "family": "tier1_markov",
+          "weight": 0.0628,
+          "val_win": -0.502,
+          "val_lose": 0.06,
+          "delta_contrib": -0.0353
+        },
+        {
+          "feature": "close_cca_08",
+          "human_name": "Closing State CCA-08: Literal Stance",
+          "family": "tier2_close_cca",
+          "weight": -0.0397,
+          "val_win": -0.786,
+          "val_lose": 0.099,
+          "delta_contrib": 0.0352
+        },
+        {
+          "feature": "close_cca_07",
+          "human_name": "Closing State CCA-07: OP-Premise Anchoring",
+          "family": "tier2_close_cca",
+          "weight": 0.0476,
+          "val_win": 0.566,
+          "val_lose": -0.085,
+          "delta_contrib": 0.031
+        },
+        {
+          "feature": "eval_cca_17",
+          "human_name": "Epistemic Shift CCA-17: Concrete Exemplar",
+          "family": "tier2_eval_cca",
+          "weight": -0.1604,
+          "val_win": 0.566,
+          "val_lose": 0.751,
+          "delta_contrib": 0.0296
+        },
+        {
+          "feature": "eval_cca_13",
+          "human_name": "Epistemic Shift CCA-13: Lateral Frame Shift",
+          "family": "tier2_eval_cca",
+          "weight": -0.2299,
+          "val_win": -0.787,
+          "val_lose": -0.807,
+          "delta_contrib": -0.0044
+        }
+      ]
+    },
+    {
+      "pair_id": "t3_1e4v4u__t1_c9wtome__t1_c9wv444",
+      "conversation_id": "t3_1e4v4u",
+      "domain": "Economics_Finance_Labor",
+      "op_title": "I think people who think they shouldn't have to watch ads are immature and self-centered. CMV",
+      "win_preview": "It's a principle of lost business. If you go into a website with the intention of using adblock, you probably don't like ads and don't plan on EVER buying from them, let alone pay attention. So you were lost business anyway. Watching the add doesn't make any difference. Whether y",
+      "lose_preview": "I'm surprised no one mentioned this in their arguments, but in general, ads, especially banner ads, are paid per click not per view. That means going to a site and never clicking an ad, and going to a site and using ad block to hide the ads is exactly the same thing. If you alrea",
+      "consensus_margin": -0.2978,
+      "qwen_margin": -0.2911,
+      "granite_margin": -0.3045,
+      "correct_consensus": false,
+      "correct_qwen": false,
+      "correct_granite": false,
+      "terms": [
+        {
+          "feature": "eval_cca_04",
+          "human_name": "Epistemic Shift CCA-04: Direct Refutation",
+          "family": "tier2_eval_cca",
+          "weight": -0.0949,
+          "val_win": 0.433,
+          "val_lose": -0.771,
+          "delta_contrib": -0.1142
+        },
+        {
+          "feature": "close_cca_07",
+          "human_name": "Closing State CCA-07: OP-Premise Anchoring",
+          "family": "tier2_close_cca",
+          "weight": 0.0476,
+          "val_win": -1.27,
+          "val_lose": 0.413,
+          "delta_contrib": -0.0802
+        },
+        {
+          "feature": "close_cca_03",
+          "human_name": "Closing State CCA-03: Static Claim",
+          "family": "tier2_close_cca",
+          "weight": 0.0537,
+          "val_win": -0.356,
+          "val_lose": 0.467,
+          "delta_contrib": -0.0442
+        },
+        {
+          "feature": "eval_cca_17",
+          "human_name": "Epistemic Shift CCA-17: Concrete Exemplar",
+          "family": "tier2_eval_cca",
+          "weight": -0.1604,
+          "val_win": -0.551,
+          "val_lose": -0.7,
+          "delta_contrib": -0.0239
+        },
+        {
+          "feature": "eval_cca_03",
+          "human_name": "Epistemic Shift CCA-03: Literal Stance",
+          "family": "tier2_eval_cca",
+          "weight": 0.2646,
+          "val_win": 0.645,
+          "val_lose": 0.718,
+          "delta_contrib": -0.0195
+        },
+        {
+          "feature": "close_cca_08",
+          "human_name": "Closing State CCA-08: Literal Stance",
+          "family": "tier2_close_cca",
+          "weight": -0.0397,
+          "val_win": -0.991,
+          "val_lose": -1.424,
+          "delta_contrib": -0.0172
+        },
+        {
+          "feature": "close_cca_01",
+          "human_name": "Closing State CCA-01: Counterfactual Pivot",
+          "family": "tier2_close_cca",
+          "weight": -0.0871,
+          "val_win": 0.22,
+          "val_lose": 0.098,
+          "delta_contrib": -0.0106
+        },
+        {
+          "feature": "M_P003_to_P004",
+          "human_name": "Markov Transition: Topic Jump",
+          "family": "tier1_markov",
+          "weight": 0.0628,
+          "val_win": -0.332,
+          "val_lose": -0.489,
+          "delta_contrib": 0.0098
+        },
+        {
+          "feature": "eval_cca_13",
+          "human_name": "Epistemic Shift CCA-13: Lateral Frame Shift",
+          "family": "tier2_eval_cca",
+          "weight": -0.2299,
+          "val_win": 0.04,
+          "val_lose": 0.067,
+          "delta_contrib": 0.006
+        },
+        {
+          "feature": "eval_cca_01",
+          "human_name": "Epistemic Shift CCA-01: Perspective Reframe",
+          "family": "tier2_eval_cca",
+          "weight": 0.1322,
+          "val_win": 0.086,
+          "val_lose": 0.115,
+          "delta_contrib": -0.0039
+        }
+      ]
+    },
+    {
+      "pair_id": "t3_2zhhcc__t1_cpj0ejq__t1_cpiyxlc",
+      "conversation_id": "t3_2zhhcc",
+      "domain": "Economics_Finance_Labor",
+      "op_title": "CMV: Walmart is an evil corporation, which is bad for the USA and the world",
+      "win_preview": "> Overall, the they a net negative for the world  A few highlights from their Global Responsibility Report [URL]  Renewable Energy: Building on the momentum of becoming the largest on-site green power generator in the U.S., we pledged to increase our supply of renewable energy gl",
+      "lose_preview": "> Crime runs rampant in their parking lots with little care from them.  Walmart is not a police force. Why should they have the obligation to stop crime in their parking lot? They have cameras, and will release footage to *actual* police when necessary.  > They ruthlessly crush a",
+      "consensus_margin": 0.1758,
+      "qwen_margin": 0.1933,
+      "granite_margin": 0.1584,
+      "correct_consensus": true,
+      "correct_qwen": true,
+      "correct_granite": true,
+      "terms": [
+        {
+          "feature": "close_cca_03",
+          "human_name": "Closing State CCA-03: Static Claim",
+          "family": "tier2_close_cca",
+          "weight": 0.0537,
+          "val_win": 1.016,
+          "val_lose": -1.308,
+          "delta_contrib": 0.1248
+        },
+        {
+          "feature": "eval_cca_04",
+          "human_name": "Epistemic Shift CCA-04: Direct Refutation",
+          "family": "tier2_eval_cca",
+          "weight": -0.0949,
+          "val_win": -0.675,
+          "val_lose": 0.527,
+          "delta_contrib": 0.114
+        },
+        {
+          "feature": "eval_cca_01",
+          "human_name": "Epistemic Shift CCA-01: Perspective Reframe",
+          "family": "tier2_eval_cca",
+          "weight": 0.1322,
+          "val_win": -0.595,
+          "val_lose": 0.225,
+          "delta_contrib": -0.1083
+        },
+        {
+          "feature": "eval_cca_17",
+          "human_name": "Epistemic Shift CCA-17: Concrete Exemplar",
+          "family": "tier2_eval_cca",
+          "weight": -0.1604,
+          "val_win": -0.735,
+          "val_lose": -0.27,
+          "delta_contrib": 0.0746
+        },
+        {
+          "feature": "eval_cca_03",
+          "human_name": "Epistemic Shift CCA-03: Literal Stance",
+          "family": "tier2_eval_cca",
+          "weight": 0.2646,
+          "val_win": 0.381,
+          "val_lose": 0.628,
+          "delta_contrib": -0.0652
+        },
+        {
+          "feature": "eval_cca_13",
+          "human_name": "Epistemic Shift CCA-13: Lateral Frame Shift",
+          "family": "tier2_eval_cca",
+          "weight": -0.2299,
+          "val_win": 0.383,
+          "val_lose": 0.119,
+          "delta_contrib": -0.0607
+        },
+        {
+          "feature": "close_cca_01",
+          "human_name": "Closing State CCA-01: Counterfactual Pivot",
+          "family": "tier2_close_cca",
+          "weight": -0.0871,
+          "val_win": -2.468,
+          "val_lose": -1.973,
+          "delta_contrib": 0.0431
+        },
+        {
+          "feature": "close_cca_07",
+          "human_name": "Closing State CCA-07: OP-Premise Anchoring",
+          "family": "tier2_close_cca",
+          "weight": 0.0476,
+          "val_win": 0.265,
+          "val_lose": -0.399,
+          "delta_contrib": 0.0316
+        },
+        {
+          "feature": "M_P003_to_P004",
+          "human_name": "Markov Transition: Topic Jump",
+          "family": "tier1_markov",
+          "weight": 0.0628,
+          "val_win": -0.348,
+          "val_lose": -0.842,
+          "delta_contrib": 0.031
+        },
+        {
+          "feature": "close_cca_08",
+          "human_name": "Closing State CCA-08: Literal Stance",
+          "family": "tier2_close_cca",
+          "weight": -0.0397,
+          "val_win": 0.646,
+          "val_lose": 0.418,
+          "delta_contrib": -0.0091
+        }
+      ]
+    }
+  ]
+}

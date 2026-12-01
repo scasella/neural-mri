@@ -1,0 +1,101 @@
+{
+  "n_peels": 5,
+  "block_orth_error": 2.9876216167679104e-07,
+  "teacher_val_auroc": 0.85342,
+  "teacher_train_auroc": 0.88839,
+  "teacher_cv_auroc": 0.83002,
+  "peeled_blocks": [
+    84,
+    168,
+    132,
+    104,
+    289
+  ],
+  "max_deflation_residual": 1.0329294563215244e-07,
+  "steps": [
+    {
+      "step": 0,
+      "peeled_block_id": null,
+      "best_c": 8.0,
+      "cv_auroc": 0.83002,
+      "train_auroc": 0.88839,
+      "val_auroc": 0.85342,
+      "max_deflation_residual": 0.0,
+      "logit_var": null,
+      "logit_var_share": null,
+      "stable_rank": null,
+      "train_block_auroc": null,
+      "val_block_auroc": null
+    },
+    {
+      "step": 1,
+      "peeled_block_id": 84,
+      "best_c": 8.0,
+      "cv_auroc": 0.82897,
+      "train_auroc": 0.88705,
+      "val_auroc": 0.84526,
+      "max_deflation_residual": 3.467566298326877e-08,
+      "logit_var": 0.093702,
+      "logit_var_share": 0.02389,
+      "stable_rank": 1.8338,
+      "train_block_auroc": 0.7295,
+      "val_block_auroc": 0.71158
+    },
+    {
+      "step": 2,
+      "peeled_block_id": 168,
+      "best_c": 2.0,
+      "cv_auroc": 0.82445,
+      "train_auroc": 0.87983,
+      "val_auroc": 0.84553,
+      "max_deflation_residual": 6.970094831952492e-08,
+      "logit_var": 0.051131,
+      "logit_var_share": 0.01646,
+      "stable_rank": 1.7816,
+      "train_block_auroc": 0.61248,
+      "val_block_auroc": 0.53355
+    },
+    {
+      "step": 3,
+      "peeled_block_id": 132,
+      "best_c": 2.0,
+      "cv_auroc": 0.82462,
+      "train_auroc": 0.87701,
+      "val_auroc": 0.84158,
+      "max_deflation_residual": 1.0329294563215244e-07,
+      "logit_var": 0.029181,
+      "logit_var_share": 0.02003,
+      "stable_rank": 1.6612,
+      "train_block_auroc": 0.72662,
+      "val_block_auroc": 0.73132
+    },
+    {
+      "step": 4,
+      "peeled_block_id": 104,
+      "best_c": 2.0,
+      "cv_auroc": 0.8266,
+      "train_auroc": 0.87832,
+      "val_auroc": 0.83934,
+      "max_deflation_residual": 3.1482990846488055e-08,
+      "logit_var": 0.017563,
+      "logit_var_share": 0.01525,
+      "stable_rank": 1.7335,
+      "train_block_auroc": 0.75093,
+      "val_block_auroc": 0.725
+    },
+    {
+      "step": 5,
+      "peeled_block_id": 289,
+      "best_c": 8.0,
+      "cv_auroc": 0.82701,
+      "train_auroc": 0.88409,
+      "val_auroc": 0.85421,
+      "max_deflation_residual": 6.034828979660787e-08,
+      "logit_var": 0.009605,
+      "logit_var_share": 0.00978,
+      "stable_rank": 2.1887,
+      "train_block_auroc": 0.43441,
+      "val_block_auroc": 0.38013
+    }
+  ]
+}

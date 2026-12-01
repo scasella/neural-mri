@@ -1,0 +1,180 @@
+{
+  "source_dataset": "SWE-Gym/OpenHands-Verifier-Trajectories",
+  "source_file": "data/train.onpolicy-00000-of-00001.parquet",
+  "source_rows_scanned": 1693,
+  "discovery": {
+    "total": 936,
+    "train": 761,
+    "val": 175,
+    "n_repos": 7,
+    "n_unique_tasks": 611,
+    "fail_rate": 0.5,
+    "mean_turns_resolved": 17.66,
+    "mean_turns_failed": 18.16,
+    "repos": {
+      "pandas-dev__pandas": {
+        "resolved": 129,
+        "failed": 181,
+        "total": 310
+      },
+      "getmoto__moto": {
+        "resolved": 165,
+        "failed": 95,
+        "total": 260
+      },
+      "Project-MONAI__MONAI": {
+        "resolved": 119,
+        "failed": 88,
+        "total": 207
+      },
+      "iterative__dvc": {
+        "resolved": 38,
+        "failed": 72,
+        "total": 110
+      },
+      "modin-project__modin": {
+        "resolved": 1,
+        "failed": 18,
+        "total": 19
+      },
+      "facebookresearch__hydra": {
+        "resolved": 7,
+        "failed": 10,
+        "total": 17
+      },
+      "bokeh__bokeh": {
+        "resolved": 9,
+        "failed": 4,
+        "total": 13
+      }
+    }
+  },
+  "optima": {
+    "total": 248,
+    "n_repos": 4,
+    "n_unique_tasks": 175,
+    "fail_rate": 0.5,
+    "mean_turns_resolved": 20.79,
+    "mean_turns_failed": 21.02,
+    "repos": {
+      "python__mypy": {
+        "resolved": 39,
+        "failed": 50,
+        "total": 89
+      },
+      "dask__dask": {
+        "resolved": 43,
+        "failed": 39,
+        "total": 82
+      },
+      "conan-io__conan": {
+        "resolved": 30,
+        "failed": 12,
+        "total": 42
+      },
+      "pydantic__pydantic": {
+        "resolved": 12,
+        "failed": 23,
+        "total": 35
+      }
+    }
+  },
+  "parkinsons": {
+    "total": 224,
+    "high_friction_recovery": 112,
+    "smooth_resolution": 112,
+    "all_verified_resolved": true,
+    "mean_errors_high_friction": 3.1,
+    "mean_errors_smooth": 0.57,
+    "repos": {
+      "dask__dask": 77,
+      "conan-io__conan": 25,
+      "iterative__dvc": 5,
+      "modin-project__modin": 1,
+      "Project-MONAI__MONAI": 27,
+      "python__mypy": 27,
+      "getmoto__moto": 27,
+      "pydantic__pydantic": 14,
+      "pandas-dev__pandas": 21
+    }
+  },
+  "anti_leakage_audit": {
+    "discovery": {
+      "checked_records": 936,
+      "oracle_full_hits": 0,
+      "oracle_tail20_hits": 0,
+      "empty_turn_hits": 0,
+      "passed": true
+    },
+    "optima": {
+      "checked_records": 248,
+      "oracle_full_hits": 0,
+      "oracle_tail20_hits": 0,
+      "empty_turn_hits": 0,
+      "passed": true
+    },
+    "parkinsons": {
+      "checked_records": 224,
+      "oracle_full_hits": 0,
+      "oracle_tail20_hits": 0,
+      "empty_turn_hits": 0,
+      "passed": true
+    }
+  },
+  "handwritten_preflight": {
+    "feature_names": [
+      "n_turns",
+      "total_tokens",
+      "error_turn_count",
+      "error_rate",
+      "exact_repeat_action_count",
+      "last_turn_error_flag",
+      "edit_turn_count",
+      "read_turn_count"
+    ],
+    "best_c": 0.25,
+    "cv_auroc": 0.65164,
+    "train_auroc": 0.68893,
+    "val_auroc": 0.64763,
+    "train_n_turns_auroc": 0.52547,
+    "train_total_chars_auroc": 0.561,
+    "val_n_turns_auroc": 0.50993,
+    "val_total_chars_auroc": 0.61697,
+    "scaler_mean": [
+      17.816032,
+      13708.211235,
+      4.587385,
+      0.224169,
+      7.547963,
+      0.21025,
+      5.131406,
+      9.283837
+    ],
+    "scaler_scale": [
+      9.572481,
+      5646.638826,
+      5.021954,
+      0.155,
+      7.323077,
+      0.407486,
+      4.907403,
+      6.492965
+    ],
+    "weights": [
+      -1.256099,
+      0.156712,
+      -0.259292,
+      0.269476,
+      0.67458,
+      0.283581,
+      0.42977,
+      0.730933
+    ],
+    "intercept": -0.031922
+  },
+  "disjointness_checks": {
+    "discovery_optima_repo_overlap": 0,
+    "discovery_train_val_task_overlap": 0,
+    "discovery_train_parkinsons_task_overlap": 0
+  }
+}

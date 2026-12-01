@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Neural MRI v2 · Manifold observatory</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <i class="logo" aria-hidden="true">∿</i> Neural MRI <small>v2</small>
+      </div>
+      <span id="model">Loading checkpoint…</span
+      ><span class="network" id="connection">Connecting</span>
+    </header>
+    <main>
+      <aside>
+        <div class="title">
+          <span class="eyebrow">Inference console</span>
+          <h1>Stimulus stream</h1>
+        </div>
+        <label class="field"
+          >Checkpoint<select id="checkpoint">
+            <option value="aligned">Subspace-ANNA aligned</option>
+            <option value="raw">Raw pretrained baseline</option>
+          </select></label
+        >
+        <div class="field">
+          <label for="story">Narrative preset</label>
+          <div class="row">
+            <select id="story" aria-label="Narrative preset"></select
+            ><button
+              id="play"
+              class="square"
+              title="Play narrative"
+              aria-label="Play narrative"
+            >
+              ▶
+            </button>
+          </div>
+        </div>
+        <section class="loghead">
+          <h2>Session transcript</h2>
+          <button id="reset" class="quiet">Clear</button>
+        </section>
+        <div id="log" role="log" aria-live="polite">
+          <p class="empty">Send a stimulus or play a narrative to begin.</p>
+        </div>
+        <form id="composer">
+          <label for="prompt">Stimulus</label
+          ><textarea
+            id="prompt"
+            rows="3"
+            placeholder="Describe a sensation or situation…"
+            required
+          ></textarea
+          ><button id="send" class="primary">Run stimulus <b>↗</b></button>
+        </form>
+      </aside>
+      <section class="viewer">
+        <div class="viewhead">
+          <div>
+            <span class="eyebrow">Representation space</span>
+            <h1>Manifold observatory</h1>
+          </div>
+          <select id="morph" aria-label="Morphology">
+            <option value="human">Human</option>
+            <option value="winged">Winged</option>
+          </select>
+        </div>
+        <nav id="lenses" aria-label="Observation lens">
+          <button data-lens="body" class="selected">Somatotopy</button
+          ><button data-lens="affect">Valence–arousal</button
+          ><button data-lens="graph">Coupling graph</button>
+        </nav>
+        <div id="stage">
+          <div id="webgl"></div>
+          <canvas id="plot" hidden></canvas>
+          <div class="corner">
+            <b id="region">Unobserved surface</b
+            ><span id="inspect">Drag to orbit · Scroll to zoom</span>
+          </div>
+          <div class="legend" id="legend">Belief density <i></i></div>
+        </div>
+        <div id="metrics" class="metrics">
+          <div>
+            <label>Ownership · mine</label><strong id="own">—</strong
+            ><progress id="ownbar" value="0" max="1"></progress>
+          </div>
+          <div><label>Entropy</label><strong id="entropy">—</strong></div>
+          <div><label>Geodesic spread</label><strong id="sigma">—</strong></div>
+        </div>
+        <div id="compare" hidden></div>
+        <section class="depth">
+          <div class="row">
+            <label for="depth">Layer depth <b id="depthval"></b></label
+            ><button id="sweep" class="quiet">▶ Sweep</button
+            ><select id="turn" aria-label="Recorded turn">
+              <option>Current turn</option>
+            </select>
+          </div>
+          <input type="range" id="depth" min="0" value="0" /><span
+            id="band"
+          ></span>
+        </section>
+        <section class="tools">
+          <div class="row">
+            <h2>Intervention</h2>
+            <button id="clearbrush" class="quiet">Clear brush</button>
+          </div>
+          <div class="toolrow" id="modes">
+            <button class="selected" data-mode="observe">Observe</button
+            ><button data-mode="steer">Brush steer</button
+            ><button data-mode="anesthesia">Anesthesia</button>
+          </div>
+          <div class="settings">
+            <label
+              >Hook scope<select id="scope">
+                <option value="band">Full causal band</option>
+                <option value="single">Single layer</option>
+              </select></label
+            ><label
+              >Strength α <output id="aval">1.2</output
+              ><input
+                id="alpha"
+                type="range"
+                min="0"
+                max="2"
+                step=".1"
+                value="1.2" /></label
+            ><label
+              >Gate γ <output id="gval">1.0</output
+              ><input
+                id="gate"
+                type="range"
+                min="0"
+                max="1"
+                step=".05"
+                value="1"
+            /></label>
+          </div>
+          <p id="brushstatus">No vertices selected</p>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

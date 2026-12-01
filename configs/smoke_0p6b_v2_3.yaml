@@ -1,0 +1,11 @@
+name: smoke_0p6b_v2_3_final
+revision: 23
+prior: smoke_0p6b_v2_1
+frozen_prior: smoke_0p6b_v2_2_frozen
+model: Qwen/Qwen3-0.6B
+seed: 71
+fit_n: 44
+heldout_n: 12
+probe_batch: 8
+generation_batch: 8
+eval_tokens: 10

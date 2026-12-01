@@ -1,0 +1,89 @@
+name: traj_distill_4b
+model: Qwen/Qwen3-4B-Instruct-2507
+target_layer: 20
+diagnostic_layers: [16, 20, 24]
+seed: 42
+memory_limit_gb: 10.6
+
+cohorts:
+  hf_repo: SWE-Gym/OpenHands-Verifier-Trajectories
+  hf_filename: data/train.onpolicy-00000-of-00001.parquet
+  discovery_repos:
+    - getmoto__moto
+    - Project-MONAI__MONAI
+    - pandas-dev__pandas
+    - iterative__dvc
+    - facebookresearch__hydra
+    - modin-project__modin
+    - bokeh__bokeh
+  optima_repos:
+    - python__mypy
+    - dask__dask
+    - conan-io__conan
+    - pydantic__pydantic
+  min_turns: 4
+  max_turns: 50
+  parkinsons_max_turns: 50
+  val_fraction: 0.20
+  min_discovery: 900
+  min_optima: 240
+  min_parkinsons: 180
+  parkinsons_hi_err_min: 2
+  parkinsons_lo_err_max: 1
+  max_turn_diff: 2
+  char_caliper: 0.30
+  repo_penalty: 0.35
+
+harvest:
+  batch_size: 4
+  max_seq_tokens: 512
+  buckets: [384, 512]
+  prompt_budget_chars: 1950
+  empty_cache_every: 8
+  max_boundaries_per_traj: 32
+
+bsf:
+  n_blocks: 512
+  block_dim: 4
+  k_blocks: 6
+  epochs: 35
+  batch_size: 512
+  lr: 1.5e-3
+  auxk_weight: 0.0625
+  dead_window: 200
+  min_val_fve: 0.62
+  min_live_frac: 0.92
+
+peel:
+  n_peels: 5
+  min_stable_rank: 1.65
+  deflation_tol: 1.0e-5
+  c_grid: [0.5, 2.0, 8.0, 20.0]
+  max_cross_peel_corr: 0.45
+  strict_handwritten_corr: 0.48
+  max_handwritten_corr: 0.65
+  min_bind_train_r: 0.24
+  min_non_redundant_peels: 4
+  min_val_alignment_r: 0.18
+  max_val_alignment_p: 1.0e-4
+
+synth:
+  n_pole_examples: 5
+  n_candidates_per_peel: 4
+  max_new_tokens: 480
+  temperature: 0.25
+  source_b_tie_margin: 0.06
+
+kink:
+  n_grid: 64
+  bw_frac: 0.15
+  q_lo: 0.10
+  q_hi: 0.90
+  min_peak_ratio: 1.35
+  max_weights: 8
+  max_interactions: 2
+  bootstrap_resamples: 2000
+
+server:
+  host: 127.0.0.1
+  port: 8000

@@ -1,0 +1,135 @@
+{
+  "version": "distill_4b_v1",
+  "n_features": 9,
+  "feature_names": [
+    "bare_or_broad_except_flag",
+    "raise_from_chain_ratio",
+    "eq_bool_or_none_flag",
+    "resource_outside_with_flag",
+    "bare_except_flag",
+    "mutable_default_arg_flag",
+    "with_context_ratio",
+    "unguarded_index_zero_or_neg_ratio",
+    "implicit_fallthrough_ratio"
+  ],
+  "stretch_cutoffs": {
+    "tau_rel_depth": 0.9213,
+    "tau_nesting": 1.2449,
+    "tau_deref_guard": 0.8163,
+    "tau_try_span": 0.4082,
+    "tau_reuse_dist": 0.5986
+  },
+  "scaler_mean": [
+    0.22211253701875616,
+    0.09246462652188218,
+    0.014807502467917079,
+    0.06614017769002961,
+    0.0769990128331688,
+    0.02171767028627838,
+    0.023362948338269164,
+    0.10237468465504003,
+    0.08292201382033564
+  ],
+  "scaler_scale": [
+    0.41566640219994666,
+    0.28806699764914,
+    0.12078178810805752,
+    0.24852696953280728,
+    0.26658988138315814,
+    0.14576012171926478,
+    0.14867470249064968,
+    0.2935716147549613,
+    0.27576430777806565
+  ],
+  "weights": [
+    0.21342408579161062,
+    0.36075361530574357,
+    0.678223621849691,
+    0.19301537012742395,
+    0.48102003656201325,
+    0.17410740880660552,
+    -0.07949986929932619,
+    0.0551992186683549,
+    0.06631446422808081
+  ],
+  "intercept": 0.03396723528666458,
+  "best_c": 1.0,
+  "discovery_train_cv_auroc": 0.66618,
+  "discovery_train_auroc": 0.67997,
+  "discovery_val_auroc": 0.62344,
+  "scorecard": [
+    {
+      "feature": "eq_bool_or_none_flag",
+      "weight": 0.67822,
+      "direction": "HIGHER RISK (+)",
+      "mean": 0.01481,
+      "std": 0.12078,
+      "description": "Uses `==`/`!=` against singleton `True`/`False`/`None` instead of `is` / direct boolean"
+    },
+    {
+      "feature": "bare_except_flag",
+      "weight": 0.48102,
+      "direction": "HIGHER RISK (+)",
+      "mean": 0.077,
+      "std": 0.26659,
+      "description": "Bare `except:` clause catching BaseException/SystemExit/KeyboardInterrupt"
+    },
+    {
+      "feature": "raise_from_chain_ratio",
+      "weight": 0.36075,
+      "direction": "HIGHER RISK (+)",
+      "mean": 0.09246,
+      "std": 0.28807,
+      "description": "Re-raises inside `except:` omitting `from exc`/`from None` exception chaining"
+    },
+    {
+      "feature": "bare_or_broad_except_flag",
+      "weight": 0.21342,
+      "direction": "HIGHER RISK (+)",
+      "mean": 0.22211,
+      "std": 0.41567,
+      "description": "Bare `except:` or broad `except Exception:` / `BaseException:` handler present"
+    },
+    {
+      "feature": "resource_outside_with_flag",
+      "weight": 0.19302,
+      "direction": "HIGHER RISK (+)",
+      "mean": 0.06614,
+      "std": 0.24853,
+      "description": "Acquires file/socket/lock/tempfile resource outside a `with` context manager"
+    },
+    {
+      "feature": "mutable_default_arg_flag",
+      "weight": 0.17411,
+      "direction": "HIGHER RISK (+)",
+      "mean": 0.02172,
+      "std": 0.14576,
+      "description": "Mutable default argument (list/dict/set/call) shared across invocations"
+    },
+    {
+      "feature": "with_context_ratio",
+      "weight": -0.0795,
+      "direction": "PROTECTIVE (-)",
+      "mean": 0.02336,
+      "std": 0.14867,
+      "description": "Fraction of acquired resources properly scoped inside `with`/`async with`"
+    },
+    {
+      "feature": "implicit_fallthrough_ratio",
+      "weight": 0.06631,
+      "direction": "HIGHER RISK (+)",
+      "mean": 0.08292,
+      "std": 0.27576,
+      "description": "Returns a value on some branch yet can fall off the end returning implicit `None`"
+    },
+    {
+      "feature": "unguarded_index_zero_or_neg_ratio",
+      "weight": 0.0552,
+      "direction": "HIGHER RISK (+)",
+      "mean": 0.10237,
+      "std": 0.29357,
+      "description": "Direct literal indexing x[0]/x[-1] without dominating length or try/except guard"
+    }
+  ],
+  "zero_neural_weights": true
+}

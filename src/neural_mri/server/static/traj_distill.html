@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trajectory Biomarker Lab · Neural MRI</title>
+    <link rel="stylesheet" href="/static/traj_distill.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">◈</span>
+        <div>
+          <strong>Trajectory Biomarker Lab</strong>
+          <small>Layer 20 Onion-Peeling · Blind Pole Synthesis · κ(x) Manifold Kinks · Zero-AI Multi-Turn Guardrail</small>
+        </div>
+      </div>
+      <div class="header-meta">
+        <a href="/" class="nav-link">Neural MRI</a>
+        <a href="/telescope" class="nav-link">Concept Telescope</a>
+        <a href="/distill" class="nav-link">AST Distillation</a>
+        <a href="/belief-kinematics" class="nav-link">Belief Kinematics</a>
+        <span class="pill accent" id="speedBadge">Zero-AI Guard · — µs/traj</span>
+        <span class="pill ok" id="modelBadge">Teacher: Qwen3-4B L20</span>
+      </div>
+    </header>
+
+    <section class="kpi-strip" aria-label="Headline Trajectory Distillation KPIs">
+      <div class="kpi-card">
+        <span>Unseen OPTIMA AUROC (0 GPU)</span>
+        <b id="kpiOptFull">—</b>
+        <small id="kpiOptDelta">vs Baseline Handwritten</small>
+      </div>
+      <div class="kpi-card">
+        <span>Qwen3-4B L20 Teacher Retention</span>
+        <b id="kpiRetention">—</b>
+        <small id="kpiTeacherRef">Teacher Val / OPTIMA</small>
+      </div>
+      <div class="kpi-card">
+        <span>Deeper Peels &amp; κ(x) Kink Gain</span>
+        <b id="kpiAblationGain">—</b>
+        <small id="kpiKinkGain">vs Peel-1 / Linear / Median</small>
+      </div>
+      <div class="kpi-card">
+        <span>Parkinson's Productive Recovery</span>
+        <b id="kpiPkAuc">—</b>
+        <small id="kpiPkFp">FP elevation vs Handwritten</small>
+      </div>
+      <div class="kpi-card">
+        <span>Pure-Stdlib Throughput</span>
+        <b id="kpiSpeed">—</b>
+        <small id="kpiSpeedup">0 PyTorch · 0 NumPy</small>
+      </div>
+    </section>
+
+    <main class="grid-layout">
+      <!-- PANEL 1: 5-Layer Onion-Peel & kappa_p(x) Stretch Explorer -->
+      <section class="panel" aria-label="5-Layer Onion-Peel and kappa_p(x) Explorer">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Panel 1 · Unsupervised Orthogonal Deflation &amp; Blind Pole Synthesis</div>
+            <h2>5-Layer Onion-Peel &amp; κ<sub>p</sub>(x) Manifold Kink Explorer</h2>
+          </div>
+          <span class="pill" id="bsfPill">Turn-Boundary BSF: —</span>
+        </div>
+
+        <div class="peel-tabs" id="peelTabs" role="tablist" aria-label="Onion peel steps"></div>
+
+        <div class="charts-row-3">
+          <div class="chart-box">
+            <div class="chart-title" id="scatterTitle">4D BSF Block Projection (PCA-2D colored by z<sub>p</sub>)</div>
+            <svg id="blockScatterSvg" viewBox="0 0 380 205" class="chart-svg" role="img" aria-label="4D block projection"></svg>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title" id="stretchTitle">Manifold Capacity Stretch κ<sub>p</sub>(x) = ‖d z̄(x)/dx‖₂</div>
+            <svg id="stretchSvg" viewBox="0 0 440 205" class="chart-svg" role="img" aria-label="Manifold stretch kappa curve"></svg>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">Residual Teacher Val AUROC Across 5 Deflations</div>
+            <svg id="peelCurveSvg" viewBox="0 0 360 205" class="chart-svg" role="img" aria-label="Residual AUROC per peel"></svg>
+          </div>
+        </div>
+
+        <div class="peel-detail-grid">
+          <div class="detail-card">
+            <div class="detail-head">
+              <h3>Bound Coordinate Specification</h3>
+              <span class="pill accent" id="coordSourceBadge">—</span>
+            </div>
+            <p class="hyp-text" id="coordHypothesis">—</p>
+            <div class="meta-chips" id="coordMetaChips"></div>
+            <pre class="code-box"><code id="coordCodeBox">—</code></pre>
+          </div>
+          <div class="detail-card">
+            <div class="detail-head">
+              <h3>Unlabeled Discovery-Train Pole Extremes (0 Labels Shown)</h3>
+              <span class="pill" id="h2hBadge">Source A vs B: —</span>
+            </div>
+            <div class="pole-columns">
+              <div>
+                <h4 class="pole-a-hdr">Pole A (+95% Activation)</h4>
+                <div id="poleAList" class="snippet-list"></div>
+              </div>
+              <div>
+                <h4 class="pole-b-hdr">Pole B (-5% Activation)</h4>
+                <div id="poleBList" class="snippet-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: 6-Model Ablation & Parkinson's Specificity Dashboard -->
+      <section class="panel" aria-label="6-Model Ablation and Parkinsons Specificity">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Panel 2 · External Unseen OPTIMA &amp; Confounder Specificity</div>
+            <h2>6-Model Ablation Matrix &amp; Parkinson's Productive Recovery</h2>
+          </div>
+          <span class="pill accent" id="rulePill">≤ 8 Weights · 0 PyTorch · 0 NumPy</span>
+        </div>
+
+        <div class="charts-row-2">
+          <div class="chart-box">
+            <div class="chart-title">6-Model AUROC Across Discovery Val, Unseen OPTIMA &amp; Parkinson's</div>
+            <svg id="ablationBarSvg" viewBox="0 0 560 235" class="chart-svg" role="img" aria-label="6-model ablation comparison"></svg>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">Unseen OPTIMA External Repos · ROC Curves (n = <span id="optimaN">—</span>)</div>
+            <svg id="optimaRocSvg" viewBox="0 0 460 235" class="chart-svg" role="img" aria-label="OPTIMA ROC curves"></svg>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="ablationTable">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Discovery Val AUROC</th>
+                <th>Unseen OPTIMA AUROC</th>
+                <th>Parkinson's AUROC (|dev|)</th>
+                <th>Parkinson's FP Elev (@80% Sens)</th>
+                <th>OPTIMA Δ vs Full Pleiades</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL 3: Live Multi-Turn Trajectory Inspector -->
+      <section class="panel" aria-label="Live Multi-Turn Trajectory Inspector">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Panel 3 · Real Held-Out Turn-by-Turn Prefix Telemetry</div>
+            <h2>Live Multi-Turn Trajectory Inspector (t = 1 … T)</h2>
+          </div>
+          <div class="inspector-controls">
+            <select id="presetSelect" aria-label="Select held-out trajectory preset"></select>
+            <button id="playBtn" class="btn primary" type="button">▶ Play Turns</button>
+            <button id="stepBackBtn" class="btn" type="button">◀</button>
+            <button id="stepFwdBtn" class="btn" type="button">▶</button>
+          </div>
+        </div>
+
+        <div class="slider-bar">
+          <label for="turnSlider">Prefix Step: <strong id="turnLabel">T1 / T1</strong></label>
+          <input id="turnSlider" type="range" min="1" max="1" value="1" />
+          <span class="pill" id="trajRepoPill">—</span>
+          <span class="pill" id="trajVerdictPill">—</span>
+        </div>
+
+        <div class="inspector-grid">
+          <div class="chart-box">
+            <div class="chart-title">Guardrail Failure-Risk Trajectory p(fail | turns 1..t) vs. Qwen3-4B L20 &amp; Handwritten</div>
+            <svg id="riskCurveSvg" viewBox="0 0 540 215" class="chart-svg" role="img" aria-label="Turn-by-turn failure risk curve"></svg>
+            <div class="score-badges" id="inspectorScores"></div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-head">
+              <h3>Active Turn Details &amp; Peel Biomarker Contributions</h3>
+              <span class="pill" id="turnOpPill">—</span>
+            </div>
+            <div class="turn-preview" id="turnPreview"></div>
+            <table class="mini-table" id="contribTable">
+              <thead>
+                <tr><th>Biomarker Term</th><th>Basis φ</th><th>Weight</th><th>Logit Δ</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/traj_distill.js"></script>
+  </body>
+</html>

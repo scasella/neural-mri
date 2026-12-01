@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Biomarker Distillation (Pleiades Mode) · Neural MRI</title>
+    <link rel="stylesheet" href="/static/distill.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">✦</span>
+        <div>
+          <strong>Biomarker Distillation</strong>
+          <small>Pleiades Mode · Onion-Peeling Deflation · Manifold Stretch κ(x) · Zero-AI Pure-AST Rule</small>
+        </div>
+      </div>
+      <div class="header-meta">
+        <a href="/" class="nav-link">Neural MRI</a>
+        <a href="/telescope" class="nav-link">Concept Telescope</a>
+        <a href="/traj-distill" class="nav-link">Trajectory Lab</a>
+        <a href="/belief-kinematics" class="nav-link">Belief Kinematics</a>
+        <span class="pill accent" id="speedBadge">Zero-AI AST · — µs/fn</span>
+        <span class="pill" id="modelBadge">Teacher: Qwen3-4B L20</span>
+        <span class="pill ok" id="gateBadge">Loading telemetry…</span>
+      </div>
+    </header>
+
+    <section class="kpi-strip" id="kpiStrip" aria-label="Headline distillation metrics">
+      <div class="kpi-card">
+        <span>OPTIMA External AUROC (Pure-AST)</span>
+        <b id="kpiOptAst">—</b>
+        <small id="kpiOptGain">vs Literature Baseline</small>
+      </div>
+      <div class="kpi-card">
+        <span>Teacher Excess Retention (OPTIMA)</span>
+        <b id="kpiRetention">—</b>
+        <small id="kpiTeacherRef">vs Frozen Qwen3-4B (4B params)</small>
+      </div>
+      <div class="kpi-card">
+        <span>Parkinson's Typed Confounder</span>
+        <b id="kpiParkAuc">—</b>
+        <small id="kpiParkFp">FP elevation vs Literature</small>
+      </div>
+      <div class="kpi-card">
+        <span>CPU Throughput (0 PyTorch)</span>
+        <b id="kpiSpeed">—</b>
+        <small id="kpiSpeedup">vs Qwen3-4B MPS forward</small>
+      </div>
+      <div class="kpi-card">
+        <span>Stage 0 Cached Plumbing</span>
+        <b id="kpiStage0">—</b>
+        <small id="kpiStage0Meta">Telescope 4B Stream B</small>
+      </div>
+    </section>
+
+    <main class="grid-layout">
+      <!-- PANEL 1: Onion-Peeling & Manifold-Stretch Panel -->
+      <section class="panel peel-panel" aria-label="Onion-peeling and manifold stretch">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Step 1 · Orthogonal Deflation &amp; Metric Stretch</div>
+            <h2>6-Step Onion-Peeling &amp; κ(x) Kink Discovery</h2>
+          </div>
+          <span class="pill" id="bsfHealthPill">Code BSF: —</span>
+        </div>
+
+        <div class="peel-tabs" id="peelTabs" role="tablist" aria-label="Peel iterations"></div>
+
+        <div class="charts-row">
+          <div class="chart-box">
+            <div class="chart-title">Residual Val AUROC Across Orthogonal Deflations (Steps 0–6)</div>
+            <svg id="peelSvg" viewBox="0 0 460 195" class="chart-svg" role="img" aria-label="Residual AUROC per peel iteration"></svg>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title" id="stretchTitle">Manifold Capacity Stretch κ(x) = ‖d z̄(x)/dx‖₂</div>
+            <svg id="stretchSvg" viewBox="0 0 460 195" class="chart-svg" role="img" aria-label="Manifold capacity stretch curve"></svg>
+          </div>
+        </div>
+
+        <div class="block-inspector" id="blockInspector">
+          <div class="inspector-col">
+            <h3>Matched Pure-AST Motifs (Discovery Train)</h3>
+            <table class="mini-table" id="astMatchTable">
+              <thead>
+                <tr><th>AST Biomarker</th><th>Spearman r</th><th>p-value</th><th>MI (nats)</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="inspector-col">
+            <h3>Top Firing Code Tokens ([[buggy_token]])</h3>
+            <div id="snippetList" class="snippet-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: Cohort Benchmark Comparison -->
+      <section class="panel bench-panel" aria-label="Cohort benchmark comparison">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Step 2 · External Cohort &amp; Confounder Specificity</div>
+            <h2>Discovery Val vs. OPTIMA Repos vs. Parkinson's Control</h2>
+          </div>
+          <span class="pill" id="ruleSizePill">≤ 10 AST Weights · 0 GPU</span>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-box">
+            <div class="chart-title">AUROC Across Cohorts (Closer to 0.50 on Parkinson's = Better Specificity)</div>
+            <svg id="cohortBarSvg" viewBox="0 0 460 215" class="chart-svg" role="img" aria-label="Cohort AUROC comparison bars"></svg>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">Unseen OPTIMA External Repos · ROC Curves (n = <span id="optimaN">—</span>)</div>
+            <svg id="optimaRocSvg" viewBox="0 0 460 215" class="chart-svg" role="img" aria-label="OPTIMA ROC curves"></svg>
+          </div>
+        </div>
+
+        <div class="legend-inline">
+          <span><i class="dot ast"></i> Distilled Pure-AST Rule (≤10 weights, 0 GPU)</span>
+          <span><i class="dot qwen"></i> Frozen Qwen3-4B Teacher (4B params)</span>
+          <span><i class="dot lit"></i> Literature Complexity Baseline (LOC/McCabe/Halstead)</span>
+        </div>
+
+        <div class="scorecard-wrap">
+          <h3>Exported White-Box Formula Scorecard (Locked Strictly on Discovery Train)</h3>
+          <table class="mini-table" id="scorecardTable">
+            <thead>
+              <tr><th>AST Feature</th><th>Weight</th><th>Direction</th><th>Mean ± SD</th><th>Mechanism</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL 3: Live Zero-AI Python Scanner Sandbox -->
+      <section class="panel sandbox-panel" aria-label="Live zero-AI Python scanner sandbox">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Step 3 · Zero-Neural Inference Sandbox</div>
+            <h2>Live Zero-AI Pure-AST Scanner vs. Frozen Qwen3-4B</h2>
+          </div>
+          <button type="button" id="runScanBtn" class="btn-primary">Scan Python Function</button>
+        </div>
+
+        <div class="preset-bar" id="presetBar" aria-label="Held-out code presets"></div>
+
+        <div class="sandbox-grid">
+          <div class="editor-col">
+            <div class="meta-bar" id="presetMeta">Select a held-out OPTIMA/Parkinson's function or paste any Python function below.</div>
+            <textarea id="codeInput" class="code-input" spellcheck="false" rows="15" aria-label="Python function source code"></textarea>
+            <div class="annotated-wrap">
+              <div class="eyebrow">Highlighted Offending AST Lines</div>
+              <pre id="codeHighlighted" class="code-highlighted"></pre>
+            </div>
+          </div>
+
+          <div class="results-col">
+            <div class="compare-cards">
+              <div class="score-box ast-box">
+                <div class="score-head">
+                  <span>Distilled Pure-AST Rule (0 GPU)</span>
+                  <small id="astLatency">— µs</small>
+                </div>
+                <div class="score-num" id="astProb">—</div>
+                <div class="bar-track"><div class="bar-fill ast" id="astBar"></div></div>
+                <div class="score-sub" id="astTier">—</div>
+              </div>
+
+              <div class="score-box qwen-box">
+                <div class="score-head">
+                  <span>Frozen Qwen3-4B Teacher</span>
+                  <small id="qwenMode">—</small>
+                </div>
+                <div class="score-num" id="qwenProb">—</div>
+                <div class="bar-track"><div class="bar-fill qwen" id="qwenBar"></div></div>
+                <div class="score-sub" id="qwenLatency">4B params · MPS</div>
+              </div>
+
+              <div class="score-box lit-box">
+                <div class="score-head">
+                  <span>Literature Complexity Baseline</span>
+                  <small id="litMeta">LOC / McCabe / Halstead</small>
+                </div>
+                <div class="score-num" id="litProb">—</div>
+                <div class="bar-track"><div class="bar-fill lit" id="litBar"></div></div>
+                <div class="score-sub" id="litDetail">—</div>
+              </div>
+            </div>
+
+            <div class="contrib-wrap">
+              <h3>Active Biomarker Weight Breakdown</h3>
+              <div id="contribList" class="contrib-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/distill.js"></script>
+  </body>
+</html>

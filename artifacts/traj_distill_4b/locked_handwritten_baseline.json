@@ -1,0 +1,51 @@
+{
+  "feature_names": [
+    "n_turns",
+    "total_tokens",
+    "error_turn_count",
+    "error_rate",
+    "exact_repeat_action_count",
+    "last_turn_error_flag",
+    "edit_turn_count",
+    "read_turn_count"
+  ],
+  "best_c": 0.25,
+  "cv_auroc": 0.65164,
+  "train_auroc": 0.68893,
+  "val_auroc": 0.64763,
+  "train_n_turns_auroc": 0.52547,
+  "train_total_chars_auroc": 0.561,
+  "val_n_turns_auroc": 0.50993,
+  "val_total_chars_auroc": 0.61697,
+  "scaler_mean": [
+    17.816032,
+    13708.211235,
+    4.587385,
+    0.224169,
+    7.547963,
+    0.21025,
+    5.131406,
+    9.283837
+  ],
+  "scaler_scale": [
+    9.572481,
+    5646.638826,
+    5.021954,
+    0.155,
+    7.323077,
+    0.407486,
+    4.907403,
+    6.492965
+  ],
+  "weights": [
+    -1.256099,
+    0.156712,
+    -0.259292,
+    0.269476,
+    0.67458,
+    0.283581,
+    0.42977,
+    0.730933
+  ],
+  "intercept": -0.031922
+}

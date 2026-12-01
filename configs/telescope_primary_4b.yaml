@@ -1,0 +1,60 @@
+name: telescope_4b
+model: Qwen/Qwen3-4B-Instruct-2507
+stream_weights: true
+target_layer: 20
+seed: 42
+memory_limit_bytes: 11500000000
+train_memory_limit_bytes: 3500000000
+
+corpus:
+  n_total: 1280
+  n_stream_a: 320
+  n_stream_b: 480
+  n_stream_c: 480
+  val_fraction: 0.15
+
+harvest:
+  batch_size: 16
+  max_new_tokens: 36
+  temperature: 0.65
+  top_p: 0.90
+  snippet_window: 10
+
+featurizer:
+  n_blocks: 512
+  block_size: 4
+  k_blocks: 6
+  k_aux_blocks: 16
+  n_atoms: 2048
+  k_scalar: 24
+  k_aux_atoms: 64
+  aux_alpha: 0.03125
+  dead_window: 4096
+  batch_size: 2048
+  epochs: 30
+  lr: 0.00045
+  weight_decay: 0.0001
+
+miner:
+  min_prompts: 30
+  min_lex_entropy: 2.8
+  min_stable_rank: 1.75
+  top_k: 16
+  max_active_tokens: 2500
+
+auto_interp:
+  train_examples_per_pole: 5
+  inactive_examples: 4
+  val_examples_per_pole: 4
+  batch_size: 2
+  max_new_tokens: 135
+
+steer:
+  dev_traps: 4
+  dev_safe: 4
+  test_traps: 16
+  test_open: 16
+  t_grid: [0.0, 0.25, 0.5, 0.75, 1.0, 1.25]
+  eta_grid: [0.45, 0.65, 0.85]
+  max_new_tokens: 20
+  batch_size: 16

@@ -1,0 +1,88 @@
+{
+  "d_model": 2560,
+  "target_layer": 20,
+  "n_train_tokens": 79840,
+  "n_val_tokens": 19961,
+  "rho_train": 49.3934,
+  "bsf": {
+    "train": {
+      "fve": 0.70869,
+      "l0_scalars": 24.0,
+      "n_units": 512,
+      "live_units": 512,
+      "live_fraction": 1.0,
+      "max_orth_error": 2.384185791015625e-07
+    },
+    "val": {
+      "fve": 0.67344,
+      "l0_scalars": 24.0,
+      "n_units": 512,
+      "live_units": 512,
+      "live_fraction": 1.0,
+      "max_orth_error": 2.384185791015625e-07
+    },
+    "elapsed_seconds": 60.34,
+    "n_params": 10490368,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.63136,
+        "train_main": 0.61441,
+        "train_aux": 0.54249,
+        "val_fve": 0.48069,
+        "val_live_fraction": 0.95117,
+        "elapsed_s": 3.1
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.38705,
+        "train_main": 0.38676,
+        "train_aux": 0.00912,
+        "val_fve": 0.63494,
+        "val_live_fraction": 1.0,
+        "elapsed_s": 23.13
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.35439,
+        "train_main": 0.35302,
+        "train_aux": 0.04388,
+        "val_fve": 0.65995,
+        "val_live_fraction": 1.0,
+        "elapsed_s": 32.41
+      },
+      {
+        "epoch": 20,
+        "train_loss": 0.34007,
+        "train_main": 0.34007,
+        "train_aux": 0.0,
+        "val_fve": 0.66959,
+        "val_live_fraction": 1.0,
+        "elapsed_s": 41.47
+      },
+      {
+        "epoch": 30,
+        "train_loss": 0.33058,
+        "train_main": 0.33058,
+        "train_aux": 0.0,
+        "val_fve": 0.67344,
+        "val_live_fraction": 1.0,
+        "elapsed_s": 59.4
+      }
+    ]
+  },
+  "gate4_bsf_checks": {
+    "val_fve_ge_0p60": true,
+    "live_fraction_ge_0p90": true
+  },
+  "memory_profile": {
+    "peak_bytes": 3418710528,
+    "peak_gb": 3.4187,
+    "rss_at_peak_bytes": 2982068224,
+    "mps_at_peak_bytes": 436642304,
+    "limit_bytes": 3500000000,
+    "within_limit": true,
+    "seconds": 67.571,
+    "status": "complete"
+  }
+}

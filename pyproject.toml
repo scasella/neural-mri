@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neural-mri"
+version = "1.0.0"
+description = "Unsupervised Grassmannian manifold discovery, substrate-dependent model-to-rule distillation, and zero-shot cross-architecture Platonic law transfer"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Stephen Casella" }]
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.8,<2.11",
+  "transformers>=4.56,<5",
+  "peft>=0.17,<0.19",
+  "accelerate>=1.5",
+  "safetensors",
+  "numpy",
+  "scipy",
+  "scikit-learn",
+  "networkx>=3",
+  "pyyaml",
+  "psutil",
+  "fastapi",
+  "uvicorn",
+  "websockets>=14",
+  "httpx",
+  "pytest",
+  "playwright",
+  "threadpoolctl",
+]
+
+[project.urls]
+Homepage = "https://github.com/scasella/neural-mri"
+Repository = "https://github.com/scasella/neural-mri"
+Issues = "https://github.com/scasella/neural-mri/issues"
+
+[tool.setuptools.package-data]
+"neural_mri.server" = ["static/*", "static/vendor/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

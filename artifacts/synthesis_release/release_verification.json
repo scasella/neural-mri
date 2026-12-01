@@ -1,0 +1,169 @@
+{
+  "all_passed": true,
+  "elapsed_seconds": 9.61,
+  "peak_rss_gb": 0.083,
+  "zero_llm_loaded": true,
+  "gates": {
+    "gate2_9of9_sha256_archives": true,
+    "gate3_paper_readme_provenance": true,
+    "gate4_valid_data_driven_svgs": true,
+    "gate5_unified_hub_and_zero_torch_clis": true,
+    "gate6_zero_llm_speed_and_memory": true
+  },
+  "provenance": {
+    "all_passed": true,
+    "paper_checks_total": 53,
+    "readme_checks_total": 14,
+    "n_discrepancies": 0,
+    "discrepancies": [],
+    "n_broken_links": 0,
+    "broken_links": [],
+    "svgs": {
+      "fig1_compilation_taxonomy.svg": {
+        "exists": true,
+        "bytes": 12057,
+        "xml_valid": true,
+        "numeric_checks_passed": 6,
+        "numeric_checks_total": 6
+      },
+      "fig2_geometry_and_kinks.svg": {
+        "exists": true,
+        "bytes": 17886,
+        "xml_valid": true,
+        "numeric_checks_passed": 5,
+        "numeric_checks_total": 5
+      },
+      "fig3_platonic_transfer.svg": {
+        "exists": true,
+        "bytes": 15209,
+        "xml_valid": true,
+        "numeric_checks_passed": 6,
+        "numeric_checks_total": 6
+      }
+    },
+    "archives": {
+      "manifests_verified": 9,
+      "manifests_total": 9,
+      "files_verified": 953,
+      "full_hash_checked": true,
+      "all_intact": true,
+      "per_manifest": {
+        "artifacts/primary_4b_v2_1/archive_before.sha256": 56,
+        "artifacts/primary_4b_v2_2_frozen/archive_v2_1.sha256": 70,
+        "artifacts/primary_4b_v2_3_final/archive_v2_2_frozen.sha256": 51,
+        "artifacts/telescope_4b/archive_v2_3_final.sha256": 59,
+        "artifacts/distill_4b/archive_telescope_4b.sha256": 24,
+        "artifacts/traj_distill_4b/archive_distill_4b.sha256": 621,
+        "artifacts/belief_kinematics/archive_traj_distill_4b.sha256": 35,
+        "artifacts/belief_kinematics_platonic_test/archive_belief_kinematics.sha256": 30,
+        "artifacts/synthesis_release/archive_platonic_test.sha256": 7
+      },
+      "errors": []
+    }
+  },
+  "cli_scanners": [
+    {
+      "scanner": "ast_biomarker_scan",
+      "command": "python scripts/ast_biomarker_scan.py src/neural_mri/distill/standalone_rule.py --json",
+      "returncode": 0,
+      "elapsed_seconds": 0.1014,
+      "passed": true,
+      "zero_torch_confirmed": true,
+      "zero_numpy_confirmed": true,
+      "summary_keys": [
+        "elapsed_seconds",
+        "files_scanned",
+        "findings",
+        "functions_per_sec",
+        "functions_scanned",
+        "target"
+      ],
+      "stderr": ""
+    },
+    {
+      "scanner": "trajectory_guard_scan",
+      "command": "python scripts/trajectory_guard_scan.py artifacts/traj_distill_4b/optima_trajectories.jsonl --json",
+      "returncode": 0,
+      "elapsed_seconds": 0.1026,
+      "passed": true,
+      "zero_torch_confirmed": true,
+      "zero_numpy_confirmed": true,
+      "summary_keys": [
+        "elapsed_seconds",
+        "n_files",
+        "n_flagged",
+        "n_trajectories",
+        "top_findings",
+        "trajs_per_sec",
+        "zero_numpy",
+        "zero_torch"
+      ],
+      "stderr": ""
+    },
+    {
+      "scanner": "argument_kinematics_scan",
+      "command": "python scripts/argument_kinematics_scan.py artifacts/belief_kinematics/optima_pairs.jsonl --json",
+      "returncode": 0,
+      "elapsed_seconds": 0.1009,
+      "passed": true,
+      "zero_torch_confirmed": true,
+      "zero_numpy_confirmed": true,
+      "summary_keys": [
+        "summary",
+        "top"
+      ],
+      "stderr": ""
+    }
+  ],
+  "unified_hub_ui": {
+    "boot_seconds": 0.071,
+    "zero_torch_at_startup": true,
+    "clean_shutdown": true,
+    "routes": {
+      "hub": {
+        "route": "/",
+        "http_status": 200,
+        "console_errors": 0,
+        "page_errors": 0,
+        "svg_images_count": 3,
+        "svg_images_loaded": true,
+        "cockpit_cards": 5
+      },
+      "mri_v23": {
+        "route": "/mri-v23",
+        "http_status": 200,
+        "console_errors": 0,
+        "page_errors": 0
+      },
+      "telescope": {
+        "route": "/telescope",
+        "http_status": 200,
+        "console_errors": 0,
+        "page_errors": 0,
+        "catalog_cards": 16
+      },
+      "distill_ast": {
+        "route": "/distill-ast",
+        "http_status": 200,
+        "console_errors": 0,
+        "page_errors": 0
+      },
+      "distill_traj": {
+        "route": "/distill-traj",
+        "http_status": 200,
+        "console_errors": 0,
+        "page_errors": 0
+      },
+      "belief_kinematics": {
+        "route": "/belief-kinematics",
+        "http_status": 200,
+        "console_errors": 0,
+        "page_errors": 0,
+        "pw_transfer_cells": 0
+      }
+    },
+    "console_errors": [],
+    "page_errors": [],
+    "all_passed": true
+  }
+}

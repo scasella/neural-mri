@@ -1,0 +1,49 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "target_layer": 20,
+  "d_model": 2560,
+  "n_unique_trajectories": 1317,
+  "n_discovery_boundaries_streamed": 25284,
+  "token_len_min": 309,
+  "token_len_median": 512,
+  "token_len_max": 512,
+  "main_forward_seconds": 550.7,
+  "ms_per_trajectory": 418.15,
+  "total_phase1_seconds": 762.3,
+  "peak_memory_gb": 8.4866,
+  "teacher_preflight": {
+    "best_c": 8.0,
+    "cv_auroc": 0.83002,
+    "train_auroc": 0.88839,
+    "val_auroc": 0.85342,
+    "handwritten_val_auroc": 0.64763,
+    "gap_vs_handwritten_val": 0.20579,
+    "per_view_val_auroc": {
+      "late_q": 0.76803,
+      "drift": 0.77632,
+      "trans": 0.77526,
+      "final": 0.83763,
+      "last_act": 0.80961,
+      "last_obs": 0.77171
+    },
+    "layer_ablation": {
+      "layer_16": {
+        "cv_auroc": 0.83384,
+        "val_auroc": 0.81711,
+        "best_c": 0.5
+      },
+      "layer_20": {
+        "cv_auroc": 0.83002,
+        "val_auroc": 0.85342,
+        "best_c": 8.0
+      },
+      "layer_24": {
+        "cv_auroc": 0.79122,
+        "val_auroc": 0.77934,
+        "best_c": 0.15,
+        "note": "diagnostic_subset_n_train=220"
+      }
+    },
+    "preflight_gate_passed": true
+  }
+}

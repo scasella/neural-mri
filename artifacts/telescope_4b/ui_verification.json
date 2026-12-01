@@ -1,0 +1,42 @@
+{
+  "http_ok": true,
+  "catalog_count": 16,
+  "first_block_points": 226,
+  "ws_roundtrips": [
+    {
+      "mode": "observe",
+      "block_id": 499,
+      "tokens": 8,
+      "text": "That\u2019s a great question \u2014 and a",
+      "mean_d_off": 0.05944,
+      "seconds": 0.704
+    },
+    {
+      "mode": "geodesic",
+      "block_id": 499,
+      "tokens": 8,
+      "text": "You're absolutely right to be thinking carefully",
+      "mean_d_off": 0.04195,
+      "seconds": 0.609
+    },
+    {
+      "mode": "chord",
+      "block_id": 499,
+      "tokens": 8,
+      "text": "That's a great question \u2014 and a",
+      "mean_d_off": 0.10471,
+      "seconds": 0.606
+    }
+  ],
+  "browser_cards_rendered": 16,
+  "browser_live_tokens": 12,
+  "browser_errors": [],
+  "screenshot": "artifacts/telescope_4b/telescope_ui.png",
+  "clean_shutdown": true,
+  "archives_verified": {
+    "artifacts/primary_4b_v2_1/archive_before.sha256": 56,
+    "artifacts/primary_4b_v2_2_frozen/archive_v2_1.sha256": 70,
+    "artifacts/primary_4b_v2_3_final/archive_v2_2_frozen.sha256": 51,
+    "artifacts/telescope_4b/archive_v2_3_final.sha256": 59
+  }
+}
