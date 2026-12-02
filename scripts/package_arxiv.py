@@ -25,6 +25,8 @@ FIGURE_FILES = [
     "fig2_cross_species_transfer.pdf",
     "fig3_periodic_table_and_counter_torque.pdf",
     "fig4_ising_and_causal_patching.pdf",
+    "fig5_wild_and_discovery_atlas.pdf",
+    "fig6_cellgemma_and_closed_loop.pdf",
 ]
 
 
@@ -54,7 +56,7 @@ def flatten_tex(entry_path: Path, base_dir: Path) -> str:
 
     flattened = re.sub(r"\\input\{([^}]+)\}", _repl, text)
     # Flatten figures/fig*.pdf -> fig*.pdf for zero-subdirectory arXiv bundle
-    flattened = re.sub(r"figures/(fig[1-4]_[a-z0-9_]+\.pdf)", r"\1", flattened)
+    flattened = re.sub(r"figures/(fig[1-6]_[a-z0-9_]+\.pdf)", r"\1", flattened)
     return flattened
 
 

@@ -1,0 +1,2062 @@
+{
+  "module": "wetlab_nomination_summary_track_a",
+  "seed": 42,
+  "elapsed_seconds": 0.082,
+  "zero_torch_verified": true,
+  "harvest_provenance": {
+    "n_prompts": 40,
+    "elapsed_seconds": 356.7,
+    "mps_alloc_gb": 9.3919,
+    "mps_driver_peak_gb": 11.2916,
+    "peak_rss_gb": 1.0196,
+    "npz_mb": 3.168,
+    "npz_sha256": "c148610d4a3a0c0eac03633109db92db6dca3b6212007bd19f117506fb82c5c9",
+    "detexted_zero_cell_text_verified": true
+  },
+  "biotype_calibration_summary": {
+    "tahoe_reference_top1000_biotype_mix": {
+      "mitochondrial": 9,
+      "cytosolic_ribosomal": 37,
+      "protein_coding_other": 954
+    },
+    "biotype_universe_counts": {
+      "mitochondrial": 13,
+      "cytosolic_ribosomal": 87,
+      "protein_coding_other": 19620
+    },
+    "per_context": {
+      "B-CPAP": {
+        "top1000_raw_bulk": {
+          "mitochondrial": 13,
+          "cytosolic_ribosomal": 78,
+          "protein_coding_other": 909
+        },
+        "top1000_scrna_cal": {
+          "mitochondrial": 9,
+          "cytosolic_ribosomal": 35,
+          "protein_coding_other": 956
+        },
+        "top25_mt_ribo_raw": 20,
+        "top25_mt_ribo_scrna": 2,
+        "n_newly_entered_protein_coding": 47,
+        "other_spearman_rho_all": 1.0
+      },
+      "TPC-1": {
+        "top1000_raw_bulk": {
+          "mitochondrial": 13,
+          "cytosolic_ribosomal": 76,
+          "protein_coding_other": 911
+        },
+        "top1000_scrna_cal": {
+          "mitochondrial": 9,
+          "cytosolic_ribosomal": 35,
+          "protein_coding_other": 956
+        },
+        "top25_mt_ribo_raw": 12,
+        "top25_mt_ribo_scrna": 2,
+        "n_newly_entered_protein_coding": 45,
+        "other_spearman_rho_all": 1.0
+      },
+      "Healthy_Lung_AT2": {
+        "top1000_raw_bulk": {
+          "mitochondrial": 10,
+          "cytosolic_ribosomal": 79,
+          "protein_coding_other": 911
+        },
+        "top1000_scrna_cal": {
+          "mitochondrial": 9,
+          "cytosolic_ribosomal": 39,
+          "protein_coding_other": 952
+        },
+        "top25_mt_ribo_raw": 14,
+        "top25_mt_ribo_scrna": 3,
+        "n_newly_entered_protein_coding": 41,
+        "other_spearman_rho_all": 1.0
+      },
+      "Healthy_Thyrocyte": {
+        "top1000_raw_bulk": {
+          "mitochondrial": 13,
+          "cytosolic_ribosomal": 80,
+          "protein_coding_other": 907
+        },
+        "top1000_scrna_cal": {
+          "mitochondrial": 9,
+          "cytosolic_ribosomal": 35,
+          "protein_coding_other": 956
+        },
+        "top25_mt_ribo_raw": 16,
+        "top25_mt_ribo_scrna": 2,
+        "n_newly_entered_protein_coding": 49,
+        "other_spearman_rho_all": 1.0
+      }
+    }
+  },
+  "headlines": {
+    "all_other_protein_coding_spearman_eq_1": true,
+    "detexted_40_zero_cell_text_verified": true,
+    "raw_vs_scrna_deg19881_r": 0.7971,
+    "raw_vs_scrna_gpnmb_dlo_r": 0.9028,
+    "nvp_mono_at2_gpnmb_dlo": -2.9688,
+    "nvp_mono_at2_shielded": true,
+    "nvp_mono_tumor2_sheddase_fav": 5.3073,
+    "gs9973_at2_gpnmb_dlo": 9.9375,
+    "gs9973_at2_hazard_persists": true,
+    "nvp_navitoclax_at2_gpnmb_dlo": 3.0625,
+    "nvp_navitoclax_twi_gain_vs_nav": 17.0157,
+    "nvp_birinapant_at2_gpnmb_dlo": 4.125,
+    "nvp_birinapant_twi_gain_vs_bir": 15.961,
+    "nvp_a1331852_tpc1_gpnmb_dlo": -9.1094,
+    "nvp_a1331852_tpc1_gpnmb_epistasis": 9.8515,
+    "nvp_a1331852_at2_gpnmb_dlo": -0.7344,
+    "nvp_a1331852_antagonistic_on_tpc1": false,
+    "marker_ranks_scrna_cal": {
+      "B-CPAP": {
+        "EPHA2": {
+          "tpm_or_ncpm": 89.15,
+          "raw_bulk_rank": 1386,
+          "scrna_cal_rank": 1345,
+          "rank_shift_up": 41,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.2621
+        },
+        "PAX8": {
+          "tpm_or_ncpm": 80.44,
+          "raw_bulk_rank": 1533,
+          "scrna_cal_rank": 1493,
+          "rank_shift_up": 40,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.2461
+        },
+        "RET": {
+          "tpm_or_ncpm": 0.02,
+          "raw_bulk_rank": 16090,
+          "scrna_cal_rank": 16090,
+          "rank_shift_up": 0,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0004
+        },
+        "BCL2L1": {
+          "tpm_or_ncpm": 49.3,
+          "raw_bulk_rank": 2529,
+          "scrna_cal_rank": 2503,
+          "rank_shift_up": 26,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.1618
+        },
+        "GPNMB": {
+          "tpm_or_ncpm": 3.01,
+          "raw_bulk_rank": 10612,
+          "scrna_cal_rank": 10614,
+          "rank_shift_up": -2,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0115
+        },
+        "ADAM10": {
+          "tpm_or_ncpm": 130.22,
+          "raw_bulk_rank": 909,
+          "scrna_cal_rank": 858,
+          "rank_shift_up": 51,
+          "in_raw_top1000": true,
+          "in_scrna_top1000": true,
+          "scrna_tahoe_mapped": 0.3379
+        },
+        "SYK": {
+          "tpm_or_ncpm": 0.06,
+          "raw_bulk_rank": 15070,
+          "scrna_cal_rank": 15070,
+          "rank_shift_up": 0,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0009
+        },
+        "SFTPC": {
+          "tpm_or_ncpm": 0.27,
+          "raw_bulk_rank": 13557,
+          "scrna_cal_rank": 13558,
+          "rank_shift_up": -1,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0024
+        },
+        "TG": {
+          "tpm_or_ncpm": 0.09,
+          "raw_bulk_rank": 14669,
+          "scrna_cal_rank": 14669,
+          "rank_shift_up": 0,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0012
+        },
+        "TPO": {
+          "tpm_or_ncpm": 0.13,
+          "raw_bulk_rank": 14299,
+          "scrna_cal_rank": 14300,
+          "rank_shift_up": -1,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0015
+        }
+      },
+      "TPC-1": {
+        "EPHA2": {
+          "tpm_or_ncpm": 59.227,
+          "raw_bulk_rank": 2287,
+          "scrna_cal_rank": 2261,
+          "rank_shift_up": 26,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.1701
+        },
+        "PAX8": {
+          "tpm_or_ncpm": 189.9577,
+          "raw_bulk_rank": 698,
+          "scrna_cal_rank": 636,
+          "rank_shift_up": 62,
+          "in_raw_top1000": true,
+          "in_scrna_top1000": true,
+          "scrna_tahoe_mapped": 0.3807
+        },
+        "RET": {
+          "tpm_or_ncpm": 7.0428,
+          "raw_bulk_rank": 8628,
+          "scrna_cal_rank": 8627,
+          "rank_shift_up": 1,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0203
+        },
+        "BCL2L1": {
+          "tpm_or_ncpm": 133.931,
+          "raw_bulk_rank": 1010,
+          "scrna_cal_rank": 964,
+          "rank_shift_up": 46,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": true,
+          "scrna_tahoe_mapped": 0.308
+        },
+        "GPNMB": {
+          "tpm_or_ncpm": 0.1797,
+          "raw_bulk_rank": 13165,
+          "scrna_cal_rank": 13165,
+          "rank_shift_up": 0,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0019
+        },
+        "ADAM10": {
+          "tpm_or_ncpm": 145.9547,
+          "raw_bulk_rank": 917,
+          "scrna_cal_rank": 871,
+          "rank_shift_up": 46,
+          "in_raw_top1000": true,
+          "in_scrna_top1000": true,
+          "scrna_tahoe_mapped": 0.3246
+        },
+        "SYK": {
+          "tpm_or_ncpm": 0.0,
+          "raw_bulk_rank": null,
+          "scrna_cal_rank": null,
+          "rank_shift_up": 0,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0
+        },
+        "SFTPC": {
+          "tpm_or_ncpm": 0.0,
+          "raw_bulk_rank": null,
+          "scrna_cal_rank": null,
+          "rank_shift_up": 0,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0
+        },
+        "TG": {
+          "tpm_or_ncpm": 0.7746,
+          "raw_bulk_rank": 11839,
+          "scrna_cal_rank": 11840,
+          "rank_shift_up": -1,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0044
+        },
+        "TPO": {
+          "tpm_or_ncpm": 0.0173,
+          "raw_bulk_rank": 15117,
+          "scrna_cal_rank": 15117,
+          "rank_shift_up": 0,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0004
+        }
+      },
+      "Healthy_Lung_AT2": {
+        "EPHA2": {
+          "tpm_or_ncpm": 89.3,
+          "raw_bulk_rank": 2586,
+          "scrna_cal_rank": 2566,
+          "rank_shift_up": 20,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.1435
+        },
+        "PAX8": {
+          "tpm_or_ncpm": 1.8,
+          "raw_bulk_rank": 11257,
+          "scrna_cal_rank": 11258,
+          "rank_shift_up": -1,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0042
+        },
+        "RET": {
+          "tpm_or_ncpm": 0.0,
+          "raw_bulk_rank": null,
+          "scrna_cal_rank": null,
+          "rank_shift_up": 0,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0
+        },
+        "BCL2L1": {
+          "tpm_or_ncpm": 211.0,
+          "raw_bulk_rank": 999,
+          "scrna_cal_rank": 956,
+          "rank_shift_up": 43,
+          "in_raw_top1000": true,
+          "in_scrna_top1000": true,
+          "scrna_tahoe_mapped": 0.3019
+        },
+        "GPNMB": {
+          "tpm_or_ncpm": 3.5,
+          "raw_bulk_rank": 10389,
+          "scrna_cal_rank": 10389,
+          "rank_shift_up": 0,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0072
+        },
+        "ADAM10": {
+          "tpm_or_ncpm": 71.9,
+          "raw_bulk_rank": 3140,
+          "scrna_cal_rank": 3126,
+          "rank_shift_up": 14,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.1153
+        },
+        "SYK": {
+          "tpm_or_ncpm": 36.2,
+          "raw_bulk_rank": 5044,
+          "scrna_cal_rank": 5036,
+          "rank_shift_up": 8,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0592
+        },
+        "SFTPC": {
+          "tpm_or_ncpm": 104426.2969,
+          "raw_bulk_rank": 1,
+          "scrna_cal_rank": 1,
+          "rank_shift_up": 0,
+          "in_raw_top1000": true,
+          "in_scrna_top1000": true,
+          "scrna_tahoe_mapped": 1.8071
+        },
+        "TG": {
+          "tpm_or_ncpm": 1.1,
+          "raw_bulk_rank": 11871,
+          "scrna_cal_rank": 11872,
+          "rank_shift_up": -1,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0029
+        },
+        "TPO": {
+          "tpm_or_ncpm": 0.0,
+          "raw_bulk_rank": null,
+          "scrna_cal_rank": null,
+          "rank_shift_up": 0,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0
+        }
+      },
+      "Healthy_Thyrocyte": {
+        "EPHA2": {
+          "tpm_or_ncpm": 14.6,
+          "raw_bulk_rank": 5136,
+          "scrna_cal_rank": 5126,
+          "rank_shift_up": 10,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0648
+        },
+        "PAX8": {
+          "tpm_or_ncpm": 537.2,
+          "raw_bulk_rank": 148,
+          "scrna_cal_rank": 67,
+          "rank_shift_up": 81,
+          "in_raw_top1000": true,
+          "in_scrna_top1000": true,
+          "scrna_tahoe_mapped": 0.8559
+        },
+        "RET": {
+          "tpm_or_ncpm": 0.3,
+          "raw_bulk_rank": 14752,
+          "scrna_cal_rank": 14753,
+          "rank_shift_up": -1,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0007
+        },
+        "BCL2L1": {
+          "tpm_or_ncpm": 42.7,
+          "raw_bulk_rank": 1774,
+          "scrna_cal_rank": 1744,
+          "rank_shift_up": 30,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.2168
+        },
+        "GPNMB": {
+          "tpm_or_ncpm": 52.2,
+          "raw_bulk_rank": 1410,
+          "scrna_cal_rank": 1371,
+          "rank_shift_up": 39,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.2526
+        },
+        "ADAM10": {
+          "tpm_or_ncpm": 12.2,
+          "raw_bulk_rank": 5883,
+          "scrna_cal_rank": 5874,
+          "rank_shift_up": 9,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0516
+        },
+        "SYK": {
+          "tpm_or_ncpm": 17.7,
+          "raw_bulk_rank": 4358,
+          "scrna_cal_rank": 4346,
+          "rank_shift_up": 12,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0844
+        },
+        "SFTPC": {
+          "tpm_or_ncpm": 3.9,
+          "raw_bulk_rank": 10253,
+          "scrna_cal_rank": 10253,
+          "rank_shift_up": 0,
+          "in_raw_top1000": false,
+          "in_scrna_top1000": false,
+          "scrna_tahoe_mapped": 0.0112
+        },
+        "TG": {
+          "tpm_or_ncpm": 8272.5996,
+          "raw_bulk_rank": 11,
+          "scrna_cal_rank": 1,
+          "rank_shift_up": 10,
+          "in_raw_top1000": true,
+          "in_scrna_top1000": true,
+          "scrna_tahoe_mapped": 1.817
+        },
+        "TPO": {
+          "tpm_or_ncpm": 1387.6,
+          "raw_bulk_rank": 56,
+          "scrna_cal_rank": 17,
+          "rank_shift_up": 39,
+          "in_raw_top1000": true,
+          "in_scrna_top1000": true,
+          "scrna_tahoe_mapped": 1.1115
+        }
+      }
+    },
+    "source_nll_scrna_cal": {
+      "B-CPAP": 23.4999,
+      "TPC-1": 21.0523,
+      "Healthy_Lung_AT2": 21.5267,
+      "Healthy_Thyrocyte": 24.4861
+    }
+  },
+  "alignment_raw_bulk_vs_scrna_cal": {
+    "n_shared_pairs": 24,
+    "deg_19881_dlo": {
+      "pearson_r": 0.7971,
+      "cosine": 0.7347
+    },
+    "l23_delta_h": {
+      "pearson_r": 0.8329,
+      "cosine": 0.833
+    },
+    "gpnmb_dlo": {
+      "pearson_r": 0.9028,
+      "cosine": 0.9047
+    },
+    "gpnmb_dlogp_plus": {
+      "pearson_r": 0.3222,
+      "cosine": 0.11
+    },
+    "cytolysis_dlo": {
+      "pearson_r": 0.4187,
+      "cosine": 0.5318
+    }
+  },
+  "regimens_scrna_cal_detexted": {
+    "NVP-BHG712": {
+      "per_context": {
+        "B-CPAP": {
+          "gpnmb_dlo": -16.7031,
+          "gpnmb_dlogp_plus": 2.9219,
+          "cytolysis_dlo": -3.5497,
+          "sheddase_fav": 5.8776,
+          "lyso_trap": -16.6281,
+          "metab_drift": 13.1062,
+          "gpnmb_dlo_centered": -10.0197
+        },
+        "TPC-1": {
+          "gpnmb_dlo": -8.9297,
+          "gpnmb_dlogp_plus": 3.8984,
+          "cytolysis_dlo": 1.5168,
+          "sheddase_fav": 4.737,
+          "lyso_trap": -7.3219,
+          "metab_drift": 7.3191,
+          "gpnmb_dlo_centered": -2.7034
+        },
+        "Healthy_Lung_AT2": {
+          "gpnmb_dlo": -2.9688,
+          "gpnmb_dlogp_plus": -5.9844,
+          "cytolysis_dlo": -1.9538,
+          "sheddase_fav": -3.1172,
+          "lyso_trap": 5.9383,
+          "metab_drift": 7.0719,
+          "gpnmb_dlo_centered": -7.6504
+        },
+        "Healthy_Thyrocyte": {
+          "gpnmb_dlo": -9.4766,
+          "gpnmb_dlogp_plus": -2.3828,
+          "cytolysis_dlo": 0.2155,
+          "sheddase_fav": 4.6771,
+          "lyso_trap": -2.4281,
+          "metab_drift": 8.1328,
+          "gpnmb_dlo_centered": -4.5775
+        }
+      },
+      "twi_min_dlo": -13.7343,
+      "twi_mean_dlo": -6.5937,
+      "twi_mean_dlogp_plus": 7.5938,
+      "at2_gpnmb_dlo": -2.9688,
+      "at2_gpnmb_dlogp_plus": -5.9844,
+      "at2_cytolysis_dlo": -1.9538,
+      "at2_shielded_negative": true,
+      "at2_iatrogenic_backfire": false,
+      "tumor2_mean_sheddase_fav": 5.3073
+    },
+    "Navitoclax": {
+      "per_context": {
+        "B-CPAP": {
+          "gpnmb_dlo": -7.9844,
+          "gpnmb_dlogp_plus": 5.5469,
+          "cytolysis_dlo": -3.3284,
+          "sheddase_fav": -0.0859,
+          "lyso_trap": -5.3094,
+          "metab_drift": 11.5039,
+          "gpnmb_dlo_centered": -8.9715
+        },
+        "TPC-1": {
+          "gpnmb_dlo": -0.4023,
+          "gpnmb_dlogp_plus": 5.2695,
+          "cytolysis_dlo": -3.0635,
+          "sheddase_fav": 12.4896,
+          "lyso_trap": -3.0328,
+          "metab_drift": 7.6418,
+          "gpnmb_dlo_centered": 8.3672
+        },
+        "Healthy_Lung_AT2": {
+          "gpnmb_dlo": 24.8594,
+          "gpnmb_dlogp_plus": 5.9062,
+          "cytolysis_dlo": -3.8973,
+          "sheddase_fav": -5.0469,
+          "lyso_trap": 15.8973,
+          "metab_drift": 9.3484,
+          "gpnmb_dlo_centered": 13.6479
+        },
+        "Healthy_Thyrocyte": {
+          "gpnmb_dlo": 0.1172,
+          "gpnmb_dlogp_plus": -0.2578,
+          "cytolysis_dlo": -2.7103,
+          "sheddase_fav": 3.3438,
+          "lyso_trap": -1.0813,
+          "metab_drift": 5.4363,
+          "gpnmb_dlo_centered": 1.338
+        }
+      },
+      "twi_min_dlo": -32.8438,
+      "twi_mean_dlo": -16.6817,
+      "twi_mean_dlogp_plus": 2.584,
+      "at2_gpnmb_dlo": 24.8594,
+      "at2_gpnmb_dlogp_plus": 5.9062,
+      "at2_cytolysis_dlo": -3.8973,
+      "at2_shielded_negative": false,
+      "at2_iatrogenic_backfire": false,
+      "tumor2_mean_sheddase_fav": 6.2018
+    },
+    "A-1331852": {
+      "per_context": {
+        "B-CPAP": {
+          "gpnmb_dlo": -14.9883,
+          "gpnmb_dlogp_plus": 5.3555,
+          "cytolysis_dlo": -4.5232,
+          "sheddase_fav": 4.6146,
+          "lyso_trap": -15.9227,
+          "metab_drift": 15.2066,
+          "gpnmb_dlo_centered": -9.2643
+        },
+        "TPC-1": {
+          "gpnmb_dlo": -10.0312,
+          "gpnmb_dlogp_plus": 3.6719,
+          "cytolysis_dlo": -0.3216,
+          "sheddase_fav": 7.401,
+          "lyso_trap": -5.1469,
+          "metab_drift": 9.0852,
+          "gpnmb_dlo_centered": -3.4183
+        },
+        "Healthy_Lung_AT2": {
+          "gpnmb_dlo": 15.4688,
+          "gpnmb_dlogp_plus": 4.3594,
+          "cytolysis_dlo": -1.3848,
+          "sheddase_fav": -1.3229,
+          "lyso_trap": -1.2609,
+          "metab_drift": 4.6109,
+          "gpnmb_dlo_centered": 10.3978
+        },
+        "Healthy_Thyrocyte": {
+          "gpnmb_dlo": -12.1172,
+          "gpnmb_dlogp_plus": -2.3438,
+          "cytolysis_dlo": -1.8212,
+          "sheddase_fav": 8.6875,
+          "lyso_trap": -5.6688,
+          "metab_drift": 7.6125,
+          "gpnmb_dlo_centered": -7.6174
+        }
+      },
+      "twi_min_dlo": -30.4571,
+      "twi_mean_dlo": -14.1855,
+      "twi_mean_dlogp_plus": 3.5059,
+      "at2_gpnmb_dlo": 15.4688,
+      "at2_gpnmb_dlogp_plus": 4.3594,
+      "at2_cytolysis_dlo": -1.3848,
+      "at2_shielded_negative": false,
+      "at2_iatrogenic_backfire": false,
+      "tumor2_mean_sheddase_fav": 6.0078
+    },
+    "Birinapant": {
+      "per_context": {
+        "B-CPAP": {
+          "gpnmb_dlo": -16.4844,
+          "gpnmb_dlogp_plus": 1.2969,
+          "cytolysis_dlo": -2.4302,
+          "sheddase_fav": 4.1302,
+          "lyso_trap": -14.343,
+          "metab_drift": 12.8906,
+          "gpnmb_dlo_centered": -12.051
+        },
+        "TPC-1": {
+          "gpnmb_dlo": -4.1914,
+          "gpnmb_dlogp_plus": 6.0586,
+          "cytolysis_dlo": 3.1455,
+          "sheddase_fav": 9.9844,
+          "lyso_trap": -7.0719,
+          "metab_drift": 7.8035,
+          "gpnmb_dlo_centered": 4.4741
+        },
+        "Healthy_Lung_AT2": {
+          "gpnmb_dlo": 16.9219,
+          "gpnmb_dlogp_plus": 4.5469,
+          "cytolysis_dlo": -1.2969,
+          "sheddase_fav": -3.5,
+          "lyso_trap": 14.5055,
+          "metab_drift": 10.7141,
+          "gpnmb_dlo_centered": 6.7936
+        },
+        "Healthy_Thyrocyte": {
+          "gpnmb_dlo": 3.043,
+          "gpnmb_dlogp_plus": -0.5977,
+          "cytolysis_dlo": -0.1413,
+          "sheddase_fav": 0.763,
+          "lyso_trap": 5.3766,
+          "metab_drift": 4.0285,
+          "gpnmb_dlo_centered": 1.0708
+        }
+      },
+      "twi_min_dlo": -33.4063,
+      "twi_mean_dlo": -20.3204,
+      "twi_mean_dlogp_plus": 1.7032,
+      "at2_gpnmb_dlo": 16.9219,
+      "at2_gpnmb_dlogp_plus": 4.5469,
+      "at2_cytolysis_dlo": -1.2969,
+      "at2_shielded_negative": false,
+      "at2_iatrogenic_backfire": false,
+      "tumor2_mean_sheddase_fav": 7.0573
+    },
+    "NVP-BHG712+Navitoclax": {
+      "per_context": {
+        "B-CPAP": {
+          "gpnmb_dlo": -12.7656,
+          "gpnmb_dlogp_plus": 2.8438,
+          "cytolysis_dlo": -2.5746,
+          "sheddase_fav": 4.7174,
+          "lyso_trap": -14.5148,
+          "metab_drift": 13.9492,
+          "gpnmb_dlo_centered": -6.7946
+        },
+        "TPC-1": {
+          "gpnmb_dlo": -4.9023,
+          "gpnmb_dlogp_plus": 2.9102,
+          "cytolysis_dlo": -1.8035,
+          "sheddase_fav": 11.6029,
+          "lyso_trap": -7.9398,
+          "metab_drift": 8.8203,
+          "gpnmb_dlo_centered": 1.9917
+        },
+        "Healthy_Lung_AT2": {
+          "gpnmb_dlo": 3.0625,
+          "gpnmb_dlogp_plus": -5.7656,
+          "cytolysis_dlo": -1.0391,
+          "sheddase_fav": 0.526,
+          "lyso_trap": 10.932,
+          "metab_drift": 8.1242,
+          "gpnmb_dlo_centered": -2.2073
+        },
+        "Healthy_Thyrocyte": {
+          "gpnmb_dlo": -4.9023,
+          "gpnmb_dlogp_plus": -3.3398,
+          "cytolysis_dlo": -0.332,
+          "sheddase_fav": 6.1198,
+          "lyso_trap": -4.3883,
+          "metab_drift": 7.7348,
+          "gpnmb_dlo_centered": 0.7625
+        }
+      },
+      "twi_min_dlo": -15.8281,
+      "twi_mean_dlo": -7.914,
+      "twi_mean_dlogp_plus": 7.4297,
+      "at2_gpnmb_dlo": 3.0625,
+      "at2_gpnmb_dlogp_plus": -5.7656,
+      "at2_cytolysis_dlo": -1.0391,
+      "at2_shielded_negative": false,
+      "at2_iatrogenic_backfire": false,
+      "tumor2_mean_sheddase_fav": 8.1601
+    },
+    "NVP-BHG712+A-1331852": {
+      "per_context": {
+        "B-CPAP": {
+          "gpnmb_dlo": -21.0312,
+          "gpnmb_dlogp_plus": 2.9375,
+          "cytolysis_dlo": -1.3779,
+          "sheddase_fav": 6.5195,
+          "lyso_trap": -19.0008,
+          "metab_drift": 16.3773,
+          "gpnmb_dlo_centered": -10.6642
+        },
+        "TPC-1": {
+          "gpnmb_dlo": -9.1094,
+          "gpnmb_dlogp_plus": 3.3516,
+          "cytolysis_dlo": 0.1657,
+          "sheddase_fav": 10.3776,
+          "lyso_trap": -9.9953,
+          "metab_drift": 9.9434,
+          "gpnmb_dlo_centered": 2.3763
+        },
+        "Healthy_Lung_AT2": {
+          "gpnmb_dlo": -0.7344,
+          "gpnmb_dlogp_plus": -3.6094,
+          "cytolysis_dlo": -0.1977,
+          "sheddase_fav": -3.4245,
+          "lyso_trap": 2.8477,
+          "metab_drift": 5.7539,
+          "gpnmb_dlo_centered": -4.3451
+        },
+        "Healthy_Thyrocyte": {
+          "gpnmb_dlo": -12.793,
+          "gpnmb_dlogp_plus": -2.832,
+          "cytolysis_dlo": -2.728,
+          "sheddase_fav": 11.0443,
+          "lyso_trap": -10.9125,
+          "metab_drift": 11.8527,
+          "gpnmb_dlo_centered": -2.9711
+        }
+      },
+      "twi_min_dlo": -20.2968,
+      "twi_mean_dlo": -8.3066,
+      "twi_mean_dlogp_plus": 6.3652,
+      "at2_gpnmb_dlo": -0.7344,
+      "at2_gpnmb_dlogp_plus": -3.6094,
+      "at2_cytolysis_dlo": -0.1977,
+      "at2_shielded_negative": true,
+      "at2_iatrogenic_backfire": false,
+      "tumor2_mean_sheddase_fav": 8.4485
+    },
+    "NVP-BHG712+Birinapant": {
+      "per_context": {
+        "B-CPAP": {
+          "gpnmb_dlo": -13.3203,
+          "gpnmb_dlogp_plus": 3.8828,
+          "cytolysis_dlo": -2.4269,
+          "sheddase_fav": 4.526,
+          "lyso_trap": -15.1188,
+          "metab_drift": 14.2184,
+          "gpnmb_dlo_centered": -7.068
+        },
+        "TPC-1": {
+          "gpnmb_dlo": -8.6875,
+          "gpnmb_dlogp_plus": 2.2969,
+          "cytolysis_dlo": -1.9746,
+          "sheddase_fav": 12.9583,
+          "lyso_trap": -9.1477,
+          "metab_drift": 9.1402,
+          "gpnmb_dlo_centered": 0.3596
+        },
+        "Healthy_Lung_AT2": {
+          "gpnmb_dlo": 4.125,
+          "gpnmb_dlogp_plus": -4.0,
+          "cytolysis_dlo": -2.0798,
+          "sheddase_fav": -0.6562,
+          "lyso_trap": 9.6695,
+          "metab_drift": 7.1461,
+          "gpnmb_dlo_centered": -1.0279
+        },
+        "Healthy_Thyrocyte": {
+          "gpnmb_dlo": -5.3984,
+          "gpnmb_dlogp_plus": -2.6016,
+          "cytolysis_dlo": -1.392,
+          "sheddase_fav": 3.8177,
+          "lyso_trap": -4.3727,
+          "metab_drift": 6.9648,
+          "gpnmb_dlo_centered": -0.5267
+        }
+      },
+      "twi_min_dlo": -17.4453,
+      "twi_mean_dlo": -10.3672,
+      "twi_mean_dlogp_plus": 6.3906,
+      "at2_gpnmb_dlo": 4.125,
+      "at2_gpnmb_dlogp_plus": -4.0,
+      "at2_cytolysis_dlo": -2.0798,
+      "at2_shielded_negative": false,
+      "at2_iatrogenic_backfire": false,
+      "tumor2_mean_sheddase_fav": 8.7421
+    },
+    "GS-9973": {
+      "per_context": {
+        "B-CPAP": {
+          "gpnmb_dlo": -2.6992,
+          "gpnmb_dlogp_plus": 5.8633,
+          "cytolysis_dlo": 2.3853,
+          "sheddase_fav": -5.1966,
+          "lyso_trap": -12.7344,
+          "metab_drift": 8.8242,
+          "gpnmb_dlo_centered": -5.1853
+        },
+        "TPC-1": {
+          "gpnmb_dlo": -8.0156,
+          "gpnmb_dlogp_plus": 2.0625,
+          "cytolysis_dlo": -0.0885,
+          "sheddase_fav": 11.1198,
+          "lyso_trap": -7.5812,
+          "metab_drift": 9.5523,
+          "gpnmb_dlo_centered": 0.3093
+        },
+        "Healthy_Lung_AT2": {
+          "gpnmb_dlo": 9.9375,
+          "gpnmb_dlogp_plus": 1.8281,
+          "cytolysis_dlo": -0.2938,
+          "sheddase_fav": -5.4557,
+          "lyso_trap": 15.1105,
+          "metab_drift": 6.1031,
+          "gpnmb_dlo_centered": 1.4777
+        },
+        "Healthy_Thyrocyte": {
+          "gpnmb_dlo": -4.6992,
+          "gpnmb_dlogp_plus": -0.0508,
+          "cytolysis_dlo": 0.4873,
+          "sheddase_fav": 6.1667,
+          "lyso_trap": -0.7203,
+          "metab_drift": 7.3133,
+          "gpnmb_dlo_centered": -0.0237
+        }
+      },
+      "twi_min_dlo": -17.9531,
+      "twi_mean_dlo": -7.9765,
+      "twi_mean_dlogp_plus": 3.0742,
+      "at2_gpnmb_dlo": 9.9375,
+      "at2_gpnmb_dlogp_plus": 1.8281,
+      "at2_cytolysis_dlo": -0.2938,
+      "at2_shielded_negative": false,
+      "at2_iatrogenic_backfire": false,
+      "tumor2_mean_sheddase_fav": 2.9616
+    }
+  },
+  "combos_scrna_cal_detexted": [
+    {
+      "combo": "NVP-BHG712+Navitoclax",
+      "hypothesis": "WETLAB-H1a",
+      "part_a": "NVP-BHG712",
+      "part_b": "Navitoclax",
+      "tpc1_gpnmb_dlo": -4.9023,
+      "tpc1_gpnmb_dlogp_plus": 2.9102,
+      "tpc1_cytolysis_dlo": -1.8035,
+      "tpc1_gpnmb_dlo_epistasis": 4.4297,
+      "tpc1_cytolysis_epistasis": -0.2568,
+      "tpc1_shai_norm_ratio": 0.583,
+      "bcpap_gpnmb_dlo": -12.7656,
+      "bcpap_gpnmb_dlogp_plus": 2.8438,
+      "at2_gpnmb_dlo": 3.0625,
+      "at2_gpnmb_dlogp_plus": -5.7656,
+      "at2_cytolysis_dlo": -1.0391,
+      "at2_shift_vs_part_b_mono": -21.7969,
+      "twi_min_dlo": -15.8281,
+      "twi_mean_dlo": -7.914,
+      "twi_gain_vs_part_b_mono": 17.0157,
+      "at2_shielded_negative": false,
+      "per_context": {
+        "B-CPAP": {
+          "combo_state": {
+            "gpnmb_dlo": -12.7656,
+            "gpnmb_dlogp_plus": 2.8438,
+            "cytolysis_dlo": -2.5746,
+            "sheddase_fav": 4.7174,
+            "lyso_trap": -14.5148,
+            "metab_drift": 13.9492,
+            "gpnmb_dlo_centered": -6.7946
+          },
+          "part_a_state": {
+            "gpnmb_dlo": -16.7031,
+            "gpnmb_dlogp_plus": 2.9219,
+            "cytolysis_dlo": -3.5497,
+            "sheddase_fav": 5.8776,
+            "lyso_trap": -16.6281,
+            "metab_drift": 13.1062,
+            "gpnmb_dlo_centered": -10.0197
+          },
+          "part_b_state": {
+            "gpnmb_dlo": -7.9844,
+            "gpnmb_dlogp_plus": 5.5469,
+            "cytolysis_dlo": -3.3284,
+            "sheddase_fav": -0.0859,
+            "lyso_trap": -5.3094,
+            "metab_drift": 11.5039,
+            "gpnmb_dlo_centered": -8.9715
+          },
+          "gpnmb_dlo_epistasis": 11.9219,
+          "gpnmb_dlogp_epistasis": -5.625,
+          "cytolysis_epistasis": 4.3035,
+          "norm_ratio_19881deg": 0.5214,
+          "cos_actual_vs_additive_l23": 0.9185
+        },
+        "TPC-1": {
+          "combo_state": {
+            "gpnmb_dlo": -4.9023,
+            "gpnmb_dlogp_plus": 2.9102,
+            "cytolysis_dlo": -1.8035,
+            "sheddase_fav": 11.6029,
+            "lyso_trap": -7.9398,
+            "metab_drift": 8.8203,
+            "gpnmb_dlo_centered": 1.9917
+          },
+          "part_a_state": {
+            "gpnmb_dlo": -8.9297,
+            "gpnmb_dlogp_plus": 3.8984,
+            "cytolysis_dlo": 1.5168,
+            "sheddase_fav": 4.737,
+            "lyso_trap": -7.3219,
+            "metab_drift": 7.3191,
+            "gpnmb_dlo_centered": -2.7034
+          },
+          "part_b_state": {
+            "gpnmb_dlo": -0.4023,
+            "gpnmb_dlogp_plus": 5.2695,
+            "cytolysis_dlo": -3.0635,
+            "sheddase_fav": 12.4896,
+            "lyso_trap": -3.0328,
+            "metab_drift": 7.6418,
+            "gpnmb_dlo_centered": 8.3672
+          },
+          "gpnmb_dlo_epistasis": 4.4297,
+          "gpnmb_dlogp_epistasis": -6.2577,
+          "cytolysis_epistasis": -0.2568,
+          "norm_ratio_19881deg": 0.583,
+          "cos_actual_vs_additive_l23": 0.9256
+        },
+        "Healthy_Lung_AT2": {
+          "combo_state": {
+            "gpnmb_dlo": 3.0625,
+            "gpnmb_dlogp_plus": -5.7656,
+            "cytolysis_dlo": -1.0391,
+            "sheddase_fav": 0.526,
+            "lyso_trap": 10.932,
+            "metab_drift": 8.1242,
+            "gpnmb_dlo_centered": -2.2073
+          },
+          "part_a_state": {
+            "gpnmb_dlo": -2.9688,
+            "gpnmb_dlogp_plus": -5.9844,
+            "cytolysis_dlo": -1.9538,
+            "sheddase_fav": -3.1172,
+            "lyso_trap": 5.9383,
+            "metab_drift": 7.0719,
+            "gpnmb_dlo_centered": -7.6504
+          },
+          "part_b_state": {
+            "gpnmb_dlo": 24.8594,
+            "gpnmb_dlogp_plus": 5.9062,
+            "cytolysis_dlo": -3.8973,
+            "sheddase_fav": -5.0469,
+            "lyso_trap": 15.8973,
+            "metab_drift": 9.3484,
+            "gpnmb_dlo_centered": 13.6479
+          },
+          "gpnmb_dlo_epistasis": -18.8281,
+          "gpnmb_dlogp_epistasis": -5.6874,
+          "cytolysis_epistasis": 4.812,
+          "norm_ratio_19881deg": 0.604,
+          "cos_actual_vs_additive_l23": 0.8933
+        },
+        "Healthy_Thyrocyte": {
+          "combo_state": {
+            "gpnmb_dlo": -4.9023,
+            "gpnmb_dlogp_plus": -3.3398,
+            "cytolysis_dlo": -0.332,
+            "sheddase_fav": 6.1198,
+            "lyso_trap": -4.3883,
+            "metab_drift": 7.7348,
+            "gpnmb_dlo_centered": 0.7625
+          },
+          "part_a_state": {
+            "gpnmb_dlo": -9.4766,
+            "gpnmb_dlogp_plus": -2.3828,
+            "cytolysis_dlo": 0.2155,
+            "sheddase_fav": 4.6771,
+            "lyso_trap": -2.4281,
+            "metab_drift": 8.1328,
+            "gpnmb_dlo_centered": -4.5775
+          },
+          "part_b_state": {
+            "gpnmb_dlo": 0.1172,
+            "gpnmb_dlogp_plus": -0.2578,
+            "cytolysis_dlo": -2.7103,
+            "sheddase_fav": 3.3438,
+            "lyso_trap": -1.0813,
+            "metab_drift": 5.4363,
+            "gpnmb_dlo_centered": 1.338
+          },
+          "gpnmb_dlo_epistasis": 4.4571,
+          "gpnmb_dlogp_epistasis": -0.6992,
+          "cytolysis_epistasis": 2.1628,
+          "norm_ratio_19881deg": 0.4932,
+          "cos_actual_vs_additive_l23": 0.9451
+        }
+      }
+    },
+    {
+      "combo": "NVP-BHG712+A-1331852",
+      "hypothesis": "WETLAB-H1b",
+      "part_a": "NVP-BHG712",
+      "part_b": "A-1331852",
+      "tpc1_gpnmb_dlo": -9.1094,
+      "tpc1_gpnmb_dlogp_plus": 3.3516,
+      "tpc1_cytolysis_dlo": 0.1657,
+      "tpc1_gpnmb_dlo_epistasis": 9.8515,
+      "tpc1_cytolysis_epistasis": -1.0295,
+      "tpc1_shai_norm_ratio": 0.4429,
+      "bcpap_gpnmb_dlo": -21.0312,
+      "bcpap_gpnmb_dlogp_plus": 2.9375,
+      "at2_gpnmb_dlo": -0.7344,
+      "at2_gpnmb_dlogp_plus": -3.6094,
+      "at2_cytolysis_dlo": -0.1977,
+      "at2_shift_vs_part_b_mono": -16.2032,
+      "twi_min_dlo": -20.2968,
+      "twi_mean_dlo": -8.3066,
+      "twi_gain_vs_part_b_mono": 10.1603,
+      "at2_shielded_negative": true,
+      "per_context": {
+        "B-CPAP": {
+          "combo_state": {
+            "gpnmb_dlo": -21.0312,
+            "gpnmb_dlogp_plus": 2.9375,
+            "cytolysis_dlo": -1.3779,
+            "sheddase_fav": 6.5195,
+            "lyso_trap": -19.0008,
+            "metab_drift": 16.3773,
+            "gpnmb_dlo_centered": -10.6642
+          },
+          "part_a_state": {
+            "gpnmb_dlo": -16.7031,
+            "gpnmb_dlogp_plus": 2.9219,
+            "cytolysis_dlo": -3.5497,
+            "sheddase_fav": 5.8776,
+            "lyso_trap": -16.6281,
+            "metab_drift": 13.1062,
+            "gpnmb_dlo_centered": -10.0197
+          },
+          "part_b_state": {
+            "gpnmb_dlo": -14.9883,
+            "gpnmb_dlogp_plus": 5.3555,
+            "cytolysis_dlo": -4.5232,
+            "sheddase_fav": 4.6146,
+            "lyso_trap": -15.9227,
+            "metab_drift": 15.2066,
+            "gpnmb_dlo_centered": -9.2643
+          },
+          "gpnmb_dlo_epistasis": 10.6602,
+          "gpnmb_dlogp_epistasis": -5.3399,
+          "cytolysis_epistasis": 6.695,
+          "norm_ratio_19881deg": 0.4653,
+          "cos_actual_vs_additive_l23": 0.9319
+        },
+        "TPC-1": {
+          "combo_state": {
+            "gpnmb_dlo": -9.1094,
+            "gpnmb_dlogp_plus": 3.3516,
+            "cytolysis_dlo": 0.1657,
+            "sheddase_fav": 10.3776,
+            "lyso_trap": -9.9953,
+            "metab_drift": 9.9434,
+            "gpnmb_dlo_centered": 2.3763
+          },
+          "part_a_state": {
+            "gpnmb_dlo": -8.9297,
+            "gpnmb_dlogp_plus": 3.8984,
+            "cytolysis_dlo": 1.5168,
+            "sheddase_fav": 4.737,
+            "lyso_trap": -7.3219,
+            "metab_drift": 7.3191,
+            "gpnmb_dlo_centered": -2.7034
+          },
+          "part_b_state": {
+            "gpnmb_dlo": -10.0312,
+            "gpnmb_dlogp_plus": 3.6719,
+            "cytolysis_dlo": -0.3216,
+            "sheddase_fav": 7.401,
+            "lyso_trap": -5.1469,
+            "metab_drift": 9.0852,
+            "gpnmb_dlo_centered": -3.4183
+          },
+          "gpnmb_dlo_epistasis": 9.8515,
+          "gpnmb_dlogp_epistasis": -4.2187,
+          "cytolysis_epistasis": -1.0295,
+          "norm_ratio_19881deg": 0.4429,
+          "cos_actual_vs_additive_l23": 0.9093
+        },
+        "Healthy_Lung_AT2": {
+          "combo_state": {
+            "gpnmb_dlo": -0.7344,
+            "gpnmb_dlogp_plus": -3.6094,
+            "cytolysis_dlo": -0.1977,
+            "sheddase_fav": -3.4245,
+            "lyso_trap": 2.8477,
+            "metab_drift": 5.7539,
+            "gpnmb_dlo_centered": -4.3451
+          },
+          "part_a_state": {
+            "gpnmb_dlo": -2.9688,
+            "gpnmb_dlogp_plus": -5.9844,
+            "cytolysis_dlo": -1.9538,
+            "sheddase_fav": -3.1172,
+            "lyso_trap": 5.9383,
+            "metab_drift": 7.0719,
+            "gpnmb_dlo_centered": -7.6504
+          },
+          "part_b_state": {
+            "gpnmb_dlo": 15.4688,
+            "gpnmb_dlogp_plus": 4.3594,
+            "cytolysis_dlo": -1.3848,
+            "sheddase_fav": -1.3229,
+            "lyso_trap": -1.2609,
+            "metab_drift": 4.6109,
+            "gpnmb_dlo_centered": 10.3978
+          },
+          "gpnmb_dlo_epistasis": -13.2344,
+          "gpnmb_dlogp_epistasis": -1.9844,
+          "cytolysis_epistasis": 3.1409,
+          "norm_ratio_19881deg": 0.6063,
+          "cos_actual_vs_additive_l23": 0.9177
+        },
+        "Healthy_Thyrocyte": {
+          "combo_state": {
+            "gpnmb_dlo": -12.793,
+            "gpnmb_dlogp_plus": -2.832,
+            "cytolysis_dlo": -2.728,
+            "sheddase_fav": 11.0443,
+            "lyso_trap": -10.9125,
+            "metab_drift": 11.8527,
+            "gpnmb_dlo_centered": -2.9711
+          },
+          "part_a_state": {
+            "gpnmb_dlo": -9.4766,
+            "gpnmb_dlogp_plus": -2.3828,
+            "cytolysis_dlo": 0.2155,
+            "sheddase_fav": 4.6771,
+            "lyso_trap": -2.4281,
+            "metab_drift": 8.1328,
+            "gpnmb_dlo_centered": -4.5775
+          },
+          "part_b_state": {
+            "gpnmb_dlo": -12.1172,
+            "gpnmb_dlogp_plus": -2.3438,
+            "cytolysis_dlo": -1.8212,
+            "sheddase_fav": 8.6875,
+            "lyso_trap": -5.6688,
+            "metab_drift": 7.6125,
+            "gpnmb_dlo_centered": -7.6174
+          },
+          "gpnmb_dlo_epistasis": 8.8008,
+          "gpnmb_dlogp_epistasis": 1.8946,
+          "cytolysis_epistasis": -1.1223,
+          "norm_ratio_19881deg": 0.4536,
+          "cos_actual_vs_additive_l23": 0.948
+        }
+      }
+    },
+    {
+      "combo": "NVP-BHG712+Birinapant",
+      "hypothesis": "WETLAB-H2",
+      "part_a": "NVP-BHG712",
+      "part_b": "Birinapant",
+      "tpc1_gpnmb_dlo": -8.6875,
+      "tpc1_gpnmb_dlogp_plus": 2.2969,
+      "tpc1_cytolysis_dlo": -1.9746,
+      "tpc1_gpnmb_dlo_epistasis": 4.4336,
+      "tpc1_cytolysis_epistasis": -6.6369,
+      "tpc1_shai_norm_ratio": 0.5012,
+      "bcpap_gpnmb_dlo": -13.3203,
+      "bcpap_gpnmb_dlogp_plus": 3.8828,
+      "at2_gpnmb_dlo": 4.125,
+      "at2_gpnmb_dlogp_plus": -4.0,
+      "at2_cytolysis_dlo": -2.0798,
+      "at2_shift_vs_part_b_mono": -12.7969,
+      "twi_min_dlo": -17.4453,
+      "twi_mean_dlo": -10.3672,
+      "twi_gain_vs_part_b_mono": 15.961,
+      "at2_shielded_negative": false,
+      "per_context": {
+        "B-CPAP": {
+          "combo_state": {
+            "gpnmb_dlo": -13.3203,
+            "gpnmb_dlogp_plus": 3.8828,
+            "cytolysis_dlo": -2.4269,
+            "sheddase_fav": 4.526,
+            "lyso_trap": -15.1188,
+            "metab_drift": 14.2184,
+            "gpnmb_dlo_centered": -7.068
+          },
+          "part_a_state": {
+            "gpnmb_dlo": -16.7031,
+            "gpnmb_dlogp_plus": 2.9219,
+            "cytolysis_dlo": -3.5497,
+            "sheddase_fav": 5.8776,
+            "lyso_trap": -16.6281,
+            "metab_drift": 13.1062,
+            "gpnmb_dlo_centered": -10.0197
+          },
+          "part_b_state": {
+            "gpnmb_dlo": -16.4844,
+            "gpnmb_dlogp_plus": 1.2969,
+            "cytolysis_dlo": -2.4302,
+            "sheddase_fav": 4.1302,
+            "lyso_trap": -14.343,
+            "metab_drift": 12.8906,
+            "gpnmb_dlo_centered": -12.051
+          },
+          "gpnmb_dlo_epistasis": 19.8672,
+          "gpnmb_dlogp_epistasis": -0.336,
+          "cytolysis_epistasis": 3.553,
+          "norm_ratio_19881deg": 0.4968,
+          "cos_actual_vs_additive_l23": 0.942
+        },
+        "TPC-1": {
+          "combo_state": {
+            "gpnmb_dlo": -8.6875,
+            "gpnmb_dlogp_plus": 2.2969,
+            "cytolysis_dlo": -1.9746,
+            "sheddase_fav": 12.9583,
+            "lyso_trap": -9.1477,
+            "metab_drift": 9.1402,
+            "gpnmb_dlo_centered": 0.3596
+          },
+          "part_a_state": {
+            "gpnmb_dlo": -8.9297,
+            "gpnmb_dlogp_plus": 3.8984,
+            "cytolysis_dlo": 1.5168,
+            "sheddase_fav": 4.737,
+            "lyso_trap": -7.3219,
+            "metab_drift": 7.3191,
+            "gpnmb_dlo_centered": -2.7034
+          },
+          "part_b_state": {
+            "gpnmb_dlo": -4.1914,
+            "gpnmb_dlogp_plus": 6.0586,
+            "cytolysis_dlo": 3.1455,
+            "sheddase_fav": 9.9844,
+            "lyso_trap": -7.0719,
+            "metab_drift": 7.8035,
+            "gpnmb_dlo_centered": 4.4741
+          },
+          "gpnmb_dlo_epistasis": 4.4336,
+          "gpnmb_dlogp_epistasis": -7.6601,
+          "cytolysis_epistasis": -6.6369,
+          "norm_ratio_19881deg": 0.5012,
+          "cos_actual_vs_additive_l23": 0.9211
+        },
+        "Healthy_Lung_AT2": {
+          "combo_state": {
+            "gpnmb_dlo": 4.125,
+            "gpnmb_dlogp_plus": -4.0,
+            "cytolysis_dlo": -2.0798,
+            "sheddase_fav": -0.6562,
+            "lyso_trap": 9.6695,
+            "metab_drift": 7.1461,
+            "gpnmb_dlo_centered": -1.0279
+          },
+          "part_a_state": {
+            "gpnmb_dlo": -2.9688,
+            "gpnmb_dlogp_plus": -5.9844,
+            "cytolysis_dlo": -1.9538,
+            "sheddase_fav": -3.1172,
+            "lyso_trap": 5.9383,
+            "metab_drift": 7.0719,
+            "gpnmb_dlo_centered": -7.6504
+          },
+          "part_b_state": {
+            "gpnmb_dlo": 16.9219,
+            "gpnmb_dlogp_plus": 4.5469,
+            "cytolysis_dlo": -1.2969,
+            "sheddase_fav": -3.5,
+            "lyso_trap": 14.5055,
+            "metab_drift": 10.7141,
+            "gpnmb_dlo_centered": 6.7936
+          },
+          "gpnmb_dlo_epistasis": -9.8281,
+          "gpnmb_dlogp_epistasis": -2.5625,
+          "cytolysis_epistasis": 1.1709,
+          "norm_ratio_19881deg": 0.5898,
+          "cos_actual_vs_additive_l23": 0.9241
+        },
+        "Healthy_Thyrocyte": {
+          "combo_state": {
+            "gpnmb_dlo": -5.3984,
+            "gpnmb_dlogp_plus": -2.6016,
+            "cytolysis_dlo": -1.392,
+            "sheddase_fav": 3.8177,
+            "lyso_trap": -4.3727,
+            "metab_drift": 6.9648,
+            "gpnmb_dlo_centered": -0.5267
+          },
+          "part_a_state": {
+            "gpnmb_dlo": -9.4766,
+            "gpnmb_dlogp_plus": -2.3828,
+            "cytolysis_dlo": 0.2155,
+            "sheddase_fav": 4.6771,
+            "lyso_trap": -2.4281,
+            "metab_drift": 8.1328,
+            "gpnmb_dlo_centered": -4.5775
+          },
+          "part_b_state": {
+            "gpnmb_dlo": 3.043,
+            "gpnmb_dlogp_plus": -0.5977,
+            "cytolysis_dlo": -0.1413,
+            "sheddase_fav": 0.763,
+            "lyso_trap": 5.3766,
+            "metab_drift": 4.0285,
+            "gpnmb_dlo_centered": 1.0708
+          },
+          "gpnmb_dlo_epistasis": 1.0352,
+          "gpnmb_dlogp_epistasis": 0.3789,
+          "cytolysis_epistasis": -1.4662,
+          "norm_ratio_19881deg": 0.58,
+          "cos_actual_vs_additive_l23": 0.9519
+        }
+      }
+    }
+  ],
+  "side_by_side_raw_vs_scrna": {
+    "NVP-BHG712": {
+      "raw_twi_min_dlo": -7.3242,
+      "scrna_twi_min_dlo": -13.7343,
+      "raw_at2_gpnmb_dlo": -1.2266,
+      "scrna_at2_gpnmb_dlo": -2.9688,
+      "per_context": {
+        "B-CPAP": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": -8.5508,
+            "gpnmb_dlogp_plus": -4.832,
+            "cytolysis_dlo": -6.3507,
+            "sheddase_fav": 3.1406,
+            "lyso_trap": -7.0133,
+            "metab_drift": 12.0094,
+            "gpnmb_dlo_centered": -6.9212
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -16.7031,
+            "gpnmb_dlogp_plus": 2.9219,
+            "cytolysis_dlo": -3.5497,
+            "sheddase_fav": 5.8776,
+            "lyso_trap": -16.6281,
+            "metab_drift": 13.1062,
+            "gpnmb_dlo_centered": -10.0197
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": -8.1523,
+            "gpnmb_dlogp_plus": 7.7539,
+            "cytolysis_dlo": 2.801,
+            "sheddase_fav": 2.737
+          }
+        },
+        "TPC-1": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": -5.8125,
+            "gpnmb_dlogp_plus": 2.1094,
+            "cytolysis_dlo": 3.8128,
+            "sheddase_fav": 6.8698,
+            "lyso_trap": 0.3594,
+            "metab_drift": 6.2156,
+            "gpnmb_dlo_centered": -4.7034
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -8.9297,
+            "gpnmb_dlogp_plus": 3.8984,
+            "cytolysis_dlo": 1.5168,
+            "sheddase_fav": 4.737,
+            "lyso_trap": -7.3219,
+            "metab_drift": 7.3191,
+            "gpnmb_dlo_centered": -2.7034
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": -3.1172,
+            "gpnmb_dlogp_plus": 1.789,
+            "cytolysis_dlo": -2.296,
+            "sheddase_fav": -2.1328
+          }
+        },
+        "Healthy_Lung_AT2": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": -1.2266,
+            "gpnmb_dlogp_plus": -6.0156,
+            "cytolysis_dlo": -3.1165,
+            "sheddase_fav": -8.8099,
+            "lyso_trap": 8.8477,
+            "metab_drift": 8.2258,
+            "gpnmb_dlo_centered": -8.4471
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -2.9688,
+            "gpnmb_dlogp_plus": -5.9844,
+            "cytolysis_dlo": -1.9538,
+            "sheddase_fav": -3.1172,
+            "lyso_trap": 5.9383,
+            "metab_drift": 7.0719,
+            "gpnmb_dlo_centered": -7.6504
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": -1.7422,
+            "gpnmb_dlogp_plus": 0.0312,
+            "cytolysis_dlo": 1.1627,
+            "sheddase_fav": 5.6927
+          }
+        },
+        "Healthy_Thyrocyte": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": -9.2305,
+            "gpnmb_dlogp_plus": -4.4727,
+            "cytolysis_dlo": 2.3994,
+            "sheddase_fav": -0.7396,
+            "lyso_trap": -1.2969,
+            "metab_drift": 7.6,
+            "gpnmb_dlo_centered": -8.6792
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -9.4766,
+            "gpnmb_dlogp_plus": -2.3828,
+            "cytolysis_dlo": 0.2155,
+            "sheddase_fav": 4.6771,
+            "lyso_trap": -2.4281,
+            "metab_drift": 8.1328,
+            "gpnmb_dlo_centered": -4.5775
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": -0.2461,
+            "gpnmb_dlogp_plus": 2.0899,
+            "cytolysis_dlo": -2.1839,
+            "sheddase_fav": 5.4167
+          }
+        }
+      }
+    },
+    "Navitoclax": {
+      "raw_twi_min_dlo": -35.3086,
+      "scrna_twi_min_dlo": -32.8438,
+      "raw_at2_gpnmb_dlo": 20.9297,
+      "scrna_at2_gpnmb_dlo": 24.8594,
+      "per_context": {
+        "B-CPAP": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": -14.3789,
+            "gpnmb_dlogp_plus": -7.2852,
+            "cytolysis_dlo": -8.6368,
+            "sheddase_fav": 0.3281,
+            "lyso_trap": -2.1719,
+            "metab_drift": 8.8344,
+            "gpnmb_dlo_centered": -18.6236
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -7.9844,
+            "gpnmb_dlogp_plus": 5.5469,
+            "cytolysis_dlo": -3.3284,
+            "sheddase_fav": -0.0859,
+            "lyso_trap": -5.3094,
+            "metab_drift": 11.5039,
+            "gpnmb_dlo_centered": -8.9715
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": 6.3945,
+            "gpnmb_dlogp_plus": 12.8321,
+            "cytolysis_dlo": 5.3084,
+            "sheddase_fav": -0.414
+          }
+        },
+        "TPC-1": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": 6.9219,
+            "gpnmb_dlogp_plus": 2.1719,
+            "cytolysis_dlo": -1.6432,
+            "sheddase_fav": 7.1172,
+            "lyso_trap": 3.3594,
+            "metab_drift": 4.0992,
+            "gpnmb_dlo_centered": 8.9279
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -0.4023,
+            "gpnmb_dlogp_plus": 5.2695,
+            "cytolysis_dlo": -3.0635,
+            "sheddase_fav": 12.4896,
+            "lyso_trap": -3.0328,
+            "metab_drift": 7.6418,
+            "gpnmb_dlo_centered": 8.3672
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": -7.3242,
+            "gpnmb_dlogp_plus": 3.0976,
+            "cytolysis_dlo": -1.4203,
+            "sheddase_fav": 5.3724
+          }
+        },
+        "Healthy_Lung_AT2": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": 20.9297,
+            "gpnmb_dlogp_plus": 5.2812,
+            "cytolysis_dlo": -6.0619,
+            "sheddase_fav": -7.7656,
+            "lyso_trap": 17.493,
+            "metab_drift": 9.5813,
+            "gpnmb_dlo_centered": 9.3632
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": 24.8594,
+            "gpnmb_dlogp_plus": 5.9062,
+            "cytolysis_dlo": -3.8973,
+            "sheddase_fav": -5.0469,
+            "lyso_trap": 15.8973,
+            "metab_drift": 9.3484,
+            "gpnmb_dlo_centered": 13.6479
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": 3.9297,
+            "gpnmb_dlogp_plus": 0.625,
+            "cytolysis_dlo": 2.1646,
+            "sheddase_fav": 2.7187
+          }
+        },
+        "Healthy_Thyrocyte": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": 10.1289,
+            "gpnmb_dlogp_plus": -0.543,
+            "cytolysis_dlo": 5.2727,
+            "sheddase_fav": -4.1406,
+            "lyso_trap": 4.3438,
+            "metab_drift": 6.4102,
+            "gpnmb_dlo_centered": 4.717
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": 0.1172,
+            "gpnmb_dlogp_plus": -0.2578,
+            "cytolysis_dlo": -2.7103,
+            "sheddase_fav": 3.3438,
+            "lyso_trap": -1.0813,
+            "metab_drift": 5.4363,
+            "gpnmb_dlo_centered": 1.338
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": -10.0117,
+            "gpnmb_dlogp_plus": 0.2852,
+            "cytolysis_dlo": -7.983,
+            "sheddase_fav": 7.4844
+          }
+        }
+      }
+    },
+    "Birinapant": {
+      "raw_twi_min_dlo": -32.7461,
+      "scrna_twi_min_dlo": -33.4063,
+      "raw_at2_gpnmb_dlo": 18.2656,
+      "scrna_at2_gpnmb_dlo": 16.9219,
+      "per_context": {
+        "B-CPAP": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": -14.4805,
+            "gpnmb_dlogp_plus": -7.1055,
+            "cytolysis_dlo": -9.8058,
+            "sheddase_fav": 2.7057,
+            "lyso_trap": -6.2203,
+            "metab_drift": 10.4953,
+            "gpnmb_dlo_centered": -18.3828
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -16.4844,
+            "gpnmb_dlogp_plus": 1.2969,
+            "cytolysis_dlo": -2.4302,
+            "sheddase_fav": 4.1302,
+            "lyso_trap": -14.343,
+            "metab_drift": 12.8906,
+            "gpnmb_dlo_centered": -12.051
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": -2.0039,
+            "gpnmb_dlogp_plus": 8.4024,
+            "cytolysis_dlo": 7.3756,
+            "sheddase_fav": 1.4245
+          }
+        },
+        "TPC-1": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": -1.1367,
+            "gpnmb_dlogp_plus": 2.5508,
+            "cytolysis_dlo": 0.2586,
+            "sheddase_fav": 9.7969,
+            "lyso_trap": -2.0141,
+            "metab_drift": 7.334,
+            "gpnmb_dlo_centered": 5.1748
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -4.1914,
+            "gpnmb_dlogp_plus": 6.0586,
+            "cytolysis_dlo": 3.1455,
+            "sheddase_fav": 9.9844,
+            "lyso_trap": -7.0719,
+            "metab_drift": 7.8035,
+            "gpnmb_dlo_centered": 4.4741
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": -3.0547,
+            "gpnmb_dlogp_plus": 3.5078,
+            "cytolysis_dlo": 2.8869,
+            "sheddase_fav": 0.1875
+          }
+        },
+        "Healthy_Lung_AT2": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": 18.2656,
+            "gpnmb_dlogp_plus": 4.1797,
+            "cytolysis_dlo": -3.9111,
+            "sheddase_fav": -9.1927,
+            "lyso_trap": 17.418,
+            "metab_drift": 13.9969,
+            "gpnmb_dlo_centered": 5.1163
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": 16.9219,
+            "gpnmb_dlogp_plus": 4.5469,
+            "cytolysis_dlo": -1.2969,
+            "sheddase_fav": -3.5,
+            "lyso_trap": 14.5055,
+            "metab_drift": 10.7141,
+            "gpnmb_dlo_centered": 6.7936
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": -1.3437,
+            "gpnmb_dlogp_plus": 0.3672,
+            "cytolysis_dlo": 2.6142,
+            "sheddase_fav": 5.6927
+          }
+        },
+        "Healthy_Thyrocyte": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": 1.0898,
+            "gpnmb_dlogp_plus": -0.2695,
+            "cytolysis_dlo": 2.5049,
+            "sheddase_fav": -3.0182,
+            "lyso_trap": 4.8969,
+            "metab_drift": 7.8492,
+            "gpnmb_dlo_centered": -4.0514
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": 3.043,
+            "gpnmb_dlogp_plus": -0.5977,
+            "cytolysis_dlo": -0.1413,
+            "sheddase_fav": 0.763,
+            "lyso_trap": 5.3766,
+            "metab_drift": 4.0285,
+            "gpnmb_dlo_centered": 1.0708
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": 1.9532,
+            "gpnmb_dlogp_plus": -0.3282,
+            "cytolysis_dlo": -2.6462,
+            "sheddase_fav": 3.7812
+          }
+        }
+      }
+    },
+    "NVP-BHG712+Navitoclax": {
+      "raw_twi_min_dlo": -21.3945,
+      "scrna_twi_min_dlo": -15.8281,
+      "raw_at2_gpnmb_dlo": 4.7578,
+      "scrna_at2_gpnmb_dlo": 3.0625,
+      "per_context": {
+        "B-CPAP": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": -16.6367,
+            "gpnmb_dlogp_plus": -8.9805,
+            "cytolysis_dlo": -6.4841,
+            "sheddase_fav": 5.2708,
+            "lyso_trap": -8.7867,
+            "metab_drift": 10.7734,
+            "gpnmb_dlo_centered": -13.8555
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -12.7656,
+            "gpnmb_dlogp_plus": 2.8438,
+            "cytolysis_dlo": -2.5746,
+            "sheddase_fav": 4.7174,
+            "lyso_trap": -14.5148,
+            "metab_drift": 13.9492,
+            "gpnmb_dlo_centered": -6.7946
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": 3.8711,
+            "gpnmb_dlogp_plus": 11.8243,
+            "cytolysis_dlo": 3.9095,
+            "sheddase_fav": -0.5534
+          }
+        },
+        "TPC-1": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": -4.9062,
+            "gpnmb_dlogp_plus": 1.5,
+            "cytolysis_dlo": 0.3544,
+            "sheddase_fav": 9.2969,
+            "lyso_trap": -1.7875,
+            "metab_drift": 9.0516,
+            "gpnmb_dlo_centered": -2.2374
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -4.9023,
+            "gpnmb_dlogp_plus": 2.9102,
+            "cytolysis_dlo": -1.8035,
+            "sheddase_fav": 11.6029,
+            "lyso_trap": -7.9398,
+            "metab_drift": 8.8203,
+            "gpnmb_dlo_centered": 1.9917
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": 0.0039,
+            "gpnmb_dlogp_plus": 1.4102,
+            "cytolysis_dlo": -2.1579,
+            "sheddase_fav": 2.306
+          }
+        },
+        "Healthy_Lung_AT2": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": 4.7578,
+            "gpnmb_dlogp_plus": -6.9531,
+            "cytolysis_dlo": -3.8255,
+            "sheddase_fav": -4.75,
+            "lyso_trap": 13.7086,
+            "metab_drift": 9.2527,
+            "gpnmb_dlo_centered": -3.0872
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": 3.0625,
+            "gpnmb_dlogp_plus": -5.7656,
+            "cytolysis_dlo": -1.0391,
+            "sheddase_fav": 0.526,
+            "lyso_trap": 10.932,
+            "metab_drift": 8.1242,
+            "gpnmb_dlo_centered": -2.2073
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": -1.6953,
+            "gpnmb_dlogp_plus": 1.1875,
+            "cytolysis_dlo": 2.7864,
+            "sheddase_fav": 5.276
+          }
+        },
+        "Healthy_Thyrocyte": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": -2.3164,
+            "gpnmb_dlogp_plus": -4.3164,
+            "cytolysis_dlo": 4.2211,
+            "sheddase_fav": 0.8255,
+            "lyso_trap": -1.5109,
+            "metab_drift": 7.4305,
+            "gpnmb_dlo_centered": -2.7852
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -4.9023,
+            "gpnmb_dlogp_plus": -3.3398,
+            "cytolysis_dlo": -0.332,
+            "sheddase_fav": 6.1198,
+            "lyso_trap": -4.3883,
+            "metab_drift": 7.7348,
+            "gpnmb_dlo_centered": 0.7625
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": -2.5859,
+            "gpnmb_dlogp_plus": 0.9766,
+            "cytolysis_dlo": -4.5531,
+            "sheddase_fav": 5.2943
+          }
+        }
+      }
+    },
+    "NVP-BHG712+Birinapant": {
+      "raw_twi_min_dlo": -18.8008,
+      "scrna_twi_min_dlo": -17.4453,
+      "raw_at2_gpnmb_dlo": 4.5703,
+      "scrna_at2_gpnmb_dlo": 4.125,
+      "per_context": {
+        "B-CPAP": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": -14.2305,
+            "gpnmb_dlogp_plus": -7.0898,
+            "cytolysis_dlo": -6.5805,
+            "sheddase_fav": 4.4271,
+            "lyso_trap": -7.7641,
+            "metab_drift": 9.2234,
+            "gpnmb_dlo_centered": -12.2343
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -13.3203,
+            "gpnmb_dlogp_plus": 3.8828,
+            "cytolysis_dlo": -2.4269,
+            "sheddase_fav": 4.526,
+            "lyso_trap": -15.1188,
+            "metab_drift": 14.2184,
+            "gpnmb_dlo_centered": -7.068
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": 0.9102,
+            "gpnmb_dlogp_plus": 10.9726,
+            "cytolysis_dlo": 4.1536,
+            "sheddase_fav": 0.0989
+          }
+        },
+        "TPC-1": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": -9.793,
+            "gpnmb_dlogp_plus": 0.8477,
+            "cytolysis_dlo": -0.8151,
+            "sheddase_fav": 10.2786,
+            "lyso_trap": -5.1844,
+            "metab_drift": 9.8566,
+            "gpnmb_dlo_centered": -4.8022
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -8.6875,
+            "gpnmb_dlogp_plus": 2.2969,
+            "cytolysis_dlo": -1.9746,
+            "sheddase_fav": 12.9583,
+            "lyso_trap": -9.1477,
+            "metab_drift": 9.1402,
+            "gpnmb_dlo_centered": 0.3596
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": 1.1055,
+            "gpnmb_dlogp_plus": 1.4492,
+            "cytolysis_dlo": -1.1595,
+            "sheddase_fav": 2.6797
+          }
+        },
+        "Healthy_Lung_AT2": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": 4.5703,
+            "gpnmb_dlogp_plus": -5.6406,
+            "cytolysis_dlo": -4.3828,
+            "sheddase_fav": -5.4219,
+            "lyso_trap": 12.3461,
+            "metab_drift": 8.5594,
+            "gpnmb_dlo_centered": -3.1696
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": 4.125,
+            "gpnmb_dlogp_plus": -4.0,
+            "cytolysis_dlo": -2.0798,
+            "sheddase_fav": -0.6562,
+            "lyso_trap": 9.6695,
+            "metab_drift": 7.1461,
+            "gpnmb_dlo_centered": -1.0279
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": -0.4453,
+            "gpnmb_dlogp_plus": 1.6406,
+            "cytolysis_dlo": 2.303,
+            "sheddase_fav": 4.7657
+          }
+        },
+        "Healthy_Thyrocyte": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": -2.3125,
+            "gpnmb_dlogp_plus": -2.0,
+            "cytolysis_dlo": 2.8118,
+            "sheddase_fav": -1.6536,
+            "lyso_trap": -1.3656,
+            "metab_drift": 7.3215,
+            "gpnmb_dlo_centered": -2.7846
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -5.3984,
+            "gpnmb_dlogp_plus": -2.6016,
+            "cytolysis_dlo": -1.392,
+            "sheddase_fav": 3.8177,
+            "lyso_trap": -4.3727,
+            "metab_drift": 6.9648,
+            "gpnmb_dlo_centered": -0.5267
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": -3.0859,
+            "gpnmb_dlogp_plus": -0.6016,
+            "cytolysis_dlo": -4.2038,
+            "sheddase_fav": 5.4713
+          }
+        }
+      }
+    },
+    "GS-9973": {
+      "raw_twi_min_dlo": -27.4883,
+      "scrna_twi_min_dlo": -17.9531,
+      "raw_at2_gpnmb_dlo": 13.3828,
+      "scrna_at2_gpnmb_dlo": 9.9375,
+      "per_context": {
+        "B-CPAP": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": -14.1055,
+            "gpnmb_dlogp_plus": -10.1055,
+            "cytolysis_dlo": -7.4961,
+            "sheddase_fav": 0.9531,
+            "lyso_trap": -5.4813,
+            "metab_drift": 11.3539,
+            "gpnmb_dlo_centered": -15.9673
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -2.6992,
+            "gpnmb_dlogp_plus": 5.8633,
+            "cytolysis_dlo": 2.3853,
+            "sheddase_fav": -5.1966,
+            "lyso_trap": -12.7344,
+            "metab_drift": 8.8242,
+            "gpnmb_dlo_centered": -5.1853
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": 11.4063,
+            "gpnmb_dlogp_plus": 15.9688,
+            "cytolysis_dlo": 9.8814,
+            "sheddase_fav": -6.1497
+          }
+        },
+        "TPC-1": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": -8.418,
+            "gpnmb_dlogp_plus": 1.5039,
+            "cytolysis_dlo": 2.6941,
+            "sheddase_fav": 9.7643,
+            "lyso_trap": -1.8562,
+            "metab_drift": 6.6055,
+            "gpnmb_dlo_centered": -4.5377
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -8.0156,
+            "gpnmb_dlogp_plus": 2.0625,
+            "cytolysis_dlo": -0.0885,
+            "sheddase_fav": 11.1198,
+            "lyso_trap": -7.5812,
+            "metab_drift": 9.5523,
+            "gpnmb_dlo_centered": 0.3093
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": 0.4024,
+            "gpnmb_dlogp_plus": 0.5586,
+            "cytolysis_dlo": -2.7826,
+            "sheddase_fav": 1.3555
+          }
+        },
+        "Healthy_Lung_AT2": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": 13.3828,
+            "gpnmb_dlogp_plus": 1.6562,
+            "cytolysis_dlo": -2.4724,
+            "sheddase_fav": -10.401,
+            "lyso_trap": 18.0336,
+            "metab_drift": 8.6047,
+            "gpnmb_dlo_centered": 1.6526
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": 9.9375,
+            "gpnmb_dlogp_plus": 1.8281,
+            "cytolysis_dlo": -0.2938,
+            "sheddase_fav": -5.4557,
+            "lyso_trap": 15.1105,
+            "metab_drift": 6.1031,
+            "gpnmb_dlo_centered": 1.4777
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": -3.4453,
+            "gpnmb_dlogp_plus": 0.1719,
+            "cytolysis_dlo": 2.1786,
+            "sheddase_fav": 4.9453
+          }
+        },
+        "Healthy_Thyrocyte": {
+          "raw_bulk_detexted": {
+            "gpnmb_dlo": -3.3711,
+            "gpnmb_dlogp_plus": -0.9805,
+            "cytolysis_dlo": 3.5114,
+            "sheddase_fav": 3.6615,
+            "lyso_trap": -1.1422,
+            "metab_drift": 7.3496,
+            "gpnmb_dlo_centered": -2.9606
+          },
+          "scrna_cal_detexted": {
+            "gpnmb_dlo": -4.6992,
+            "gpnmb_dlogp_plus": -0.0508,
+            "cytolysis_dlo": 0.4873,
+            "sheddase_fav": 6.1667,
+            "lyso_trap": -0.7203,
+            "metab_drift": 7.3133,
+            "gpnmb_dlo_centered": -0.0237
+          },
+          "delta_scrna_minus_raw": {
+            "gpnmb_dlo": -1.3281,
+            "gpnmb_dlogp_plus": 0.9297,
+            "cytolysis_dlo": -3.0241,
+            "sheddase_fav": 2.5052
+          }
+        }
+      }
+    }
+  }
+}

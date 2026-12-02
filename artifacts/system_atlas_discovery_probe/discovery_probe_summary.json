@@ -1,0 +1,156 @@
+{
+  "version": "system_atlas_discovery_probe_v1",
+  "seed": 42,
+  "elapsed_seconds": 7.016,
+  "within_30s_budget": true,
+  "zero_torch_loaded": true,
+  "memory": {
+    "elapsed_seconds": 6.04,
+    "peak_rss_gb": 1.2182,
+    "peak_mps_gb": 0.0,
+    "peak_rss_plus_mps_gb": 1.2182,
+    "limit_gb": 2.5,
+    "within_budget": true,
+    "samples": 26
+  },
+  "within_2p5gb_rss_budget": true,
+  "archives_11": {
+    "manifests_verified": 11,
+    "total_files_verified": 989,
+    "historical_10_files": 982,
+    "system_atlas_v1_1_files": 7,
+    "per_manifest": {
+      "artifacts/primary_4b_v2_1/archive_before.sha256": 56,
+      "artifacts/primary_4b_v2_2_frozen/archive_v2_1.sha256": 70,
+      "artifacts/primary_4b_v2_3_final/archive_v2_2_frozen.sha256": 51,
+      "artifacts/telescope_4b/archive_v2_3_final.sha256": 59,
+      "artifacts/distill_4b/archive_telescope_4b.sha256": 24,
+      "artifacts/traj_distill_4b/archive_distill_4b.sha256": 621,
+      "artifacts/belief_kinematics/archive_traj_distill_4b.sha256": 35,
+      "artifacts/belief_kinematics_platonic_test/archive_belief_kinematics.sha256": 30,
+      "artifacts/system_atlas/archive_platonic_coordinates.sha256": 7,
+      "artifacts/system_atlas_v1_1/archive_system_atlas_v1.sha256": 29,
+      "artifacts/system_atlas_discovery_probe/archive_system_atlas_v1_1.sha256": 7
+    },
+    "extra_manifests": {
+      "artifacts/synthesis_release/archive_platonic_test.sha256": 7
+    },
+    "all_intact": true
+  },
+  "v1_1_reconstruction_diagnostics": {
+    "leace_max_cov_residual_shift_qwen": 2.505e-15,
+    "leace_max_cov_residual_shift_granite": 8.39e-16,
+    "bilinear_M_rem_cross_species_frob_cosine": 0.9333
+  },
+  "headline_metrics": {
+    "probe_a": {
+      "M_rem_eff_rank_cons": 8.2602,
+      "M_rem_frob_cos_QG": 0.9333,
+      "M_rem_hungarian_top6_sum": 3.9549,
+      "M_rem_hungarian_top6_p": 0.0002,
+      "M_post_skew_frac_cons": 0.6607,
+      "M_post_S_sym_QG_cos": 0.3967,
+      "M_post_S_sym_QG_p": 0.0002,
+      "M_post_A_skew_QG_cos": 0.3429,
+      "M_post_A_skew_QG_p": 0.003199,
+      "codebook_unique_ternary_codes": 8,
+      "quantum_6D_optima_nc_acc": 0.8516,
+      "full_12D_optima_nc_acc": 0.8516,
+      "P_perp_5D_heldout208_mean_cc": 0.7431,
+      "P_perp_5D_heldout208_procrustes_r": 0.754,
+      "P_perp_5D_heldout208_p": 0.0002,
+      "P_perp_5D_optima128_procrustes_r": 0.7393,
+      "P_perp_5D_optima128_p": 0.0002
+    },
+    "probe_b": {
+      "K8_ari_QG": 0.4644,
+      "K12_ari_QG": 0.3644,
+      "K16_ari_QG": 0.3756,
+      "n_verified_isotopes": 2,
+      "verified_isotopes": [
+        "A2_Congestion_Thrashing",
+        "A8_Cascading_Spillover"
+      ],
+      "candidate_partial": [
+        "A4_Proxy_Metric_Gaming",
+        "A5_Commons_Depletion",
+        "A7_Circular_Deadlock"
+      ]
+    },
+    "probe_c": {
+      "backfire_offdiag_QG_hard_r": 0.4354,
+      "backfire_offdiag_QG_hard_p": 0.0018,
+      "backfire_offdiag_QG_soft_r": 0.4865,
+      "backfire_offdiag_QG_soft_p": 0.0005999,
+      "backfire_NonCS_to_OPT_cons_hard_r": 0.2265,
+      "backfire_NonCS_to_OPT_cons_soft_r": 0.2812,
+      "backfire_NonCS_to_OPT_cons_soft_p": 0.0499,
+      "parkinsons_a_pol_vs_pln_rho_p_cons": 0.2339,
+      "parkinsons_a_pol_vs_pln_cos_p_cons": 0.3094,
+      "s2_s4_curl_norm_frac_QG": [
+        0.2788,
+        0.2793
+      ],
+      "s2_s4_J_curl_QG_frob_cos": 0.7464,
+      "s2_s4_J_curl_QG_p": 0.0002,
+      "s2_s4_turn_deg_profile_QG_r": 0.9103
+    }
+  },
+  "campaign_decision": {
+    "recommended_primary": "Campaign_4",
+    "recommended_secondary": "Campaign_5",
+    "ranked_campaigns": [
+      {
+        "campaign_id": "Campaign_4",
+        "title": "Biomimetic Remedy Synthesis & Cascade Stabilization for Multi-Agent AI",
+        "evidence_score_0_100": 85.1,
+        "key_evidence": {
+          "M_rem_cross_species_frob_cos": 0.9333,
+          "M_rem_top6_hungarian_sum_p": 0.0002,
+          "quantum_6D_optima_nc_acc": 0.8516,
+          "quantum_6D_vs_12D_retention": 1.0,
+          "T_back_soft_QG_offdiag_r": 0.4865,
+          "T_back_soft_QG_mantel_p": 0.0005999,
+          "T_back_soft_NonCS_to_OPT_r": 0.2812,
+          "T_back_soft_NonCS_to_OPT_p": 0.0499
+        },
+        "rank": 1
+      },
+      {
+        "campaign_id": "Campaign_5",
+        "title": "ODE Bifurcation & Non-Equilibrium Curl Isomorphism",
+        "evidence_score_0_100": 69.4,
+        "key_evidence": {
+          "M_post_skew_norm_frac_cons": 0.6607,
+          "M_post_A_skew_QG_frob_cos": 0.3429,
+          "M_post_A_skew_QG_p": 0.003199,
+          "s2_s4_J_curl_QG_frob_cos": 0.7464,
+          "s2_s4_J_curl_QG_p": 0.0002,
+          "element_turning_angle_QG_r": 0.9103,
+          "cyclic_vs_mono_turn_p_QG": [
+            1.0,
+            0.02072
+          ]
+        },
+        "rank": 2
+      },
+      {
+        "campaign_id": "Campaign_1",
+        "title": "Wild-Corpus Mendeleev Hole & Isotope Hunt",
+        "evidence_score_0_100": 69.0,
+        "key_evidence": {
+          "P_perp_5D_heldout208_procrustes_r": 0.754,
+          "P_perp_5D_heldout208_p": 0.0002,
+          "P_perp_5D_optima128_procrustes_r": 0.7393,
+          "verified_cross_domain_isotopes": 2,
+          "verified_isotope_names": [
+            "A2_Congestion_Thrashing",
+            "A8_Cascading_Spillover"
+          ],
+          "K12_cross_species_ari": 0.3644
+        },
+        "rank": 3
+      }
+    ]
+  }
+}

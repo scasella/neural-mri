@@ -1,0 +1,134 @@
+{
+  "repo_id": "google/cellgemma-e4b",
+  "commit_sha": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "elapsed_seconds": 59.69,
+  "total_wire_mb": 616.11,
+  "lm_head_tied": true,
+  "per_layer_embeddings_present": true,
+  "mid_local_layer": 22,
+  "mid_local_type": "sliding_attention",
+  "mid_global_layer": 23,
+  "mid_global_type": "full_attention",
+  "gene_vocab_summary": {
+    "n_total_genes": 19884,
+    "n_dedicated_gene_tokens": 19721,
+    "dedicated_id_range": [
+      262144,
+      281864
+    ],
+    "n_base_vocab_gene_tokens": 163,
+    "sign_tokens": {
+      "+": 236862,
+      "-": 236772,
+      "\u2581+": 900,
+      "\u2581-": 753
+    }
+  },
+  "tensor_shapes": {
+    "embed_tokens_full": [
+      282240,
+      2560
+    ],
+    "gene_embed_tokens": [
+      19884,
+      2560
+    ],
+    "per_layer_embeddings_full": [
+      282240,
+      10752
+    ],
+    "gene_per_layer_embeddings": [
+      19884,
+      42,
+      256
+    ],
+    "local_L22.self_attn.q_proj.weight": [
+      2048,
+      2560
+    ],
+    "local_L22.self_attn.k_proj.weight": [
+      512,
+      2560
+    ],
+    "local_L22.self_attn.v_proj.weight": [
+      512,
+      2560
+    ],
+    "local_L22.self_attn.o_proj.weight": [
+      2560,
+      2048
+    ],
+    "local_L22.self_attn.q_norm.weight": [
+      256
+    ],
+    "local_L22.self_attn.k_norm.weight": [
+      256
+    ],
+    "local_L22.per_layer_projection.weight": [
+      2560,
+      256
+    ],
+    "local_L22.per_layer_input_gate.weight": [
+      256,
+      2560
+    ],
+    "local_L22.layer_scalar": [
+      1
+    ],
+    "global_L23.self_attn.q_proj.weight": [
+      4096,
+      2560
+    ],
+    "global_L23.self_attn.k_proj.weight": [
+      1024,
+      2560
+    ],
+    "global_L23.self_attn.v_proj.weight": [
+      1024,
+      2560
+    ],
+    "global_L23.self_attn.o_proj.weight": [
+      2560,
+      4096
+    ],
+    "global_L23.self_attn.q_norm.weight": [
+      512
+    ],
+    "global_L23.self_attn.k_norm.weight": [
+      512
+    ],
+    "global_L23.per_layer_projection.weight": [
+      2560,
+      256
+    ],
+    "global_L23.per_layer_input_gate.weight": [
+      256,
+      2560
+    ],
+    "global_L23.layer_scalar": [
+      1
+    ]
+  },
+  "slice_files": {
+    "gene_embeddings.npz": {
+      "bytes": 210908932,
+      "sha256": "342aafc274d5664684f19a354e1f5c82cff33d3fc4c13e3578125a2911a7cbb5"
+    },
+    "gene_per_layer_embeddings.npz": {
+      "bytes": 427838470,
+      "sha256": "f4c38b70944510ebae638eba0564aa28a38d703167f207091afd023882d97d6f"
+    },
+    "mid_layer_attention.safetensors": {
+      "bytes": 167780200,
+      "sha256": "4927117525f520f4c5cbdd3889da96e74811be01fffd84688a7d2417aa7bd8e1"
+    },
+    "gene_vocab.json": {
+      "bytes": 2482094,
+      "sha256": "6b934e2122e635a67d295140ab6d019e53929c2521720e73ccd4be2b278365b6"
+    },
+    "config.json": {
+      "bytes": 2754,
+      "sha256": "5a5168fb3b261feb3af004084ee1f9335a113bbb3eaa065ba6abc6fdb73f595d"
+    }
+  }
+}

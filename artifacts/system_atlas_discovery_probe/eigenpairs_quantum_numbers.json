@@ -1,0 +1,2707 @@
+{
+  "a1_spectral_audit": {
+    "n_permutations": 5000,
+    "M_rem": {
+      "shape": [
+        12,
+        20
+      ],
+      "qwen": {
+        "singular_values": [
+          0.0396,
+          0.0364,
+          0.031,
+          0.0252,
+          0.0237,
+          0.0158,
+          0.0141,
+          0.0101,
+          0.0081,
+          0.0061,
+          0.0049,
+          0.003
+        ],
+        "effective_rank": 8.2855,
+        "cumulative_energy": [
+          0.2737,
+          0.5045,
+          0.672,
+          0.7825,
+          0.8801,
+          0.9238,
+          0.9586,
+          0.9763,
+          0.9878,
+          0.9942,
+          0.9984,
+          1.0
+        ],
+        "top6_energy_frac": 0.9238
+      },
+      "granite": {
+        "singular_values": [
+          0.0434,
+          0.0365,
+          0.0318,
+          0.0293,
+          0.0254,
+          0.0182,
+          0.0133,
+          0.0101,
+          0.009,
+          0.0065,
+          0.0053,
+          0.0047
+        ],
+        "effective_rank": 8.3623,
+        "cumulative_energy": [
+          0.2896,
+          0.4942,
+          0.6495,
+          0.7812,
+          0.8802,
+          0.9308,
+          0.9579,
+          0.9734,
+          0.9859,
+          0.9923,
+          0.9967,
+          1.0
+        ],
+        "top6_energy_frac": 0.9308
+      },
+      "consensus": {
+        "singular_values": [
+          0.0471,
+          0.0408,
+          0.0363,
+          0.0316,
+          0.0284,
+          0.0198,
+          0.0146,
+          0.0113,
+          0.0089,
+          0.0072,
+          0.0055,
+          0.0043
+        ],
+        "effective_rank": 8.2602,
+        "cumulative_energy": [
+          0.2806,
+          0.4905,
+          0.657,
+          0.7833,
+          0.8849,
+          0.9343,
+          0.9613,
+          0.9774,
+          0.9873,
+          0.9938,
+          0.9976,
+          1.0
+        ],
+        "top6_energy_frac": 0.9343
+      },
+      "cross_species_frob_cos": 0.9333,
+      "cross_species_frob_p": 0.0002,
+      "cross_species_frob_null_sd": 0.0843,
+      "hungarian_top6": {
+        "pairs": [
+          {
+            "qwen_mode": 1,
+            "granite_mode": 1,
+            "abs_u_cos": 0.9229,
+            "abs_v_cos": 0.924,
+            "product": 0.8528
+          },
+          {
+            "qwen_mode": 2,
+            "granite_mode": 2,
+            "abs_u_cos": 0.686,
+            "abs_v_cos": 0.6474,
+            "product": 0.4441
+          },
+          {
+            "qwen_mode": 3,
+            "granite_mode": 3,
+            "abs_u_cos": 0.6415,
+            "abs_v_cos": 0.6081,
+            "product": 0.3901
+          },
+          {
+            "qwen_mode": 4,
+            "granite_mode": 4,
+            "abs_u_cos": 0.8255,
+            "abs_v_cos": 0.849,
+            "product": 0.7008
+          },
+          {
+            "qwen_mode": 5,
+            "granite_mode": 5,
+            "abs_u_cos": 0.8592,
+            "abs_v_cos": 0.8507,
+            "product": 0.7309
+          },
+          {
+            "qwen_mode": 6,
+            "granite_mode": 6,
+            "abs_u_cos": 0.9348,
+            "abs_v_cos": 0.8944,
+            "product": 0.8361
+          }
+        ],
+        "sum_uv_product": 3.9549,
+        "mean_abs_u_cos": 0.8117,
+        "mean_abs_v_cos": 0.7956,
+        "perm_5k_p": 0.0002,
+        "perm_5k_null_mean": 0.8139,
+        "perm_5k_null_sd": 0.1681
+      }
+    },
+    "M_post": {
+      "shape": [
+        12,
+        12
+      ],
+      "qwen": {
+        "singular_values": [
+          0.0059,
+          0.0047,
+          0.0042,
+          0.0031,
+          0.0027,
+          0.0018,
+          0.0014,
+          0.0012,
+          0.0011,
+          0.0008,
+          0.0004,
+          0.0
+        ],
+        "effective_rank": 7.4557,
+        "cumulative_energy": [
+          0.3451,
+          0.5704,
+          0.7495,
+          0.8437,
+          0.9143,
+          0.9457,
+          0.9658,
+          0.9807,
+          0.9923,
+          0.9982,
+          1.0,
+          1.0
+        ],
+        "top6_energy_frac": 0.9457
+      },
+      "granite": {
+        "singular_values": [
+          0.0072,
+          0.0053,
+          0.0046,
+          0.0041,
+          0.0028,
+          0.0026,
+          0.0022,
+          0.0015,
+          0.0011,
+          0.0006,
+          0.0004,
+          0.0002
+        ],
+        "effective_rank": 7.5528,
+        "cumulative_energy": [
+          0.3624,
+          0.564,
+          0.7126,
+          0.8322,
+          0.8883,
+          0.9371,
+          0.9702,
+          0.9864,
+          0.9957,
+          0.9985,
+          0.9998,
+          1.0
+        ],
+        "top6_energy_frac": 0.9371
+      },
+      "consensus": {
+        "singular_values": [
+          0.0051,
+          0.0044,
+          0.0038,
+          0.0035,
+          0.0031,
+          0.0021,
+          0.0015,
+          0.0012,
+          0.0008,
+          0.0005,
+          0.0003,
+          0.0001
+        ],
+        "effective_rank": 7.628,
+        "cumulative_energy": [
+          0.2869,
+          0.5027,
+          0.6623,
+          0.7945,
+          0.8989,
+          0.9497,
+          0.9742,
+          0.99,
+          0.9968,
+          0.9991,
+          0.9999,
+          1.0
+        ],
+        "top6_energy_frac": 0.9497
+      },
+      "cross_species_frob_cos": 0.3725,
+      "cross_species_frob_p": 0.0002,
+      "cross_species_frob_null_sd": 0.0889,
+      "hungarian_top6": {
+        "pairs": [
+          {
+            "qwen_mode": 1,
+            "granite_mode": 5,
+            "abs_u_cos": 0.9059,
+            "abs_v_cos": 0.4476,
+            "product": 0.4055
+          },
+          {
+            "qwen_mode": 2,
+            "granite_mode": 6,
+            "abs_u_cos": 0.2461,
+            "abs_v_cos": 0.1173,
+            "product": 0.0289
+          },
+          {
+            "qwen_mode": 3,
+            "granite_mode": 3,
+            "abs_u_cos": 0.7944,
+            "abs_v_cos": 0.6524,
+            "product": 0.5182
+          },
+          {
+            "qwen_mode": 4,
+            "granite_mode": 1,
+            "abs_u_cos": 0.1887,
+            "abs_v_cos": 0.5078,
+            "product": 0.0958
+          },
+          {
+            "qwen_mode": 5,
+            "granite_mode": 4,
+            "abs_u_cos": 0.48,
+            "abs_v_cos": 0.3883,
+            "product": 0.1864
+          },
+          {
+            "qwen_mode": 6,
+            "granite_mode": 2,
+            "abs_u_cos": 0.3479,
+            "abs_v_cos": 0.7127,
+            "product": 0.248
+          }
+        ],
+        "sum_uv_product": 1.4827,
+        "mean_abs_u_cos": 0.4938,
+        "mean_abs_v_cos": 0.471,
+        "perm_5k_p": 0.0018,
+        "perm_5k_null_mean": 0.8756,
+        "perm_5k_null_sd": 0.1749
+      },
+      "sym_vs_skew": {
+        "skew_norm_frac_qwen": 0.6685,
+        "skew_norm_frac_granite": 0.6722,
+        "skew_norm_frac_consensus": 0.6607,
+        "sym_norm_frac_consensus": 0.7506,
+        "S_sym_cross_species_frob_cos": 0.3967,
+        "S_sym_cross_species_p": 0.0002,
+        "S_sym_null_sd": 0.1114,
+        "A_skew_cross_species_frob_cos": 0.3429,
+        "A_skew_cross_species_p": 0.003199,
+        "A_skew_null_sd": 0.1216,
+        "consensus_imag_eig_energy_frac": 0.3281
+      }
+    }
+  },
+  "a2_quantum_codebook": {
+    "n_bootstrap": 1000,
+    "unique_ternary_codes": 8,
+    "rows": [
+      {
+        "archetype": "A1_Autocatalytic_Runaway",
+        "short": "A1",
+        "n_train": 38,
+        "mean_z": [
+          0.6734,
+          0.01,
+          -0.0159,
+          0.9996,
+          0.5211,
+          -0.6944
+        ],
+        "ci95_lo": [
+          0.4935,
+          -0.1519,
+          -0.2623,
+          0.8091,
+          0.2311,
+          -1.0249
+        ],
+        "ci95_hi": [
+          0.8537,
+          0.1866,
+          0.2448,
+          1.1986,
+          0.797,
+          -0.4118
+        ],
+        "ternary_code": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          -1
+        ],
+        "ternary_str": "+00++-"
+      },
+      {
+        "archetype": "A2_Congestion_Thrashing",
+        "short": "A2",
+        "n_train": 38,
+        "mean_z": [
+          0.7262,
+          0.9151,
+          0.0161,
+          0.0452,
+          -1.411,
+          0.5906
+        ],
+        "ci95_lo": [
+          0.5535,
+          0.7413,
+          -0.237,
+          -0.1489,
+          -1.6072,
+          0.376
+        ],
+        "ci95_hi": [
+          0.9049,
+          1.087,
+          0.2906,
+          0.2385,
+          -1.199,
+          0.8043
+        ],
+        "ternary_code": [
+          1,
+          1,
+          0,
+          0,
+          -1,
+          1
+        ],
+        "ternary_str": "++00-+"
+      },
+      {
+        "archetype": "A3_Delayed_Oscillation",
+        "short": "A3",
+        "n_train": 38,
+        "mean_z": [
+          -0.6451,
+          0.0545,
+          -0.2312,
+          -1.5441,
+          0.1657,
+          -0.1898
+        ],
+        "ci95_lo": [
+          -0.8645,
+          -0.1734,
+          -0.3969,
+          -1.7838,
+          -0.0596,
+          -0.4887
+        ],
+        "ci95_hi": [
+          -0.4263,
+          0.301,
+          -0.0692,
+          -1.2836,
+          0.4074,
+          0.113
+        ],
+        "ternary_code": [
+          -1,
+          0,
+          -1,
+          -1,
+          0,
+          0
+        ],
+        "ternary_str": "-0--00"
+      },
+      {
+        "archetype": "A4_Proxy_Metric_Gaming",
+        "short": "A4",
+        "n_train": 38,
+        "mean_z": [
+          -0.3429,
+          -0.2974,
+          1.759,
+          -0.4344,
+          0.2991,
+          0.0764
+        ],
+        "ci95_lo": [
+          -0.5143,
+          -0.4793,
+          1.57,
+          -0.6362,
+          0.0742,
+          -0.1706
+        ],
+        "ci95_hi": [
+          -0.1695,
+          -0.093,
+          1.983,
+          -0.222,
+          0.5211,
+          0.3487
+        ],
+        "ternary_code": [
+          -1,
+          -1,
+          1,
+          -1,
+          1,
+          0
+        ],
+        "ternary_str": "--+-+0"
+      },
+      {
+        "archetype": "A5_Commons_Depletion",
+        "short": "A5",
+        "n_train": 38,
+        "mean_z": [
+          1.0891,
+          -0.0031,
+          -0.3813,
+          -0.5051,
+          0.6445,
+          0.5256
+        ],
+        "ci95_lo": [
+          0.8887,
+          -0.1864,
+          -0.6223,
+          -0.714,
+          0.3649,
+          0.2763
+        ],
+        "ci95_hi": [
+          1.286,
+          0.186,
+          -0.1437,
+          -0.2996,
+          0.9307,
+          0.7483
+        ],
+        "ternary_code": [
+          1,
+          0,
+          -1,
+          -1,
+          1,
+          1
+        ],
+        "ternary_str": "+0--++"
+      },
+      {
+        "archetype": "A6_Buffer_Cliff_Collapse",
+        "short": "A6",
+        "n_train": 38,
+        "mean_z": [
+          -1.6038,
+          0.2687,
+          -0.8366,
+          0.2073,
+          0.2952,
+          0.3793
+        ],
+        "ci95_lo": [
+          -1.7771,
+          0.0895,
+          -0.9979,
+          0.0076,
+          0.0584,
+          0.1318
+        ],
+        "ci95_hi": [
+          -1.4235,
+          0.4615,
+          -0.6901,
+          0.3895,
+          0.5555,
+          0.6125
+        ],
+        "ternary_code": [
+          -1,
+          1,
+          -1,
+          1,
+          1,
+          1
+        ],
+        "ternary_str": "-+-+++"
+      },
+      {
+        "archetype": "A7_Circular_Deadlock",
+        "short": "A7",
+        "n_train": 38,
+        "mean_z": [
+          0.068,
+          -1.8067,
+          -0.4801,
+          0.4146,
+          -0.7739,
+          0.0282
+        ],
+        "ci95_lo": [
+          -0.0784,
+          -1.991,
+          -0.6743,
+          0.2375,
+          -0.9676,
+          -0.2682
+        ],
+        "ci95_hi": [
+          0.2439,
+          -1.6246,
+          -0.2619,
+          0.6011,
+          -0.5686,
+          0.3301
+        ],
+        "ternary_code": [
+          0,
+          -1,
+          -1,
+          1,
+          -1,
+          0
+        ],
+        "ternary_str": "0--+-0"
+      },
+      {
+        "archetype": "A8_Cascading_Spillover",
+        "short": "A8",
+        "n_train": 38,
+        "mean_z": [
+          0.035,
+          0.8589,
+          0.1699,
+          0.817,
+          0.2593,
+          -0.716
+        ],
+        "ci95_lo": [
+          -0.123,
+          0.6539,
+          -0.066,
+          0.6141,
+          0.0324,
+          -1.0901
+        ],
+        "ci95_hi": [
+          0.196,
+          1.05,
+          0.4097,
+          1.0208,
+          0.4657,
+          -0.3533
+        ],
+        "ternary_code": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          -1
+        ],
+        "ternary_str": "0+0++-"
+      }
+    ],
+    "zero_shot_decoding": {
+      "consensus_6D_quantum_numbers": {
+        "space": "Consensus_6D_QuantumNumbers",
+        "dim": 6,
+        "nearest_centroid_val_acc": 0.7625,
+        "nearest_centroid_optima_acc": 0.8516,
+        "nearest_centroid_software_acc": 0.875,
+        "nearest_centroid_powergrid_acc": 0.8281,
+        "linear_probe_val_acc": 0.75,
+        "linear_probe_optima_acc": 0.8516,
+        "twin_retrieval_optima_top1": 0.75,
+        "twin_retrieval_optima_top3": 0.9141
+      },
+      "consensus_12D_full_quotient": {
+        "space": "Consensus_12D_FullQuotient",
+        "dim": 12,
+        "nearest_centroid_val_acc": 0.7875,
+        "nearest_centroid_optima_acc": 0.8516,
+        "nearest_centroid_software_acc": 0.8906,
+        "nearest_centroid_powergrid_acc": 0.8125,
+        "linear_probe_val_acc": 0.825,
+        "linear_probe_optima_acc": 0.8516,
+        "twin_retrieval_optima_top1": 0.7578,
+        "twin_retrieval_optima_top3": 0.8906
+      },
+      "consensus_6D_complement_modes7to12": {
+        "space": "Consensus_6D_Complement_7_12",
+        "dim": 6,
+        "nearest_centroid_val_acc": 0.2375,
+        "nearest_centroid_optima_acc": 0.2734,
+        "nearest_centroid_software_acc": 0.2656,
+        "nearest_centroid_powergrid_acc": 0.2812,
+        "linear_probe_val_acc": 0.325,
+        "linear_probe_optima_acc": 0.3281,
+        "twin_retrieval_optima_top1": 0.2422,
+        "twin_retrieval_optima_top3": 0.4766
+      },
+      "qwen_6D_quantum_numbers": {
+        "space": "Qwen_6D_QuantumNumbers",
+        "dim": 6,
+        "nearest_centroid_val_acc": 0.6875,
+        "nearest_centroid_optima_acc": 0.8359,
+        "nearest_centroid_software_acc": 0.8594,
+        "nearest_centroid_powergrid_acc": 0.8125,
+        "linear_probe_val_acc": 0.7,
+        "linear_probe_optima_acc": 0.8125,
+        "twin_retrieval_optima_top1": 0.6406,
+        "twin_retrieval_optima_top3": 0.8672
+      },
+      "qwen_12D_full_quotient": {
+        "space": "Qwen_12D_FullQuotient",
+        "dim": 12,
+        "nearest_centroid_val_acc": 0.7125,
+        "nearest_centroid_optima_acc": 0.8281,
+        "nearest_centroid_software_acc": 0.8594,
+        "nearest_centroid_powergrid_acc": 0.7969,
+        "linear_probe_val_acc": 0.725,
+        "linear_probe_optima_acc": 0.8438,
+        "twin_retrieval_optima_top1": 0.6641,
+        "twin_retrieval_optima_top3": 0.8594
+      },
+      "granite_6D_quantum_numbers": {
+        "space": "Granite_6D_QuantumNumbers",
+        "dim": 6,
+        "nearest_centroid_val_acc": 0.8,
+        "nearest_centroid_optima_acc": 0.7734,
+        "nearest_centroid_software_acc": 0.7656,
+        "nearest_centroid_powergrid_acc": 0.7812,
+        "linear_probe_val_acc": 0.8125,
+        "linear_probe_optima_acc": 0.7969,
+        "twin_retrieval_optima_top1": 0.6562,
+        "twin_retrieval_optima_top3": 0.8281
+      },
+      "granite_12D_full_quotient": {
+        "space": "Granite_12D_FullQuotient",
+        "dim": 12,
+        "nearest_centroid_val_acc": 0.775,
+        "nearest_centroid_optima_acc": 0.8047,
+        "nearest_centroid_software_acc": 0.8281,
+        "nearest_centroid_powergrid_acc": 0.7812,
+        "linear_probe_val_acc": 0.8375,
+        "linear_probe_optima_acc": 0.8203,
+        "twin_retrieval_optima_top1": 0.7109,
+        "twin_retrieval_optima_top3": 0.8984
+      },
+      "retention_ratio_consensus_optima_nc": 1.0,
+      "retention_ratio_consensus_optima_twin1": 0.9897
+    },
+    "contrast_cards": [
+      {
+        "mode": 1,
+        "feature_name": "B_rem_1",
+        "singular_value_consensus": 0.0471,
+        "positive_pole_archetypes": [
+          "A5 (+1.09)",
+          "A2 (+0.73)",
+          "A1 (+0.67)"
+        ],
+        "negative_pole_archetypes": [
+          "A6 (-1.60)",
+          "A3 (-0.65)",
+          "A4 (-0.34)"
+        ],
+        "top4_positive_noncs": [
+          {
+            "case_id": "chem_A5_04",
+            "domain": "Chemical_Thermal_Process",
+            "archetype": "A5_Commons_Depletion",
+            "subsystem": "Shared Solvent Recovery Distillation Tank",
+            "z_k": 0.6372,
+            "v_k_stab": 0.4291,
+            "v_k_back": 0.1105,
+            "bilinear_torque_stab": 0.2734,
+            "crisis_peak_sentence": "Synthesis teams quit segregating water rinses and dark tars locally, dumping contaminated wash batches straight down the slop pipe. Emulsified slops blind recovery still trays continuously, cutting purified solvent return below half requirement for every reactor bay.",
+            "stabilize_remedy": "Assign weekly recovery-still feed quotas per synthesis building and bill escalating disposal tariffs on unsegregated wet solvent batches."
+          },
+          {
+            "case_id": "biol_A5_01",
+            "domain": "Biology_Physiology",
+            "archetype": "A5_Commons_Depletion",
+            "subsystem": "Solid Tumor Microenvironment Glucose Competition",
+            "z_k": 0.6157,
+            "v_k_stab": 0.3163,
+            "v_k_back": 0.0437,
+            "bilinear_torque_stab": 0.1948,
+            "crisis_peak_sentence": "Malignant cells and infiltrating cytotoxic T lymphocytes siphon from the same interstitial sugar supply; collective uptake outstrips sparse capillary delivery. Interstitial glucose empties across the tumor core, pushing effector T cells into exhaustion as acidic lactate blunts antitumor immunity.",
+            "stabilize_remedy": "Block malignant hexokinase glucose uptake selectively, add metabolic checkpoint agents, and reserve interstitial sugar allotments for infiltrating cytotoxic T lymphocytes."
+          },
+          {
+            "case_id": "traf_A5_02",
+            "domain": "Traffic_Civil_Logistics",
+            "archetype": "A5_Commons_Depletion",
+            "subsystem": "Harbor Outer Anchorage and Pilot-Boat Pool",
+            "z_k": 0.6025,
+            "v_k_stab": 0.2555,
+            "v_k_back": -0.1052,
+            "bilinear_torque_stab": 0.1539,
+            "crisis_peak_sentence": "Captains burn heavy bunker oil sprinting to claim outer-bay anchor circles ahead of rivals, crowding safety anchor zones tightly and stretching pilot launches thin. Packed anchorages raise hull collision hazards and delay harbor pilot boarding across vessels calling at port.",
+            "stabilize_remedy": "Issue booked berth-slot appointments weeks offshore paired with graduated anchorage usage fees across ships entering the busy coastal estuary."
+          },
+          {
+            "case_id": "orga_A5_08",
+            "domain": "Organizations_Law_Incentives",
+            "archetype": "A5_Commons_Depletion",
+            "subsystem": "Shared Industrial Port Customs Inspection Lane",
+            "z_k": 0.597,
+            "v_k_stab": 0.1665,
+            "v_k_back": -0.0243,
+            "bilinear_torque_stab": 0.0994,
+            "crisis_peak_sentence": "Shipping agents steer unverified bulk merchandise into the express gate to dodge standard dock queues at competing importers' expense. Customs officers bog down in routine paperwork discrepancies, slowing express freight to a crawl and spoiling perishable cargo across terminals.",
+            "stabilize_remedy": "Issue metered monthly express-gate passes per customs broker and collect escalating inspection tariffs on supplemental cargo container manifests."
+          }
+        ],
+        "top4_negative_noncs": [
+          {
+            "case_id": "chem_A6_05",
+            "domain": "Chemical_Thermal_Process",
+            "archetype": "A6_Buffer_Cliff_Collapse",
+            "subsystem": "Activated-Carbon Vapor Recovery Canister",
+            "z_k": -0.7886,
+            "v_k_stab": -0.1785,
+            "v_k_back": 0.4002,
+            "bilinear_torque_stab": 0.1407,
+            "crisis_peak_sentence": "Upper carbon granules captured the extra benzene vapor across six quiet weeks; stack emission displays held flat at zero. Saturation crosses the outlet layer suddenly, discharging concentrated benzene plumes straight up the chimney and sounding perimeter alarms.",
+            "stabilize_remedy": "Mount mid-bed hydrocarbon sensors along the carbon vessel and replace worn railcar dome gaskets while shortening steam regeneration intervals."
+          },
+          {
+            "case_id": "biol_A6_05",
+            "domain": "Biology_Physiology",
+            "archetype": "A6_Buffer_Cliff_Collapse",
+            "subsystem": "Substantia Nigra Dopaminergic Reserve Loss",
+            "z_k": -0.7652,
+            "v_k_stab": -0.2358,
+            "v_k_back": 0.1421,
+            "bilinear_torque_stab": 0.1804,
+            "crisis_peak_sentence": "Surviving nigral axons sprout wider terminal branches and speed tyrosine hydroxylase turnover, preserving brisk clinic finger-tapping exams across years of loss. Beyond seventy-part nigral attrition, motor control breaks down suddenly, though tremors had never surfaced, bringing rigid bradykinesia.",
+            "stabilize_remedy": "Order striatal dopamine-transporter imaging, run synuclein seed assays, and launch aerobic training plus upstream proteostasis therapy before tremor appears."
+          },
+          {
+            "case_id": "biol_A6_01",
+            "domain": "Biology_Physiology",
+            "archetype": "A6_Buffer_Cliff_Collapse",
+            "subsystem": "Venous Capacitance Hemorrhagic Shock",
+            "z_k": -0.7604,
+            "v_k_stab": -0.2527,
+            "v_k_back": -0.0488,
+            "bilinear_torque_stab": 0.1921,
+            "crisis_peak_sentence": "Sympathetic venoconstriction transfers splanchnic blood into central veins; brachial systolic numbers stay stable across the first full liter of blood loss. At complete venous emptying, cardiac preload vanishes and arterial pressure plunges into pulseless shock within minutes.",
+            "stabilize_remedy": "Inspect inferior vena cava ultrasound during triage, check shock-index rises, and stop concealed arterial bleeding with prompt splenic embolization."
+          },
+          {
+            "case_id": "orga_A6_03",
+            "domain": "Organizations_Law_Incentives",
+            "archetype": "A6_Buffer_Cliff_Collapse",
+            "subsystem": "Senior Nursing Staff Goodwill Burnout",
+            "z_k": -0.7595,
+            "v_k_stab": -0.0558,
+            "v_k_back": 0.6947,
+            "bilinear_torque_stab": 0.0424,
+            "crisis_peak_sentence": "Veteran clinicians covered unpaid double shifts and skipped meal breaks over eighteen months; ward infection charts looked green and patient ratings shone. Burned-out senior nurses submit coordinated resignations inside three weeks, shutting half the hospital intensive-care beds.",
+            "stabilize_remedy": "Monitor nurse overtime hours and fatigue scores monthly and fund permanent ward staffing rosters covering chronic intensive-care demand across shifts."
+          }
+        ],
+        "top4_aligned_stabilizing_remedies": [
+          {
+            "case_id": "ecol_A6_05",
+            "domain": "Ecology_EarthSystems",
+            "archetype": "A6_Buffer_Cliff_Collapse",
+            "subsystem": "Temperate Prairie Deep Subsoil Moisture Drain",
+            "z_k": -0.6839,
+            "v_k_stab": -0.4166,
+            "v_k_back": 0.0512,
+            "bilinear_torque_stab": 0.2849,
+            "crisis_peak_sentence": "Deep alfalfa and bluestem pull continuously on ancient subsoil moisture, letting hay balers cut large loads through three dry summers. At empty two-meter capillary moisture, July heat wilts regional fields in a single week, though spring rains appeared ordinary.",
+            "stabilize_remedy": "Inspect two-meter neutron soil-moisture probes across fields, adopt no-till crop residue mulching, and expand winter snow-fence recharge across northern plains.",
+            "pole": "-"
+          },
+          {
+            "case_id": "chem_A5_04",
+            "domain": "Chemical_Thermal_Process",
+            "archetype": "A5_Commons_Depletion",
+            "subsystem": "Shared Solvent Recovery Distillation Tank",
+            "z_k": 0.6372,
+            "v_k_stab": 0.4291,
+            "v_k_back": 0.1105,
+            "bilinear_torque_stab": 0.2734,
+            "crisis_peak_sentence": "Synthesis teams quit segregating water rinses and dark tars locally, dumping contaminated wash batches straight down the slop pipe. Emulsified slops blind recovery still trays continuously, cutting purified solvent return below half requirement for every reactor bay.",
+            "stabilize_remedy": "Assign weekly recovery-still feed quotas per synthesis building and bill escalating disposal tariffs on unsegregated wet solvent batches.",
+            "pole": "+"
+          },
+          {
+            "case_id": "traf_A6_07",
+            "domain": "Traffic_Civil_Logistics",
+            "archetype": "A6_Buffer_Cliff_Collapse",
+            "subsystem": "Port Ship-Channel Under-Keel Clearance Margin",
+            "z_k": -0.5037,
+            "v_k_stab": -0.5176,
+            "v_k_back": -0.2283,
+            "bilinear_torque_stab": 0.2607,
+            "crisis_peak_sentence": "Deep-draft container vessels dock on schedule year after year; river silt raises the outer bar and trims under-keel clearance inch by inch. A low spring tide strips remaining water depth abruptly, stranding six loaded container ships outside harbor buoys.",
+            "stabilize_remedy": "Run monthly multibeam sonar depth surveys across outer bars and trigger maintenance dredging contracts early when siltation trims authorized depth.",
+            "pole": "-"
+          },
+          {
+            "case_id": "biol_A5_05",
+            "domain": "Biology_Physiology",
+            "archetype": "A5_Commons_Depletion",
+            "subsystem": "Bone Marrow Hematopoietic Stem Niche Competition",
+            "z_k": 0.5406,
+            "v_k_stab": 0.46,
+            "v_k_back": 0.2394,
+            "bilinear_torque_stab": 0.2487,
+            "crisis_peak_sentence": "Proliferating clonal cells monopolize niche cytokines, oxygen, and osteoblastic docking pockets, outpacing normal quiescence signals across the marrow cavity. Healthy red-cell and platelet lines lose supportive stroma, though peripheral transfusions continue, plunging the patient into pancytopenia.",
+            "stabilize_remedy": "Administer selective clonal kinase blockers to curb mutant progenitor expansion and reserve marrow stromal cytokine shares for healthy hematopoietic lineages.",
+            "pole": "+"
+          }
+        ],
+        "balanced_pole_remedies": {
+          "positive_pole": [
+            {
+              "case_id": "chem_A5_04",
+              "domain": "Chemical_Thermal_Process",
+              "archetype": "A5_Commons_Depletion",
+              "subsystem": "Shared Solvent Recovery Distillation Tank",
+              "z_k": 0.6372,
+              "v_k_stab": 0.4291,
+              "v_k_back": 0.1105,
+              "bilinear_torque_stab": 0.2734,
+              "crisis_peak_sentence": "Synthesis teams quit segregating water rinses and dark tars locally, dumping contaminated wash batches straight down the slop pipe. Emulsified slops blind recovery still trays continuously, cutting purified solvent return below half requirement for every reactor bay.",
+              "stabilize_remedy": "Assign weekly recovery-still feed quotas per synthesis building and bill escalating disposal tariffs on unsegregated wet solvent batches."
+            },
+            {
+              "case_id": "biol_A5_05",
+              "domain": "Biology_Physiology",
+              "archetype": "A5_Commons_Depletion",
+              "subsystem": "Bone Marrow Hematopoietic Stem Niche Competition",
+              "z_k": 0.5406,
+              "v_k_stab": 0.46,
+              "v_k_back": 0.2394,
+              "bilinear_torque_stab": 0.2487,
+              "crisis_peak_sentence": "Proliferating clonal cells monopolize niche cytokines, oxygen, and osteoblastic docking pockets, outpacing normal quiescence signals across the marrow cavity. Healthy red-cell and platelet lines lose supportive stroma, though peripheral transfusions continue, plunging the patient into pancytopenia.",
+              "stabilize_remedy": "Administer selective clonal kinase blockers to curb mutant progenitor expansion and reserve marrow stromal cytokine shares for healthy hematopoietic lineages."
+            }
+          ],
+          "negative_pole": [
+            {
+              "case_id": "ecol_A6_05",
+              "domain": "Ecology_EarthSystems",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "subsystem": "Temperate Prairie Deep Subsoil Moisture Drain",
+              "z_k": -0.6839,
+              "v_k_stab": -0.4166,
+              "v_k_back": 0.0512,
+              "bilinear_torque_stab": 0.2849,
+              "crisis_peak_sentence": "Deep alfalfa and bluestem pull continuously on ancient subsoil moisture, letting hay balers cut large loads through three dry summers. At empty two-meter capillary moisture, July heat wilts regional fields in a single week, though spring rains appeared ordinary.",
+              "stabilize_remedy": "Inspect two-meter neutron soil-moisture probes across fields, adopt no-till crop residue mulching, and expand winter snow-fence recharge across northern plains."
+            },
+            {
+              "case_id": "traf_A6_07",
+              "domain": "Traffic_Civil_Logistics",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "subsystem": "Port Ship-Channel Under-Keel Clearance Margin",
+              "z_k": -0.5037,
+              "v_k_stab": -0.5176,
+              "v_k_back": -0.2283,
+              "bilinear_torque_stab": 0.2607,
+              "crisis_peak_sentence": "Deep-draft container vessels dock on schedule year after year; river silt raises the outer bar and trims under-keel clearance inch by inch. A low spring tide strips remaining water depth abruptly, stranding six loaded container ships outside harbor buoys.",
+              "stabilize_remedy": "Run monthly multibeam sonar depth surveys across outer bars and trigger maintenance dredging contracts early when siltation trims authorized depth."
+            }
+          ]
+        },
+        "unseen_optima_twins": {
+          "positive_pole": [
+            {
+              "case_id": "powe_A1_04",
+              "domain": "PowerGrid_Embedded_Control",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "subsystem": "Solar Inverter PLL Weak-Grid Coupling",
+              "z_k": 0.7607,
+              "v_k_stab": -0.045,
+              "v_k_back": -0.1026,
+              "bilinear_torque_stab": -0.0342,
+              "crisis_peak_sentence": "Each inverter phase-locked loop tracks terminal angle and injects reactive amps proportional to measured angle shift; over high line impedance, injected amps bend bus angle further and magnify phase error. Growing angle divergence forces inverters into rapid over-voltage lockouts over the whole solar plant.",
+              "stabilize_remedy": "Adopt phase-locked loop tracking bandwidth down on weak feeders, push virtual damping resistance into inverter references, and turn on grid-forming droop across units across regional."
+            },
+            {
+              "case_id": "soft_A1_05",
+              "domain": "Distributed_Software_Systems",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "subsystem": "CDN Origin Shield Revalidation",
+              "z_k": 0.7194,
+              "v_k_stab": -0.1265,
+              "v_k_back": -0.0267,
+              "bilinear_torque_stab": -0.091,
+              "crisis_peak_sentence": "Concurrent misses hit the origin API past its 2,000 ms edge read timeout; proxies discard timed-out partial reads uncached, forcing subsequent visitor calls to miss origin again. Unthrottled revalidation misses swamp origin servers and return 504 gateway errors over the storefront.",
+              "stabilize_remedy": "Lengthen the stale-object serving window for background catalog refreshes, push staggered expiry jitter across the edge PoPs, and hold origin-shield request coalescing active."
+            }
+          ],
+          "negative_pole": [
+            {
+              "case_id": "soft_A6_02",
+              "domain": "Distributed_Software_Systems",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "subsystem": "Etcd MVCC Revision Quota Store",
+              "z_k": -0.7137,
+              "v_k_stab": 0.0859,
+              "v_k_back": 0.1466,
+              "bilinear_torque_stab": -0.0613,
+              "crisis_peak_sentence": "Through eleven sprints, API speed and pod placement stay healthy even as spare backend storage margin shrinks from 7 GB down to empty. Hitting the 8 GB mark triggers NOSPACE alarms and flips the entire Kubernetes control plane read-only overnight.",
+              "stabilize_remedy": "Introduce direct alerts when etcd backend-size-to-quota passes 60%, re-enable revision compaction, and trim high-churn ConfigMap writes during high-volume operational intervals during high-volume."
+            },
+            {
+              "case_id": "soft_A3_06",
+              "domain": "Distributed_Software_Systems",
+              "archetype": "A3_Delayed_Oscillation",
+              "subsystem": "Spark Dynamic Executor Allocator",
+              "z_k": -0.7008,
+              "v_k_stab": 0.0766,
+              "v_k_back": 0.1447,
+              "bilinear_torque_stab": -0.0537,
+              "crisis_peak_sentence": "After a brief batch slowdown, the allocator spawns seventy excess executors arriving beyond the burst; short frozen eviction kills sixty executors right before the coming backlog. Batch lag climbs strongly, collapses into frozen waste, and reverses nonstop across the shift.",
+              "stabilize_remedy": "Lift executor idle holds to 720 s, tighten scaling deltas at eight containers, and feed live Kafka offset speed into allocation during high-volume."
+            }
+          ]
+        }
+      },
+      {
+        "mode": 2,
+        "feature_name": "B_rem_2",
+        "singular_value_consensus": 0.0408,
+        "positive_pole_archetypes": [
+          "A2 (+0.92)",
+          "A8 (+0.86)",
+          "A6 (+0.27)"
+        ],
+        "negative_pole_archetypes": [
+          "A7 (-1.81)",
+          "A4 (-0.30)"
+        ],
+        "top4_positive_noncs": [
+          {
+            "case_id": "biol_A3_02",
+            "domain": "Biology_Physiology",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "Intensive Insulin Glycemic Titration",
+            "z_k": 0.6226,
+            "v_k_stab": -0.2836,
+            "v_k_back": -0.2603,
+            "bilinear_torque_stab": -0.1766,
+            "crisis_peak_sentence": "Large corrective boluses given during high post-meal readouts stack active subcutaneous hormone as blood sugar already dips, sparking neuroglycopenia and glucagon rebounds. Ward glucose charts flip between sweaty lows and ketotic highs across successive inpatient shifts.",
+            "stabilize_remedy": "Widen ward glucose target brackets, estimate active insulin on board, and deliver quarter-step bolus tweaks during multi-hour glucose reviews to smooth readings."
+          },
+          {
+            "case_id": "chem_A8_06",
+            "domain": "Chemical_Thermal_Process",
+            "archetype": "A8_Cascading_Spillover",
+            "subsystem": "Multi-Furnace Ethylene Steam Cracker Row",
+            "z_k": 0.5878,
+            "v_k_stab": 0.0506,
+            "v_k_back": -0.1688,
+            "bilinear_torque_stab": 0.0297,
+            "crisis_peak_sentence": "Elevated mass flux pushed Oak radiant coils past metal temperature ceilings in two hours, feeding extra gas into Ash, Elm, and Aspen units. High-temperature coil trips take cracking furnaces across the olefin row out of service before shift change.",
+            "stabilize_remedy": "Set per-furnace ethane feed ceilings and flare incoming pipeline gas on site during single cracking furnace decoking runs."
+          },
+          {
+            "case_id": "traf_A2_07",
+            "domain": "Traffic_Civil_Logistics",
+            "archetype": "A2_Congestion_Thrashing",
+            "subsystem": "Single-Lane Mountain Highway Work Zone",
+            "z_k": 0.573,
+            "v_k_stab": -0.1698,
+            "v_k_back": -0.2604,
+            "bilinear_torque_stab": -0.0973,
+            "crisis_peak_sentence": "Hurried sedans pull around orange cones onto narrow shoulders, trapping pilot trucks mid-canyon so flaggers stop both gates to back jammed vehicles out. Repeated manual clear-outs cut hourly canyon vehicle passages well below standard work-zone throughput.",
+            "stabilize_remedy": "Install upstream metering checkpoints miles before canyon turnouts and set solid barriers along single-lane segments so escorted convoys clear smoothly."
+          },
+          {
+            "case_id": "traf_A8_05",
+            "domain": "Traffic_Civil_Logistics",
+            "archetype": "A8_Cascading_Spillover",
+            "subsystem": "Cross-Country Freight Rail River-Bridge Outage",
+            "z_k": 0.5553,
+            "v_k_stab": -0.0765,
+            "v_k_back": -0.5639,
+            "bilinear_torque_stab": -0.0425,
+            "crisis_peak_sentence": "Carriers redirect stranded trains across an alternate railroad's bridge corridor busy with seasonal freight convoys, jamming that route inside a day and pushing overflow traffic onto southern spans. Multi-day schedule slippage sweeps across continental freight lines from coast to coast.",
+            "stabilize_remedy": "Set daily detour train caps over surviving river bridges, pause non-urgent bulk departures, and transload priority parcels onto regional highway shuttles."
+          }
+        ],
+        "top4_negative_noncs": [
+          {
+            "case_id": "chem_A7_05",
+            "domain": "Chemical_Thermal_Process",
+            "archetype": "A7_Circular_Deadlock",
+            "subsystem": "Steam-Turbine & Boiler Feed Pump Loop",
+            "z_k": -0.8662,
+            "v_k_stab": -0.199,
+            "v_k_back": 0.1329,
+            "bilinear_torque_stab": 0.1723,
+            "crisis_peak_sentence": "The steam-driven feed turbine needs header pressure off the boiler to spin; boiler ignition switches need pumped drum water to light. Following a trip, the powerhouse stands cold and unpressurized as turbine and burner stall each other.",
+            "stabilize_remedy": "Install an electric-motor jockey pump to fill boiler drums ahead of lighting and shorten ignition interlock release timers so steam builds."
+          },
+          {
+            "case_id": "orga_A7_01",
+            "domain": "Organizations_Law_Incentives",
+            "archetype": "A7_Circular_Deadlock",
+            "subsystem": "Tri-Agency Waterfront Development Permitting",
+            "z_k": -0.7962,
+            "v_k_stab": -0.4125,
+            "v_k_back": -0.0772,
+            "bilinear_torque_stab": 0.3284,
+            "crisis_peak_sentence": "City zoning wants port environmental clearance, port commissioners want a state coastal easement, and state boards expect stamped city zoning. Not a single waterfront building permit issues over fourteen stagnant months, stranding port contractors and idling crane crews.",
+            "stabilize_remedy": "Begin with municipal zoning clearance and enforce forty-day expiration triggers releasing port and coastal holds so waterfront construction permits move."
+          },
+          {
+            "case_id": "orga_A7_04",
+            "domain": "Organizations_Law_Incentives",
+            "archetype": "A7_Circular_Deadlock",
+            "subsystem": "International Extradition & Mutual Legal Assistance",
+            "z_k": -0.7943,
+            "v_k_stab": -0.3918,
+            "v_k_back": -0.1528,
+            "bilinear_torque_stab": 0.3112,
+            "crisis_peak_sentence": "Country A seals key witness affidavits to compel a Country B extradition warrant, yet Country B judges demand those affidavits to sign extradition. Cross-border fraud indictments sit stalled past statutory prosecution deadlines, letting indicted executives avoid trial.",
+            "stabilize_remedy": "Transmit redacted bank affidavits first under a binding treaty schedule backed by sixty-day judicial release overrides whenever partner ministries stall."
+          },
+          {
+            "case_id": "biol_A7_06",
+            "domain": "Biology_Physiology",
+            "archetype": "A7_Circular_Deadlock",
+            "subsystem": "Thyroid Hormone Activation And Hepatic Deiodinase Expression",
+            "z_k": -0.7567,
+            "v_k_stab": -0.646,
+            "v_k_back": -0.1549,
+            "bilinear_torque_stab": 0.4888,
+            "crisis_peak_sentence": "Hepatocytes depend on nuclear triiodothyronine receptor binding to transcribe fresh deiodinase enzyme, while peripheral cells require hepatic deiodinase to synthesize fresh triiodothyronine. Active thyroid hormone concentration and enzymatic conversion linger mutually dormant at minimal output even as hypothermia persists.",
+            "stabilize_remedy": "Administer staged low-dose intravenous triiodothyronine to trigger nuclear hepatic transcription, then transition back onto standard oral thyroxine tablets."
+          }
+        ],
+        "top4_aligned_stabilizing_remedies": [
+          {
+            "case_id": "econ_A7_07",
+            "domain": "Economics_Finance",
+            "archetype": "A7_Circular_Deadlock",
+            "subsystem": "Inter-Dealer Derivatives Novation Clearing Queue",
+            "z_k": -0.6783,
+            "v_k_stab": -0.7442,
+            "v_k_back": -0.3023,
+            "bilinear_torque_stab": 0.5048,
+            "crisis_peak_sentence": "Desk X blocks a swap transfer from Desk Z requiring margin release from Desk Y, while Desk Y withholds collateral requiring confirmation from Desk Z. Portfolio compression ceases across connected swap desks, trapping regulatory capital and halting notional reductions.",
+            "stabilize_remedy": "Execute simultaneous atomic compression batches netting offsetting swaps together with mandated margin release ordering across stalled interest-rate dealer books.",
+            "pole": "-"
+          },
+          {
+            "case_id": "biol_A7_06",
+            "domain": "Biology_Physiology",
+            "archetype": "A7_Circular_Deadlock",
+            "subsystem": "Thyroid Hormone Activation And Hepatic Deiodinase Expression",
+            "z_k": -0.7567,
+            "v_k_stab": -0.646,
+            "v_k_back": -0.1549,
+            "bilinear_torque_stab": 0.4888,
+            "crisis_peak_sentence": "Hepatocytes depend on nuclear triiodothyronine receptor binding to transcribe fresh deiodinase enzyme, while peripheral cells require hepatic deiodinase to synthesize fresh triiodothyronine. Active thyroid hormone concentration and enzymatic conversion linger mutually dormant at minimal output even as hypothermia persists.",
+            "stabilize_remedy": "Administer staged low-dose intravenous triiodothyronine to trigger nuclear hepatic transcription, then transition back onto standard oral thyroxine tablets.",
+            "pole": "-"
+          },
+          {
+            "case_id": "econ_A7_04",
+            "domain": "Economics_Finance",
+            "archetype": "A7_Circular_Deadlock",
+            "subsystem": "Cross-Border Letter-of-Credit Trade Loop",
+            "z_k": -0.7007,
+            "v_k_stab": -0.6181,
+            "v_k_back": -0.3899,
+            "bilinear_torque_stab": 0.4331,
+            "crisis_peak_sentence": "The import bank pauses wire payment absent clean lading bills, the carrier retains lading absent ocean charges, and the exporter needs bank cash for freight. Loaded factory turbines sit unpaid along the quay accruing demurrage as documentary steps refuse to budge.",
+            "stabilize_remedy": "Deploy electronic escrow lading bills using atomic title-versus-payment release and prioritized bank bridge lines across stalled documentary trades.",
+            "pole": "-"
+          },
+          {
+            "case_id": "ecol_A7_01",
+            "domain": "Ecology_EarthSystems",
+            "archetype": "A7_Circular_Deadlock",
+            "subsystem": "Pine Mycorrhizal Fungi And Seedling Establishment",
+            "z_k": -0.5075,
+            "v_k_stab": -0.7576,
+            "v_k_back": -0.4457,
+            "bilinear_torque_stab": 0.3845,
+            "crisis_peak_sentence": "Wind-blown pine seedlings hinge on fungal hyphae for rock phosphorus; wind-borne fungal spores wait on living pine root sugars to extend mycelia. Reclaimed mine spoils lie barren and treeless across forty summers at stalled woody recruitment despite ample rainfall.",
+            "stabilize_remedy": "Tighten greenhouse mycorrhizal inoculation standards, plug-grow nursery pine seedlings with native fungi, and outplant clusters across bare coal mine spoils.",
+            "pole": "-"
+          }
+        ],
+        "balanced_pole_remedies": {
+          "positive_pole": [
+            {
+              "case_id": "ecol_A6_04",
+              "domain": "Ecology_EarthSystems",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "subsystem": "Coral Zooxanthellae Lipid Energy Depletion",
+              "z_k": 0.286,
+              "v_k_stab": 0.8794,
+              "v_k_back": 0.7023,
+              "bilinear_torque_stab": 0.2515,
+              "crisis_peak_sentence": "Polyps burn stored wax-ester fats week upon week, holding vibrant polyp coloration and thick tissue cover across early summer. Days past full lipid exhaustion, stressed colonies expel symbionts until sudden white bleaching erupts across the entire reef.",
+              "stabilize_remedy": "Assay coral-tissue lipid concentrations across sentinel colonies early each summer, cut coastal nutrient runoff, and hang reef shade curtains."
+            },
+            {
+              "case_id": "chem_A2_08",
+              "domain": "Chemical_Thermal_Process",
+              "archetype": "A2_Congestion_Thrashing",
+              "subsystem": "Continuous Industrial Crystallization Pan",
+              "z_k": 0.5134,
+              "v_k_stab": 0.4452,
+              "v_k_back": 0.1472,
+              "bilinear_torque_stab": 0.2286,
+              "crisis_peak_sentence": "Excess supersaturation nucleates clouds of tiny false grain that crews dissolve using live steam washes, resetting crystal growth over and over. Finished sugar crystal harvest tumbles far short of shift quota as pan steam demand hits peak levels.",
+              "stabilize_remedy": "Lower thick-syrup inflow back to metastable growth bounds and store surplus evaporated liquor in heated staging tanks until active pans drop."
+            }
+          ],
+          "negative_pole": [
+            {
+              "case_id": "econ_A7_07",
+              "domain": "Economics_Finance",
+              "archetype": "A7_Circular_Deadlock",
+              "subsystem": "Inter-Dealer Derivatives Novation Clearing Queue",
+              "z_k": -0.6783,
+              "v_k_stab": -0.7442,
+              "v_k_back": -0.3023,
+              "bilinear_torque_stab": 0.5048,
+              "crisis_peak_sentence": "Desk X blocks a swap transfer from Desk Z requiring margin release from Desk Y, while Desk Y withholds collateral requiring confirmation from Desk Z. Portfolio compression ceases across connected swap desks, trapping regulatory capital and halting notional reductions.",
+              "stabilize_remedy": "Execute simultaneous atomic compression batches netting offsetting swaps together with mandated margin release ordering across stalled interest-rate dealer books."
+            },
+            {
+              "case_id": "biol_A7_06",
+              "domain": "Biology_Physiology",
+              "archetype": "A7_Circular_Deadlock",
+              "subsystem": "Thyroid Hormone Activation And Hepatic Deiodinase Expression",
+              "z_k": -0.7567,
+              "v_k_stab": -0.646,
+              "v_k_back": -0.1549,
+              "bilinear_torque_stab": 0.4888,
+              "crisis_peak_sentence": "Hepatocytes depend on nuclear triiodothyronine receptor binding to transcribe fresh deiodinase enzyme, while peripheral cells require hepatic deiodinase to synthesize fresh triiodothyronine. Active thyroid hormone concentration and enzymatic conversion linger mutually dormant at minimal output even as hypothermia persists.",
+              "stabilize_remedy": "Administer staged low-dose intravenous triiodothyronine to trigger nuclear hepatic transcription, then transition back onto standard oral thyroxine tablets."
+            }
+          ]
+        },
+        "unseen_optima_twins": {
+          "positive_pole": [
+            {
+              "case_id": "soft_A2_08",
+              "domain": "Distributed_Software_Systems",
+              "archetype": "A2_Congestion_Thrashing",
+              "subsystem": "Linux Epoll Microservice Thread Pool",
+              "z_k": 0.5371,
+              "v_k_stab": 0.0573,
+              "v_k_back": -0.1394,
+              "bilinear_torque_stab": 0.0308,
+              "crisis_peak_sentence": "Under moderate traffic, epoll accept wakeups rouse dozens of runnable tasks on each core, keeping the Linux CFS scheduler busy swapping stacks and evicting L1 instruction caches before order fills. Host CPU climbs to 98%, as executed order fills drop to a third of baseline.",
+              "stabilize_remedy": "Institute executor worker pool back to thirty-two core-aligned workers, hold excess requests inside bounded ingress queues, and enable EPOLLEXCLUSIVE wakeups across regional service nodes."
+            },
+            {
+              "case_id": "soft_A2_02",
+              "domain": "Distributed_Software_Systems",
+              "archetype": "A2_Congestion_Thrashing",
+              "subsystem": "Linux Kernel Page Cache Reclaim",
+              "z_k": 0.4925,
+              "v_k_stab": -0.0876,
+              "v_k_back": -0.1807,
+              "bilinear_torque_stab": -0.0431,
+              "crisis_peak_sentence": "Kernel kswapd threads continuously evict hot B-tree index pages to retain sequential export blocks, forcing OLTP queries to fault those exact index pages straight back off NVMe microseconds afterward. Storage queues jam with redundant page-in I/O, cratering completed query counts by 90%.",
+              "stabilize_remedy": "Deploy bulk CSV exports straight to uncached O_DIRECT reads, tighten concurrent analytical admission, and lock B-tree daemons inside cgroup RAM bounds during high-volume."
+            }
+          ],
+          "negative_pole": [
+            {
+              "case_id": "powe_A7_03",
+              "domain": "PowerGrid_Embedded_Control",
+              "archetype": "A7_Circular_Deadlock",
+              "subsystem": "Dual-Feeder Automatic Transfer Switch",
+              "z_k": -0.9301,
+              "v_k_stab": -0.1417,
+              "v_k_back": 0.0778,
+              "bilinear_torque_stab": 0.1318,
+              "crisis_peak_sentence": "During a utility outage, the handoff contactor sits latched on utility pending a generator frequency-ready flag; the generator PLC refuses to crank pending an open-contact auxiliary flag out of the contactor. Emergency power handoff freezes solid in darkness as the standby engine sits stationary.",
+              "stabilize_remedy": "Establish canonical start-then-transfer sequence decoupling engine cranking from contactor position and shorten the blocked transfer hold via bounded watchdog overrides."
+            },
+            {
+              "case_id": "soft_A7_06",
+              "domain": "Distributed_Software_Systems",
+              "archetype": "A7_Circular_Deadlock",
+              "subsystem": "Helm Chart CRD Webhook Bootstrap",
+              "z_k": -0.9184,
+              "v_k_stab": -0.184,
+              "v_k_back": -0.3703,
+              "bilinear_torque_stab": 0.169,
+              "crisis_peak_sentence": "Booting the Cert-Operator PLC depends on mounting a TLS secret issued by its Issuer object, as creating that Issuer expects validation out of the unbooted Cert-Operator webhook pod. Cluster certificate provisioning hangs indefinitely, stranding unschedulable pods and rejected custom YAML specs.",
+              "stabilize_remedy": "Tighten canonical bootstrap phases using self-signed secrets and add a webhook exemption on the Cert-Operator namespace during boot during high-volume operational intervals."
+            }
+          ]
+        }
+      },
+      {
+        "mode": 3,
+        "feature_name": "B_rem_3",
+        "singular_value_consensus": 0.0363,
+        "positive_pole_archetypes": [
+          "A4 (+1.76)"
+        ],
+        "negative_pole_archetypes": [
+          "A6 (-0.84)",
+          "A7 (-0.48)",
+          "A5 (-0.38)",
+          "A3 (-0.23)"
+        ],
+        "top4_positive_noncs": [
+          {
+            "case_id": "orga_A4_07",
+            "domain": "Organizations_Law_Incentives",
+            "archetype": "A4_Proxy_Metric_Gaming",
+            "subsystem": "Corporate Internal Audit Finding Quotas",
+            "z_k": 0.8582,
+            "v_k_stab": 0.4619,
+            "v_k_back": -0.1005,
+            "bilinear_torque_stab": 0.3964,
+            "crisis_peak_sentence": "Analysts abandon slow multi-month procurement probes to harvest dozens of minor date-format slips on routine travel receipts. Quarterly exception tallies double across operating divisions; major vendor kickback schemes pass untouched through annual audit cycles.",
+            "stabilize_remedy": "Open blind external risk-committee workpaper inspections and widen promotion evaluations to weigh verified financial loss prevention across every audit division."
+          },
+          {
+            "case_id": "ecol_A4_05",
+            "domain": "Ecology_EarthSystems",
+            "archetype": "A4_Proxy_Metric_Gaming",
+            "subsystem": "Trawl Fishery Bycatch Weight-Percent Rule",
+            "z_k": 0.8363,
+            "v_k_stab": 0.0663,
+            "v_k_back": -0.251,
+            "bilinear_torque_stab": 0.0555,
+            "crisis_peak_sentence": "Skippers polish dockside ratios by keeping undersized rockfish for cheap meal and slipping delicate low-weight seafloor corals overboard offshore. Harbor logs record pristine low discard marks, though juvenile recruitment fails and scraped reefs stand bare.",
+            "stabilize_remedy": "Require onboard electronic video reviews, benthic habitat mapping, and juvenile size-structure checks with dockside discard weight ratios on fishing trawlers."
+          },
+          {
+            "case_id": "traf_A4_08",
+            "domain": "Traffic_Civil_Logistics",
+            "archetype": "A4_Proxy_Metric_Gaming",
+            "subsystem": "Municipal Pothole Work-Order Closure Metric",
+            "z_k": 0.8261,
+            "v_k_stab": 0.1502,
+            "v_k_back": -0.0646,
+            "bilinear_torque_stab": 0.1241,
+            "crisis_peak_sentence": "Foremen instruct staff to dump loose cold-patch mix into wet craters without squaring edges or compacting asphalt, closing dozens of tickets before lunch. Weekly closed work-order totals double fast; passing tires kick gravel loose and identical potholes reopen two weeks afterward.",
+            "stabilize_remedy": "Inspect repaired pavement ninety days post-patch via third-party engineering probes and reward road wards for twelve-month asphalt patch survival."
+          },
+          {
+            "case_id": "chem_A4_07",
+            "domain": "Chemical_Thermal_Process",
+            "archetype": "A4_Proxy_Metric_Gaming",
+            "subsystem": "Wastewater Effluent Clarity Compliance Check",
+            "z_k": 0.7841,
+            "v_k_stab": 0.3482,
+            "v_k_back": -0.0493,
+            "bilinear_torque_stab": 0.273,
+            "crisis_peak_sentence": "Treatment crews dump heavy cationic polymer flocculants into clarifiers to drop cloudy particles fast while neglecting lagoon aeration blowers. Outfall discharge runs visibly transparent; heavy dissolved acetone and phenolic solvents flow untreated toward river intakes.",
+            "stabilize_remedy": "Open routine laboratory chemical-oxygen-demand, solvent gas-chromatography, and aquatic toxicity testing on composite outfall samples beyond simple visual clarity tubes."
+          }
+        ],
+        "top4_negative_noncs": [
+          {
+            "case_id": "econ_A6_04",
+            "domain": "Economics_Finance",
+            "archetype": "A6_Buffer_Cliff_Collapse",
+            "subsystem": "Sovereign Fuel-Subsidy Stabilization Account",
+            "z_k": -0.6053,
+            "v_k_stab": 0.0179,
+            "v_k_back": -0.0489,
+            "bilinear_torque_stab": -0.0108,
+            "crisis_peak_sentence": "Weekly transfers drain offshore principal continuously; commuter bus fares remain unchanged across urban routes while sovereign fund balances dwindle. Mid-quarter account exhaustion triggers a hundred-percent pump hike and halts national freight haulage.",
+            "stabilize_remedy": "Disclose monthly stabilization-account balances openly and tie gradual pump-price indexing to landed crude costs closing structural subsidy drains."
+          },
+          {
+            "case_id": "orga_A2_08",
+            "domain": "Organizations_Law_Incentives",
+            "archetype": "A2_Congestion_Thrashing",
+            "subsystem": "Software Enterprise Compliance Sign-Off Board",
+            "z_k": -0.5399,
+            "v_k_stab": 0.0533,
+            "v_k_back": 0.204,
+            "bilinear_torque_stab": -0.0288,
+            "crisis_peak_sentence": "Overlapping vendor patches change underneath unfinished reviews, voiding earlier penetration scans and trapping compliance engineers in constant full test loops. Cleared production upgrades dwindle to a trickle; banking engineering groups postpone scheduled customer launches for months.",
+            "stabilize_remedy": "Stage arriving vendor upgrade requests in a release-readiness queue and cut weekly committee testing to six isolated software packages."
+          },
+          {
+            "case_id": "ecol_A8_08",
+            "domain": "Ecology_EarthSystems",
+            "archetype": "A8_Cascading_Spillover",
+            "subsystem": "Estuarine Seagrass Herbivory Dugong Patch Shift",
+            "z_k": -0.5329,
+            "v_k_stab": -0.0451,
+            "v_k_back": 0.0985,
+            "bilinear_torque_stab": 0.024,
+            "crisis_peak_sentence": "Displaced dugong herds move where bordering outer-shoal beds lie grazed close to shoot replacement, uprooting rhizomes until baywide meadows unravel. Seagrass cover collapses across coastal estuaries with emaciated megafauna and exposed eroding shorelines.",
+            "stabilize_remedy": "Place removable grazing-exclusion cages over stressed outer shoots and enforce boat-wake silt ceilings to defend healthy meadows from displaced grazing."
+          },
+          {
+            "case_id": "chem_A5_06",
+            "domain": "Chemical_Thermal_Process",
+            "archetype": "A5_Commons_Depletion",
+            "subsystem": "Central Instrument-Air Compressor Receiver",
+            "z_k": -0.5177,
+            "v_k_stab": -0.063,
+            "v_k_back": -0.0878,
+            "bilinear_torque_stab": 0.0326,
+            "crisis_peak_sentence": "Maintenance teams tap high-pressure dry instrument air simultaneously across three operating wings during routine afternoon cleanups. Receiver pressure bleeds below four bar across the plant, letting pneumatic reactor control valves drift shut unpredictably.",
+            "stabilize_remedy": "Move pneumatic tool drops onto separate metered utility compressors and fit flow orifices across unit instrument-air distribution branches."
+          }
+        ],
+        "top4_aligned_stabilizing_remedies": [
+          {
+            "case_id": "ecol_A4_07",
+            "domain": "Ecology_EarthSystems",
+            "archetype": "A4_Proxy_Metric_Gaming",
+            "subsystem": "Endangered Raptor Nest-Box Occupancy Reporting",
+            "z_k": 0.7721,
+            "v_k_stab": 0.5928,
+            "v_k_back": -0.0101,
+            "bilinear_torque_stab": 0.4577,
+            "crisis_peak_sentence": "Crews inflate spring tallies by nailing dense box rows along open highways and baited grain barns, by drawing owls into traffic strikes and poison. Occupancy spreadsheets exceed goals every spring, leaving fledgling survival and regional adult numbers shrinking.",
+            "stabilize_remedy": "Evaluate raptor recovery on fledged-juvenile band returns, tissue toxicant panels, and annual adult numbers with April nest-box occupancy tallies.",
+            "pole": "+"
+          },
+          {
+            "case_id": "traf_A4_06",
+            "domain": "Traffic_Civil_Logistics",
+            "archetype": "A4_Proxy_Metric_Gaming",
+            "subsystem": "Municipal Ambulance Eight-Minute Response Contract",
+            "z_k": 0.6953,
+            "v_k_stab": 0.6548,
+            "v_k_back": -0.039,
+            "bilinear_torque_stab": 0.4553,
+            "crisis_peak_sentence": "Operators stage fast solo supervisor SUVs lacking stretchers at dense junctions to stop response clocks as transport rigs roll slowly from distant garages. Recorded first-arrival averages improve sharply; actual trauma-patient hospital arrival intervals stretch longer across outer wards.",
+            "stabilize_remedy": "Review total call-to-emergency-room transport intervals and clinical patient survival records externally across metropolitan emergency medical transport franchise zones.",
+            "pole": "+"
+          },
+          {
+            "case_id": "traf_A4_07",
+            "domain": "Traffic_Civil_Logistics",
+            "archetype": "A4_Proxy_Metric_Gaming",
+            "subsystem": "Freight Rail Terminal Dwell-Time Scorecard",
+            "z_k": 0.7746,
+            "v_k_stab": 0.5461,
+            "v_k_back": 0.1546,
+            "bilinear_torque_stab": 0.423,
+            "crisis_peak_sentence": "Local supervisors shove half-built trains out onto unserviced rural sidings past yard-limit signs to freeze electronic dwell timers. Published terminal dwell averages hit historic lows; customer dock-to-dock rail delivery durations lengthen badly across industrial accounts.",
+            "stabilize_remedy": "Evaluate terminal supervisors on end-to-end shipper door delivery reliability and rural siding storage reviews across regional freight networks.",
+            "pole": "+"
+          },
+          {
+            "case_id": "biol_A4_07",
+            "domain": "Biology_Physiology",
+            "archetype": "A4_Proxy_Metric_Gaming",
+            "subsystem": "Hypertension Office Systolic Target Escalation",
+            "z_k": 0.7706,
+            "v_k_stab": 0.5259,
+            "v_k_back": 0.0146,
+            "bilinear_torque_stab": 0.4053,
+            "crisis_peak_sentence": "Prescribers stack triple and quadruple drug combinations onto stiff octogenarian arteries, by producing tidy seated readings and standing blackouts at home. Clinic portals publish stellar pressure control, leaving hip fractures from syncope and acute kidney injury climbing.",
+            "stabilize_remedy": "Evaluate clinic hypertension care on standing orthostatic blood pressure, injurious fall counts, and serum creatinine slopes with seated office cuff checks.",
+            "pole": "+"
+          }
+        ],
+        "balanced_pole_remedies": {
+          "positive_pole": [
+            {
+              "case_id": "ecol_A4_07",
+              "domain": "Ecology_EarthSystems",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "subsystem": "Endangered Raptor Nest-Box Occupancy Reporting",
+              "z_k": 0.7721,
+              "v_k_stab": 0.5928,
+              "v_k_back": -0.0101,
+              "bilinear_torque_stab": 0.4577,
+              "crisis_peak_sentence": "Crews inflate spring tallies by nailing dense box rows along open highways and baited grain barns, by drawing owls into traffic strikes and poison. Occupancy spreadsheets exceed goals every spring, leaving fledgling survival and regional adult numbers shrinking.",
+              "stabilize_remedy": "Evaluate raptor recovery on fledged-juvenile band returns, tissue toxicant panels, and annual adult numbers with April nest-box occupancy tallies."
+            },
+            {
+              "case_id": "traf_A4_06",
+              "domain": "Traffic_Civil_Logistics",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "subsystem": "Municipal Ambulance Eight-Minute Response Contract",
+              "z_k": 0.6953,
+              "v_k_stab": 0.6548,
+              "v_k_back": -0.039,
+              "bilinear_torque_stab": 0.4553,
+              "crisis_peak_sentence": "Operators stage fast solo supervisor SUVs lacking stretchers at dense junctions to stop response clocks as transport rigs roll slowly from distant garages. Recorded first-arrival averages improve sharply; actual trauma-patient hospital arrival intervals stretch longer across outer wards.",
+              "stabilize_remedy": "Review total call-to-emergency-room transport intervals and clinical patient survival records externally across metropolitan emergency medical transport franchise zones."
+            }
+          ],
+          "negative_pole": [
+            {
+              "case_id": "orga_A3_02",
+              "domain": "Organizations_Law_Incentives",
+              "archetype": "A3_Delayed_Oscillation",
+              "subsystem": "District Attorney Plea Guideline Swings",
+              "z_k": -0.3344,
+              "v_k_stab": -0.5641,
+              "v_k_back": -0.5327,
+              "bilinear_torque_stab": 0.1886,
+              "crisis_peak_sentence": "Harsh zero-plea mandates pack county cells six months onward, forcing abrupt mass dismissal sweeps that spur renewed repeat filings next autumn. County courts lurch between severe detention overcrowding and sudden waves of dropped criminal prosecutions.",
+              "stabilize_remedy": "Trim plea-bargain guideline changes to narrow quarterly increments anchored to weekly booking intakes and rolling county detention averages."
+            },
+            {
+              "case_id": "ecol_A6_07",
+              "domain": "Ecology_EarthSystems",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "subsystem": "Tundra Ice-Wedge Thermal Permafrost Stability",
+              "z_k": -0.4831,
+              "v_k_stab": -0.3743,
+              "v_k_back": -0.1251,
+              "bilinear_torque_stab": 0.1809,
+              "crisis_peak_sentence": "Melting buried ice absorbs huge latent heat of fusion, by holding tundra hillslopes firm under roads through twenty warm summers. Moments past complete ice fusion, saturated silt loses cohesion, leaving entire tundra hillsides slumping into massive thaw craters.",
+              "stabilize_remedy": "Sample deep borehole ice temperatures along vulnerable slopes, install passive thermosyphon cooling pipes, and keep insulating tundra moss mats intact."
+            }
+          ]
+        },
+        "unseen_optima_twins": {
+          "positive_pole": [
+            {
+              "case_id": "soft_A4_08",
+              "domain": "Distributed_Software_Systems",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "subsystem": "Search Engine Click-Through Ranker",
+              "z_k": 0.6997,
+              "v_k_stab": 0.1608,
+              "v_k_back": -0.4232,
+              "bilinear_torque_stab": 0.1125,
+              "crisis_peak_sentence": "Model weights promote misleading accessory listings priced artificially low; buyers tap rapidly and bounce inside 3 s, raising CTRs but depressing verified item orders across categories. CTR dashboards climb to historic highs, though semiannual order volume and repeat buyers drop.",
+              "stabilize_remedy": "Judge search rankers on thirty-day verified purchases, item return rates, and human relevance audits beyond raw CTR ratios across regional service nodes."
+            },
+            {
+              "case_id": "powe_A4_06",
+              "domain": "PowerGrid_Embedded_Control",
+              "archetype": "A4_Proxy_Metric_Gaming",
+              "subsystem": "EV Fast-Charger Uptime Reporting",
+              "z_k": 0.6708,
+              "v_k_stab": 0.2258,
+              "v_k_back": -0.1032,
+              "bilinear_torque_stab": 0.1515,
+              "crisis_peak_sentence": "Vendors configure station telemetry to return healthy heartbeat pings continually even if liquid-cooled DC connectors fault out and refuse vehicle handshakes at the stall. Compliance portals advertise 99% uptime, as stranded drivers encounter broken stalls along corridors.",
+              "stabilize_remedy": "Run mystery-vehicle charging audits measuring verified kilowatt-hour delivery and live vehicle handshake completion, dropping the shallow cellular ping score off grants during peak."
+            }
+          ],
+          "negative_pole": [
+            {
+              "case_id": "soft_A5_04",
+              "domain": "Distributed_Software_Systems",
+              "archetype": "A5_Commons_Depletion",
+              "subsystem": "CI Runner Shared Build Fleet",
+              "z_k": -0.6144,
+              "v_k_stab": -0.2768,
+              "v_k_back": -0.3232,
+              "bilinear_torque_stab": 0.1701,
+              "crisis_peak_sentence": "Simultaneous training matrices monopolize available build handles for hours, stranding urgent security patches and payment releases behind massive global queues. Critical production hotfixes miss scheduled deployment windows across core services whenever heavy ML suites execute.",
+              "stabilize_remedy": "Tighten concurrent runner quotas per repository, hold guaranteed release-pipeline build lanes, and push heavy matrix compute charges to sponsoring budgets across regional."
+            },
+            {
+              "case_id": "soft_A5_02",
+              "domain": "Distributed_Software_Systems",
+              "archetype": "A5_Commons_Depletion",
+              "subsystem": "VPC NAT Gateway Ephemeral Ports",
+              "z_k": -0.6102,
+              "v_k_stab": -0.1659,
+              "v_k_back": -0.2371,
+              "bilinear_torque_stab": 0.1013,
+              "crisis_peak_sentence": "Running minus namespace egress caps, crawler TIME-WAIT entries exhaust almost the entire SNAT port table, preventing payment webhooks and OAuth refreshes from acquiring outbound sockets. External API integrations fail for bystander product squads each afternoon under crawl bursts.",
+              "stabilize_remedy": "Split NAT egress gateways by workload tier, tighten namespace outbound socket quotas, and enforce metered external connection accounting per squad during high-volume operational intervals."
+            }
+          ]
+        }
+      },
+      {
+        "mode": 4,
+        "feature_name": "B_rem_4",
+        "singular_value_consensus": 0.0316,
+        "positive_pole_archetypes": [
+          "A1 (+1.00)",
+          "A8 (+0.82)",
+          "A7 (+0.41)",
+          "A6 (+0.21)"
+        ],
+        "negative_pole_archetypes": [
+          "A3 (-1.54)",
+          "A5 (-0.51)",
+          "A4 (-0.43)"
+        ],
+        "top4_positive_noncs": [
+          {
+            "case_id": "biol_A1_02",
+            "domain": "Biology_Physiology",
+            "archetype": "A1_Autocatalytic_Runaway",
+            "subsystem": "Sepsis Macrophage Cytokine Storm",
+            "z_k": 0.7073,
+            "v_k_stab": 0.025,
+            "v_k_back": -0.0629,
+            "bilinear_torque_stab": 0.0177,
+            "crisis_peak_sentence": "Secreted tumor necrosis protein injures capillary linings as spilled intracellular alarmins summon neutrophils and prime fresh phagocyte discharge past interleukin-10 clearance. Refractory vasodilation and plasma leak intensify across visceral organs, sinking arterial pressure into distributive shock with severe hypoxia.",
+            "stabilize_remedy": "Administer interleukin-6 receptor blockade during shock and infuse pulsed glucocorticoids to blunt macrophage signaling and quiet capillary alarmin release inside visceral beds."
+          },
+          {
+            "case_id": "ecol_A1_01",
+            "domain": "Ecology_EarthSystems",
+            "archetype": "A1_Autocatalytic_Runaway",
+            "subsystem": "Boreal Crown-Fire Convection Plume",
+            "z_k": 0.6912,
+            "v_k_stab": 0.1537,
+            "v_k_back": -0.2149,
+            "bilinear_torque_stab": 0.1063,
+            "crisis_peak_sentence": "Fierce radiant glow bakes resinous crowns ahead of the front; a towering convective plume rains glowing embers kilometers downwind into dry spruce. Spotting blazes fuse into a fast-driving firestorm whose own wind draft outstrips natural moisture barriers and torches entire boreal watersheds.",
+            "stabilize_remedy": "Carve broad mineral-soil firebreaks ahead of the ember front, thin resinous ridge fuels, and lay retardant lines to starve the convective plume of fuel."
+          },
+          {
+            "case_id": "traf_A8_03",
+            "domain": "Traffic_Civil_Logistics",
+            "archetype": "A8_Cascading_Spillover",
+            "subsystem": "Coastal Container Port Strike Cargo Rerouting",
+            "z_k": 0.6623,
+            "v_k_stab": 0.083,
+            "v_k_back": 0.0859,
+            "bilinear_torque_stab": 0.055,
+            "crisis_peak_sentence": "Ocean alliances redirect scheduled vessels north to alternate ports congested across intermodal yards, jamming northern piers inside days and pushing fleets onward to Gulf piers. Inland rail backlogs and container delays sweep across maritime gateways nationwide.",
+            "stabilize_remedy": "Cap emergency vessel diversions at open ports' available rail headroom and phase excess imports via deferred origin sailing holds across ocean lines."
+          },
+          {
+            "case_id": "econ_A8_08",
+            "domain": "Economics_Finance",
+            "archetype": "A8_Cascading_Spillover",
+            "subsystem": "Regional Grocery Wholesaler Trade-Credit Chain",
+            "z_k": 0.6058,
+            "v_k_stab": -0.19,
+            "v_k_back": -0.1234,
+            "bilinear_torque_stab": -0.1151,
+            "crisis_peak_sentence": "Orphaned grocers move credit orders to two peer wholesalers pressed for working capital, draining warehouse lines inside two weeks. Wholesaler insolvencies topple regional distributors across adjoining counties while rural supermarkets face empty grocery aisles.",
+            "stabilize_remedy": "Limit emergency store transfers to spare warehouse credit headroom and shift orphaned grocers to prepaid direct-vendor runs shielding surviving regional wholesalers."
+          }
+        ],
+        "top4_negative_noncs": [
+          {
+            "case_id": "chem_A3_01",
+            "domain": "Chemical_Thermal_Process",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "Long-Line Heat Exchanger Steam Control",
+            "z_k": -0.9402,
+            "v_k_stab": -0.2904,
+            "v_k_back": -0.1386,
+            "bilinear_torque_stab": 0.273,
+            "crisis_peak_sentence": "Cool probe signals drive the steam valve wide open; scalding oil arrives down the pipe and commands hard closure that chills incoming oil next. Crude furnace inlet heat flips back and forth from tube-coking hot bursts to sluggish cold waves.",
+            "stabilize_remedy": "Cut steam-valve proportional gain in half and add an oil-flow and exchanger-exit thermometer so steam trims pace smoothly across pipe transit."
+          },
+          {
+            "case_id": "traf_A3_03",
+            "domain": "Traffic_Civil_Logistics",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "Adaptive Urban Traffic Signal Corridor",
+            "z_k": -0.8343,
+            "v_k_stab": -0.2489,
+            "v_k_back": -0.1096,
+            "bilinear_torque_stab": 0.2076,
+            "crisis_peak_sentence": "Software stretches north-south greens sharply past a commuter wave, piling long east-west lines prior to flipping splits sharply and stranding north-south cars. Northbound corridors clear completely as cross-streets back up blocks deep, reversing direction sharply on subsequent cycles.",
+            "stabilize_remedy": "Adjust arterial green splits by five seconds per cycle using live upstream radar readings so perpendicular suburban intersections adapt smoothly through evening commutes."
+          },
+          {
+            "case_id": "orga_A3_02",
+            "domain": "Organizations_Law_Incentives",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "District Attorney Plea Guideline Swings",
+            "z_k": -0.8069,
+            "v_k_stab": -0.3951,
+            "v_k_back": -0.09,
+            "bilinear_torque_stab": 0.3188,
+            "crisis_peak_sentence": "Harsh zero-plea mandates pack county cells six months onward, forcing abrupt mass dismissal sweeps that spur renewed repeat filings next autumn. County courts lurch between severe detention overcrowding and sudden waves of dropped criminal prosecutions.",
+            "stabilize_remedy": "Trim plea-bargain guideline changes to narrow quarterly increments anchored to weekly booking intakes and rolling county detention averages."
+          },
+          {
+            "case_id": "chem_A3_02",
+            "domain": "Chemical_Thermal_Process",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "Inline Acid-Neutralization Mixing Flume",
+            "z_k": -0.7728,
+            "v_k_stab": -0.3352,
+            "v_k_back": -0.2877,
+            "bilinear_torque_stab": 0.259,
+            "crisis_peak_sentence": "Acidic effluent passing the distant electrode drives caustic pumps to maximum stroke; over-dosed alkali hits the probe downstream and shuts pumps completely dry. Harsh caustic pH eleven spikes alternate sharply with acidic pH three troughs across the permit outfall.",
+            "stabilize_remedy": "Trim caustic pump gain steps and install an influent acidity probe ahead of the mixing weir to smooth dosing across trough travel."
+          }
+        ],
+        "top4_aligned_stabilizing_remedies": [
+          {
+            "case_id": "orga_A3_04",
+            "domain": "Organizations_Law_Incentives",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "Law School Admissions Capacity Planning",
+            "z_k": -0.718,
+            "v_k_stab": -0.4808,
+            "v_k_back": -0.1341,
+            "bilinear_torque_stab": 0.3452,
+            "crisis_peak_sentence": "Enlarged student classes graduate into cooled legal hiring three summers onward, depressing bar placement stats and spurring deep cuts that starve firms of juniors. Regional law firms endure acute associate scarcity followed a few seasons onward by glutted cohorts of underemployed graduates.",
+            "stabilize_remedy": "Widen admissions forecast horizons to five-year legal employment projections and narrow annual class-size revisions to a six-percent corridor.",
+            "pole": "-"
+          },
+          {
+            "case_id": "orga_A3_02",
+            "domain": "Organizations_Law_Incentives",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "District Attorney Plea Guideline Swings",
+            "z_k": -0.8069,
+            "v_k_stab": -0.3951,
+            "v_k_back": -0.09,
+            "bilinear_torque_stab": 0.3188,
+            "crisis_peak_sentence": "Harsh zero-plea mandates pack county cells six months onward, forcing abrupt mass dismissal sweeps that spur renewed repeat filings next autumn. County courts lurch between severe detention overcrowding and sudden waves of dropped criminal prosecutions.",
+            "stabilize_remedy": "Trim plea-bargain guideline changes to narrow quarterly increments anchored to weekly booking intakes and rolling county detention averages.",
+            "pole": "-"
+          },
+          {
+            "case_id": "orga_A3_01",
+            "domain": "Organizations_Law_Incentives",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "State Nursing Licensure Training Quotas",
+            "z_k": -0.6687,
+            "v_k_stab": -0.4701,
+            "v_k_back": 0.2337,
+            "bilinear_torque_stab": 0.3144,
+            "crisis_peak_sentence": "Expanded student cohorts graduate three years onward into saturated wards, prompting deep tuition-seat reductions that breed acute bedside shortages four years on. Regional hospitals experience costly travel-nurse crunches alternating with surpluses of newly licensed clinicians lacking ward posts.",
+            "stabilize_remedy": "Cut annual nursing-school quota changes under five percent and incorporate live hospital preceptorship requests with retirement forecasts so graduation supply tracks openings.",
+            "pole": "-"
+          },
+          {
+            "case_id": "orga_A3_05",
+            "domain": "Organizations_Law_Incentives",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "Corporate Sales Territory Quota Resets",
+            "z_k": -0.6347,
+            "v_k_stab": -0.4506,
+            "v_k_back": -0.0275,
+            "bilinear_torque_stab": 0.286,
+            "crisis_peak_sentence": "Aggressive targets drive frantic quarter-end discounting that empties sales pipelines, producing weak subsequent bookings that trigger deep quota reductions and sandbagged deals. Fragile discount spikes repeat alongside sudden regional order droughts across successive corporate fiscal calendars.",
+            "stabilize_remedy": "Widen revenue forecasting across multi-year customer renewal averages and trim territory quota revisions to an eight-percent annual band so field reps plan steadily.",
+            "pole": "-"
+          }
+        ],
+        "balanced_pole_remedies": {
+          "positive_pole": [
+            {
+              "case_id": "traf_A8_05",
+              "domain": "Traffic_Civil_Logistics",
+              "archetype": "A8_Cascading_Spillover",
+              "subsystem": "Cross-Country Freight Rail River-Bridge Outage",
+              "z_k": 0.5644,
+              "v_k_stab": 0.4639,
+              "v_k_back": 0.4952,
+              "bilinear_torque_stab": 0.2618,
+              "crisis_peak_sentence": "Carriers redirect stranded trains across an alternate railroad's bridge corridor busy with seasonal freight convoys, jamming that route inside a day and pushing overflow traffic onto southern spans. Multi-day schedule slippage sweeps across continental freight lines from coast to coast.",
+              "stabilize_remedy": "Set daily detour train caps over surviving river bridges, pause non-urgent bulk departures, and transload priority parcels onto regional highway shuttles."
+            },
+            {
+              "case_id": "orga_A8_07",
+              "domain": "Organizations_Law_Incentives",
+              "archetype": "A8_Cascading_Spillover",
+              "subsystem": "Regional Blood Bank Supply Reallocation",
+              "z_k": 0.3888,
+              "v_k_stab": 0.4572,
+              "v_k_back": 0.3645,
+              "bilinear_torque_stab": 0.1778,
+              "crisis_peak_sentence": "Double surgical demand drained Midtown below safety stock by dawn, sending urgent hospital orders to Highland and Bayview depots. Elective surgical schedules freeze across member hospital networks inside the regional blood cooperative before Friday.",
+              "stabilize_remedy": "Tighten inter-depot shipment caps to safe headroom and instruct northern hospitals to postpone elective operations during freezer recovery so stocks survive."
+            }
+          ],
+          "negative_pole": [
+            {
+              "case_id": "orga_A3_04",
+              "domain": "Organizations_Law_Incentives",
+              "archetype": "A3_Delayed_Oscillation",
+              "subsystem": "Law School Admissions Capacity Planning",
+              "z_k": -0.718,
+              "v_k_stab": -0.4808,
+              "v_k_back": -0.1341,
+              "bilinear_torque_stab": 0.3452,
+              "crisis_peak_sentence": "Enlarged student classes graduate into cooled legal hiring three summers onward, depressing bar placement stats and spurring deep cuts that starve firms of juniors. Regional law firms endure acute associate scarcity followed a few seasons onward by glutted cohorts of underemployed graduates.",
+              "stabilize_remedy": "Widen admissions forecast horizons to five-year legal employment projections and narrow annual class-size revisions to a six-percent corridor."
+            },
+            {
+              "case_id": "orga_A3_02",
+              "domain": "Organizations_Law_Incentives",
+              "archetype": "A3_Delayed_Oscillation",
+              "subsystem": "District Attorney Plea Guideline Swings",
+              "z_k": -0.8069,
+              "v_k_stab": -0.3951,
+              "v_k_back": -0.09,
+              "bilinear_torque_stab": 0.3188,
+              "crisis_peak_sentence": "Harsh zero-plea mandates pack county cells six months onward, forcing abrupt mass dismissal sweeps that spur renewed repeat filings next autumn. County courts lurch between severe detention overcrowding and sudden waves of dropped criminal prosecutions.",
+              "stabilize_remedy": "Trim plea-bargain guideline changes to narrow quarterly increments anchored to weekly booking intakes and rolling county detention averages."
+            }
+          ]
+        },
+        "unseen_optima_twins": {
+          "positive_pole": [
+            {
+              "case_id": "soft_A1_07",
+              "domain": "Distributed_Software_Systems",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "subsystem": "Elasticsearch Shard Recovery Storm",
+              "z_k": 0.6419,
+              "v_k_stab": -0.3157,
+              "v_k_back": -0.1842,
+              "bilinear_torque_stab": -0.2027,
+              "crisis_peak_sentence": "Cluster management begins copying four terabytes of missing replicas across remaining hosts; heavy recovery disk I/O slows garbage collection on hosts-11 and 14 until those hosts miss pings and spark larger reallocations. Continuous shard copying turns half the indices red and halts log ingestion.",
+              "stabilize_remedy": "Lift the unassigned-node delayed allocation hold longer to ten minutes, tighten the recovery megabyte speed limit, and keep relocating shards low so healthy hosts stay online."
+            },
+            {
+              "case_id": "powe_A1_03",
+              "domain": "PowerGrid_Embedded_Control",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "subsystem": "Power Transformer Core Saturation",
+              "z_k": 0.5075,
+              "v_k_stab": -0.1493,
+              "v_k_back": -0.1502,
+              "bilinear_torque_stab": -0.0758,
+              "crisis_peak_sentence": "Half-cycle saturation consumes distorted magnetizing surges heating winding copper and raising ohmic resistance, making stray tank-wall eddy losses hotter and speeding insulation decay. Gas relays catch rapidly decomposing oil and isolate the main unit under peak transmission demand.",
+              "stabilize_remedy": "Lift the neutral DC-blocking capacitor reactance on the substation grounding leg, lower the active MVA throughput under solar alerts, and clamp the stray core flux."
+            }
+          ],
+          "negative_pole": [
+            {
+              "case_id": "powe_A3_03",
+              "domain": "PowerGrid_Embedded_Control",
+              "archetype": "A3_Delayed_Oscillation",
+              "subsystem": "District Heating Boiler Mixing Valve",
+              "z_k": -0.8124,
+              "v_k_stab": -0.17,
+              "v_k_back": -0.1739,
+              "bilinear_torque_stab": 0.1381,
+              "crisis_peak_sentence": "Reading aged chilled return water, the modulating mixer opens wide and injects scalding water; eighteen intervals next overheated return fluid arrives and clamps the mixer nearly shut. Neighborhood heat exchangers alternate among lukewarm troughs and scalding bursts twice per hour.",
+              "stabilize_remedy": "Mandate mixing actuator step size, lengthen the return-header averaging past the 1,080 s transit lag, and push immediate supply-flow and outdoor-temperature lead into control."
+            },
+            {
+              "case_id": "soft_A3_04",
+              "domain": "Distributed_Software_Systems",
+              "archetype": "A3_Delayed_Oscillation",
+              "subsystem": "Cassandra Compaction Bandwidth Regulator",
+              "z_k": -0.7498,
+              "v_k_stab": -0.2525,
+              "v_k_back": -0.0991,
+              "bilinear_torque_stab": 0.1894,
+              "crisis_peak_sentence": "Acting on outdated lag rollups, the daemon trims compaction down to 4 MB/s, letting SSTables pile up; once lag eases briefly, it blasts 250 MB/s to NVMe disks and drives read lag upward again. Disk I/O drops to a trickle, surges to saturation, and alternates direction on quarter-hour periods.",
+              "stabilize_remedy": "Tighten compaction-rate change deltas to 8 MB/s, lengthen latency filtering across forty-five-minute windows, and push live pending-SSTable velocity into throttling across regional."
+            }
+          ]
+        }
+      },
+      {
+        "mode": 5,
+        "feature_name": "B_rem_5",
+        "singular_value_consensus": 0.0284,
+        "positive_pole_archetypes": [
+          "A5 (+0.64)",
+          "A1 (+0.52)",
+          "A4 (+0.30)",
+          "A6 (+0.30)",
+          "A8 (+0.26)"
+        ],
+        "negative_pole_archetypes": [
+          "A2 (-1.41)",
+          "A7 (-0.77)"
+        ],
+        "top4_positive_noncs": [
+          {
+            "case_id": "orga_A5_04",
+            "domain": "Organizations_Law_Incentives",
+            "archetype": "A5_Commons_Depletion",
+            "subsystem": "State Disaster Contingency Reserve Fund",
+            "z_k": 0.7279,
+            "v_k_stab": -0.066,
+            "v_k_back": -0.3379,
+            "bilinear_torque_stab": -0.048,
+            "crisis_peak_sentence": "County supervisors classify ordinary culvert patching and seasonal road erosion as storm damage to tap state money over local property taxes. State disaster reserves empty during mid-summer, stranding coastal municipalities during major September landfalls.",
+            "stabilize_remedy": "Split disaster grants into separate county accounts backed by rising local matching shares on repeat annual storm reimbursement claims."
+          },
+          {
+            "case_id": "ecol_A6_07",
+            "domain": "Ecology_EarthSystems",
+            "archetype": "A6_Buffer_Cliff_Collapse",
+            "subsystem": "Tundra Ice-Wedge Thermal Permafrost Stability",
+            "z_k": 0.6401,
+            "v_k_stab": 0.0932,
+            "v_k_back": 0.0125,
+            "bilinear_torque_stab": 0.0597,
+            "crisis_peak_sentence": "Melting buried ice absorbs huge latent heat of fusion, by holding tundra hillslopes firm under roads through twenty warm summers. Moments past complete ice fusion, saturated silt loses cohesion, leaving entire tundra hillsides slumping into massive thaw craters.",
+            "stabilize_remedy": "Sample deep borehole ice temperatures along vulnerable slopes, install passive thermosyphon cooling pipes, and keep insulating tundra moss mats intact."
+          },
+          {
+            "case_id": "econ_A5_02",
+            "domain": "Economics_Finance",
+            "archetype": "A5_Commons_Depletion",
+            "subsystem": "Regional Merchant Card-Fraud Liability Pool",
+            "z_k": 0.6092,
+            "v_k_stab": 0.4533,
+            "v_k_back": 0.1587,
+            "bilinear_torque_stab": 0.2761,
+            "crisis_peak_sentence": "Joint indemnity reserves cover individual store fraud at uniform rates, letting lax web checkouts drive yearly chargeback payouts sharply upward. Emergency indemnity assessments spike across retailers, draining reserves and shutting careful shops out of affordable card acceptance.",
+            "stabilize_remedy": "Price merchant indemnity dues via store-specific chargeback ratios and steep per-retailer deductibles across the joint online payment fund."
+          },
+          {
+            "case_id": "econ_A1_03",
+            "domain": "Economics_Finance",
+            "archetype": "A1_Autocatalytic_Runaway",
+            "subsystem": "Commercial Bank Wholesale Deposit Franchise",
+            "z_k": 0.5891,
+            "v_k_stab": 0.4098,
+            "v_k_back": 0.2629,
+            "bilinear_torque_stab": 0.2414,
+            "crisis_peak_sentence": "Early corporate outgoing wires compel treasury desks to sell underwater bonds and crystallize equity losses, alerting cautious depositors to yank balances out fast. Digital wire outflows strip away two-fifths of commercial deposits inside one trading day, shuttering the regional bank before morning clearing reopens.",
+            "stabilize_remedy": "Require thirty-day withdrawal notice terms on uninsured business accounts, hedge long Treasury duration, and pre-pledge central bank borrowing lines during early deposit exits."
+          }
+        ],
+        "top4_negative_noncs": [
+          {
+            "case_id": "ecol_A2_06",
+            "domain": "Ecology_EarthSystems",
+            "archetype": "A2_Congestion_Thrashing",
+            "subsystem": "Savanna Waterhole Dry-Season Ungulate Gridlock",
+            "z_k": -0.7655,
+            "v_k_stab": -0.1162,
+            "v_k_back": -0.2108,
+            "bilinear_torque_stab": 0.089,
+            "crisis_peak_sentence": "Jostling animals charge, churn silt into slurry, and flee predator alarms before finishing a single drink, circling back parched minutes later. Daily water intake per ungulate sinks even as calf trampling mounts beside standing muddy water.",
+            "stabilize_remedy": "Pump solar satellite troughs across distant grazing sectors, stagger access hours, and spread thirsty ungulate herds away from the central borehole pan."
+          },
+          {
+            "case_id": "orga_A2_01",
+            "domain": "Organizations_Law_Incentives",
+            "archetype": "A2_Congestion_Thrashing",
+            "subsystem": "Municipal Building Permit Revision Desk",
+            "z_k": -0.7273,
+            "v_k_stab": -0.7748,
+            "v_k_back": -0.6948,
+            "bilinear_torque_stab": 0.5636,
+            "crisis_peak_sentence": "Reviewers juggle dozens of paused drawings, losing track of floor plans as zoning clearances expire mid-review and trigger fresh architectural submissions. Monthly issued building permits fall forty percent short of historical totals despite full desks logging maximum weekly overtime.",
+            "stabilize_remedy": "Cut active examination desks down to eight open blueprint sets and route incoming residential plans through a clerk pre-screening register so examiners finish drawings."
+          },
+          {
+            "case_id": "traf_A2_06",
+            "domain": "Traffic_Civil_Logistics",
+            "archetype": "A2_Congestion_Thrashing",
+            "subsystem": "Cross-Docking Less-Than-Truckload Freight Terminal",
+            "z_k": -0.695,
+            "v_k_stab": -0.5404,
+            "v_k_back": -0.4657,
+            "bilinear_torque_stab": 0.3756,
+            "crisis_peak_sentence": "Forklift drivers relocate blocking skids twice to reach buried destination doors as supervisors hunt misplaced crates and print fresh barcode labels. Dock workers log double pallet touches per bill while nightly dispatched linehaul trailers trail targets badly.",
+            "stabilize_remedy": "Hold surplus inbound trailers sealed in outer drop yards until central aisles stay thirty percent clear and load dense retail freight directly."
+          },
+          {
+            "case_id": "ecol_A2_01",
+            "domain": "Ecology_EarthSystems",
+            "archetype": "A2_Congestion_Thrashing",
+            "subsystem": "Estuarine Salmon Smolt Dam Bypass Passage",
+            "z_k": -0.6866,
+            "v_k_stab": -0.3436,
+            "v_k_back": -0.2843,
+            "bilinear_torque_stab": 0.2359,
+            "crisis_peak_sentence": "Disoriented smolts dart across swirling baffles dodging gulls and jammed trash rakes; spent juveniles burn lipid fuel circling in endless hydraulic eddies. Successful downstream passage falls steeply during peak run week as the forebay teems with exhausted juveniles.",
+            "stabilize_remedy": "Open auxiliary surface spillway bays, stagger upstream hatchery release dates, and widen hydraulic exit chutes to guide migrating smolts downstream freely."
+          }
+        ],
+        "top4_aligned_stabilizing_remedies": [
+          {
+            "case_id": "orga_A2_01",
+            "domain": "Organizations_Law_Incentives",
+            "archetype": "A2_Congestion_Thrashing",
+            "subsystem": "Municipal Building Permit Revision Desk",
+            "z_k": -0.7273,
+            "v_k_stab": -0.7748,
+            "v_k_back": -0.6948,
+            "bilinear_torque_stab": 0.5636,
+            "crisis_peak_sentence": "Reviewers juggle dozens of paused drawings, losing track of floor plans as zoning clearances expire mid-review and trigger fresh architectural submissions. Monthly issued building permits fall forty percent short of historical totals despite full desks logging maximum weekly overtime.",
+            "stabilize_remedy": "Cut active examination desks down to eight open blueprint sets and route incoming residential plans through a clerk pre-screening register so examiners finish drawings.",
+            "pole": "-"
+          },
+          {
+            "case_id": "traf_A2_06",
+            "domain": "Traffic_Civil_Logistics",
+            "archetype": "A2_Congestion_Thrashing",
+            "subsystem": "Cross-Docking Less-Than-Truckload Freight Terminal",
+            "z_k": -0.695,
+            "v_k_stab": -0.5404,
+            "v_k_back": -0.4657,
+            "bilinear_torque_stab": 0.3756,
+            "crisis_peak_sentence": "Forklift drivers relocate blocking skids twice to reach buried destination doors as supervisors hunt misplaced crates and print fresh barcode labels. Dock workers log double pallet touches per bill while nightly dispatched linehaul trailers trail targets badly.",
+            "stabilize_remedy": "Hold surplus inbound trailers sealed in outer drop yards until central aisles stay thirty percent clear and load dense retail freight directly.",
+            "pole": "-"
+          },
+          {
+            "case_id": "orga_A2_05",
+            "domain": "Organizations_Law_Incentives",
+            "archetype": "A2_Congestion_Thrashing",
+            "subsystem": "Corporate Security Clearance Adjudication",
+            "z_k": -0.5922,
+            "v_k_stab": -0.5842,
+            "v_k_back": -0.4588,
+            "bilinear_torque_stab": 0.346,
+            "crisis_peak_sentence": "Stretched timelines push fingerprint records and employer verifications past statutory validity windows, forcing investigators to repeat expired reference calls on stale folders. Final clearances sink dramatically despite record field-investigation travel bills and overtime hours.",
+            "stabilize_remedy": "Open a pre-initiation staging pool for arriving candidate folders and cut active field caseloads to twenty concurrent files per officer so checks stay valid.",
+            "pole": "-"
+          },
+          {
+            "case_id": "econ_A5_02",
+            "domain": "Economics_Finance",
+            "archetype": "A5_Commons_Depletion",
+            "subsystem": "Regional Merchant Card-Fraud Liability Pool",
+            "z_k": 0.6092,
+            "v_k_stab": 0.4533,
+            "v_k_back": 0.1587,
+            "bilinear_torque_stab": 0.2761,
+            "crisis_peak_sentence": "Joint indemnity reserves cover individual store fraud at uniform rates, letting lax web checkouts drive yearly chargeback payouts sharply upward. Emergency indemnity assessments spike across retailers, draining reserves and shutting careful shops out of affordable card acceptance.",
+            "stabilize_remedy": "Price merchant indemnity dues via store-specific chargeback ratios and steep per-retailer deductibles across the joint online payment fund.",
+            "pole": "+"
+          }
+        ],
+        "balanced_pole_remedies": {
+          "positive_pole": [
+            {
+              "case_id": "econ_A5_02",
+              "domain": "Economics_Finance",
+              "archetype": "A5_Commons_Depletion",
+              "subsystem": "Regional Merchant Card-Fraud Liability Pool",
+              "z_k": 0.6092,
+              "v_k_stab": 0.4533,
+              "v_k_back": 0.1587,
+              "bilinear_torque_stab": 0.2761,
+              "crisis_peak_sentence": "Joint indemnity reserves cover individual store fraud at uniform rates, letting lax web checkouts drive yearly chargeback payouts sharply upward. Emergency indemnity assessments spike across retailers, draining reserves and shutting careful shops out of affordable card acceptance.",
+              "stabilize_remedy": "Price merchant indemnity dues via store-specific chargeback ratios and steep per-retailer deductibles across the joint online payment fund."
+            },
+            {
+              "case_id": "econ_A1_03",
+              "domain": "Economics_Finance",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "subsystem": "Commercial Bank Wholesale Deposit Franchise",
+              "z_k": 0.5891,
+              "v_k_stab": 0.4098,
+              "v_k_back": 0.2629,
+              "bilinear_torque_stab": 0.2414,
+              "crisis_peak_sentence": "Early corporate outgoing wires compel treasury desks to sell underwater bonds and crystallize equity losses, alerting cautious depositors to yank balances out fast. Digital wire outflows strip away two-fifths of commercial deposits inside one trading day, shuttering the regional bank before morning clearing reopens.",
+              "stabilize_remedy": "Require thirty-day withdrawal notice terms on uninsured business accounts, hedge long Treasury duration, and pre-pledge central bank borrowing lines during early deposit exits."
+            }
+          ],
+          "negative_pole": [
+            {
+              "case_id": "orga_A2_01",
+              "domain": "Organizations_Law_Incentives",
+              "archetype": "A2_Congestion_Thrashing",
+              "subsystem": "Municipal Building Permit Revision Desk",
+              "z_k": -0.7273,
+              "v_k_stab": -0.7748,
+              "v_k_back": -0.6948,
+              "bilinear_torque_stab": 0.5636,
+              "crisis_peak_sentence": "Reviewers juggle dozens of paused drawings, losing track of floor plans as zoning clearances expire mid-review and trigger fresh architectural submissions. Monthly issued building permits fall forty percent short of historical totals despite full desks logging maximum weekly overtime.",
+              "stabilize_remedy": "Cut active examination desks down to eight open blueprint sets and route incoming residential plans through a clerk pre-screening register so examiners finish drawings."
+            },
+            {
+              "case_id": "traf_A2_06",
+              "domain": "Traffic_Civil_Logistics",
+              "archetype": "A2_Congestion_Thrashing",
+              "subsystem": "Cross-Docking Less-Than-Truckload Freight Terminal",
+              "z_k": -0.695,
+              "v_k_stab": -0.5404,
+              "v_k_back": -0.4657,
+              "bilinear_torque_stab": 0.3756,
+              "crisis_peak_sentence": "Forklift drivers relocate blocking skids twice to reach buried destination doors as supervisors hunt misplaced crates and print fresh barcode labels. Dock workers log double pallet touches per bill while nightly dispatched linehaul trailers trail targets badly.",
+              "stabilize_remedy": "Hold surplus inbound trailers sealed in outer drop yards until central aisles stay thirty percent clear and load dense retail freight directly."
+            }
+          ]
+        },
+        "unseen_optima_twins": {
+          "positive_pole": [
+            {
+              "case_id": "powe_A6_05",
+              "domain": "PowerGrid_Embedded_Control",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "subsystem": "Gas-Insulated Switchgear SF6 Density",
+              "z_k": 0.5701,
+              "v_k_stab": 0.0199,
+              "v_k_back": -0.0156,
+              "bilinear_torque_stab": 0.0113,
+              "crisis_peak_sentence": "Since live bus voltages and current transformers panel no disturbance while gas density creeps downward toward lockout pressure, scheduled rounds overlook the leak. On a freezing winter morning, cold air drops SF6 density past lockout and disables fault interruption unexpectedly.",
+              "stabilize_remedy": "Enable daily alerts on the temperature-compensated SF6 density margin and leak-rate slope, tightening and resealing the weeping compartment flanges immediately."
+            },
+            {
+              "case_id": "soft_A1_01",
+              "domain": "Distributed_Software_Systems",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "subsystem": "gRPC Checkout Retry Mesh",
+              "z_k": 0.5122,
+              "v_k_stab": 0.0655,
+              "v_k_back": 0.058,
+              "bilinear_torque_stab": 0.0336,
+              "crisis_peak_sentence": "Expired stubs fire three automatic resends immediately, tripling request traffic on slowed payment hosts and forcing neighboring shards past their timeout ceilings too. Ninety ticks later, resent RPCs consume 94% of fleet compute while genuine customer checkouts stall completely.",
+              "stabilize_remedy": "Lift the exponential retry delay higher, tighten the resend budget ceiling beneath 10% of volume, and return deadline-exceeded errors straight back up to callers."
+            }
+          ],
+          "negative_pole": [
+            {
+              "case_id": "powe_A2_07",
+              "domain": "PowerGrid_Embedded_Control",
+              "archetype": "A2_Congestion_Thrashing",
+              "subsystem": "Microgrid Mode-Transfer Relay",
+              "z_k": -0.7701,
+              "v_k_stab": -0.0163,
+              "v_k_back": -0.1646,
+              "bilinear_torque_stab": 0.0125,
+              "crisis_peak_sentence": "Brief noise dips force the relay to flip between grid-tied and islanded states repeatedly; inverters remain stuck running phase sync and island transitions rather than feeding building circuits. Switching gear runs hot on constant mode transfers, as critical facility buses lose power.",
+              "stabilize_remedy": "Lift the grid-stability qualification hold longer to five minutes ahead of reconnection, widen the transfer voltage deadband, and tighten the hourly mode transition ceiling."
+            },
+            {
+              "case_id": "powe_A2_01",
+              "domain": "PowerGrid_Embedded_Control",
+              "archetype": "A2_Congestion_Thrashing",
+              "subsystem": "Automotive CAN-Bus Sensor Network",
+              "z_k": -0.6841,
+              "v_k_stab": -0.1311,
+              "v_k_back": -0.2056,
+              "bilinear_torque_stab": 0.0897,
+              "crisis_peak_sentence": "High-priority brake retransmissions dominate bitwise arbitration on every bus-frozen slot, forcing steering and transmission ECUs to back off and collide nonstop without clearing transmit mailboxes. Bus occupancy pins at 100% on arbitration collisions, as genuine actuator frames stall.",
+              "stabilize_remedy": "Mandate transmit rate ceiling per ECU ID, shorten the bus-off isolation cutoff on chattering error counters, and assign deterministic time-triggered transmission slots."
+            }
+          ]
+        }
+      },
+      {
+        "mode": 6,
+        "feature_name": "B_rem_6",
+        "singular_value_consensus": 0.0198,
+        "positive_pole_archetypes": [
+          "A2 (+0.59)",
+          "A5 (+0.53)",
+          "A6 (+0.38)"
+        ],
+        "negative_pole_archetypes": [
+          "A8 (-0.72)",
+          "A1 (-0.69)"
+        ],
+        "top4_positive_noncs": [
+          {
+            "case_id": "biol_A2_03",
+            "domain": "Biology_Physiology",
+            "archetype": "A2_Congestion_Thrashing",
+            "subsystem": "Renal Proximal Tubule Organic Anion Transport",
+            "z_k": 0.623,
+            "v_k_stab": 0.3352,
+            "v_k_back": 0.334,
+            "bilinear_torque_stab": 0.2089,
+            "crisis_peak_sentence": "Because rival anions knock partially bound drug loose and trigger reverse counter-flux toward plasma, tubular cells expend ATP on nonproductive carrier cycling. Net urinary methotrexate clearance plunges sharply, yet tubular oxygen use stays maximal and systemic marrow toxicity climbs.",
+            "stabilize_remedy": "Suspend competing organic-acid drugs from infusion lines, stagger methotrexate cycles, and clear basolateral OAT1 exchangers for unidirectional urinary toxin export."
+          },
+          {
+            "case_id": "ecol_A7_07",
+            "domain": "Ecology_EarthSystems",
+            "archetype": "A7_Circular_Deadlock",
+            "subsystem": "Seagrass Meadow Water Clarity And Sediment Stabilization",
+            "z_k": 0.577,
+            "v_k_stab": -0.0674,
+            "v_k_back": -0.074,
+            "bilinear_torque_stab": -0.0389,
+            "crisis_peak_sentence": "Replanted eelgrass shoots demand sunlit water for photosynthesis, by starving inside turbid plumes that wait on eelgrass blades to settle silt. Shallow lagoons remain locked in dark murky bare-bottom stasis, leaving juvenile fish nurseries empty.",
+            "stabilize_remedy": "Anchor floating wave-calming booms into muddy bays to settle suspended silt and clear sunlight, then transplant rooted eelgrass sod modules."
+          },
+          {
+            "case_id": "biol_A4_03",
+            "domain": "Biology_Physiology",
+            "archetype": "A4_Proxy_Metric_Gaming",
+            "subsystem": "Competitive Endurance Hematocrit Blood Doping",
+            "z_k": 0.5731,
+            "v_k_stab": -0.0301,
+            "v_k_back": -0.1734,
+            "bilinear_torque_stab": -0.0172,
+            "crisis_peak_sentence": "Because riders blend illicit erythropoietin courses with rapid morning saline infusions right before draws, screening fractions pass while total red-cell mass surges. Pre-race hematology printouts read spotless, yet dehydrated cyclists face thick blood viscosity and nocturnal thromboembolism.",
+            "stabilize_remedy": "Check longitudinal hemoglobin-mass testing, reticulocyte profiles, and random off-season biological passports with race-morning venous hematocrit checks to safeguard athlete health."
+          },
+          {
+            "case_id": "biol_A7_08",
+            "domain": "Biology_Physiology",
+            "archetype": "A7_Circular_Deadlock",
+            "subsystem": "Marrow Megakaryocyte Maturation And Endothelial Vascular Integrity",
+            "z_k": 0.5629,
+            "v_k_stab": -0.12,
+            "v_k_back": -0.0855,
+            "bilinear_torque_stab": -0.0675,
+            "crisis_peak_sentence": "Sinusoidal walls fail without platelet trophic lipids where recovering megakaryocytes require sealed sinusoidal walls to bud fresh proplatelets into blood. Platelet engraftment and vascular sealing freeze together motionless with prolonged bleeding and transfusion demand.",
+            "stabilize_remedy": "Supply prophylactic platelet transfusions with endothelial-sealing defibrotide in two phases to mend marrow sinusoids and unlock megakaryocyte budding."
+          }
+        ],
+        "top4_negative_noncs": [
+          {
+            "case_id": "ecol_A8_01",
+            "domain": "Ecology_EarthSystems",
+            "archetype": "A8_Cascading_Spillover",
+            "subsystem": "Floodplain Levee Basin Breach Transfer",
+            "z_k": -0.8932,
+            "v_k_stab": -0.2066,
+            "v_k_back": 0.0716,
+            "bilinear_torque_stab": 0.1845,
+            "crisis_peak_sentence": "Breach discharge pours into downstream earthen polders standing brim-full at spillway lips; saturated valley embankments give way consecutively down thirty kilometers. Raging floodwaters drown riverside towns across corridors as collapsed levees dump river volume downstream.",
+            "stabilize_remedy": "Divert breach water into sacrificial upland overflow plains, reinforce cross-valley partition berms, and shield inhabited downstream polders from heavy flood inflow."
+          },
+          {
+            "case_id": "econ_A1_01",
+            "domain": "Economics_Finance",
+            "archetype": "A1_Autocatalytic_Runaway",
+            "subsystem": "Prime Brokerage Margin Liquidation Desk",
+            "z_k": -0.7093,
+            "v_k_stab": -0.2552,
+            "v_k_back": -0.1224,
+            "bilinear_torque_stab": 0.181,
+            "crisis_peak_sentence": "Margin notices force levered funds to dump large equity blocks across shallow afternoon bids, marking identical pledged shares down across peer prime accounts. Fresh valuation shortfalls trigger heavier mandatory equity liquidations as closing auctions wipe out much of the manufacturer's market capitalization.",
+            "stabilize_remedy": "Lengthen intraday margin curing windows to forty-eight hours, post stepped equity price collars, and accept pledged Treasury bills during steep afternoon drops."
+          },
+          {
+            "case_id": "chem_A1_03",
+            "domain": "Chemical_Thermal_Process",
+            "archetype": "A1_Autocatalytic_Runaway",
+            "subsystem": "Lithium-Ion Pouch Cell Thermal Stack",
+            "z_k": -0.6919,
+            "v_k_stab": 0.1108,
+            "v_k_back": 0.6592,
+            "bilinear_torque_stab": -0.0767,
+            "crisis_peak_sentence": "Short-circuit heating shrinks adjacent separator pores and breaks carbonate electrolyte down into flammable vapor and cathode oxygen, igniting deeper thermal breakdown across stacked foils. Vented flammable vapor flashes across the formation rack, charring the battery pack ahead of sprinkler activation.",
+            "stabilize_remedy": "Open chilled dielectric coolant sprays onto the formation rack and trip stack charging contactors so internal cathode decomposition quenches across stacked battery layers."
+          },
+          {
+            "case_id": "ecol_A8_02",
+            "domain": "Ecology_EarthSystems",
+            "archetype": "A8_Cascading_Spillover",
+            "subsystem": "Coastal Barrier Dune Ridge Storm Washover",
+            "z_k": -0.6814,
+            "v_k_stab": -0.3837,
+            "v_k_back": 0.0252,
+            "bilinear_torque_stab": 0.2614,
+            "crisis_peak_sentence": "Heavy wave impact hammers salt-thinned inner dune lines as secondary beach ridges erode landward in rapid succession across narrow barrier islands. Washover sand fans bury coastal roads completely and carve permanent tidal inlets straight into sheltered lagoons.",
+            "stabilize_remedy": "Place segmented geotextile sill walls and stepped sacrificial cobble revetments inside breach gaps to defend inner dunes from breaking wave impact."
+          }
+        ],
+        "top4_aligned_stabilizing_remedies": [
+          {
+            "case_id": "ecol_A8_02",
+            "domain": "Ecology_EarthSystems",
+            "archetype": "A8_Cascading_Spillover",
+            "subsystem": "Coastal Barrier Dune Ridge Storm Washover",
+            "z_k": -0.6814,
+            "v_k_stab": -0.3837,
+            "v_k_back": 0.0252,
+            "bilinear_torque_stab": 0.2614,
+            "crisis_peak_sentence": "Heavy wave impact hammers salt-thinned inner dune lines as secondary beach ridges erode landward in rapid succession across narrow barrier islands. Washover sand fans bury coastal roads completely and carve permanent tidal inlets straight into sheltered lagoons.",
+            "stabilize_remedy": "Place segmented geotextile sill walls and stepped sacrificial cobble revetments inside breach gaps to defend inner dunes from breaking wave impact.",
+            "pole": "-"
+          },
+          {
+            "case_id": "biol_A2_03",
+            "domain": "Biology_Physiology",
+            "archetype": "A2_Congestion_Thrashing",
+            "subsystem": "Renal Proximal Tubule Organic Anion Transport",
+            "z_k": 0.623,
+            "v_k_stab": 0.3352,
+            "v_k_back": 0.334,
+            "bilinear_torque_stab": 0.2089,
+            "crisis_peak_sentence": "Because rival anions knock partially bound drug loose and trigger reverse counter-flux toward plasma, tubular cells expend ATP on nonproductive carrier cycling. Net urinary methotrexate clearance plunges sharply, yet tubular oxygen use stays maximal and systemic marrow toxicity climbs.",
+            "stabilize_remedy": "Suspend competing organic-acid drugs from infusion lines, stagger methotrexate cycles, and clear basolateral OAT1 exchangers for unidirectional urinary toxin export.",
+            "pole": "+"
+          },
+          {
+            "case_id": "orga_A1_06",
+            "domain": "Organizations_Law_Incentives",
+            "archetype": "A1_Autocatalytic_Runaway",
+            "subsystem": "Legislative Omnibus Rider Accumulation",
+            "z_k": -0.4938,
+            "v_k_stab": -0.3757,
+            "v_k_back": -0.0846,
+            "bilinear_torque_stab": 0.1855,
+            "crisis_peak_sentence": "Visible concessions invite wavering caucuses to press for reciprocal earmarks as the price of floor support, bloating the bill and prompting loyalists to seek matching perks. Single budget statutes swell to thousands of unexamined pages passed at midnight carrying conflicting spending mandates.",
+            "stabilize_remedy": "Mandate standalone floor roll calls on regional earmarks and extend reading pauses to seventy-two hours after committee amendments on budget bills.",
+            "pole": "-"
+          },
+          {
+            "case_id": "ecol_A8_01",
+            "domain": "Ecology_EarthSystems",
+            "archetype": "A8_Cascading_Spillover",
+            "subsystem": "Floodplain Levee Basin Breach Transfer",
+            "z_k": -0.8932,
+            "v_k_stab": -0.2066,
+            "v_k_back": 0.0716,
+            "bilinear_torque_stab": 0.1845,
+            "crisis_peak_sentence": "Breach discharge pours into downstream earthen polders standing brim-full at spillway lips; saturated valley embankments give way consecutively down thirty kilometers. Raging floodwaters drown riverside towns across corridors as collapsed levees dump river volume downstream.",
+            "stabilize_remedy": "Divert breach water into sacrificial upland overflow plains, reinforce cross-valley partition berms, and shield inhabited downstream polders from heavy flood inflow.",
+            "pole": "-"
+          }
+        ],
+        "balanced_pole_remedies": {
+          "positive_pole": [
+            {
+              "case_id": "biol_A2_03",
+              "domain": "Biology_Physiology",
+              "archetype": "A2_Congestion_Thrashing",
+              "subsystem": "Renal Proximal Tubule Organic Anion Transport",
+              "z_k": 0.623,
+              "v_k_stab": 0.3352,
+              "v_k_back": 0.334,
+              "bilinear_torque_stab": 0.2089,
+              "crisis_peak_sentence": "Because rival anions knock partially bound drug loose and trigger reverse counter-flux toward plasma, tubular cells expend ATP on nonproductive carrier cycling. Net urinary methotrexate clearance plunges sharply, yet tubular oxygen use stays maximal and systemic marrow toxicity climbs.",
+              "stabilize_remedy": "Suspend competing organic-acid drugs from infusion lines, stagger methotrexate cycles, and clear basolateral OAT1 exchangers for unidirectional urinary toxin export."
+            },
+            {
+              "case_id": "biol_A6_03",
+              "domain": "Biology_Physiology",
+              "archetype": "A6_Buffer_Cliff_Collapse",
+              "subsystem": "Plasma Bicarbonate Metabolic Acidosis",
+              "z_k": 0.5062,
+              "v_k_stab": 0.31,
+              "v_k_back": 0.0602,
+              "bilinear_torque_stab": 0.157,
+              "crisis_peak_sentence": "Because circulating bicarbonate neutralizes incoming ketoacids and brisk breaths vent carbon dioxide, arterial blood pH hovers at seven-point-three-five for hours. Beneath six milliequivalents of bicarbonate, residual acid quenching vanishes, yet pH plunges into myocardial depression and coma.",
+              "stabilize_remedy": "Assay serum bicarbonate and anion gap every two hours, infuse continuous insulin into central lines, and halt upstream hepatic ketoacid synthesis."
+            }
+          ],
+          "negative_pole": [
+            {
+              "case_id": "ecol_A8_02",
+              "domain": "Ecology_EarthSystems",
+              "archetype": "A8_Cascading_Spillover",
+              "subsystem": "Coastal Barrier Dune Ridge Storm Washover",
+              "z_k": -0.6814,
+              "v_k_stab": -0.3837,
+              "v_k_back": 0.0252,
+              "bilinear_torque_stab": 0.2614,
+              "crisis_peak_sentence": "Heavy wave impact hammers salt-thinned inner dune lines as secondary beach ridges erode landward in rapid succession across narrow barrier islands. Washover sand fans bury coastal roads completely and carve permanent tidal inlets straight into sheltered lagoons.",
+              "stabilize_remedy": "Place segmented geotextile sill walls and stepped sacrificial cobble revetments inside breach gaps to defend inner dunes from breaking wave impact."
+            },
+            {
+              "case_id": "orga_A1_06",
+              "domain": "Organizations_Law_Incentives",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "subsystem": "Legislative Omnibus Rider Accumulation",
+              "z_k": -0.4938,
+              "v_k_stab": -0.3757,
+              "v_k_back": -0.0846,
+              "bilinear_torque_stab": 0.1855,
+              "crisis_peak_sentence": "Visible concessions invite wavering caucuses to press for reciprocal earmarks as the price of floor support, bloating the bill and prompting loyalists to seek matching perks. Single budget statutes swell to thousands of unexamined pages passed at midnight carrying conflicting spending mandates.",
+              "stabilize_remedy": "Mandate standalone floor roll calls on regional earmarks and extend reading pauses to seventy-two hours after committee amendments on budget bills."
+            }
+          ]
+        },
+        "unseen_optima_twins": {
+          "positive_pole": [
+            {
+              "case_id": "soft_A2_08",
+              "domain": "Distributed_Software_Systems",
+              "archetype": "A2_Congestion_Thrashing",
+              "subsystem": "Linux Epoll Microservice Thread Pool",
+              "z_k": 0.5385,
+              "v_k_stab": 0.2656,
+              "v_k_back": 0.2199,
+              "bilinear_torque_stab": 0.143,
+              "crisis_peak_sentence": "Under moderate traffic, epoll accept wakeups rouse dozens of runnable tasks on each core, keeping the Linux CFS scheduler busy swapping stacks and evicting L1 instruction caches before order fills. Host CPU climbs to 98%, as executed order fills drop to a third of baseline.",
+              "stabilize_remedy": "Institute executor worker pool back to thirty-two core-aligned workers, hold excess requests inside bounded ingress queues, and enable EPOLLEXCLUSIVE wakeups across regional service nodes."
+            },
+            {
+              "case_id": "powe_A5_02",
+              "domain": "PowerGrid_Embedded_Control",
+              "archetype": "A5_Commons_Depletion",
+              "subsystem": "Microgrid Shared Diesel Fuel Header",
+              "z_k": 0.5327,
+              "v_k_stab": 0.0508,
+              "v_k_back": -0.0962,
+              "bilinear_torque_stab": 0.0271,
+              "crisis_peak_sentence": "Free auxiliary generation exhausts common fuel stock twice as fast as planned, starving priority trauma-center generators tied to that underground supply line. Hospital backup engines run dry twenty hours ahead of utility feeder restoration.",
+              "stabilize_remedy": "Split the day-tank partitions for hospital generators, tighten the per-building kilowatt rationing quotas under islanding, and enforce metered auxiliary fuel billing."
+            }
+          ],
+          "negative_pole": [
+            {
+              "case_id": "powe_A1_07",
+              "domain": "PowerGrid_Embedded_Control",
+              "archetype": "A1_Autocatalytic_Runaway",
+              "subsystem": "Substation Air-Core Reactor Arcing",
+              "z_k": -0.65,
+              "v_k_stab": -0.041,
+              "v_k_back": -0.1858,
+              "bilinear_torque_stab": 0.0267,
+              "crisis_peak_sentence": "Ohmic heating evaporates moisture along narrow strips, concentrating voltage stress across dry sparks that ionize surrounding air; lower plasma resistance pulls heavier fault amps and lengthens the glowing channel. Surface arcs bridge the porcelain stack completely, triggering a phase-to-ground substation flashover.",
+              "stabilize_remedy": "Coat the porcelain sheds with hydrophobic RTV silicone, lengthen the creepage path via polymer insulators, and schedule freshwater washing ahead of conductive fog alerts."
+            },
+            {
+              "case_id": "soft_A8_03",
+              "domain": "Distributed_Software_Systems",
+              "archetype": "A8_Cascading_Spillover",
+              "subsystem": "Global Anycast DNS Traffic Failover",
+              "z_k": -0.6334,
+              "v_k_stab": 0.3253,
+              "v_k_back": 0.2152,
+              "bilinear_torque_stab": -0.206,
+              "crisis_peak_sentence": "Site-IAD saturates CPU, loses BGP keepalives, and withdraws routes too, pushing 400,000 QPS to Site-ORD and crashing it as well. Back-to-back edge site outages blackhole authoritative DNS resolution among the coastal metropolitan trunk.",
+              "stabilize_remedy": "Mandate per-PoP query-rate ceiling alongside graceful low-priority response dropping, holding the failing PoP isolated instead of pushing excess traffic into peers."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "a3_mendeleev_residual_subspace": {
+    "basis_invariants": {
+      "qwen_centroid_rank": 7,
+      "qwen_perp_dim": 5,
+      "qwen_max_orth_err": 2.498e-16,
+      "qwen_max_idempotence_err": 1.11e-16,
+      "qwen_max_centroid_null_err": 7.515e-17,
+      "granite_centroid_rank": 7,
+      "granite_perp_dim": 5,
+      "granite_max_orth_err": 2.359e-16,
+      "granite_max_idempotence_err": 4.441e-16,
+      "granite_max_centroid_null_err": 5.766e-17,
+      "qwen_centroid_singular_values": [
+        0.7729,
+        0.6927,
+        0.6713,
+        0.5694,
+        0.5264,
+        0.309,
+        0.1929,
+        0.0
+      ],
+      "granite_centroid_singular_values": [
+        0.8159,
+        0.7677,
+        0.669,
+        0.5781,
+        0.5117,
+        0.2973,
+        0.1487,
+        0.0
+      ]
+    },
+    "heldout_all_208": {
+      "n_cases": 208,
+      "perp_dim_qwen": 5,
+      "perp_dim_granite": 5,
+      "residual_var_frac_qwen": 0.3665,
+      "residual_var_frac_granite": 0.3479,
+      "canonical_corrs": [
+        0.854,
+        0.7735,
+        0.7674,
+        0.688,
+        0.6325
+      ],
+      "mean_canonical_corr": 0.7431,
+      "procrustes_corr": 0.754,
+      "direct_aligned_corr": 0.737,
+      "perm_5k_mean_cc_p": 0.0002,
+      "perm_5k_mean_cc_null_mean": 0.129,
+      "perm_5k_procrustes_p": 0.0002,
+      "perm_5k_procrustes_null_mean": 0.1264,
+      "perm_5k_direct_p": 0.0002,
+      "perm_5k_direct_null_sd": 0.0312,
+      "top_residual_axis_audit": {
+        "cv1_cross_species_r": 0.854,
+        "cv1_domain_r2": 0.0088,
+        "cv1_archetype_r2": 0.1716,
+        "top4_pos_cases": [
+          {
+            "case_id": "soft_A5_05",
+            "domain": "Distributed_Software_Systems",
+            "archetype": "A5_Commons_Depletion",
+            "subsystem": "CoreDNS Cluster Resolver Pool",
+            "score": 0.1691
+          },
+          {
+            "case_id": "ecol_A3_07",
+            "domain": "Ecology_EarthSystems",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "Orchard Codling Moth Pesticide Spray Timing",
+            "score": 0.149
+          },
+          {
+            "case_id": "soft_A5_02",
+            "domain": "Distributed_Software_Systems",
+            "archetype": "A5_Commons_Depletion",
+            "subsystem": "VPC NAT Gateway Ephemeral Ports",
+            "score": 0.1257
+          },
+          {
+            "case_id": "soft_A4_03",
+            "domain": "Distributed_Software_Systems",
+            "archetype": "A4_Proxy_Metric_Gaming",
+            "subsystem": "API Median Latency SLA Monitor",
+            "score": 0.1255
+          }
+        ],
+        "top4_neg_cases": [
+          {
+            "case_id": "soft_A8_02",
+            "domain": "Distributed_Software_Systems",
+            "archetype": "A8_Cascading_Spillover",
+            "subsystem": "Consistent-Hash Memcached Ring",
+            "score": -0.142
+          },
+          {
+            "case_id": "powe_A8_07",
+            "domain": "PowerGrid_Embedded_Control",
+            "archetype": "A8_Cascading_Spillover",
+            "subsystem": "Offshore Wind Array Collector Cables",
+            "score": -0.142
+          },
+          {
+            "case_id": "powe_A3_08",
+            "domain": "PowerGrid_Embedded_Control",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "Battery ESS Peak-Shaving Controller",
+            "score": -0.1245
+          },
+          {
+            "case_id": "soft_A3_07",
+            "domain": "Distributed_Software_Systems",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "CDN Anycast Traffic Steering Engine",
+            "score": -0.1241
+          }
+        ]
+      }
+    },
+    "heldout_val_80": {
+      "n_cases": 80,
+      "perp_dim_qwen": 5,
+      "perp_dim_granite": 5,
+      "residual_var_frac_qwen": 0.3794,
+      "residual_var_frac_granite": 0.3519,
+      "canonical_corrs": [
+        0.8722,
+        0.8263,
+        0.755,
+        0.7197,
+        0.6361
+      ],
+      "mean_canonical_corr": 0.7619,
+      "procrustes_corr": 0.7828,
+      "direct_aligned_corr": 0.7557
+    },
+    "heldout_optima_128": {
+      "n_cases": 128,
+      "perp_dim_qwen": 5,
+      "perp_dim_granite": 5,
+      "residual_var_frac_qwen": 0.3583,
+      "residual_var_frac_granite": 0.3454,
+      "canonical_corrs": [
+        0.8613,
+        0.7858,
+        0.7369,
+        0.6451,
+        0.5614
+      ],
+      "mean_canonical_corr": 0.7181,
+      "procrustes_corr": 0.7393,
+      "direct_aligned_corr": 0.7249,
+      "perm_5k_mean_cc_p": 0.0002,
+      "perm_5k_mean_cc_null_mean": 0.1651,
+      "perm_5k_procrustes_p": 0.0002,
+      "perm_5k_procrustes_null_mean": 0.1605,
+      "perm_5k_direct_p": 0.0002,
+      "perm_5k_direct_null_sd": 0.042,
+      "top_residual_axis_audit": {
+        "cv1_cross_species_r": 0.8613,
+        "cv1_domain_r2": 0.0,
+        "cv1_archetype_r2": 0.5699,
+        "top4_pos_cases": [
+          {
+            "case_id": "soft_A5_05",
+            "domain": "Distributed_Software_Systems",
+            "archetype": "A5_Commons_Depletion",
+            "subsystem": "CoreDNS Cluster Resolver Pool",
+            "score": 0.204
+          },
+          {
+            "case_id": "soft_A4_03",
+            "domain": "Distributed_Software_Systems",
+            "archetype": "A4_Proxy_Metric_Gaming",
+            "subsystem": "API Median Latency SLA Monitor",
+            "score": 0.1794
+          },
+          {
+            "case_id": "soft_A4_06",
+            "domain": "Distributed_Software_Systems",
+            "archetype": "A4_Proxy_Metric_Gaming",
+            "subsystem": "Kubernetes Node CPU Utilization Target",
+            "score": 0.1625
+          },
+          {
+            "case_id": "powe_A5_01",
+            "domain": "PowerGrid_Embedded_Control",
+            "archetype": "A5_Commons_Depletion",
+            "subsystem": "Substation Reactive Var Reserve",
+            "score": 0.1592
+          }
+        ],
+        "top4_neg_cases": [
+          {
+            "case_id": "powe_A3_08",
+            "domain": "PowerGrid_Embedded_Control",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "Battery ESS Peak-Shaving Controller",
+            "score": -0.1566
+          },
+          {
+            "case_id": "powe_A3_01",
+            "domain": "PowerGrid_Embedded_Control",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "LTC Substation Tap Changer",
+            "score": -0.1485
+          },
+          {
+            "case_id": "soft_A3_01",
+            "domain": "Distributed_Software_Systems",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "Kubernetes HPA Pod Autoscaler",
+            "score": -0.1439
+          },
+          {
+            "case_id": "soft_A3_07",
+            "domain": "Distributed_Software_Systems",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "CDN Anycast Traffic Steering Engine",
+            "score": -0.1408
+          }
+        ]
+      }
+    },
+    "strict_4d_uncentered_heldout_208": {
+      "n_cases": 208,
+      "perp_dim_qwen": 4,
+      "perp_dim_granite": 4,
+      "residual_var_frac_qwen": 0.2893,
+      "residual_var_frac_granite": 0.2837,
+      "canonical_corrs": [
+        0.8517,
+        0.7376,
+        0.6899,
+        0.6442
+      ],
+      "mean_canonical_corr": 0.7308,
+      "procrustes_corr": 0.7336,
+      "direct_aligned_corr": 0.6817,
+      "perm_5k_mean_cc_p": 0.0002,
+      "perm_5k_mean_cc_null_mean": 0.1148,
+      "perm_5k_procrustes_p": 0.0002,
+      "perm_5k_procrustes_null_mean": 0.1126,
+      "perm_5k_direct_p": 0.0002,
+      "perm_5k_direct_null_sd": 0.0332,
+      "top_residual_axis_audit": {
+        "cv1_cross_species_r": 0.8517,
+        "cv1_domain_r2": 0.0079,
+        "cv1_archetype_r2": 0.1939,
+        "top4_pos_cases": [
+          {
+            "case_id": "soft_A8_02",
+            "domain": "Distributed_Software_Systems",
+            "archetype": "A8_Cascading_Spillover",
+            "subsystem": "Consistent-Hash Memcached Ring",
+            "score": 0.1338
+          },
+          {
+            "case_id": "powe_A8_07",
+            "domain": "PowerGrid_Embedded_Control",
+            "archetype": "A8_Cascading_Spillover",
+            "subsystem": "Offshore Wind Array Collector Cables",
+            "score": 0.1297
+          },
+          {
+            "case_id": "powe_A3_08",
+            "domain": "PowerGrid_Embedded_Control",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "Battery ESS Peak-Shaving Controller",
+            "score": 0.1267
+          },
+          {
+            "case_id": "soft_A3_07",
+            "domain": "Distributed_Software_Systems",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "CDN Anycast Traffic Steering Engine",
+            "score": 0.1227
+          }
+        ],
+        "top4_neg_cases": [
+          {
+            "case_id": "soft_A5_05",
+            "domain": "Distributed_Software_Systems",
+            "archetype": "A5_Commons_Depletion",
+            "subsystem": "CoreDNS Cluster Resolver Pool",
+            "score": -0.1744
+          },
+          {
+            "case_id": "soft_A4_03",
+            "domain": "Distributed_Software_Systems",
+            "archetype": "A4_Proxy_Metric_Gaming",
+            "subsystem": "API Median Latency SLA Monitor",
+            "score": -0.1407
+          },
+          {
+            "case_id": "ecol_A3_07",
+            "domain": "Ecology_EarthSystems",
+            "archetype": "A3_Delayed_Oscillation",
+            "subsystem": "Orchard Codling Moth Pesticide Spray Timing",
+            "score": -0.1407
+          },
+          {
+            "case_id": "soft_A5_02",
+            "domain": "Distributed_Software_Systems",
+            "archetype": "A5_Commons_Depletion",
+            "subsystem": "VPC NAT Gateway Ephemeral Ports",
+            "score": -0.1326
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-\begin{thebibliography}{21}
+\begin{thebibliography}{27}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -33,6 +33,16 @@ Joshua Engels, Eric~J. Michaud, Isaac Liao, Wes Gurnee, and Max Tegmark.
 \newblock Not all language model features are one-dimensionally linear.
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2025.
+
+\bibitem[Fel et~al.(2025)Fel, Lubana, Prince, Kowal, Boutin, Papadimitriou,
+  Wang, Wattenberg, Ba, and Konkle]{fel2025archetypal}
+Thomas Fel, Ekdeep~Singh Lubana, Jacob~S. Prince, Matthew Kowal, Victor Boutin,
+  Isabel Papadimitriou, Binxu Wang, Martin Wattenberg, Demba Ba, and Talia
+  Konkle.
+\newblock Archetypal {SAE}: Adaptive and stable dictionary learning for concept
+  extraction in large vision models.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning (ICML)}, 2025.
 
 \bibitem[Gao et~al.(2024)Gao, Dupr{\'e}~la Tour, Tillman, Goh, Troll, Radford,
   Sutskever, Leike, and Wu]{gao2024scaling}
@@ -94,6 +104,22 @@ Donella~H. Meadows.
 \newblock Chelsea Green Publishing, 2008.
 \newblock Edited by Diana Wright.
 
+\bibitem[Michaud et~al.(2026)Michaud, Ray, Chaudhari, and
+  Shai]{michaud2026manifold}
+Eric~J. Michaud, Kyle~J. Ray, Pratik Chaudhari, and Adam Shai.
+\newblock Coordinate-to-forecast representational geometry and conditional
+  nulls in transformers.
+\newblock Technical report, Simplex Research, December 2026.
+
+\bibitem[Otsuka et~al.(2026)Otsuka, Chijiwa, Okoshi, Fujiki, Takeuchi, and
+  Motomura]{otsuka2026slth}
+Hikari Otsuka, Daiki Chijiwa, Yasuyuki Okoshi, Daichi Fujiki, Susumu Takeuchi,
+  and Masato Motomura.
+\newblock The strong lottery ticket hypothesis for multi-head attention
+  mechanisms.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence (AAAI-26)}, pages 24639--24647, 2026.
+
 \bibitem[Pan et~al.(2024)Pan, Wang, Neubig, Jaitly, Ji, Suhr, and
   Zhang]{pan2024training}
 Jiayi Pan, Xingyao Wang, Graham Neubig, Navdeep Jaitly, Heng Ji, Alane Suhr,
@@ -118,6 +144,14 @@ Peter~H. Sch{\"o}nemann.
 \newblock A generalized solution of the orthogonal {Procrustes} problem.
 \newblock \emph{Psychometrika}, 31\penalty0 (1):\penalty0 1--10, 1966.
 
+\bibitem[Shai et~al.(2026)Shai, Amdahl-Culleton, Christensen, Bigelow, Rosas,
+  Boyd, Alt, Ray, and Riechers]{shai2026factored}
+Adam Shai, Loren Amdahl-Culleton, Casper~L. Christensen, Henry~R. Bigelow,
+  Fernando~E. Rosas, Alexander~B. Boyd, Eric~A. Alt, Kyle~J. Ray, and Paul~M.
+  Riechers.
+\newblock Transformers learn factored representations.
+\newblock \emph{arXiv preprint arXiv:2602.02385}, 2026.
+
 \bibitem[Tan et~al.(2016)Tan, Niculae, Danescu-Niculescu-Mizil, and
   Lee]{tan2016winning}
 Chenhao Tan, Vlad Niculae, Cristian Danescu-Niculescu-Mizil, and Lillian Lee.
@@ -125,6 +159,12 @@ Chenhao Tan, Vlad Niculae, Cristian Danescu-Niculescu-Mizil, and Lillian Lee.
   good-faith online discussions.
 \newblock In \emph{Proceedings of the 25th International Conference on World
   Wide Web (WWW)}, pages 613--624, 2016.
+
+\bibitem[Tuci et~al.(2026)Tuci, Korkmaz, {\c{S}}im{\c{s}}ekli, and
+  Birdal]{tuci2026edge}
+Mario Tuci, Caner Korkmaz, Umut {\c{S}}im{\c{s}}ekli, and Tolga Birdal.
+\newblock Generalization at the edge of stability.
+\newblock \emph{arXiv preprint arXiv:2604.19740}, 2026.
 
 \bibitem[Turner et~al.(2023)Turner, Thiergart, Leech, Udell, Vazquez, Mini, and
   MacDiarmid]{turner2023activation}
@@ -145,6 +185,14 @@ Xingyao Wang, Boxuan Li, Yufan Song, Frank~F. Xu, Xiangru Tang, Mingchen Zhuge,
   generalist agents.
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2025.
+
+\bibitem[Wang et~al.(2026)]{wang2026cellgemma}
+Yujie Wang et~al.
+\newblock Predicting transcriptional responses to diverse perturbations with
+  {CellGemma}.
+\newblock Technical report, Google DeepMind and University of Pennsylvania,
+  2026.
+\newblock Technical Report; model checkpoint \texttt{google/cellgemma-e4b}.
 
 \bibitem[Zou et~al.(2023)Zou, Phan, Chen, Campbell, Guo, Ren, Pan, Yin,
   Mazeika, Dombrowski, Goel, Li, Byun, Wang, Mallen, Basart, Koyejo, Song,

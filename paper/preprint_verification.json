@@ -1,6 +1,6 @@
 {
   "all_passed": true,
-  "elapsed_seconds": 5.76,
+  "elapsed_seconds": 8.66,
   "gate1_archives_pre": {
     "manifests_verified": 10,
     "total_files": 982,
@@ -13,6 +13,18 @@
     "all_intact": true,
     "failures": []
   },
+  "gate1_archives_15_pre": {
+    "manifests_verified": 15,
+    "total_files_verified": 1040,
+    "all_intact": true,
+    "errors": []
+  },
+  "gate1_archives_15_post": {
+    "manifests_verified": 15,
+    "total_files_verified": 1040,
+    "all_intact": true,
+    "errors": []
+  },
   "gate2_markdown_cleanups": {
     "passed": true,
     "root_md_file_url_hits": {},
@@ -21,20 +33,20 @@
   },
   "gate3_macros_ascii_bibtex": {
     "passed": true,
-    "macro_count": 278,
+    "macro_count": 404,
     "macro_missing": [],
     "macro_extra": [],
     "macro_mismatches": {},
     "non_ascii_files": {},
-    "bib_entries": 21,
+    "bib_entries": 27,
     "unused_bib_keys": [],
     "undefined_cite_keys": [],
-    "abstract_words": 244
+    "abstract_words": 246
   },
   "gate4_pdf_typography": {
     "passed": true,
-    "pages": 30,
-    "pdf_bytes": 682242,
+    "pages": 37,
+    "pdf_bytes": 828647,
     "pdf_valid_header": true,
     "figures": {
       "fig1_depth_and_substrates.pdf": {
@@ -52,6 +64,14 @@
       "fig4_ising_and_causal_patching.pdf": {
         "exists_and_pdf": true,
         "bytes": 47079
+      },
+      "fig5_wild_and_discovery_atlas.pdf": {
+        "exists_and_pdf": true,
+        "bytes": 46402
+      },
+      "fig6_cellgemma_and_closed_loop.pdf": {
+        "exists_and_pdf": true,
+        "bytes": 43199
       }
     },
     "latex_errors": [],
@@ -62,13 +82,13 @@
   },
   "gate5_arxiv_roundtrip": {
     "passed": true,
-    "pages": 30,
-    "pdf_bytes": 682186,
+    "pages": 37,
+    "pdf_bytes": 828609,
     "subdirs": [],
     "undefined_refs": 0,
     "undefined_cites": 0,
     "overfull_gt_8pt": 0,
-    "bundle_bytes": 199663,
+    "bundle_bytes": 292329,
     "members": [
       "main.tex",
       "main.bbl",
@@ -76,7 +96,9 @@
       "fig1_depth_and_substrates.pdf",
       "fig2_cross_species_transfer.pdf",
       "fig3_periodic_table_and_counter_torque.pdf",
-      "fig4_ising_and_causal_patching.pdf"
+      "fig4_ising_and_causal_patching.pdf",
+      "fig5_wild_and_discovery_atlas.pdf",
+      "fig6_cellgemma_and_closed_loop.pdf"
     ]
   }
 }

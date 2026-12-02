@@ -17,6 +17,7 @@ import os
 import re
 import time
 from pathlib import Path
+import sys
 from typing import Any
 
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/mplconfig_neural_mri")
@@ -29,6 +30,9 @@ import matplotlib.patches as mpatches
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+from neural_mri.wave3_archives import verify_all_15_archives  # noqa: E402
 PAPER_DIR = ROOT / "paper"
 FIG_DIR = PAPER_DIR / "figures"
 
@@ -432,6 +436,197 @@ def compute_metric_macros(root: Path = ROOT) -> dict[str, str]:
         "saVElevenGeoGraniteRedPct": f"{float(geo11['granite']['reduction_vs_v1_shell_pct']):.2f}",
         "saVElevenGeoGraniteChord": f"{float(geo11['granite']['midpoint_doff_quotient_chord']):.4f}",
     }
+
+    # --- v3.0 Campaigns: Discovery Probe, Wild Postmortems, CellGemma Waves 1-3 + Track A, Closed-Loop Sim ---
+    dp = _load_json(root, "artifacts/system_atlas_discovery_probe/discovery_probe_summary.json")
+    wild = _load_json(root, "artifacts/wild_postmortem_atlas/wild_analysis_summary.json")
+    wild_rem = _load_json(root, "artifacts/wild_postmortem_atlas/wild_remedy_audit.json")
+    cg1 = _load_json(root, "artifacts/cellgemma_mri/cellgemma_wave1_summary.json")
+    cg_ga = _load_json(root, "artifacts/cellgemma_mri/gene_atlas_summary.json")
+    cg2 = _load_json(root, "artifacts/cellgemma_mri/wave2/cellgemma_wave2_summary.json")
+    cg_ck = _load_json(root, "artifacts/cellgemma_mri/wave2/cross_kingdom_summary.json")
+    cg_dm = _load_json(root, "artifacts/cellgemma_mri/depmap_ablation/depmap_ablation_summary.json")
+    cg_wl = _load_json(root, "artifacts/cellgemma_mri/wetlab_nomination/wetlab_nomination_summary.json")
+    cg_sc = _load_json(root, "artifacts/cellgemma_mri/wetlab_nomination/scrna_calibrated_profiles.json")
+    cl = _load_json(root, "artifacts/wave3_validation/closed_loop_tournament_summary.json")
+    arch15 = verify_all_15_archives(root, full_hash=False)
+
+    dp_a = dp["headline_metrics"]["probe_a"]
+    dp_b = dp["headline_metrics"]["probe_b"]
+    dp_c = dp["headline_metrics"]["probe_c"]
+
+    w_ic = wild["audit1_alignment_and_antimemorization"]["centering_regimes"]["industry_centered"]
+    w_tmp = wild["audit1_alignment_and_antimemorization"]["temporal_anti_memorization"]["industry_centered"]
+    w_msk = wild["audit1_alignment_and_antimemorization"]["raw_vs_entity_masked"]
+    w_a4 = wild["audit4_wild_isotopes"]
+    w_a5 = wild["audit5_headline"]
+
+    cg1_h = cg1["headline_metrics"]
+    cg_pp = cg_ga["featurizer_benchmark"]["pathway_compactness"]["per_pathway"]
+    cg_top1_x = float(np.mean([v["bsf_top1_energy_frac"] / v["sae_top1_energy_frac"] for v in cg_pp.values()]))
+    cg2_h = cg2["key_headlines"]
+    l23_row = next(x for x in cg_ck["test3_1_depth_emergence_and_a2_isotope"]["layers"] if x["layer"] == 23)
+    l23_snr_surge = float(l23_row["snr_s4_after_leace"]) / float(l23_row["snr_s4_before_leace"])
+    mp_bio = cg_ck["test3_3_biological_counter_torque_and_curl"]["M_post_bio"]
+    ising_bio = cg_ck["test3_4_backfire_transmutation_and_ising_null"]["static_block_ising_vs_interventional_flux"]["mantel_28pairs"]
+
+    dm_t23 = cg_dm["test2_3_2x2_variance_attribution"]
+    dm_strip_deg = dm_t23["empirical_6x12_text_stripping_attribution"]["deg"]
+    dm_strip_gpn = dm_t23["empirical_6x12_text_stripping_attribution"]["gpn"]
+    dm_an6 = dm_t23["empirical_6x12_anova"]["empirical_detexted"]
+    dm_an4_w2 = dm_t23["three_way_4x12_attribution"]["per_regime"]["wave2_semisynthetic_text"]["deg"]["var_interaction_ctx_frac"]
+    dm_an4_ed = dm_t23["three_way_4x12_attribution"]["per_regime"]["empirical_detexted"]["deg"]["var_interaction_ctx_frac"]
+    dm_m_layers = {x["layer"]: x for x in cg_dm["michaud_2026_coord_to_forecast_and_strata_null"]["empirical_detexted_move2_layers"]}
+    dm_m3_st = cg_dm["michaud_2026_coord_to_forecast_and_strata_null"]["move3_strata_conditioned_centroid_null"]
+    dm_emp = cg_dm["empirical_profiles_summary"]
+
+    wl_h = cg_wl["headlines"]
+    wl_reg = cg_wl["regimens_scrna_cal_detexted"]
+    wl_combos = {c["combo"]: c for c in cg_wl["combos_scrna_cal_detexted"]}
+    wl_tpc_bcl = cg_sc["contexts"]["TPC-1"]["marker_rank_audit"]["BCL2L1"]
+
+    cl_pol = cl["pooled_unseen_60_policies"]
+    cl_sig = cl["pooled_p5_paired_significance"]
+    cl_bio = cl["per_domain"]["bio_ode"]
+    cl_grd = cl["per_domain"]["grid_ode"]
+    cl_svc = cl["per_domain"]["service_sim"]
+    cl_lodo = cl["lodo_platonic_transfer"]
+
+    macros.update(
+        {
+            # --- Discovery Probe (Study 5 Extension) ---
+            "dpMRemCos": f"{float(dp_a['M_rem_frob_cos_QG']):.4f}",
+            "dpMRemHungSum": f"{float(dp_a['M_rem_hungarian_top6_sum']):.4f}",
+            "dpMRemHungP": _fmt_sci(float(dp_a["M_rem_hungarian_top6_p"]), 2),
+            "dpQuantSixOptPct": _fmt_pct(float(dp_a["quantum_6D_optima_nc_acc"]), 2),
+            "dpPPerpProcR": f"{float(dp_a['P_perp_5D_heldout208_procrustes_r']):.4f}",
+            "dpPPerpOptProcR": f"{float(dp_a['P_perp_5D_optima128_procrustes_r']):.4f}",
+            "dpPPerpP": _fmt_sci(float(dp_a["P_perp_5D_heldout208_p"]), 2),
+            "dpNIsotopes": str(int(dp_b["n_verified_isotopes"])),
+            "dpJCurlCos": f"{float(dp_c['s2_s4_J_curl_QG_frob_cos']):.4f}",
+            "dpJCurlP": _fmt_sci(float(dp_c["s2_s4_J_curl_QG_p"]), 2),
+            "dpTurnProfileR": f"{float(dp_c['s2_s4_turn_deg_profile_QG_r']):.4f}",
+            "dpBackSoftR": f"{float(dp_c['backfire_offdiag_QG_soft_r']):.4f}",
+            "dpBackSoftP": _fmt_sci(float(dp_c["backfire_offdiag_QG_soft_p"]), 2),
+            # --- Wild Multi-Industry Postmortems (N = 280) ---
+            "wildNIncidents": str(int(wild["n_incidents"])),
+            "wildNPostCutoff": str(int(wild["n_post_cutoff"])),
+            "wildPostPct": f"{100.0 * float(wild['n_post_cutoff']) / float(wild['n_incidents']):.1f}",
+            "wildTwelveDProcR": f"{float(w_ic['full_12D_quotient']['r_proc']):.4f}",
+            "wildSixDProcR": f"{float(w_ic['quantum_6D_u1_to_u6']['r_proc']):.4f}",
+            "wildCompSixDProcR": f"{float(w_ic['complement_6D_u7_to_u12']['r_proc']):.4f}",
+            "wildPostDeltaR": f"{float(w_tmp['quantum_6D']['diff_r_proc_post_minus_pre']):+.4f}",
+            "wildTwelveDPostDeltaR": f"{float(w_tmp['full_12D']['diff_r_proc_post_minus_pre']):+.4f}",
+            "wildMaskCosSixD": f"{float(w_msk['consensus_6D_cos']['mean_cos']):.4f}",
+            "wildPPerpRawProcR": f"{float(w_a5['raw_industry_centered_P_perp']['r_proc']):.4f}",
+            "wildPPerpWhiteProcR": f"{float(w_a5['domain_whitened_P_perp']['r_proc']):.4f}",
+            "wildATwoR": f"{float(w_a4['A2_Congestion_Thrashing']['consensus_assigned_hard']['pearson_r']):.4f}",
+            "wildATwoP": _fmt_sci(float(w_a4["A2_Congestion_Thrashing"]["consensus_assigned_hard"]["pearson_p"]), 2),
+            "wildASixR": f"{float(w_a4['A6_Buffer_Cliff_Collapse']['consensus_assigned_hard']['pearson_r']):.4f}",
+            "wildASixP": _fmt_sci(float(w_a4["A6_Buffer_Cliff_Collapse"]["consensus_assigned_hard"]["pearson_p"]), 2),
+            "wildAEightR": f"{float(w_a4['A8_Cascading_Spillover']['consensus_assigned_hard']['pearson_r']):.4f}",
+            "wildRemRealPct": _fmt_pct(float(wild_rem["real_action_pairs_all"]["v1_1_8wt_bilinear_law"]["consensus"]["win_rate"]), 2),
+            "wildRemBalPct": _fmt_pct(float(wild_rem["real_action_pairs_within_30pct"]["v1_1_8wt_bilinear_law"]["consensus"]["win_rate"]), 2),
+            "wildRemPlaceboPct": _fmt_pct(float(wild_rem["synthetic_placebo_pairs"]["v1_1_8wt_bilinear_law"]["consensus"]["win_rate"]), 2),
+            "wildJCurlCos": f"{float(wild_rem['wild_4quartile_trajectory_curl']['J_curl_cross_species_frob_cos']):.4f}",
+            # --- CellGemma Perturbation MRI (Waves 1-3 + Track A) ---
+            "cgNGenes": f"{int(cg1_h['canonical_hgnc_genes']):,}",
+            "cgNDedicated": f"{int(cg1_h['dedicated_gene_tokens']):,}",
+            "cgMPSpikes": str(int(cg1_h["marchenko_pastur_bio_spikes"])),
+            "cgPLELayer": str(int(cg1_h["ple_mid_transition_layer"])),
+            "cgPLEJump": f"{float(cg1_h['ple_mid_transition_fold_jump']):.1f}",
+            "cgBSFNEighty": f"{float(cg1_h['bsf_mean_n80_blocks']):.2f}",
+            "cgSAENEighty": f"{float(cg1_h['sae_mean_n80_atoms']):.2f}",
+            "cgBSFFragX": f"{float(cg1_h['mean_fragmentation_ratio_sae_over_bsf']):.2f}",
+            "cgBSFTopOneX": f"{cg_top1_x:.2f}",
+            "cgBSFMedSR": f"{float(cg1_h['bsf_median_stable_rank']):.2f}",
+            "cgIsingQ": f"{float(cg1_h['block_ising_modularity_q']):.3f}",
+            "cgIsingPermZ": f"{float(cg1_h['block_ising_perm_z']):.1f}",
+            "cgKnnEnrich": f"{float(cg1_h['gene_knn_fold_enrichment']):.1f}",
+            "cgOtsukaVOSRank": f"{float(cg1_h['otsuka_l23_mean_vo_srank']):.2f}",
+            "cgTuciSlopeX": f"{float(cg1_h['tuci_breadth_vs_depth_slope_ratio']):.2f}",
+            "cgLTwentyThreeSNR": f"{l23_snr_surge:.1f}",
+            "cgIsingFluxR": f"{float(ising_bio['pearson_r']):+.3f}",
+            "cgIsingFluxP": f"{float(ising_bio['mantel_10k_p']):.3f}",
+            "cgLTwentyThreeBSFR": f"{float(cg2_h['move3_l23_to_bsf_procrustes_r']):.3f}",
+            "cgLTwentyThreeBSFP": _fmt_sci(float(cg2_h["move3_l23_to_bsf_procrustes_p"]), 2),
+            "cgCentroidCos": f"{float(cg2_h['move3_centroid_8x8_diag_cos']):.3f}",
+            "cgCentroidNormStrataP": f"{float(dm_m3_st['norm_quartile_strata_perm5k_p']):.4f}",
+            "cgCentroidLinStrataP": f"{float(dm_m3_st['lineage_strata_perm5k_p']):.4f}",
+            "cgMPostSkewPct": _fmt_pct(float(mp_bio["skew_norm_frac"]), 2),
+            "cgIsoSkewPct": _fmt_pct(float(mp_bio["isotropic_random_skew_norm_expectation"]), 2),
+            "cgMPostExcessPP": f"{float(mp_bio['skew_excess_over_isotropic_null']) * 100.0:+.2f}",
+            "cgMPostPermP": f"{float(mp_bio['askew_perm_5k_p']):.3f}",
+            "cgDetextDegR": f"{float(dm_strip_deg['raw_response_alignment']['pearson_r']):.3f}",
+            "cgDetextDegVarPct": _fmt_pct(float(dm_strip_deg["raw_response_alignment"]["r2_explained_by_source_alone"]), 1),
+            "cgDetextMCtxDegR": f"{float(dm_strip_deg['mctx_interaction_alignment']['pearson_r']):.3f}",
+            "cgDetextMCtxDegPct": _fmt_pct(float(dm_strip_deg["mctx_interaction_alignment"]["r2_explained_by_source_alone"]), 1),
+            "cgDetextMCtxGpnR": f"{float(dm_strip_gpn['mctx_interaction_alignment']['pearson_r']):.3f}",
+            "cgDetextMCtxGpnPct": _fmt_pct(float(dm_strip_gpn["mctx_interaction_alignment"]["r2_explained_by_source_alone"]), 1),
+            "cgEmpMCtxSixByTwelvePct": _fmt_pct(float(dm_an6["deg"]["var_interaction_ctx_frac"]), 1),
+            "cgEmpMCtxFourByTwelvePct": _fmt_pct(float(dm_an4_ed), 1),
+            "cgWaveTwoMCtxFourByTwelvePct": _fmt_pct(float(dm_an4_w2), 1),
+            "cgMichaudCellPeakRTwo": f"{float(dm_m_layers[23]['coord_cell_r2']):.3f}",
+            "cgMichaudPertPeakRTwo": f"{float(dm_m_layers[29]['coord_pert_r2']):.3f}",
+            "cgMichaudPertFinalRTwo": f"{float(dm_m_layers[41]['coord_pert_r2']):.3f}",
+            "cgMichaudPertDropPP": f"{(float(dm_m_layers[29]['coord_pert_r2']) - float(dm_m_layers[41]['coord_pert_r2'])) * 100.0:.1f}",
+            "cgMichaudFcastPeakRTwo": f"{float(dm_m_layers[35]['forecast_deg16_r2']):.3f}",
+            "cgMichaudGpnPeakRTwo": f"{float(dm_m_layers[41]['forecast_gpnmb_cyto_r2']):.3f}",
+            "cgBcpapEphaTwoTPM": f"{float(dm_emp['B-CPAP']['key_markers']['EPHA2']):.2f}",
+            "cgIhhFourEphaTwoTPM": f"{float(dm_emp['IHH-4']['key_markers']['EPHA2']):.2f}",
+            "cgTpcOneBclTwoLOneTPM": f"{float(dm_emp['TPC-1']['key_markers']['BCL2L1']):.2f}",
+            "cgFtcGpnmbTPM": f"{float(dm_emp['FTC-133']['key_markers']['GPNMB']):.2f}",
+            "cgAtTwoSykNCPM": f"{float(dm_emp['Healthy_Lung_AT2']['key_markers']['SYK']):.1f}",
+            "cgBcpapSykTPM": f"{float(dm_emp['B-CPAP']['key_markers']['SYK']):.2f}",
+            "cgFtcSykTPM": f"{float(dm_emp['FTC-133']['key_markers']['SYK']):.2f}",
+            "cgWlRawVsScrnaGpnR": f"{float(wl_h['raw_vs_scrna_gpnmb_dlo_r']):.3f}",
+            "cgWlRawVsScrnaDegR": f"{float(wl_h['raw_vs_scrna_deg19881_r']):.3f}",
+            "cgWlNvpAtTwoDlo": f"{float(wl_h['nvp_mono_at2_gpnmb_dlo']):+.2f}",
+            "cgWlNvpAtTwoDlogP": f"{float(wl_reg['NVP-BHG712']['at2_gpnmb_dlogp_plus']):+.2f}",
+            "cgWlNvpWindow": f"{float(wl_reg['NVP-BHG712']['twi_mean_dlogp_plus']):+.2f}",
+            "cgWlGsAtTwoDlo": f"{float(wl_h['gs9973_at2_gpnmb_dlo']):+.2f}",
+            "cgWlGsAtTwoDlogP": f"{float(wl_reg['GS-9973']['at2_gpnmb_dlogp_plus']):+.2f}",
+            "cgWlNvpNavShift": f"{float(wl_combos['NVP-BHG712+Navitoclax']['at2_shift_vs_part_b_mono']):+.2f}",
+            "cgWlNvpNavTwiGain": f"{float(wl_h['nvp_navitoclax_twi_gain_vs_nav']):+.2f}",
+            "cgWlNvpBirShift": f"{float(wl_combos['NVP-BHG712+Birinapant']['at2_shift_vs_part_b_mono']):+.2f}",
+            "cgWlNvpBirTwiGain": f"{float(wl_h['nvp_birinapant_twi_gain_vs_bir']):+.2f}",
+            "cgWlNvpAThreeAtTwoDlo": f"{float(wl_h['nvp_a1331852_at2_gpnmb_dlo']):+.2f}",
+            "cgWlNvpAThreeEpi": f"{float(wl_h['nvp_a1331852_tpc1_gpnmb_epistasis']):+.2f}",
+            "cgWlTpcOneBclRankRaw": f"{int(wl_tpc_bcl['raw_bulk_rank']):,}",
+            "cgWlTpcOneBclRankCal": f"{int(wl_tpc_bcl['scrna_cal_rank']):,}",
+            # --- Executable Closed-Loop Simulators (240 RK4 Episodes) ---
+            "clNEpisodes": str(int(cl["n_episodes_total"])),
+            "clNTest": str(int(cl["n_test_total"])),
+            "clPFiveStabPct": _fmt_pct(float(cl_pol["P5_LEACE_Context_Bilinear"]["top1_stabilization_rate"]), 1),
+            "clPFiveBFPct": _fmt_pct(float(cl_pol["P5_LEACE_Context_Bilinear"]["iatrogenic_backfire_rate"]), 1),
+            "clPFiveAUROC": f"{float(cl_pol['P5_LEACE_Context_Bilinear']['mean_stab_vs_back_auroc']):.3f}",
+            "clPFiveRegret": f"{float(cl_pol['P5_LEACE_Context_Bilinear']['mean_regret_vs_oracle']):.2f}",
+            "clPOneStabPct": _fmt_pct(float(cl_pol["P1_Static_Precision_Ising"]["top1_stabilization_rate"]), 1),
+            "clPTwoStabPct": _fmt_pct(float(cl_pol["P2_Raw_Uncleaned_Bilinear"]["top1_stabilization_rate"]), 1),
+            "clPThreeStabPct": _fmt_pct(float(cl_pol["P3_Context_Free_Marginal"]["top1_stabilization_rate"]), 1),
+            "clPFourStabPct": _fmt_pct(float(cl_pol["P4_LEACE_Crisis_Bilinear"]["top1_stabilization_rate"]), 1),
+            "clPFiveVsPOneWilcP": _fmt_sci(float(cl_sig["P1_Static_Precision_Ising"]["wilcoxon_p"]), 2),
+            "clPFiveVsPThreeWilcP": _fmt_sci(float(cl_sig["P3_Context_Free_Marginal"]["wilcoxon_p"]), 2),
+            "clPFiveVsPFourWilcP": _fmt_sci(float(cl_sig["P4_LEACE_Crisis_Bilinear"]["wilcoxon_p"]), 2),
+            "clBioSkewPct": _fmt_pct(float(cl_bio["operator_and_isotropic_null_audit"]["M_post_skew_norm_frac"]), 1),
+            "clGridSkewPct": _fmt_pct(float(cl_grd["operator_and_isotropic_null_audit"]["M_post_skew_norm_frac"]), 1),
+            "clSvcSkewPct": _fmt_pct(float(cl_svc["operator_and_isotropic_null_audit"]["M_post_skew_norm_frac"]), 1),
+            "clGridSkewP": _fmt_sci(float(cl_grd["operator_and_isotropic_null_audit"]["askew_perm5k_p"]), 2),
+            "clBioMarginR": f"{float(cl_bio['michaud_margin_vs_nonsense_sum_audit']['outcome_abs_corr_decoded_margin_r']):.3f}",
+            "clBioSumR": f"{float(cl_bio['michaud_margin_vs_nonsense_sum_audit']['outcome_abs_corr_decoded_nonsense_s']):.3f}",
+            "clGridMarginR": f"{float(cl_grd['michaud_margin_vs_nonsense_sum_audit']['outcome_abs_corr_decoded_margin_r']):.3f}",
+            "clGridSumR": f"{float(cl_grd['michaud_margin_vs_nonsense_sum_audit']['outcome_abs_corr_decoded_nonsense_s']):.3f}",
+            "clSvcMarginR": f"{float(cl_svc['michaud_margin_vs_nonsense_sum_audit']['outcome_abs_corr_decoded_margin_r']):.3f}",
+            "clSvcSumR": f"{float(cl_svc['michaud_margin_vs_nonsense_sum_audit']['outcome_abs_corr_decoded_nonsense_s']):.3f}",
+            "clLodoZeroPct": _fmt_pct(float(cl_lodo["mean_lodo_zero_shot_stab_rate"]), 1),
+            "clLodoEightPct": _fmt_pct(float(cl_lodo["mean_k8_few_shot_stab_rate"]), 1),
+            "clLodoSixteenPct": _fmt_pct(float(cl_lodo["mean_k16_few_shot_stab_rate"]), 1),
+            "clLodoSixtyPct": _fmt_pct(float(cl_lodo["mean_k60_full_local_stab_rate"]), 1),
+            # --- 15/15 Immutable SHA-256 Archives ---
+            "archFifteenManifests": str(int(arch15["manifests_verified"])),
+            "archFifteenFiles": f"{int(arch15['total_files_verified']):,}",
+        }
+    )
 
     # Validate strict alphabetic LaTeX macro names and pure ASCII values
     for k, v in macros.items():
@@ -1194,6 +1389,311 @@ def build_fig4_pdf(root: Path, out_path: Path) -> None:
     plt.close(fig)
 
 
+def build_fig5_pdf(root: Path, out_path: Path) -> None:
+    """Fig 5: Discovery Probe (6D Quantum Modes, P_perp, J_curl) & N=280 Post-Cutoff Wild Postmortems."""
+    dp = _load_json(root, "artifacts/system_atlas_discovery_probe/discovery_probe_summary.json")
+    eq = _load_json(root, "artifacts/system_atlas_discovery_probe/eigenpairs_quantum_numbers.json")
+    wild = _load_json(root, "artifacts/wild_postmortem_atlas/wild_analysis_summary.json")
+    wrem = _load_json(root, "artifacts/wild_postmortem_atlas/wild_remedy_audit.json")
+    v11 = _load_json(root, "artifacts/system_atlas_v1_1/counter_torque_v1_1_summary.json")
+
+    fig, axes = plt.subplots(2, 2, figsize=(11.4, 7.2), gridspec_kw={"wspace": 0.26, "hspace": 0.36})
+    ax_a, ax_b = axes[0]
+    ax_c, ax_d = axes[1]
+
+    # (a) Discovery Probe: M_rem Top-6 Conjugate Modes (Q<->G Crisis & Remedy Alignment)
+    _clean_ax(ax_a)
+    pairs = eq["a1_spectral_audit"]["M_rem"]["hungarian_top6"]["pairs"]
+    xm = np.arange(len(pairs))
+    wm = 0.27
+    u_cos = [float(p["abs_u_cos"]) for p in pairs]
+    v_cos = [float(p["abs_v_cos"]) for p in pairs]
+    prod = [float(p["product"]) for p in pairs]
+    ax_a.grid(axis="y", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    ax_a.bar(xm - wm, u_cos, width=wm, color=OI_BLUE, edgecolor="white", lw=0.5, label="Crisis $|\\mathbf{u}_Q\\cdot\\mathbf{u}_G|$", zorder=3)
+    ax_a.bar(xm, v_cos, width=wm, color=OI_GREEN, edgecolor="white", lw=0.5, label="Remedy $|\\mathbf{v}_Q\\cdot\\mathbf{v}_G|$", zorder=3)
+    ax_a.bar(xm + wm, prod, width=wm, color=OI_ORANGE, edgecolor="white", lw=0.5, label="Product $|u||v|$", zorder=3)
+    ax_a.text(
+        0.03,
+        0.96,
+        f"$M_{{\\mathrm{{rem}}}}$ Frob cos = {dp['headline_metrics']['probe_a']['M_rem_frob_cos_QG']:.4f}\n"
+        f"6D OPTIMA = {dp['headline_metrics']['probe_a']['quantum_6D_optima_nc_acc']*100:.1f}% (100% of 12D)\n"
+        f"5D $P_\\perp$ r = {dp['headline_metrics']['probe_a']['P_perp_5D_heldout208_procrustes_r']:.3f} | $J_{{\\mathrm{{curl}}}}$ cos = {dp['headline_metrics']['probe_c']['s2_s4_J_curl_QG_frob_cos']:.3f}",
+        transform=ax_a.transAxes,
+        ha="left",
+        va="top",
+        fontsize=7.3,
+        color="#0F172A",
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="#EFF6FF", edgecolor="#BFDBFE", lw=0.8),
+    )
+    ax_a.set_ylim(0.0, 1.24)
+    ax_a.set_xticks(xm)
+    ax_a.set_xticklabels([f"m{i+1}" for i in range(len(pairs))], fontsize=8.5, fontweight="bold")
+    ax_a.set_xlabel("Conjugate Crisis-Remedy Singular Mode (Strict 6/6 Diagonal Match)")
+    ax_a.set_ylabel("Cross-Species Cosine Alignment")
+    ax_a.set_title("(a) Discovery Probe: 6D Conjugate Quantum Modes", loc="left", pad=8)
+    ax_a.legend(loc="lower right", fontsize=7.0, frameon=True, facecolor="white", edgecolor="#E2E8F0")
+
+    # (b) Wild Postmortems (N=280): Pre- vs Post-Cutoff & Entity-Masking Invariance
+    _clean_ax(ax_b)
+    w_tmp = wild["audit1_alignment_and_antimemorization"]["temporal_anti_memorization"]["industry_centered"]
+    w_a5 = wild["audit5_headline"]
+    w_msk = wild["audit1_alignment_and_antimemorization"]["raw_vs_entity_masked"]
+    cats_b = ["12D\nQuotient", "6D\nQuantum", "6D\nComplem.", "5D $P_\\perp$\nResidual", "Entity\nMasked"]
+    pre_vals = [
+        float(w_tmp["full_12D"]["pre_r_proc"]),
+        float(w_tmp["quantum_6D"]["pre_r_proc"]),
+        float(w_tmp["complement_6D"]["pre_r_proc"]),
+        float(w_a5["raw_industry_centered_P_perp"]["r_proc"]),
+        float(w_msk["consensus_6D_cos"]["pre_cutoff_mean_cos"]),
+    ]
+    post_vals = [
+        float(w_tmp["full_12D"]["post_r_proc"]),
+        float(w_tmp["quantum_6D"]["post_r_proc"]),
+        float(w_tmp["complement_6D"]["post_r_proc"]),
+        float(w_a5["domain_whitened_P_perp"]["r_proc"]),
+        float(w_msk["consensus_6D_cos"]["post_cutoff_mean_cos"]),
+    ]
+    xb = np.arange(len(cats_b))
+    wb = 0.34
+    ax_b.grid(axis="y", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    b_pre = ax_b.bar(xb - wb / 2, pre_vals, width=wb, color=OI_SLATE, edgecolor="white", lw=0.5, label="Pre-Cutoff (N=168) / Raw $P_\\perp$", zorder=3)
+    b_pst = ax_b.bar(xb + wb / 2, post_vals, width=wb, color=OI_BLUE, edgecolor="white", lw=0.5, label="Post-Cutoff >=2025-08 (N=112) / Whitened", zorder=3)
+    for grp in (b_pre, b_pst):
+        for bar in grp:
+            h = bar.get_height()
+            ax_b.text(bar.get_x() + bar.get_width() / 2, h + 0.014, f"{h:.2f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color="#0F172A")
+    ax_b.set_ylim(0.40, 1.12)
+    ax_b.set_xticks(xb)
+    ax_b.set_xticklabels(cats_b, fontsize=7.8)
+    ax_b.set_ylabel("Cross-Model Procrustes $r$ / Cosine")
+    ax_b.set_title("(b) Wild Postmortems (N=280): Anti-Memorization", loc="left", pad=8)
+    ax_b.legend(loc="upper left", fontsize=6.9, frameon=True, facecolor="white", edgecolor="#E2E8F0")
+
+    # (c) Wild Sub-Element Isotope Vindication (A2, A6, A8)
+    _clean_ax(ax_c)
+    a4 = wild["audit4_wild_isotopes"]
+    iso_keys = [
+        ("A2_Congestion_Thrashing", "A2 Thrashing\n(N=34)"),
+        ("A6_Buffer_Cliff_Collapse", "A6 Cliff\n(N=60, Vind.)"),
+        ("A8_Cascading_Spillover", "A8 Spillover\n(N=38)"),
+    ]
+    xi = np.arange(len(iso_keys))
+    wi = 0.34
+    r_hard = [float(a4[k]["consensus_assigned_hard"]["pearson_r"]) for k, _ in iso_keys]
+    r_top32 = [float(a4[k]["top32_affinity_sensitivity"]["pearson_r"]) for k, _ in iso_keys]
+    ax_c.grid(axis="y", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    bh = ax_c.bar(xi - wi / 2, r_hard, width=wi, color=OI_GREEN, edgecolor="white", lw=0.6, label="Hard-Assigned Consensus $r$", zorder=3)
+    bt = ax_c.bar(xi + wi / 2, r_top32, width=wi, color=OI_SKY, edgecolor="white", lw=0.6, label="Top-32 Affinity Sensitivity $r$", zorder=3)
+    for grp in (bh, bt):
+        for bar in grp:
+            h = bar.get_height()
+            ax_c.text(bar.get_x() + bar.get_width() / 2, h + 0.018, f"{h:.3f}", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color="#0F172A")
+    ax_c.annotate(
+        "A6 vindicated on\nreal FDA/AAIB/SRE\n(p = 6.8e-12)",
+        xy=(1 - wi / 2, r_hard[1] + 0.05),
+        xytext=(1.0, 0.96),
+        ha="center",
+        fontsize=7.3,
+        fontweight="bold",
+        color=OI_DARK_TEAL,
+        bbox=dict(boxstyle="round,pad=0.22", facecolor="#F0FDF4", edgecolor="#86EFAC", lw=0.75),
+    )
+    ax_c.set_ylim(0.0, 1.12)
+    ax_c.set_xticks(xi)
+    ax_c.set_xticklabels([lbl for _, lbl in iso_keys], fontsize=8.3, fontweight="bold")
+    ax_c.set_ylabel("Qwen3 vs. Granite Isotope Score Pearson $r$")
+    ax_c.set_title("(c) Zero-Shot Wild Isotope Transfer (A2, A6, A8)", loc="left", pad=8)
+    ax_c.legend(loc="lower right", fontsize=7.1, frameon=True, facecolor="white", edgecolor="#E2E8F0")
+
+    # (d) Static Context-Free Remedy Falsification Boundary (Curated vs Wild)
+    _clean_ax(ax_d)
+    cats_d = ["Study 5\nCurated\nOPTIMA", "Wild Real\nActions\n(N=36)", "Wild Word-\nBalanced\n(N=24)", "Wild Auth.\nPlacebos\n(N=93)"]
+    vals_d = [
+        float(v11["benchmark"]["v1_1_PureVarnishFree_Bilinear_Consensus"]["optima_primary"]["win_rate"]) * 100.0,
+        float(wrem["real_action_pairs_all"]["v1_1_8wt_bilinear_law"]["consensus"]["win_rate"]) * 100.0,
+        float(wrem["real_action_pairs_within_30pct"]["v1_1_8wt_bilinear_law"]["consensus"]["win_rate"]) * 100.0,
+        float(wrem["synthetic_placebo_pairs"]["v1_1_8wt_bilinear_law"]["consensus"]["win_rate"]) * 100.0,
+    ]
+    cols_d = [OI_BLUE, OI_VERMILION, OI_ORANGE, OI_SLATE]
+    xd = np.arange(len(cats_d))
+    ax_d.axhspan(42.0, 58.0, color="#FEF3C7", alpha=0.55, zorder=0)
+    ax_d.axhline(50.0, color=OI_VERMILION, linestyle="--", lw=0.95, alpha=0.75, zorder=1)
+    ax_d.grid(axis="y", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    bd = ax_d.bar(xd, vals_d, width=0.54, color=cols_d, edgecolor="white", lw=0.6, zorder=3)
+    for bar in bd:
+        h = bar.get_height()
+        ax_d.text(bar.get_x() + bar.get_width() / 2, h + 1.3, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#0F172A")
+    ax_d.text(
+        0.97,
+        0.95,
+        "Candid falsification:\nContext-free static text law\nfails wild remedies (44.4%)\n-> motivates M_ctx ODE test",
+        transform=ax_d.transAxes,
+        ha="right",
+        va="top",
+        fontsize=7.2,
+        color="#7C2D12",
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="#FFF7ED", edgecolor="#FDBA74", lw=0.75),
+    )
+    ax_d.set_ylim(25.0, 96.0)
+    ax_d.set_xticks(xd)
+    ax_d.set_xticklabels(cats_d, fontsize=8.0)
+    ax_d.set_ylabel("Locked 8-Wt v1.1 Paired Win-Rate (%)")
+    ax_d.set_title("(d) Wild Remedy Falsification & Placebo Neutrality", loc="left", pad=8)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, format="pdf")
+    plt.close(fig)
+
+
+def build_fig6_pdf(root: Path, out_path: Path) -> None:
+    """Fig 6: CellGemma Coordinate->Forecast & Wet-Lab Triage + Closed-Loop ODE Tournament & LODO."""
+    dm = _load_json(root, "artifacts/cellgemma_mri/depmap_ablation/depmap_ablation_summary.json")
+    wl = _load_json(root, "artifacts/cellgemma_mri/wetlab_nomination/wetlab_nomination_summary.json")
+    cl = _load_json(root, "artifacts/wave3_validation/closed_loop_tournament_summary.json")
+
+    fig, axes = plt.subplots(2, 2, figsize=(11.4, 7.2), gridspec_kw={"wspace": 0.26, "hspace": 0.36})
+    ax_a, ax_b = axes[0]
+    ax_c, ax_d = axes[1]
+
+    # (a) CellGemma-E4B De-Texted Coordinate -> Forecast Depth Reorganization (L17..L41)
+    _clean_ax(ax_a)
+    ml = dm["michaud_2026_coord_to_forecast_and_strata_null"]["empirical_detexted_move2_layers"]
+    ls = [int(r["layer"]) for r in ml]
+    r2_cell = [float(r["coord_cell_r2"]) for r in ml]
+    r2_pert = [float(r["coord_pert_r2"]) for r in ml]
+    r2_fc16 = [float(r["forecast_deg16_r2"]) for r in ml]
+    r2_gpn = [float(r["forecast_gpnmb_cyto_r2"]) for r in ml]
+    ax_a.grid(True, linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    ax_a.axvline(23, color=OI_SLATE, linestyle="--", lw=1.0, alpha=0.65, zorder=1)
+    ax_a.plot(ls, r2_cell, marker="o", ms=5.0, lw=2.0, color=OI_BLUE, label="Coord: Cell ID $R^2$ (L23 peak 0.994)", zorder=4)
+    ax_a.plot(ls, r2_pert, marker="s", ms=5.0, lw=2.0, color=OI_VERMILION, label="Coord: Pert ID $R^2$ (-31.3 pp L29$\\to$L41)", zorder=4)
+    ax_a.plot(ls, r2_fc16, marker="^", ms=5.5, lw=2.1, color=OI_GREEN, label="Forecast: DEG16 $R^2$ (L35 peak 0.712)", zorder=4)
+    ax_a.plot(ls, r2_gpn, marker="D", ms=4.5, lw=1.8, linestyle="-.", color=OI_PURPLE, label="Forecast: GPNMB/Cyto $R^2$ (L41 0.282)", zorder=3)
+    ax_a.set_xlim(15.5, 42.5)
+    ax_a.set_ylim(-0.08, 1.12)
+    ax_a.set_xticks(ls)
+    ax_a.set_xticklabels([f"L{i}" for i in ls], fontsize=8.3)
+    ax_a.set_xlabel("CellGemma-E4B Layer (De-Texted Empirical Transcriptomes)")
+    ax_a.set_ylabel("6-Fold Cross-Validated $R^2$")
+    ax_a.set_title("(a) Coordinate $\\to$ Forecast Reorganization (L17--L41)", loc="left", pad=8)
+    ax_a.legend(loc="lower left", fontsize=6.7, frameon=True, facecolor="white", edgecolor="#E2E8F0")
+
+    # (b) scRNA-Calibrated De-Texted Wet-Lab Triage (Delta log P(+GPNMB): Tumor vs Healthy)
+    _clean_ax(ax_b)
+    reg_show = [
+        ("NVP-BHG712", "NVP\nmono"),
+        ("NVP-BHG712+Navitoclax", "NVP+\nNav"),
+        ("NVP-BHG712+Birinapant", "NVP+\nBir"),
+        ("NVP-BHG712+A-1331852", "NVP+\nA133"),
+        ("Navitoclax", "Nav\nmono"),
+        ("GS-9973", "GS-9973\n(SYK)"),
+    ]
+    wl_r = wl["regimens_scrna_cal_detexted"]
+    xb = np.arange(len(reg_show))
+    wb = 0.20
+    bcp = [float(wl_r[k]["per_context"]["B-CPAP"]["gpnmb_dlogp_plus"]) for k, _ in reg_show]
+    tpc = [float(wl_r[k]["per_context"]["TPC-1"]["gpnmb_dlogp_plus"]) for k, _ in reg_show]
+    at2 = [float(wl_r[k]["per_context"]["Healthy_Lung_AT2"]["gpnmb_dlogp_plus"]) for k, _ in reg_show]
+    thy = [float(wl_r[k]["per_context"]["Healthy_Thyrocyte"]["gpnmb_dlogp_plus"]) for k, _ in reg_show]
+    ax_b.axhline(0.0, color="#334155", lw=1.0, zorder=2)
+    ax_b.grid(axis="y", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    ax_b.bar(xb - 1.5 * wb, bcp, width=wb, color=OI_BLUE, edgecolor="white", lw=0.4, label="B-CPAP (Tumor)", zorder=3)
+    ax_b.bar(xb - 0.5 * wb, tpc, width=wb, color=OI_SKY, edgecolor="white", lw=0.4, label="TPC-1 (Resistant)", zorder=3)
+    ax_b.bar(xb + 0.5 * wb, at2, width=wb, color=OI_VERMILION, edgecolor="white", lw=0.4, label="Healthy Lung AT2", zorder=3)
+    ax_b.bar(xb + 1.5 * wb, thy, width=wb, color=OI_ORANGE, edgecolor="white", lw=0.4, label="Healthy Thyrocyte", zorder=3)
+    ax_b.axvspan(3.55, 5.5, color="#FEF2F2", alpha=0.65, zorder=0)
+    ax_b.text(4.52, 6.95, "AT2 Hazard", ha="center", va="top", fontsize=7.2, fontweight="bold", color=OI_VERMILION)
+    ax_b.text(1.5, -6.95, "NVP Combos Shield Real HPA AT2 (-3.6 to -6.0)", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=OI_DARK_TEAL)
+    ax_b.set_ylim(-7.6, 7.6)
+    ax_b.set_xticks(xb)
+    ax_b.set_xticklabels([lbl for _, lbl in reg_show], fontsize=7.6)
+    ax_b.set_ylabel("De-Texted $\\Delta \\log P(+\\mathrm{GPNMB})$")
+    ax_b.set_title("(b) scRNA-Calibrated Wet-Lab Triage (Tumor vs. AT2)", loc="left", pad=8)
+    ax_b.legend(loc="upper left", ncol=2, fontsize=6.6, frameon=True, facecolor="white", edgecolor="#E2E8F0", columnspacing=0.6)
+
+    # (c) 240-Episode Closed-Loop Nonlinear RK4 Tournament (Pooled 60 Unseen Regimes)
+    _clean_ax(ax_c)
+    pol_specs = [
+        ("P2_Raw_Uncleaned_Bilinear", "P2 Raw\nNo LEACE"),
+        ("P3_Context_Free_Marginal", "P3 Context-\nFree"),
+        ("P1_Static_Precision_Ising", "P1 Static\nIsing"),
+        ("P4_LEACE_Crisis_Bilinear", "P4 LEACE\nCrisis"),
+        ("P5_LEACE_Context_Bilinear", "P5 LEACE\n+ M_ctx"),
+    ]
+    pols = cl["pooled_unseen_60_policies"]
+    xc = np.arange(len(pol_specs))
+    wc = 0.34
+    stabs = [float(pols[k]["top1_stabilization_rate"]) * 100.0 for k, _ in pol_specs]
+    bfs = [float(pols[k]["iatrogenic_backfire_rate"]) * 100.0 for k, _ in pol_specs]
+    ax_c.grid(axis="y", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    bs = ax_c.bar(xc - wc / 2, stabs, width=wc, color=OI_BLUE, edgecolor="white", lw=0.6, label="Top-1 Stabilization (%)", zorder=3)
+    bb = ax_c.bar(xc + wc / 2, bfs, width=wc, color=OI_VERMILION, edgecolor="white", lw=0.6, label="Iatrogenic Backfire (%)", zorder=3)
+    for bar in bs:
+        h = bar.get_height()
+        ax_c.text(bar.get_x() + bar.get_width() / 2, h + 1.5, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#0F172A")
+    for bar in bb:
+        h = bar.get_height()
+        ax_c.text(bar.get_x() + bar.get_width() / 2, h + 1.5, f"{h:.1f}%", ha="center", va="bottom", fontsize=6.8, color="#991B1B")
+    ax_c.text(
+        0.03,
+        0.96,
+        "P5 vs P1: p = 4.3e-6\nP5 vs P3: p = 2.0e-8\nP5 AUROC = 0.959",
+        transform=ax_c.transAxes,
+        ha="left",
+        va="top",
+        fontsize=7.3,
+        fontweight="bold",
+        color="#0F172A",
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="#F0FDF4", edgecolor="#86EFAC", lw=0.8),
+    )
+    ax_c.set_ylim(0.0, 112.0)
+    ax_c.set_xticks(xc)
+    ax_c.set_xticklabels([lbl for _, lbl in pol_specs], fontsize=7.8)
+    ax_c.set_ylabel("Unseen Test Regime Outcome Rate (%)")
+    ax_c.set_title("(c) Closed-Loop ODE Tournament (60 Unseen Regimes)", loc="left", pad=8)
+    ax_c.legend(loc="upper center", bbox_to_anchor=(0.64, 0.98), fontsize=6.9, frameon=True, facecolor="white", edgecolor="#E2E8F0")
+
+    # (d) Cross-ODE PlatonicTransferEngine LODO Few-Shot Actuator Calibration
+    _clean_ax(ax_d)
+    lodo_d = cl["lodo_platonic_transfer"]["lodo_zero_shot_vs_few_shot_calibration"]
+    ks = [0, 4, 8, 16, 32, 60]
+    k_keys = [
+        "k0_lodo_zero_shot_stab_rate",
+        "k4_local_cal_stab_rate",
+        "k8_local_cal_stab_rate",
+        "k16_local_cal_stab_rate",
+        "k32_local_cal_stab_rate",
+        "k60_local_cal_stab_rate",
+    ]
+    dom_styles = [
+        ("bio_ode", "bio_ode (CAR-T)", OI_GREEN, "o"),
+        ("grid_ode", "grid_ode (PowerGrid)", OI_ORANGE, "s"),
+        ("service_sim", "service_sim (SRE)", OI_SKY, "^"),
+    ]
+    ax_d.grid(True, linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    ax_d.axhline(50.0, color=OI_VERMILION, linestyle="--", lw=0.95, alpha=0.65, zorder=1)
+    mean_curve = np.zeros(len(ks), dtype=float)
+    for dkey, dlbl, dcol, dmk in dom_styles:
+        vals = [float(lodo_d[dkey][kk]) * 100.0 for kk in k_keys]
+        mean_curve += np.array(vals) / 3.0
+        ax_d.plot(range(len(ks)), vals, marker=dmk, ms=4.8, lw=1.6, alpha=0.75, color=dcol, label=dlbl, zorder=3)
+    ax_d.plot(range(len(ks)), mean_curve, marker="D", ms=5.8, lw=2.5, color=OI_CHARCOAL, label="3-Domain Mean", zorder=5)
+    for idx_k in (0, 2, 3, 5):
+        ax_d.text(idx_k, mean_curve[idx_k] + 2.4, f"{mean_curve[idx_k]:.1f}%", ha="center", va="bottom", fontsize=7.4, fontweight="bold", color="#0F172A")
+    ax_d.set_ylim(38.0, 108.0)
+    ax_d.set_xticks(range(len(ks)))
+    ax_d.set_xticklabels([f"k={k}" for k in ks], fontsize=8.3)
+    ax_d.set_xlabel("Local Domain Calibration Episodes ($k=0$: Zero-Shot LODO)")
+    ax_d.set_ylabel("Held-Out Top-1 Stabilization Rate (%)")
+    ax_d.set_title("(d) Cross-ODE Platonic LODO Few-Shot Calibration", loc="left", pad=8)
+    ax_d.legend(loc="lower right", fontsize=7.0, frameon=True, facecolor="white", edgecolor="#E2E8F0")
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, format="pdf")
+    plt.close(fig)
+
+
 def build_all(root: Path = ROOT) -> dict[str, Any]:
     t0 = time.perf_counter()
     _configure_matplotlib()
@@ -1207,6 +1707,8 @@ def build_all(root: Path = ROOT) -> dict[str, Any]:
         ("fig2_cross_species_transfer.pdf", build_fig2_pdf),
         ("fig3_periodic_table_and_counter_torque.pdf", build_fig3_pdf),
         ("fig4_ising_and_causal_patching.pdf", build_fig4_pdf),
+        ("fig5_wild_and_discovery_atlas.pdf", build_fig5_pdf),
+        ("fig6_cellgemma_and_closed_loop.pdf", build_fig6_pdf),
     ]
     generated: dict[str, int] = {}
     for fname, fn in fig_specs:

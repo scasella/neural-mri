@@ -1,0 +1,65 @@
+{
+  "repo_id": "google/cellgemma-e4b",
+  "commit_sha": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "architecture": {
+    "architectures": [
+      "Gemma4ForCausalLM"
+    ],
+    "model_type": "gemma4_text",
+    "hidden_size": 2560,
+    "hidden_size_per_layer_input": 256,
+    "intermediate_size": 10240,
+    "num_hidden_layers": 42,
+    "num_attention_heads": 8,
+    "num_key_value_heads": 2,
+    "head_dim_sliding": 256,
+    "head_dim_global": 0,
+    "sliding_window": 512,
+    "num_kv_shared_layers": 18,
+    "kv_sharing_start_layer": 24,
+    "n_full_attention_layers": 7,
+    "full_attention_layers": [
+      5,
+      11,
+      17,
+      23,
+      29,
+      35,
+      41
+    ],
+    "n_sliding_attention_layers": 35,
+    "vocab_size": 282240,
+    "tie_word_embeddings": true,
+    "dtype": "bfloat16",
+    "total_safetensors_bytes": 15461062740,
+    "total_stored_params_incl_ple": 7730531370,
+    "effective_active_params_label": "E4B (~4.5B active backbone + 282K PLE tables)"
+  },
+  "environment_compatibility": {
+    "model_target_transformers_version": "5.18.0.dev0",
+    "repo_venv_transformers_version": "4.57.6",
+    "repo_venv_torch_version": "2.10.0",
+    "native_gemma4_in_current_venv": false,
+    "recommended_wave2_strategy": "Do NOT upgrade the locked neural-mri .venv (transformers 4.57.6 protects Qwen3/Granite tests). For Wave 2 live forward harvesting (Moves 2 & 3), either run inside a dedicated sidecar venv with transformers>=5.x / mlx-lm, or run a lightweight standalone PyTorch Gemma-4 forward shim consuming the cached safetensors shards on Apple Silicon MPS."
+  },
+  "apple_silicon_mps_footprint_estimates_gb": {
+    "bf16_weights_plus_kv_est_gb": 17.26,
+    "bf16_weights_only_gb": 15.46,
+    "int8_quantized_est_gb": 9.9,
+    "int4_quantized_est_gb": 6.15,
+    "recommended_harvest_layers": [
+      17,
+      22,
+      23,
+      29,
+      35,
+      41
+    ],
+    "note": "Because CellGemma's PLE tables live in CPU RAM or unified memory and only selected tokens are indexed per cell sequence, offloading PLE lookup to CPU saves ~6.0 GB of MPS working set even in full bfloat16!"
+  },
+  "wave2_priority_experiments": [
+    "Move 2A: Live forward-pass activation harvest on B-CPAP, IHH-4, and TPC-1 cell contexts under Table A.21 leads (#1 NVP-BHG712, #2 Tesaglitazar, #3 TGX-221, #6 GS-9973, #7 Marimastat, #8 DMH-1) at L22/L23.",
+    "Move 2B: Virtual combination perturbation screen on TPC-1 pairing NVP-BHG712 (EPHA2 -> 2.08x GPNMB) with BCL2L1/BCL-XL inhibitors (Navitoclax/A-1331852), SMAC mimetics (Birinapant), and IFN-gamma priming.",
+    "Move 3: Cross-species Perturbation Quotient Atlas testing whether CellGemma L23 counter-torque M_rem reproduces Study 5's low-rank symmetric/skew restorative dynamics."
+  ]
+}

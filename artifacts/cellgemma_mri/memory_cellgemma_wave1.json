@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "elapsed_seconds": 31.902,
+  "start_rss_gb": 0.1363,
+  "peak_rss_gb": 3.3218,
+  "limit_rss_gb": 3.5,
+  "within_budget": true
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": "cellgemma_wave1_v1",
+  "seed": 42,
+  "offline_run": true,
+  "elapsed_seconds": 31.9,
+  "within_45s_budget": true,
+  "memory": {
+    "status": "complete",
+    "elapsed_seconds": 31.902,
+    "start_rss_gb": 0.1363,
+    "peak_rss_gb": 3.3218,
+    "limit_rss_gb": 3.5,
+    "within_budget": true
+  },
+  "within_3p5gb_rss_budget": true,
+  "archives_11": {
+    "manifests_verified": 11,
+    "total_files_verified": 989,
+    "historical_10_files": 982,
+    "eleventh_manifest_files": 7,
+    "all_intact": true
+  },
+  "slice_provenance": {
+    "repo_id": "google/cellgemma-e4b",
+    "commit_sha": "6212145e0131d3744171739ea5232afc6aaa7c76"
+  },
+  "figures": {
+    "fig1_why_4b_cellgemma_works": {
+      "path": "artifacts/cellgemma_mri/figures/fig1_why_4b_cellgemma_works.svg",
+      "bytes": 29988,
+      "xml_valid": true
+    },
+    "fig2_gpnmb_gene_mri": {
+      "path": "artifacts/cellgemma_mri/figures/fig2_gpnmb_gene_mri.svg",
+      "bytes": 19680,
+      "xml_valid": true
+    }
+  },
+  "figure_sha256": {
+    "fig1_why_4b_cellgemma_works.svg": "89d292af5f96995ca285edb3850e19f9f4035444fdb3e4a2ca70a9c4b01ceb31",
+    "fig2_gpnmb_gene_mri.svg": "4ed557ccb4d481d3771b36d882266feee6c1cd61a18297e4a1ceb1f0fdbe3c52"
+  },
+  "headline_metrics": {
+    "canonical_hgnc_genes": 19881,
+    "dedicated_gene_tokens": 19721,
+    "base_vocab_gene_tokens": 160,
+    "base_gemma4_cone_cos": 0.92527,
+    "raw_gene_cone_cos": 0.02489,
+    "leace_gene_cone_cos": -8e-05,
+    "leace_max_proj_residual": 3.009e-14,
+    "leace_max_cov_residual": 2.382e-16,
+    "marchenko_pastur_bio_spikes": 303,
+    "ple_mid_transition_layer": 23,
+    "ple_mid_transition_fold_jump": 197.5,
+    "bsf_val_fve": 0.47341,
+    "sae_val_fve": 0.60087,
+    "bsf_max_orth_error": 5.96e-07,
+    "bsf_lifted_2560d_orth_error": 2.9e-07,
+    "bsf_live_frac_val": 1.0,
+    "sae_live_frac_val": 1.0,
+    "bsf_mean_n80_blocks": 26.69,
+    "sae_mean_n80_atoms": 122.46,
+    "mean_fragmentation_ratio_sae_over_bsf": 4.733,
+    "bsf_median_stable_rank": 3.239,
+    "block_ising_modularity_q": 0.677,
+    "block_ising_perm_z": 110.75,
+    "gene_knn_fold_enrichment": 59.7,
+    "gpnmb_top_predicted_untested_drug": "GS-9973",
+    "gpnmb_top_predicted_untested_target": "SYK",
+    "gpnmb_fp_shared_hub_blocks": [
+      84
+    ],
+    "gpnmb_antigen_vs_cytolysis_angle_deg": 79.9,
+    "epha2_bcl2l1_signal_cos": 0.4634,
+    "shai_cellgemma_raw_4d_overlap": 0.14974,
+    "shai_cellgemma_leace_4d_overlap": 0.09239,
+    "shai_qwen_snr_gain_x": 10.2,
+    "shai_granite_snr_gain_x": 18.94,
+    "otsuka_l22_mean_qk_srank": 6.33,
+    "otsuka_l23_mean_vo_srank": 21.01,
+    "otsuka_l23_median_gene_axis_energy_frac": 0.00036,
+    "tuci_breadth_vs_depth_slope_ratio": 2.03
+  },
+  "module_files": {
+    "gene_atlas": "artifacts/cellgemma_mri/gene_atlas_summary.json",
+    "gpnmb_scout": "artifacts/cellgemma_mri/gpnmb_scout_summary.json",
+    "theory_bridge": "artifacts/cellgemma_mri/theory_bridge_summary.json",
+    "wave2_readiness": "artifacts/cellgemma_mri/wave2_readiness.json",
+    "memory": "artifacts/cellgemma_mri/memory_cellgemma_wave1.json"
+  }
+}

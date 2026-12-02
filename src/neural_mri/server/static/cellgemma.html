@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CellGemma × Neural MRI · Factored Gene Atlas &amp; GPNMB Observatory</title>
+  <style>
+    :root {
+      --bg: #0b1120; --surface: #111827; --card: #162033; --card-alt: #0f172a;
+      --border: #24324a; --text: #f1f5f9; --muted: #94a3b8;
+      --blue: #60a5fa; --teal: #2dd4bf; --emerald: #34d399;
+      --amber: #fbbf24; --rose: #fb7185; --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    header {
+      position: sticky; top: 0; z-index: 25;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 26px; background: rgba(11, 17, 32, 0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #0d9488, #2563eb); font-weight: 800; font-size: 14px; color: #fff;
+    }
+    .brand h1 { margin: 0; font-size: 15.5px; letter-spacing: -0.01em; }
+    .brand small { display: block; color: var(--muted); font-size: 11px; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .nav-btn {
+      text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 7px;
+      border: 1px solid var(--border); color: var(--text); background: var(--surface);
+      transition: border-color .15s, background .15s;
+    }
+    .nav-btn:hover { border-color: var(--teal); background: #1e293b; }
+    .nav-btn.active { border-color: var(--teal); color: var(--teal); background: rgba(13,148,136,0.14); }
+    .pill {
+      font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid rgba(45, 212, 191, 0.35); color: var(--teal); background: rgba(13, 148, 136, 0.14);
+    }
+    main { max-width: 1360px; margin: 0 auto; padding: 22px 24px 64px; }
+    .hero {
+      background: linear-gradient(135deg, rgba(13,148,136,0.16), rgba(37,99,235,0.12));
+      border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; margin-bottom: 18px;
+    }
+    .hero h2 { margin: 0 0 6px; font-size: 21px; letter-spacing: -0.02em; }
+    .hero p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 980px; }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 11px; margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 13px 15px;
+    }
+    .kpi span { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .kpi b { display: block; font-size: 19px; margin-top: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .kpi small { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab-btn {
+      cursor: pointer; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    }
+    .tab-btn.active { border-color: var(--teal); color: #fff; background: rgba(13, 148, 136, 0.22); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .split { display: grid; grid-template-columns: 330px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 960px) { .split { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .panel h3 { margin: 0 0 10px; font-size: 14.5px; letter-spacing: -0.01em; }
+    input.search {
+      width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid #334155;
+      background: var(--card-alt); color: var(--text); font-size: 13.5px; font-family: ui-monospace, monospace;
+      outline: none;
+    }
+    input.search:focus { border-color: var(--teal); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip {
+      cursor: pointer; font-size: 11.5px; font-weight: 600; padding: 4px 8px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--card-alt); color: var(--blue);
+      font-family: ui-monospace, monospace;
+    }
+    .chip:hover { border-color: var(--teal); color: var(--teal); }
+    .search-list { margin-top: 10px; max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+    .search-item {
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 10px; border-radius: 7px; border: 1px solid transparent; background: var(--card-alt);
+      font-size: 12.5px;
+    }
+    .search-item:hover { border-color: var(--teal); background: #1e293b; }
+    .search-item .sym { font-family: ui-monospace, monospace; font-weight: 700; color: var(--text); }
+    .search-item .meta { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); }
+    .pw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 7px; margin-top: 12px; }
+    .pw-card {
+      cursor: pointer; background: var(--card-alt); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; font-size: 11.5px;
+    }
+    .pw-card:hover { border-color: var(--blue); }
+    .pw-card b { display: block; color: var(--teal); font-size: 12px; }
+    .gene-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
+    .gene-title { font-size: 24px; font-weight: 800; font-family: ui-monospace, monospace; color: var(--teal); }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      font-family: ui-monospace, monospace;
+    }
+    .b-hit { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(52,211,153,0.4); }
+    .b-fp { background: rgba(244,63,94,0.2); color: #fb7185; border: 1px solid rgba(251,113,133,0.4); }
+    .b-new { background: rgba(59,130,246,0.2); color: #60a5fa; border: 1px solid rgba(96,165,250,0.4); }
+    .b-ded { background: rgba(45,212,191,0.16); color: #2dd4bf; border: 1px solid rgba(45,212,191,0.35); }
+    .blocks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0 18px; }
+    .blk-card {
+      background: var(--card-alt); border: 1px solid var(--border); border-radius: 9px; padding: 11px 12px;
+    }
+    .blk-card .blk-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .blk-card .blk-id { font-family: ui-monospace, monospace; font-weight: 800; color: var(--amber); font-size: 13.5px; }
+    .blk-card .blk-r { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--teal); }
+    .blk-card p { margin: 4px 0; font-size: 11.5px; color: var(--muted); }
+    .nbr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 7px; }
+    .nbr-btn {
+      cursor: pointer; text-align: left; background: var(--card-alt); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; color: var(--text);
+    }
+    .nbr-btn:hover { border-color: var(--teal); }
+    .nbr-btn .nsym { font-family: ui-monospace, monospace; font-weight: 700; font-size: 12.5px; display: block; }
+    .nbr-btn .ncos { font-family: ui-monospace, monospace; font-size: 11px; color: var(--emerald); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; background: var(--card-alt); }
+    tr.clickable { cursor: pointer; }
+    tr.clickable:hover td { background: rgba(45, 212, 191, 0.07); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .card-theory {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .card-theory h4 { margin: 0 0 8px; font-size: 14.5px; color: var(--teal); }
+    .card-theory p { margin: 0 0 8px; font-size: 12.8px; color: #cbd5e1; }
+    .card-theory .stat { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--amber); background: var(--card-alt); padding: 7px 10px; border-radius: 7px; border: 1px solid var(--border); }
+    .fig-wrap { background: #ffffff; border-radius: 12px; padding: 12px; margin-top: 16px; border: 1px solid var(--border); }
+    .fig-wrap img { width: 100%; height: auto; display: block; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .fbtn { cursor: pointer; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--card-alt); color: var(--muted); }
+    .fbtn.active { border-color: var(--teal); color: #fff; background: rgba(13,148,136,0.22); }
+    .sign-bar { display: flex; gap: 14px; flex-wrap: wrap; background: var(--card-alt); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; margin-bottom: 14px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">CG</div>
+      <div>
+        <h1>CellGemma × Neural MRI · Factored Gene Atlas &amp; GPNMB Observatory</h1>
+        <small>google/cellgemma-e4b (19,881 HGNC Genes × 42 PLE Layers) · Zero-GPU Instant Boot</small>
+      </div>
+    </div>
+    <nav>
+      <a class="nav-btn" href="/">← Unified Hub</a>
+      <a class="nav-btn" href="/telescope">Telescope</a>
+      <a class="nav-btn" href="/periodic-table">Periodic Table</a>
+      <a class="nav-btn active" href="/cellgemma">CellGemma MRI</a>
+      <span class="pill" id="archivePill">Loading…</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Factored Gene Manifold, Table A.21 GPNMB CAR-T Resolution &amp; Four-Paper Unification</h2>
+      <p>
+        Explore all <strong>19,881 canonical HGNC protein-coding gene tokens</strong> learned by Google DeepMind's
+        <code>google/cellgemma-e4b</code> through matched 4D <code>GrassmannianBSF</code> blocks, unsupervised
+        <code>Block-Ising</code> precision circuits, <code>Table A.21</code> GPNMB CAR-T concordance diagnostics, and
+        empirical operationalizations of Shai (2026), Otsuka (AAAI-26), and Tuci (2026) — running strictly offline with zero PyTorch.
+      </p>
+    </section>
+
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi"><span>Canonical HGNC Genes</span><b id="kpiGenes">—</b><small id="kpiGenesSub">Loading…</small></div>
+      <div class="kpi"><span>PLE Mid-Net Phase Jump</span><b id="kpiPle">—</b><small id="kpiPleSub">L22 → L23 KV-Share Boundary</small></div>
+      <div class="kpi"><span>BSF vs 1D SAE Compactness</span><b id="kpiFrag">—</b><small id="kpiFragSub">Exact 131,712-param &amp; L₀=16 match</small></div>
+      <div class="kpi"><span>Block-Ising &amp; k-NN Signal</span><b id="kpiIsing">—</b><small id="kpiIsingSub">5,000 exact gene permutations</small></div>
+      <div class="kpi"><span>Top Predicted Untested Lead</span><b id="kpiSyk">—</b><small id="kpiSykSub">Antigen ⊥ Cytolysis = 79.9°</small></div>
+      <div class="kpi"><span>Breadth vs Depth Scaling</span><b id="kpiBreadth">—</b><small id="kpiBreadthSub">Otsuka L23 W_VO srank = 21.0</small></div>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="explorer">1. 19,881-Gene &amp; Pathway Explorer</button>
+      <button class="tab-btn" data-tab="gpnmb">2. Table A.21 GPNMB CAR-T &amp; TPC-1 Inspector</button>
+      <button class="tab-btn" data-tab="theory">3. Why 4B Works — 4-Paper Theoretical Synthesis</button>
+      <button class="tab-btn" data-tab="wave2">4. Wave 2 Live Perturbation &amp; Cross-Kingdom MRI</button>
+      <button class="tab-btn" data-tab="depmap">5. Empirical De-Texted Ablation</button>
+    </div>
+
+    <!-- TAB 1: 19,881-GENE & PATHWAY EXPLORER -->
+    <section id="tab-explorer" class="tab-pane active">
+      <div class="split">
+        <div class="panel">
+          <h3>Search 19,881 HGNC Genes</h3>
+          <input id="geneSearch" class="search" type="text" placeholder="Type symbol: GPNMB, TP53, SLC7A11, CD274…" autocomplete="off" />
+          <div class="chip-row" id="featuredChips"></div>
+          <div class="search-list" id="searchResults"></div>
+          <h3 style="margin-top:16px;">13 Curated Human Pathways (BSF vs SAE)</h3>
+          <div class="pw-grid" id="pathwayGrid"></div>
+        </div>
+
+        <div class="panel" id="geneDetailPanel">
+          <div class="gene-head">
+            <div>
+              <span class="gene-title" id="gdSymbol">GPNMB</span>
+              <span class="badge b-ded" id="gdTokenType" style="margin-left:8px;">—</span>
+              <span id="gdStatusBadge" style="margin-left:6px;"></span>
+            </div>
+            <div class="mono" style="font-size:12px;color:var(--muted);" id="gdMeta">vocab_id —</div>
+          </div>
+
+          <div class="sign-bar" id="gdSignBar">Loading gene telemetry…</div>
+
+          <h3>Active 4D GrassmannianBSF Subspace Blocks (k = 4, L₀ = 16)</h3>
+          <div class="blocks-grid" id="gdBlocks"></div>
+
+          <h3>Nearest 15 Denoised Gene Neighbors (Click Any Gene to Pivot)</h3>
+          <div class="nbr-grid" id="gdNeighbors"></div>
+
+          <div id="pathwayDrilldown" style="display:none;margin-top:18px;border-top:1px solid var(--border);padding-top:14px;">
+            <h3 id="pwTitle">Pathway</h3>
+            <p id="pwStats" style="font-size:12.5px;color:var(--muted);margin:0 0 10px;"></p>
+            <div class="chip-row" id="pwGenes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TABLE A.21 GPNMB CAR-T & TPC-1 INSPECTOR -->
+    <section id="tab-gpnmb" class="tab-pane">
+      <div class="panel" style="margin-bottom:16px;">
+        <h3>Table A.21 GPNMB CAR-T Screen — Geometric Convergence &amp; Biological Parkinson's A Audit</h3>
+        <p style="font-size:12.8px;color:var(--muted);margin:0 0 12px;" id="gpnmbVerdictText">Loading…</p>
+        <div class="filter-row" id="leadFilters">
+          <button class="fbtn active" data-filter="all">All 10 Leads</button>
+          <button class="fbtn" data-filter="validated_hit">Validated Hits (3)</button>
+          <button class="fbtn" data-filter="false_positive">Wet-Lab False Positives (2)</button>
+          <button class="fbtn" data-filter="untested">Untested Leads (5)</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Drug</th>
+                <th>Target</th>
+                <th>Wet-Lab Status</th>
+                <th>Z_Drug / S_comb</th>
+                <th>cos(GPNMB)</th>
+                <th>Bio-LEACE Margin</th>
+                <th>Geo. Hit Score</th>
+                <th>Shared GPNMB / Hit / FP-84 Blocks</th>
+              </tr>
+            </thead>
+            <tbody id="a21Tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cards-3" id="tpc1Cards"></div>
+
+      <div class="fig-wrap">
+        <img src="/api/cellgemma/figures/fig2_gpnmb_gene_mri.svg" alt="Figure 2: CellGemma Gene-Space MRI of Table A.21 GPNMB Screen and TPC-1 Resistance" />
+      </div>
+    </section>
+
+    <!-- TAB 3: 4-PAPER THEORETICAL SYNTHESIS & LAYPERSON EXPLAINER -->
+    <section id="tab-theory" class="tab-pane">
+      <div class="cards-3">
+        <div class="card-theory">
+          <h4>Paradox 1: "High-Level Inputs" → Cone Opening &amp; Eq. M.2 ≡ LEACE</h4>
+          <p>
+            Raw base Gemma 4 English tokens sit inside a tight <strong>0.925</strong> pairwise cosine cone (analogous to
+            Study 1's 0.995 cone), and CellGemma's Per-Layer Embedding table jumps <strong>197.5×</strong> at L23 (54.8% depth).
+            Subtracting control expression plus the dataset mean shift (Eq. M.2) mirrors closed-form <code>LEACE</code> erasure,
+            boosting cross-domain Archetype/Domain SNR <strong>10.2×</strong> in Qwen3 and <strong>18.9×</strong> in Granite.
+          </p>
+          <div class="stat" id="statParadox1">Loading…</div>
+        </div>
+        <div class="card-theory">
+          <h4>Paradox 2: "Combinatorial Space" → Shai (2026) Factored Direct Sum</h4>
+          <p>
+            Rather than memorizing O(K^M) Cartesian combinations, transformers pack biological pathways into near-orthogonal
+            subspaces whose dimensions add (Shai et al., Eqs. 42–43). Beneath zero-weight-decay random-init bulk sit
+            <strong>303 Marchenko-Pastur biological signal spikes</strong>; LEACE cuts 13-pathway 4D overlap by <strong>38.3%</strong>
+            (0.150 → 0.092, ~91% orthogonal).
+          </p>
+          <div class="stat" id="statParadox2">Loading…</div>
+        </div>
+        <div class="card-theory">
+          <h4>Paradox 3: "Only 4B Parameters" → Otsuka SLTH + Tuci Edge of Stability</h4>
+          <p>
+            By Otsuka et al. (AAAI-26, Eq. 5), L23 global heads expand W_VO Stable Rank <strong>3.1×</strong> to <strong>21.0</strong>
+            while a median gene axis touches just <strong>0.036%</strong> of W_QK energy (explaining our steering ceiling).
+            By Tuci et al. (2026, Def. 4.2), perturbation <em>breadth</em> scales <strong>2.03×</strong> steeper than cell depth,
+            pinning down expanding edge-of-stability Jacobian modes.
+          </p>
+          <div class="stat" id="statParadox3">Loading…</div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:16px;">
+        <h3>Otsuka (AAAI-26) Mid-Network Attention Operators (L22 Local vs. L23 Global) &amp; Wave 2 Readiness</h3>
+        <div id="otsukaTableWrap" style="overflow-x:auto;"></div>
+      </div>
+
+      <div class="fig-wrap">
+        <img src="/api/cellgemma/figures/fig1_why_4b_cellgemma_works.svg" alt="Figure 1: Four-Paper Unification of Why Compact 4B CellGemma Works" />
+      </div>
+    </section>
+
+    <!-- TAB 4: WAVE 2 LIVE PERTURBATION & CROSS-KINGDOM MRI -->
+    <section id="tab-wave2" class="tab-pane">
+      <div class="panel" style="margin-bottom:16px;">
+        <h3>Wave 2 Executive Hypothesis Scorecard (Live Apple Silicon MPS Harvest · Zero-GPU Stage B)</h3>
+        <div class="cards-3" id="w2Scorecard">Loading Wave 2 telemetry…</div>
+      </div>
+
+      <div class="split" style="grid-template-columns:1.1fr 0.9fr;margin-bottom:16px;">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <h3 style="margin:0;">Interactive TPC-1 Combination Vector Field &amp; Off-Tumor Safety</h3>
+            <div class="filter-row" style="margin:0;" id="w2CtxToggle">
+              <button class="fbtn active" data-w2ctx="TPC-1">TPC-1 Tumor</button>
+              <button class="fbtn" data-w2ctx="B-CPAP">B-CPAP Tumor</button>
+              <button class="fbtn" data-w2ctx="Healthy_Lung_AT2">Healthy Lung AT2 Safety</button>
+              <button class="fbtn" data-w2ctx="Healthy_Thyrocyte">Healthy Thyrocyte Safety</button>
+            </div>
+          </div>
+          <div id="w2VectorPlot" style="background:#0b1120;border:1px solid var(--border);border-radius:10px;padding:10px;"></div>
+          <div id="w2SafetyCaption" style="font-size:12px;color:var(--muted);margin-top:8px;"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Cross-Kingdom Periodic Table Twin Viewer (CellGemma ↔ Qwen3 / Granite)</h3>
+          <div class="chip-row" id="w2ArchChips"></div>
+          <div id="w2ArchDetail" style="font-size:12.5px;color:#cbd5e1;">Select an archetype A1..A8 to inspect cross-kingdom alignment and biological trajectories.</div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:16px;">
+        <h3>Move 2 Non-Circular Live Table A.21 &amp; Therapeutic Window Index (TWI)</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th><th>Compound</th><th>Target</th><th>Non-Circ. Score</th>
+                <th>L23 Drug↔KD</th><th>B-CPAP Δℓ</th><th>IHH-4 Δℓ</th><th>TPC-1 Δℓ</th>
+                <th>Lung AT2 Δℓ</th><th>TWI Min</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="w2A21Tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="fig-wrap">
+        <img src="/api/cellgemma/figures/fig3_live_gpnmb_therapeutic_window.svg" alt="Figure 3: Live CellGemma GPNMB CAR-T Perturbation MRI and Therapeutic Window" />
+      </div>
+      <div class="fig-wrap">
+        <img src="/api/cellgemma/figures/fig4_cross_kingdom_periodic_table.svg" alt="Figure 4: Cross-Kingdom Periodic Table — CellGemma Transcriptomes vs Qwen3 and Granite Prose" />
+      </div>
+    </section>
+
+    <!-- TAB 5: EMPIRICAL DE-TEXTED ABLATION (TRACK 2 + MICHAUD ET AL. 2026) -->
+    <section id="tab-depmap" class="tab-pane">
+      <div class="panel" style="margin-bottom:16px;">
+        <h3>Authentic Empirical DepMap 24Q4 / GEO GSE261830 / HPA Profiles (Zero Overrides · ρ = 1.0000)</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px;">
+          All 6 cellular contexts reconstructed from raw public RNA-seq/scRNA-seq expression tables with zero manual marker boosts and zero GPNMB overrides, then run live through CellGemma-E4B with <code>cell_name=""</code> and <code>cell_description=""</code> stripped.
+        </p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Context</th><th>Public Repository</th><th>Sample ID</th><th>Canonical Genes</th>
+                <th>Quantile ρ</th><th>GPNMB TPM/nCPM</th><th>GPNMB Rank (%)</th><th>Source NLL</th><th>Top-5 Empirical Genes</th>
+              </tr>
+            </thead>
+            <tbody id="dmProfilesTbody"><tr><td colspan="9">Loading empirical de-texted telemetry…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="split" style="grid-template-columns:1fr 1fr;margin-bottom:16px;">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <h3 style="margin:0;">2×2 Attribution: Table A.21 &amp; TPC-1/AT2 Combos</h3>
+            <div class="filter-row" style="margin:0;" id="dmRegimeToggle">
+              <button class="fbtn active" data-dmreg="empirical_detexted">Empirical De-Texted</button>
+              <button class="fbtn" data-dmreg="empirical_with_text">Empirical + Text</button>
+              <button class="fbtn" data-dmreg="wave2_semisynthetic_text">Wave 2 Template + Text</button>
+            </div>
+          </div>
+          <div id="dmRegimeSummary" style="font-size:12.5px;color:#cbd5e1;"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Michaud et al. (2026) Coordinate→Forecast Depth &amp; Strata Null</h3>
+          <div id="dmMichaudWrap" style="font-size:12.5px;color:#cbd5e1;"></div>
+        </div>
+      </div>
+
+      <div class="fig-wrap">
+        <img src="/api/cellgemma/figures/fig5_empirical_detexted_ablation.svg" alt="Figure 5: Empirical DepMap, GEO and HPA De-Texted CellGemma Ablation" />
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let SUMMARY = null;
+    let ACTIVE_FILTER = "all";
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+    }
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    async function loadGene(sym) {
+      const resp = await fetch("/api/cellgemma/gene/" + encodeURIComponent(sym));
+      if (!resp.ok) return;
+      const g = await resp.json();
+      document.getElementById("gdSymbol").textContent = g.symbol;
+      document.getElementById("gdTokenType").textContent = g.is_dedicated_token ? "Dedicated Token" : "Base-Vocab HGNC";
+      document.getElementById("gdMeta").textContent = `vocab_id ${g.vocab_id} · norm ${g.raw_embed_norm} · cos(GPNMB) ${g.cos_gpnmb_denoised >= 0 ? "+" : ""}${g.cos_gpnmb_denoised.toFixed(4)}`;
+
+      const sb = document.getElementById("gdStatusBadge");
+      if (g.table_a21_entry) {
+        const st = g.table_a21_entry.status;
+        const cls = st === "validated_hit" ? "b-hit" : st === "false_positive" ? "b-fp" : "b-new";
+        sb.innerHTML = `<span class="badge ${cls}">Table A.21 #${g.table_a21_entry.rank} ${g.table_a21_entry.drug} (${st.replace("_"," ")})</span>`;
+      } else {
+        sb.innerHTML = g.curated_pathways.map(p => `<span class="badge b-new" style="margin-right:4px;">${p.replace(/_/g," ")}</span>`).join("");
+      }
+
+      const sc = g.sign_coupling;
+      document.getElementById("gdSignBar").innerHTML = `
+        <div><strong>Signed Residual Coupling:</strong> <span class="mono" style="color:var(--teal);">${sc.bias_direction}</span></div>
+        <div>cos(+) <span class="mono">${sc.cos_plus_token.toFixed(4)}</span></div>
+        <div>cos(-) <span class="mono">${sc.cos_minus_token.toFixed(4)}</span></div>
+        <div>cos(+-) <span class="mono">${sc.cos_plus_minus_diff >= 0 ? "+" : ""}${sc.cos_plus_minus_diff.toFixed(4)}</span></div>
+        <div>Tahoe mean Δ <span class="mono">${g.tahoe_mean_delta.toFixed(4)}</span></div>
+      `;
+
+      document.getElementById("gdBlocks").innerHTML = g.active_bsf_blocks.map(b => `
+        <div class="blk-card">
+          <div class="blk-top">
+            <span class="blk-id">Block #${b.block_id}</span>
+            <span class="blk-r">r = ${b.norm_r.toFixed(3)} · C${b.ising_community}</span>
+          </div>
+          <p><strong>4D z:</strong> <span class="mono">[${b.coords_4d.map(x => x.toFixed(2)).join(", ")}]</span></p>
+          <p><strong>Top genes:</strong> <span class="mono" style="color:var(--text);">${b.top_genes.join(", ")}</span></p>
+          ${b.enriched_pathways.length ? `<p><strong>Pathways:</strong> <span style="color:var(--emerald);">${b.enriched_pathways.join(", ")}</span></p>` : ""}
+          <p><strong>Ising links:</strong> <span class="mono">${b.top_ising_linked_blocks.map(l => `#${l.block_id}(${l.J_gh>=0?"+":""}${l.J_gh.toFixed(2)})`).join(" · ")}</span></p>
+        </div>
+      `).join("");
+
+      document.getElementById("gdNeighbors").innerHTML = g.nearest_neighbors.map(n => `
+        <button class="nbr-btn" onclick="loadGene('${n.symbol}')">
+          <span class="nsym">${n.symbol}</span>
+          <span class="ncos">cos ${n.cos.toFixed(3)} · Blk #${n.primary_block}</span>
+          ${n.shared_blocks.length ? `<span style="display:block;font-size:10px;color:var(--amber);font-family:monospace;">shared [${n.shared_blocks.join(",")}]</span>` : ""}
+        </button>
+      `).join("");
+    }
+
+    async function runSearch(q) {
+      const resp = await fetch("/api/cellgemma/search?q=" + encodeURIComponent(q) + "&limit=20");
+      if (!resp.ok) return;
+      const data = await resp.json();
+      document.getElementById("searchResults").innerHTML = data.results.map(r => `
+        <div class="search-item" onclick="loadGene('${r.symbol}')">
+          <span class="sym">${r.symbol}</span>
+          <span class="meta">Blk #${r.primary_block} · GPNMB ${r.cos_gpnmb>=0?"+":""}${r.cos_gpnmb.toFixed(2)}</span>
+        </div>
+      `).join("");
+    }
+
+    async function loadPathway(name) {
+      const resp = await fetch("/api/cellgemma/pathway/" + encodeURIComponent(name));
+      if (!resp.ok) return;
+      const d = await resp.json();
+      const box = document.getElementById("pathwayDrilldown");
+      box.style.display = "block";
+      document.getElementById("pwTitle").textContent = d.pathway.replace(/_/g, " ") + ` (${d.metrics.n_genes} HGNC genes)`;
+      document.getElementById("pwStats").textContent =
+        `GrassmannianBSF N80% = ${d.metrics.bsf_n80_blocks} blocks (dominant Block #${d.metrics.bsf_top1_block_id}, ${(d.metrics.bsf_top1_energy_frac*100).toFixed(1)}% energy, O(4) angle ${d.metrics.dom_block_o4_mean_angle_deg}°) vs ScalarTopKSAE N80% = ${d.metrics.sae_n80_atoms} atoms (${d.metrics.fragmentation_ratio_sae_over_bsf}× fragmentation).`;
+      document.getElementById("pwGenes").innerHTML = d.genes.slice(0, 48).map(g =>
+        `<span class="chip" onclick="loadGene('${g.symbol}')">${g.symbol}</span>`
+      ).join("");
+    }
+
+    function renderA21Table() {
+      const leads = SUMMARY.gpnmb_scout.table_a21_leads.filter(r => ACTIVE_FILTER === "all" || r.status === ACTIVE_FILTER);
+      const tb = document.getElementById("a21Tbody");
+      tb.innerHTML = leads.map(r => {
+        const cls = r.status === "validated_hit" ? "b-hit" : r.status === "false_positive" ? "b-fp" : "b-new";
+        const blkDesc = [
+          r.shared_blocks_with_gpnmb_primary.length ? `GPNMB [${r.shared_blocks_with_gpnmb_primary}]` : "",
+          r.shared_blocks_with_gpnmb_companion.length ? `Comp [${r.shared_blocks_with_gpnmb_companion}]` : "",
+          r.shared_convergence_blocks.length ? `Conv [${r.shared_convergence_blocks}]` : "",
+          r.shared_fp_hub_blocks.length ? `FP-HUB [${r.shared_fp_hub_blocks}]` : "",
+        ].filter(Boolean).join(" · ") || "isolated";
+        return `
+          <tr class="clickable" onclick="switchTab('explorer'); loadGene('${r.primary_target}');">
+            <td class="mono">#${r.rank}</td>
+            <td><strong>${r.drug}</strong></td>
+            <td class="mono" style="color:var(--teal);font-weight:700;">${r.primary_target}</td>
+            <td><span class="badge ${cls}">${r.status.replace("_", " ")}</span></td>
+            <td class="mono">${r.z_drug.toFixed(2)} / ${r.s_comb.toFixed(2)}</td>
+            <td class="mono">${r.after_bio_leace.cos_gpnmb >= 0 ? "+" : ""}${r.after_bio_leace.cos_gpnmb.toFixed(3)}</td>
+            <td class="mono">${r.before_bio_leace.hit_minus_fp_margin.toFixed(3)} → ${r.after_bio_leace.hit_minus_fp_margin.toFixed(3)}</td>
+            <td class="mono" style="font-weight:700;color:${r.geometric_hit_score>=0.25?'var(--emerald)':r.geometric_hit_score<=0.02?'var(--rose)':'var(--amber)'};">${r.geometric_hit_score>=0?"+":""}${r.geometric_hit_score.toFixed(3)}</td>
+            <td class="mono" style="font-size:11px;">${blkDesc}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function init() {
+      const resp = await fetch("/api/cellgemma/summary");
+      SUMMARY = await resp.json();
+      const hm = SUMMARY.wave1.headline_metrics;
+      const arch = SUMMARY.wave1.archives_11;
+
+      document.getElementById("archivePill").textContent = `${arch.manifests_verified}/11 Archives Intact (${arch.total_files_verified} files)`;
+      document.getElementById("kpiGenes").textContent = hm.canonical_hgnc_genes.toLocaleString();
+      document.getElementById("kpiGenesSub").textContent = `${hm.dedicated_gene_tokens.toLocaleString()} dedicated + ${hm.base_vocab_gene_tokens} base-vocab`;
+      document.getElementById("kpiPle").textContent = `L${hm.ple_mid_transition_layer} (${hm.ple_mid_transition_fold_jump.toFixed(0)}×)`;
+      document.getElementById("kpiFrag").textContent = `${hm.mean_fragmentation_ratio_sae_over_bsf.toFixed(2)}× tighter`;
+      document.getElementById("kpiFragSub").textContent = `BSF ${hm.bsf_mean_n80_blocks} blks vs SAE ${hm.sae_mean_n80_atoms} atoms · SR=${hm.bsf_median_stable_rank}`;
+      document.getElementById("kpiIsing").textContent = `Q=${hm.block_ising_modularity_q} · ${hm.gene_knn_fold_enrichment}×`;
+      document.getElementById("kpiIsingSub").textContent = `Block-Ising z=+${hm.block_ising_perm_z}σ · p=2e-4`;
+      document.getElementById("kpiSyk").textContent = `${hm.gpnmb_top_predicted_untested_drug} (${hm.gpnmb_top_predicted_untested_target})`;
+      document.getElementById("kpiSykSub").textContent = `Shares [48,104] · EPHA2↔BCL2L1 cos=+${hm.epha2_bcl2l1_signal_cos}`;
+      document.getElementById("kpiBreadth").textContent = `${hm.tuci_breadth_vs_depth_slope_ratio}× steeper`;
+      document.getElementById("kpiBreadthSub").textContent = `L23 W_VO SR=${hm.otsuka_l23_mean_vo_srank} · rank-1=${(hm.otsuka_l23_median_gene_axis_energy_frac*100).toFixed(3)}%`;
+
+      document.getElementById("featuredChips").innerHTML = SUMMARY.featured_genes.map(g =>
+        `<span class="chip" onclick="loadGene('${g}')">${g}</span>`
+      ).join("");
+
+      const pws = SUMMARY.gene_atlas.featurizer_benchmark.per_pathway;
+      document.getElementById("pathwayGrid").innerHTML = Object.entries(pws).map(([k, v]) => `
+        <div class="pw-card" onclick="loadPathway('${k}')">
+          <b>${k.replace(/_/g," ")}</b>
+          <span class="mono" style="color:var(--muted);">${v.bsf_n80_blocks}/${v.sae_n80_atoms} (${v.fragmentation_ratio_sae_over_bsf}×)</span>
+        </div>
+      `).join("");
+
+      document.getElementById("gpnmbVerdictText").textContent = SUMMARY.gpnmb_scout.convergence_vs_distinct_pathway_verdict.mechanistic_summary;
+      renderA21Table();
+      document.querySelectorAll("#leadFilters .fbtn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ACTIVE_FILTER = btn.dataset.filter;
+          document.querySelectorAll("#leadFilters .fbtn").forEach(b => b.classList.toggle("active", b === btn));
+          renderA21Table();
+        });
+      });
+
+      document.getElementById("tpc1Cards").innerHTML = SUMMARY.gpnmb_scout.cart_cytolysis_orthogonal_axis.tpc1_wave2_combination_hypotheses.map(h => `
+        <div class="card-theory">
+          <h4>${h.id}: ${h.combination}</h4>
+          <p>${h.mechanistic_basis}</p>
+          <div class="stat">Predicted Wave 2 Outcome: ${h.predicted_outcome}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("statParadox1").textContent = `Base cone ${hm.base_gemma4_cone_cos} · LEACE genes ${hm.leace_gene_cone_cos} (cov res ${hm.leace_max_cov_residual}) · SA SNR ${hm.shai_qwen_snr_gain_x}× / ${hm.shai_granite_snr_gain_x}×`;
+      document.getElementById("statParadox2").textContent = `${hm.marchenko_pastur_bio_spikes} MP spikes · 13-PW 4D overlap ${hm.shai_cellgemma_raw_4d_overlap} → ${hm.shai_cellgemma_leace_4d_overlap} (-38.3%)`;
+      document.getElementById("statParadox3").textContent = `L22 W_QK SR=${hm.otsuka_l22_mean_qk_srank} · L23 W_VO SR=${hm.otsuka_l23_mean_vo_srank} · Breadth/Depth=${hm.tuci_breadth_vs_depth_slope_ratio}×`;
+
+      const ot = SUMMARY.theory_bridge.otsuka_2026_merged_attention_operators.layers;
+      const w2 = SUMMARY.wave2_readiness;
+      document.getElementById("otsukaTableWrap").innerHTML = `
+        <table>
+          <thead>
+            <tr><th>Layer</th><th>Type</th><th>Heads (Q/KV)</th><th>Head Dim</th><th>Mean W_QK SR</th><th>Mean W_VO SR</th><th>Top-1 Block Z</th><th>Median Gene Axis W_QK %</th></tr>
+          </thead>
+          <tbody>
+            ${["local_L22", "global_L23"].map(k => {
+              const L = ot[k];
+              return `<tr>
+                <td class="mono"><strong>L${L.layer}</strong> (${(L.depth_frac*100).toFixed(1)}%)</td>
+                <td class="mono">${L.attention_type}</td>
+                <td class="mono">${L.n_q_heads} / ${L.n_kv_heads}</td>
+                <td class="mono">${L.head_dim}</td>
+                <td class="mono">${L.mean_qk_stable_rank}</td>
+                <td class="mono" style="color:var(--teal);font-weight:700;">${L.mean_vo_stable_rank}</td>
+                <td class="mono">+${L.mean_qk_gene_block_top1_z}σ</td>
+                <td class="mono">${(L.rank1_steering_energy_ceiling.median_gene_block_axis_frac*100).toFixed(3)}%</td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+        <p style="font-size:12px;color:var(--muted);margin:10px 0 0;">
+          <strong>Wave 2 Readiness (<code>wave2_readiness.json</code>):</strong> <code>${w2.architecture.model_type}</code> · ${w2.architecture.num_hidden_layers} layers · d=${w2.architecture.hidden_size} ·
+          bf16 stored=${w2.apple_silicon_mps_footprint_estimates_gb.bf16_weights_only_gb} GB (int4 ~${w2.apple_silicon_mps_footprint_estimates_gb.int4_quantized_est_gb} GB) ·
+          target transformers=${w2.environment_compatibility.model_target_transformers_version} (locked repo .venv stays on ${w2.environment_compatibility.repo_venv_transformers_version}).
+        </p>
+      `;
+
+      runSearch("");
+      loadGene("GPNMB");
+      initWave2();
+      initDepMapAblation();
+    }
+
+    let WAVE2 = null;
+    let W2_CTX = "TPC-1";
+
+    function renderW2VectorPlot() {
+      if (!WAVE2 || !WAVE2.available) return;
+      const combos = WAVE2.move2.move2b_tpc1_combinations.drug_combinations;
+      const pts = [];
+      const seen = new Set();
+      combos.forEach(c => {
+        const pc = c.per_context[W2_CTX];
+        if (!pc) return;
+        if (!seen.has(c.part_a)) {
+          seen.add(c.part_a);
+          pts.push({ label: c.part_a, x: pc.single_a_state.gpnmb_dlo, y: pc.single_a_state.cytolysis_axis_dlo, kind: "single", color: "#38bdf8" });
+        }
+        pts.push({
+          label: `${c.hypothesis}: ${c.combo}`,
+          short: `${c.hypothesis} (+${c.part_b})`,
+          x: pc.combo_state.gpnmb_dlo,
+          y: pc.combo_state.cytolysis_axis_dlo,
+          ax: pc.single_a_state.gpnmb_dlo,
+          ay: pc.single_a_state.cytolysis_axis_dlo,
+          kind: "combo",
+          color: W2_CTX.startsWith("Healthy") ? (pc.combo_state.gpnmb_dlo > 0 && pc.combo_state.cytolysis_axis_dlo > 0 ? "#fb7185" : "#34d399") : (pc.combo_state.upper_right_sensitized ? "#2dd4bf" : "#fbbf24"),
+        });
+      });
+      const xs = pts.map(p => p.x).concat([0]);
+      const ys = pts.map(p => p.y).concat([0]);
+      const xspan = Math.max(Math.max(...xs) - Math.min(...xs), 0.35);
+      const yspan = Math.max(Math.max(...ys) - Math.min(...ys), 0.35);
+      const xmin = Math.min(...xs) - 0.2 * xspan, xmax = Math.max(...xs) + 0.25 * xspan;
+      const ymin = Math.min(...ys) - 0.2 * yspan, ymax = Math.max(...ys) + 0.22 * yspan;
+      const W = 540, H = 300, pL = 48, pR = 16, pT = 18, pB = 34;
+      const mx = v => pL + ((v - xmin) / (xmax - xmin)) * (W - pL - pR);
+      const my = v => H - pB - ((v - ymin) / (ymax - ymin)) * (H - pT - pB);
+      const zx = mx(0), zy = my(0);
+      const isHealthy = W2_CTX.startsWith("Healthy");
+      const qColor = isHealthy ? "rgba(251,113,133,0.12)" : "rgba(45,212,191,0.12)";
+      const qLabel = isHealthy ? "OFF-TUMOR TOXICITY ZONE (+GPNMB & +CYTO)" : "SENSITIZATION ZONE (+GPNMB & +CYTO)";
+      let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;">`;
+      if (zx < W - pR && zy > pT) {
+        svg += `<rect x="${Math.max(pL, zx).toFixed(1)}" y="${pT}" width="${Math.max(0, W - pR - Math.max(pL, zx)).toFixed(1)}" height="${Math.max(0, Math.min(H - pB, zy) - pT).toFixed(1)}" fill="${qColor}"/>`;
+        svg += `<text x="${W - pR - 6}" y="${pT + 14}" fill="${isHealthy ? '#fb7185' : '#2dd4bf'}" font-size="9" font-family="monospace" font-weight="700" text-anchor="end">${qLabel}</text>`;
+      }
+      svg += `<line x1="${pL}" y1="${zy.toFixed(1)}" x2="${W-pR}" y2="${zy.toFixed(1)}" stroke="#475569" stroke-dasharray="4,3"/>`;
+      svg += `<line x1="${zx.toFixed(1)}" y1="${pT}" x2="${zx.toFixed(1)}" y2="${H-pB}" stroke="#475569" stroke-dasharray="4,3"/>`;
+      pts.filter(p => p.kind === "combo").forEach(p => {
+        svg += `<line x1="${mx(p.ax).toFixed(1)}" y1="${my(p.ay).toFixed(1)}" x2="${mx(p.x).toFixed(1)}" y2="${my(p.y).toFixed(1)}" stroke="${p.color}" stroke-width="1.6" stroke-opacity="0.75"/>`;
+      });
+      pts.forEach((p, idx) => {
+        const cx = mx(p.x), cy = my(p.y);
+        svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${p.kind==='combo'?5.5:4}" fill="${p.color}" stroke="#0f172a" stroke-width="1"/>`;
+        const lx = cx < W - 130 ? cx + 8 : cx - 8;
+        const anc = cx < W - 130 ? "start" : "end";
+        const dy = (idx % 2 === 0 ? -5 : 11);
+        svg += `<text x="${lx.toFixed(1)}" y="${(cy + dy).toFixed(1)}" fill="${p.color}" font-size="9.5" font-family="monospace" font-weight="700" text-anchor="${anc}">${p.short || p.label}</text>`;
+      });
+      svg += `<text x="${(pL+W-pR)/2}" y="${H-8}" fill="#94a3b8" font-size="10" text-anchor="middle">Live Δℓ_GPNMB Antigen Shift in ${W2_CTX} (vs DMSO)</text>`;
+      svg += `<text x="14" y="${(pT+H-pB)/2}" fill="#94a3b8" font-size="10" text-anchor="middle" transform="rotate(-90 14 ${(pT+H-pB)/2})">CAR-T Cytolysis Axis</text>`;
+      svg += `</svg>`;
+      document.getElementById("w2VectorPlot").innerHTML = svg;
+      document.getElementById("w2SafetyCaption").textContent = isHealthy
+        ? `Safety Audit (${W2_CTX}): Combinations entering the upper-right rose zone increase both surface GPNMB and extrinsic apoptosis in healthy off-tumor epithelium (iatrogenic toxicity risk).`
+        : `Efficacy View (${W2_CTX}): Combinations entering the upper-right teal zone co-induce GPNMB antigen and disarm the anti-apoptotic survival shield.`;
+    }
+
+    function renderW2Arch(archIdx) {
+      if (!WAVE2 || !WAVE2.available) return;
+      const m3 = WAVE2.move3;
+      const archs = m3.test3_4_backfire_transmutation_and_ising_null.archetypes;
+      const aname = archs[archIdx];
+      const b23 = m3.test3_2_cross_kingdom_bridge.L23;
+      const cosRow = b23.consensus_bridge.centroid_8x8_cos_matrix[archIdx];
+      const tRow = m3.test3_4_backfire_transmutation_and_ising_null.T_bio_soft_backfire[archIdx];
+      const cases = (WAVE2.bio_atlas_64 ? WAVE2.bio_atlas_64.cases : []).filter(c => c.archetype === aname);
+      const topTrans = tRow.map((v, j) => ({ j, v })).filter(x => x.j !== archIdx).sort((a, b) => b.v - a.v).slice(0, 3);
+      document.querySelectorAll("#w2ArchChips .chip").forEach((el, i) => el.style.borderColor = i === archIdx ? "var(--teal)" : "var(--border)");
+      document.getElementById("w2ArchDetail").innerHTML = `
+        <div class="sign-bar" style="margin-top:8px;">
+          <div><strong>${aname.replace(/_/g, " ")}</strong></div>
+          <div>Diag Cos (CellGemma↔Prose): <span class="mono" style="color:var(--teal);">${cosRow[archIdx] >= 0 ? "+" : ""}${cosRow[archIdx].toFixed(3)}</span></div>
+          <div>Top Backfire Jump: <span class="mono" style="color:var(--amber);">${topTrans.map(t => `A${t.j+1}(${t.v.toFixed(2)})`).join(" · ")}</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          ${cases.slice(0, 4).map(c => `
+            <div class="blk-card">
+              <div class="blk-top"><span class="blk-id">${c.case_id}</span><span class="blk-r">${c.lineage.replace("_"," ")} · ${c.split}</span></div>
+              <p><strong>Crisis s4 ↑:</strong> <span class="mono" style="color:var(--text);">${c.up_crisis_genes.slice(0,5).join(", ")}</span></p>
+              <p><strong>Stab / Back:</strong> <span class="mono" style="color:var(--emerald);">${c.interventions.stabilize.mode} ${c.interventions.stabilize.gene}</span> / <span class="mono" style="color:var(--rose);">${c.interventions.backfire.mode} ${c.interventions.backfire.gene}</span></p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    async function initWave2() {
+      const resp = await fetch("/api/cellgemma/wave2");
+      if (!resp.ok) return;
+      WAVE2 = await resp.json();
+      if (!WAVE2.available) {
+        document.getElementById("w2Scorecard").innerHTML = "<div class='card-theory'><h4>Wave 2 Pending</h4><p>Run Stage A harvest and Stage B offline analyzer to populate live Wave 2 results.</p></div>";
+        return;
+      }
+      const arch12 = WAVE2.summary.archives_exit;
+      if (arch12 && arch12.manifests_verified && !document.getElementById("archivePill").textContent.includes("/14")) {
+        document.getElementById("archivePill").textContent = `${arch12.manifests_verified}/12 Archives Intact (${arch12.total_files_verified} files)`;
+      }
+      document.getElementById("w2Scorecard").innerHTML = WAVE2.summary.hypothesis_scorecard.map(h => `
+        <div class="card-theory">
+          <h4>${h.id}: ${h.title}</h4>
+          <div class="stat" style="margin-bottom:6px;color:${h.verdict.includes('CONFIRMED') || h.verdict.includes('REPLICATED') ? 'var(--emerald)' : 'var(--amber)'};">${h.verdict}</div>
+          <p class="mono" style="font-size:11.5px;">${h.key_metric}</p>
+        </div>
+      `).join("");
+
+      const comps = WAVE2.move2.move2a_table_a21_live.compounds;
+      document.getElementById("w2A21Tbody").innerHTML = comps.map(c => {
+        const st = c.wetlab_status_posthoc || "untested";
+        const cls = st === "validated_hit" ? "b-hit" : st === "false_positive" ? "b-fp" : "b-new";
+        return `<tr>
+          <td class="mono">#${c.table_a21_rank}</td>
+          <td><strong>${c.drug}</strong></td>
+          <td class="mono" style="color:var(--teal);">${c.primary_target}</td>
+          <td class="mono" style="font-weight:700;">${c.noncircular_live_score >= 0 ? "+" : ""}${c.noncircular_live_score.toFixed(3)}</td>
+          <td class="mono">${c.tumor3_mean_l23_conc_leace >= 0 ? "+" : ""}${c.tumor3_mean_l23_conc_leace.toFixed(3)}</td>
+          <td class="mono">${c.per_context["B-CPAP"].gpnmb_delta_log_odds.toFixed(3)}</td>
+          <td class="mono">${c.per_context["IHH-4"].gpnmb_delta_log_odds.toFixed(3)}</td>
+          <td class="mono">${c.per_context["TPC-1"].gpnmb_delta_log_odds.toFixed(3)}</td>
+          <td class="mono">${c.healthy_lung_at2_gpnmb_dlo.toFixed(3)}</td>
+          <td class="mono" style="color:${c.twi_min_tumor_minus_max_healthy >= 0 ? 'var(--emerald)' : 'var(--rose)'};">${c.twi_min_tumor_minus_max_healthy >= 0 ? "+" : ""}${c.twi_min_tumor_minus_max_healthy.toFixed(3)}</td>
+          <td><span class="badge ${cls}">${st.replace("_", " ")}</span></td>
+        </tr>`;
+      }).join("");
+
+      document.querySelectorAll("#w2CtxToggle .fbtn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          W2_CTX = btn.dataset.w2ctx;
+          document.querySelectorAll("#w2CtxToggle .fbtn").forEach(b => b.classList.toggle("active", b === btn));
+          renderW2VectorPlot();
+        });
+      });
+      renderW2VectorPlot();
+
+      const archs = WAVE2.move3.test3_4_backfire_transmutation_and_ising_null.archetypes;
+      document.getElementById("w2ArchChips").innerHTML = archs.map((a, i) =>
+        `<span class="chip" onclick="renderW2Arch(${i})">A${i+1} ${a.split("_")[1]}</span>`
+      ).join("");
+      renderW2Arch(0);
+    }
+
+    let DEPMAP = null;
+    let DM_REG = "empirical_detexted";
+
+    function renderDepMapRegime() {
+      if (!DEPMAP || !DEPMAP.available) return;
+      const ab = DEPMAP.ablation;
+      const a21 = ab.test2_1_table_a21_trafficking_and_safety[DM_REG];
+      const t22 = ab.test2_2_tpc1_and_lung_shielding_epistasis[DM_REG];
+      const au = a21.tested_5_auroc_breakdown;
+      document.getElementById("dmRegimeSummary").innerHTML = `
+        <div class="sign-bar" style="margin-bottom:10px;">
+          <div><strong>−LysoTrap:</strong> <span class="mono" style="color:var(--teal);">${au.anti_lysosomal_trap_neg_retention.auroc_3hits_vs_2fps.toFixed(3)}</span></div>
+          <div><strong>−MetabDrift:</strong> <span class="mono" style="color:var(--teal);">${au.anti_metabolic_drift.auroc_3hits_vs_2fps.toFixed(3)}</span></div>
+          <div><strong>Sheddase:</strong> <span class="mono" style="color:var(--teal);">${au.sheddase_suppression_fav.auroc_3hits_vs_2fps.toFixed(3)}</span></div>
+          <div><strong>TWI_min:</strong> <span class="mono" style="color:var(--teal);">${au.twi_min.auroc_3hits_vs_2fps.toFixed(3)}</span></div>
+        </div>
+        <table>
+          <thead><tr><th>Combo</th><th>TPC-1 GPNMB</th><th>TPC-1 Cyto</th><th>AT2 GPNMB</th><th>GPN Epi</th><th>TWI_min</th></tr></thead>
+          <tbody>
+            ${t22.combos.map(c => `<tr>
+              <td><strong>${c.combo}</strong></td>
+              <td class="mono">${c.tpc1_gpnmb_dlo >= 0 ? "+" : ""}${c.tpc1_gpnmb_dlo.toFixed(2)}</td>
+              <td class="mono">${c.tpc1_cytolysis_dlo >= 0 ? "+" : ""}${c.tpc1_cytolysis_dlo.toFixed(2)}</td>
+              <td class="mono" style="color:${c.at2_gpnmb_dlo < 0 ? 'var(--emerald)' : 'var(--rose)'};">${c.at2_gpnmb_dlo >= 0 ? "+" : ""}${c.at2_gpnmb_dlo.toFixed(2)}</td>
+              <td class="mono">${c.tpc1_gpnmb_epistasis >= 0 ? "+" : ""}${c.tpc1_gpnmb_epistasis.toFixed(2)}</td>
+              <td class="mono" style="color:${c.twi_min_4ctx >= 0 ? 'var(--emerald)' : 'var(--rose)'};">${c.twi_min_4ctx >= 0 ? "+" : ""}${c.twi_min_4ctx.toFixed(2)}</td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function initDepMapAblation() {
+      const sResp = await fetch("/api/cellgemma/summary");
+      if (sResp.ok) {
+        const sData = await sResp.json();
+        if (sData.archives_14 && sData.archives_14.manifests_verified) {
+          document.getElementById("archivePill").textContent =
+            `${sData.archives_14.manifests_verified}/${sData.archives_14.manifests_total} Archives Intact (${sData.archives_14.total_files_verified} files)`;
+        }
+      }
+      const resp = await fetch("/api/cellgemma/depmap-ablation");
+      if (!resp.ok) return;
+      DEPMAP = await resp.json();
+      if (!DEPMAP.available) {
+        document.getElementById("dmProfilesTbody").innerHTML = "<tr><td colspan='9'>Run Track 2B harvest &amp; Track 2C offline analyzer to populate empirical de-texted ablation.</td></tr>";
+        return;
+      }
+      const ab = DEPMAP.ablation;
+      const emp = ab.empirical_profiles_summary;
+      document.getElementById("dmProfilesTbody").innerHTML = Object.keys(emp).map(k => {
+        const c = emp[k];
+        return `<tr>
+          <td><strong>${k}</strong></td>
+          <td>${c.source_repo}</td>
+          <td class="mono" style="font-size:11px;">${c.sample_id}</td>
+          <td class="mono">${c.n_measured_canonical_hgnc}</td>
+          <td class="mono" style="color:var(--emerald);">${c.spearman_rho_quantile_map.toFixed(4)}</td>
+          <td class="mono">${c.gpnmb_tpm.toFixed(2)}</td>
+          <td class="mono">#${c.gpnmb_rank || "—"} (${c.gpnmb_percentile.toFixed(1)}%)</td>
+          <td class="mono">${c.unperturbed_source_nll}</td>
+          <td class="mono" style="font-size:11px;color:var(--teal);">${c.top8_genes.slice(0,5).join(", ")}</td>
+        </tr>`;
+      }).join("");
+
+      const mich = ab.michaud_2026_coord_to_forecast_and_strata_null;
+      const st = mich.move3_strata_conditioned_centroid_null;
+      const attr = ab.test2_3_2x2_variance_attribution.empirical_6x12_text_stripping_attribution;
+      document.getElementById("dmMichaudWrap").innerHTML = `
+        <div class="sign-bar" style="margin-bottom:10px;">
+          <div><strong>De-Text ↔ Emp+Text M_ctx r (19.9k):</strong> <span class="mono" style="color:var(--teal);">${attr.deg.mctx_interaction_alignment.pearson_r.toFixed(3)}</span></div>
+          <div><strong>Move 3 8×8 Strata Null p:</strong> <span class="mono" style="color:var(--amber);">${st.norm_quartile_strata_perm5k_p}</span></div>
+        </div>
+        <table>
+          <thead><tr><th>Layer</th><th>Depth</th><th>Cell ID R²</th><th>Coord Joint R²</th><th>Forecast DEG16 R²</th><th>Fcast − Coord</th></tr></thead>
+          <tbody>
+            ${mich.empirical_detexted_move2_layers.map(r => `<tr>
+              <td class="mono"><strong>L${r.layer}</strong></td>
+              <td class="mono">${(r.depth_frac*100).toFixed(1)}%</td>
+              <td class="mono">${r.coord_cell_r2.toFixed(3)}</td>
+              <td class="mono">${r.coord_joint_r2.toFixed(3)}</td>
+              <td class="mono" style="color:var(--teal);font-weight:700;">${r.forecast_deg16_r2.toFixed(3)}</td>
+              <td class="mono">${r.forecast_minus_coord_r2 >= 0 ? "+" : ""}${r.forecast_minus_coord_r2.toFixed(3)}</td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+      document.querySelectorAll("#dmRegimeToggle .fbtn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          DM_REG = btn.dataset.dmreg;
+          document.querySelectorAll("#dmRegimeToggle .fbtn").forEach(b => b.classList.toggle("active", b === btn));
+          renderDepMapRegime();
+        });
+      });
+      renderDepMapRegime();
+    }
+
+    document.getElementById("geneSearch").addEventListener("input", e => runSearch(e.target.value));
+    init();
+  </script>
+</body>
+</html>

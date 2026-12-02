@@ -28,6 +28,7 @@ for p in (SRC, SCRIPTS):
 
 from build_synthesis_figures import build_metrics_manifest  # noqa: E402
 from neural_mri.observatory_hub import verify_all_9_archives  # noqa: E402
+from neural_mri.wave3_archives import verify_all_15_archives  # noqa: E402
 
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 
@@ -287,22 +288,90 @@ def run_provenance_audit(full_hash: bool = True) -> dict[str, Any]:
                 discrepancies.append({"document": f"paper_figures/{fname}", "error": f"svg_too_small: {n_bytes}"})
             paper_fig_status[fname] = {"exists": True, "bytes": n_bytes, "xml_valid": xml_ok}
 
+    # v3.0 Campaigns: Discovery Probe, Wild Postmortems, CellGemma Waves 1-3 + Track A Wet-Lab, Closed-Loop ODEs
+    v3_checks: list[tuple[str, str]] = []
+    v3_readme_checks: list[tuple[str, str]] = []
+    dp_p = ROOT / "artifacts" / "system_atlas_discovery_probe" / "discovery_probe_summary.json"
+    wild_p = ROOT / "artifacts" / "wild_postmortem_atlas" / "wild_analysis_summary.json"
+    wrem_p = ROOT / "artifacts" / "wild_postmortem_atlas" / "wild_remedy_audit.json"
+    cg1_p = ROOT / "artifacts" / "cellgemma_mri" / "cellgemma_wave1_summary.json"
+    dm_p = ROOT / "artifacts" / "cellgemma_mri" / "depmap_ablation" / "depmap_ablation_summary.json"
+    wl_p = ROOT / "artifacts" / "cellgemma_mri" / "wetlab_nomination" / "wetlab_nomination_summary.json"
+    cl_p = ROOT / "artifacts" / "wave3_validation" / "closed_loop_tournament_summary.json"
+    if all(p.is_file() for p in (dp_p, wild_p, wrem_p, cg1_p, dm_p, wl_p, cl_p)):
+        dp = json.loads(dp_p.read_text(encoding="utf-8"))
+        wild = json.loads(wild_p.read_text(encoding="utf-8"))
+        wrem = json.loads(wrem_p.read_text(encoding="utf-8"))
+        cg1 = json.loads(cg1_p.read_text(encoding="utf-8"))
+        dm = json.loads(dm_p.read_text(encoding="utf-8"))
+        wl = json.loads(wl_p.read_text(encoding="utf-8"))
+        cl = json.loads(cl_p.read_text(encoding="utf-8"))
+
+        w_ic = wild["audit1_alignment_and_antimemorization"]["centering_regimes"]["industry_centered"]
+        w_tmp = wild["audit1_alignment_and_antimemorization"]["temporal_anti_memorization"]["industry_centered"]
+        w_a4 = wild["audit4_wild_isotopes"]
+        dm_deg = dm["test2_3_2x2_variance_attribution"]["empirical_6x12_text_stripping_attribution"]["deg"]
+        cl_p5 = cl["pooled_unseen_60_policies"]["P5_LEACE_Context_Bilinear"]
+        cl_p1 = cl["pooled_unseen_60_policies"]["P1_Static_Precision_Ising"]
+        cl_p3 = cl["pooled_unseen_60_policies"]["P3_Context_Free_Marginal"]
+
+        v3_checks = [
+            ("v3.dp_quant6", f"{dp['headline_metrics']['probe_a']['quantum_6D_optima_nc_acc'] * 100:.2f}%"),
+            ("v3.dp_pperp", f"{dp['headline_metrics']['probe_a']['P_perp_5D_heldout208_procrustes_r']:.4f}"),
+            ("v3.dp_jcurl", f"{dp['headline_metrics']['probe_c']['s2_s4_J_curl_QG_frob_cos']:.4f}"),
+            ("v3.wild_12d", f"{w_ic['full_12D_quotient']['r_proc']:.4f}"),
+            ("v3.wild_delta", f"{w_tmp['quantum_6D']['diff_r_proc_post_minus_pre']:+.4f}"),
+            ("v3.wild_a2", f"{w_a4['A2_Congestion_Thrashing']['consensus_assigned_hard']['pearson_r']:.4f}"),
+            ("v3.wild_a6", f"{w_a4['A6_Buffer_Cliff_Collapse']['consensus_assigned_hard']['pearson_r']:.4f}"),
+            ("v3.wild_rem_real", f"{wrem['real_action_pairs_all']['v1_1_8wt_bilinear_law']['consensus']['win_rate'] * 100:.2f}%"),
+            ("v3.cg_frag", f"{cg1['headline_metrics']['mean_fragmentation_ratio_sae_over_bsf']:.2f}x"),
+            ("v3.cg_detext_r", f"{dm_deg['raw_response_alignment']['pearson_r']:.4f}"),
+            ("v3.cg_detext_var", f"{dm_deg['raw_response_alignment']['r2_explained_by_source_alone'] * 100:.1f}%"),
+            ("v3.wl_nvp_at2", f"{wl['headlines']['nvp_mono_at2_gpnmb_dlo']:+.2f}"),
+            ("v3.wl_gs_at2", f"{wl['headlines']['gs9973_at2_gpnmb_dlo']:+.2f}"),
+            ("v3.wl_nav_twi", f"{wl['headlines']['nvp_navitoclax_twi_gain_vs_nav']:+.2f}"),
+            ("v3.cl_p5_stab", f"{cl_p5['top1_stabilization_rate'] * 100:.1f}%"),
+            ("v3.cl_p5_bf", f"{cl_p5['iatrogenic_backfire_rate'] * 100:.1f}%"),
+            ("v3.cl_p1_stab", f"{cl_p1['top1_stabilization_rate'] * 100:.1f}%"),
+            ("v3.cl_p3_stab", f"{cl_p3['top1_stabilization_rate'] * 100:.1f}%"),
+            ("v3.cl_lodo_k0", f"{cl['lodo_platonic_transfer']['mean_lodo_zero_shot_stab_rate'] * 100:.1f}%"),
+            ("v3.cl_lodo_k16", f"{cl['lodo_platonic_transfer']['mean_k16_few_shot_stab_rate'] * 100:.1f}%"),
+        ]
+        v3_readme_checks = [
+            ("v3.wild_12d", f"{w_ic['full_12D_quotient']['r_proc']:.4f}"),
+            ("v3.wild_a6", f"{w_a4['A6_Buffer_Cliff_Collapse']['consensus_assigned_hard']['pearson_r']:.4f}"),
+            ("v3.wild_rem_real", f"{wrem['real_action_pairs_all']['v1_1_8wt_bilinear_law']['consensus']['win_rate'] * 100:.2f}%"),
+            ("v3.cg_frag", f"{cg1['headline_metrics']['mean_fragmentation_ratio_sae_over_bsf']:.2f}x"),
+            ("v3.cg_detext_var", f"{dm_deg['raw_response_alignment']['r2_explained_by_source_alone'] * 100:.1f}%"),
+            ("v3.wl_nvp_at2", f"{wl['headlines']['nvp_mono_at2_gpnmb_dlo']:+.2f}"),
+            ("v3.cl_p5_stab", f"{cl_p5['top1_stabilization_rate'] * 100:.1f}%"),
+            ("v3.cl_p3_stab", f"{cl_p3['top1_stabilization_rate'] * 100:.1f}%"),
+        ]
+        discrepancies.extend(_check_tokens("PAPER_MODEL_TO_RULE.md", paper_text, v3_checks))
+        discrepancies.extend(_check_tokens("README.md", readme_text, v3_readme_checks))
+
     # Audit relative markdown links & images
     broken_links = _audit_markdown_links(paper_path) + _audit_markdown_links(readme_path)
     if v11_report_path.is_file():
         broken_links += _audit_markdown_links(v11_report_path)
+    wetlab_brief_path = ROOT / "WETLAB_NOMINATION_BRIEF_GPNMB_CART.md"
+    if wetlab_brief_path.is_file():
+        broken_links += _audit_markdown_links(wetlab_brief_path)
     archives = verify_all_9_archives(ROOT, full_hash=full_hash)
+    archives_15 = verify_all_15_archives(ROOT, full_hash=full_hash)
 
     all_passed = (
         len(discrepancies) == 0
         and len(broken_links) == 0
         and bool(archives["all_intact"])
+        and bool(archives_15["all_intact"])
+        and archives_15["manifests_verified"] == 15
     )
 
     return {
         "all_passed": all_passed,
-        "paper_checks_total": len(paper_checks) + (len(s5_checks) if paper_fig_status else 0),
-        "readme_checks_total": len(readme_checks) + (len(s5_readme_checks) if paper_fig_status else 0),
+        "paper_checks_total": len(paper_checks) + (len(s5_checks) if paper_fig_status else 0) + len(v3_checks),
+        "readme_checks_total": len(readme_checks) + (len(s5_readme_checks) if paper_fig_status else 0) + len(v3_readme_checks),
         "n_discrepancies": len(discrepancies),
         "discrepancies": discrepancies,
         "n_broken_links": len(broken_links),
@@ -310,6 +379,7 @@ def run_provenance_audit(full_hash: bool = True) -> dict[str, Any]:
         "svgs": svg_status,
         "paper_figures": paper_fig_status,
         "archives": archives,
+        "archives_15": archives_15,
     }
 
 

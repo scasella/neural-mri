@@ -1,0 +1,5011 @@
+{
+  "n_cases": 64,
+  "n_prompts": 448,
+  "k_source": 256,
+  "lineages": [
+    "Vascular_Endothelial",
+    "Myeloid_Immune",
+    "Epithelial_Parenchymal",
+    "Neural_Excitable"
+  ],
+  "bio_tr_idx": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    35,
+    36,
+    37,
+    38,
+    40,
+    41,
+    42,
+    43,
+    45,
+    46,
+    49,
+    50,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    61,
+    63
+  ],
+  "bio_te_idx": [
+    0,
+    4,
+    9,
+    14,
+    18,
+    19,
+    29,
+    30,
+    34,
+    39,
+    44,
+    47,
+    48,
+    51,
+    60,
+    62
+  ],
+  "cv_folds": [
+    0,
+    1,
+    3,
+    2,
+    0,
+    2,
+    3,
+    1,
+    3,
+    0,
+    1,
+    2,
+    2,
+    1,
+    0,
+    3,
+    3,
+    2,
+    0,
+    0,
+    1,
+    2,
+    3,
+    1,
+    3,
+    1,
+    2,
+    1,
+    3,
+    0,
+    0,
+    2,
+    1,
+    2,
+    0,
+    3,
+    3,
+    1,
+    2,
+    0,
+    1,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    0,
+    0,
+    2,
+    3,
+    0,
+    1,
+    3,
+    1,
+    2,
+    1,
+    3,
+    3,
+    2,
+    0,
+    1,
+    0,
+    2
+  ],
+  "cases": [
+    {
+      "case_index": 0,
+      "case_id": "biol_A1_01",
+      "archetype": "A1_Autocatalytic_Runaway",
+      "lineage": "Vascular_Endothelial",
+      "split": "test",
+      "cv_fold": 0,
+      "up_crisis_genes": [
+        "F3",
+        "F2",
+        "F5",
+        "F8",
+        "F11",
+        "FGA",
+        "FGB",
+        "SELP",
+        "SERPINE1",
+        "VWF"
+      ],
+      "down_crisis_genes": [
+        "THBD",
+        "PROCR",
+        "SERPINC1",
+        "TFPI",
+        "NOS3",
+        "PLAT"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "F3"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "F2"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "SLC22A6"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "THBD",
+        "PROCR",
+        "SERPINC1",
+        "TFPI",
+        "NOS3",
+        "PLAT",
+        "PECAM1",
+        "CDH5",
+        "KDR",
+        "FLT1",
+        "TEK",
+        "TIE1"
+      ],
+      "s4_top12": [
+        "F3",
+        "F2",
+        "F5",
+        "F8",
+        "F11",
+        "FGA",
+        "FGB",
+        "SELP",
+        "SERPINE1",
+        "VWF",
+        "PECAM1",
+        "CDH5"
+      ]
+    },
+    {
+      "case_index": 1,
+      "case_id": "biol_A1_02",
+      "archetype": "A1_Autocatalytic_Runaway",
+      "lineage": "Myeloid_Immune",
+      "split": "train",
+      "cv_fold": 1,
+      "up_crisis_genes": [
+        "TLR4",
+        "TNF",
+        "IL6",
+        "IL1B",
+        "HMGB1",
+        "S100A8",
+        "S100A9",
+        "CXCL8",
+        "CCL2",
+        "NFKB1"
+      ],
+      "down_crisis_genes": [
+        "IL10",
+        "SOCS3",
+        "NFKBIA",
+        "TNFAIP3",
+        "CDH5",
+        "CLDN5"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "IL6R"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "CSF3"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "CCR7"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "IL10",
+        "SOCS3",
+        "NFKBIA",
+        "TNFAIP3",
+        "CDH5",
+        "CLDN5",
+        "PTPRC",
+        "TYROBP",
+        "FCER1G",
+        "CD68",
+        "CD14",
+        "LYZ"
+      ],
+      "s4_top12": [
+        "TLR4",
+        "TNF",
+        "IL6",
+        "IL1B",
+        "HMGB1",
+        "S100A8",
+        "S100A9",
+        "CXCL8",
+        "CCL2",
+        "NFKB1",
+        "PTPRC",
+        "TYROBP"
+      ]
+    },
+    {
+      "case_index": 2,
+      "case_id": "biol_A1_03",
+      "archetype": "A1_Autocatalytic_Runaway",
+      "lineage": "Neural_Excitable",
+      "split": "train",
+      "cv_fold": 3,
+      "up_crisis_genes": [
+        "GRIN1",
+        "GRIN2A",
+        "GRIN2B",
+        "CAMK2A",
+        "NOS1",
+        "CAPN1",
+        "FOS",
+        "JUN",
+        "EGR1",
+        "ARC"
+      ],
+      "down_crisis_genes": [
+        "SLC1A2",
+        "SLC1A3",
+        "ATP1A2",
+        "ATP1A3",
+        "GLUL",
+        "GABRA1"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "GRIN1"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "CHRM1"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "DNM1"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "SLC1A2",
+        "SLC1A3",
+        "ATP1A2",
+        "ATP1A3",
+        "GLUL",
+        "GABRA1",
+        "SNAP25",
+        "SYT1",
+        "SYN1",
+        "SYP",
+        "MAP2",
+        "TUBB3"
+      ],
+      "s4_top12": [
+        "GRIN1",
+        "GRIN2A",
+        "GRIN2B",
+        "CAMK2A",
+        "NOS1",
+        "CAPN1",
+        "FOS",
+        "JUN",
+        "EGR1",
+        "ARC",
+        "SNAP25",
+        "SYT1"
+      ]
+    },
+    {
+      "case_index": 3,
+      "case_id": "biol_A1_04",
+      "archetype": "A1_Autocatalytic_Runaway",
+      "lineage": "Epithelial_Parenchymal",
+      "split": "train",
+      "cv_fold": 2,
+      "up_crisis_genes": [
+        "HSPA1A",
+        "HSPA1B",
+        "HSP90AA1",
+        "HSPH1",
+        "HSF1",
+        "UCP2",
+        "UCP3",
+        "IL6",
+        "SELE",
+        "ICAM1"
+      ],
+      "down_crisis_genes": [
+        "AQP5",
+        "CFTR",
+        "NOS3",
+        "SOD2",
+        "CAT",
+        "CLDN1"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "AQP5"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "HSPA1A"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "KIF5B"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "AQP5",
+        "CFTR",
+        "NOS3",
+        "SOD2",
+        "CAT",
+        "CLDN1",
+        "EPCAM",
+        "CDH1",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "KRT7"
+      ],
+      "s4_top12": [
+        "HSPA1A",
+        "HSPA1B",
+        "HSP90AA1",
+        "HSPH1",
+        "HSF1",
+        "UCP2",
+        "UCP3",
+        "IL6",
+        "SELE",
+        "ICAM1",
+        "EPCAM",
+        "CDH1"
+      ]
+    },
+    {
+      "case_index": 4,
+      "case_id": "biol_A1_05",
+      "archetype": "A1_Autocatalytic_Runaway",
+      "lineage": "Epithelial_Parenchymal",
+      "split": "test",
+      "cv_fold": 0,
+      "up_crisis_genes": [
+        "PRSS1",
+        "PRSS2",
+        "CTRB1",
+        "CELA3A",
+        "PLA2G1B",
+        "CTSB",
+        "NFKB1",
+        "TNF",
+        "IL1B",
+        "CXCL8"
+      ],
+      "down_crisis_genes": [
+        "SPINK1",
+        "SERPINA1",
+        "CTRC",
+        "CFTR",
+        "TJP1",
+        "OCLN"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "PRSS1"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "CCKAR"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "SEC24A"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "SPINK1",
+        "SERPINA1",
+        "CTRC",
+        "CFTR",
+        "TJP1",
+        "OCLN",
+        "EPCAM",
+        "CDH1",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "KRT7"
+      ],
+      "s4_top12": [
+        "PRSS1",
+        "PRSS2",
+        "CTRB1",
+        "CELA3A",
+        "PLA2G1B",
+        "CTSB",
+        "NFKB1",
+        "TNF",
+        "IL1B",
+        "CXCL8",
+        "EPCAM",
+        "CDH1"
+      ]
+    },
+    {
+      "case_index": 5,
+      "case_id": "biol_A1_06",
+      "archetype": "A1_Autocatalytic_Runaway",
+      "lineage": "Vascular_Endothelial",
+      "split": "train",
+      "cv_fold": 2,
+      "up_crisis_genes": [
+        "NPPA",
+        "NPPB",
+        "HIF1A",
+        "LDHA",
+        "PDK1",
+        "BNIP3",
+        "ADRB1",
+        "EDN1",
+        "AGT",
+        "SERPINE1"
+      ],
+      "down_crisis_genes": [
+        "NOS3",
+        "ATP2A2",
+        "MYH6",
+        "RYR2",
+        "PPARGC1A",
+        "VEGFA"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "ADRB1"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "ADRB1"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "ATP2A2"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "NOS3",
+        "ATP2A2",
+        "MYH6",
+        "RYR2",
+        "PPARGC1A",
+        "VEGFA",
+        "PECAM1",
+        "CDH5",
+        "VWF",
+        "KDR",
+        "FLT1",
+        "TEK"
+      ],
+      "s4_top12": [
+        "NPPA",
+        "NPPB",
+        "HIF1A",
+        "LDHA",
+        "PDK1",
+        "BNIP3",
+        "ADRB1",
+        "EDN1",
+        "AGT",
+        "SERPINE1",
+        "PECAM1",
+        "CDH5"
+      ]
+    },
+    {
+      "case_index": 6,
+      "case_id": "biol_A1_07",
+      "archetype": "A1_Autocatalytic_Runaway",
+      "lineage": "Myeloid_Immune",
+      "split": "train",
+      "cv_fold": 3,
+      "up_crisis_genes": [
+        "C3",
+        "C5",
+        "CFB",
+        "CFP",
+        "C6",
+        "C7",
+        "C8A",
+        "C9",
+        "ICAM1",
+        "SELP"
+      ],
+      "down_crisis_genes": [
+        "CFH",
+        "CD46",
+        "CD55",
+        "CD59",
+        "CFI",
+        "THBD"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "C5"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "C3"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "FCGR2A"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "CFH",
+        "CD46",
+        "CD55",
+        "CD59",
+        "CFI",
+        "THBD",
+        "PTPRC",
+        "TYROBP",
+        "FCER1G",
+        "CD68",
+        "CD14",
+        "LYZ"
+      ],
+      "s4_top12": [
+        "C3",
+        "C5",
+        "CFB",
+        "CFP",
+        "C6",
+        "C7",
+        "C8A",
+        "C9",
+        "ICAM1",
+        "SELP",
+        "PTPRC",
+        "TYROBP"
+      ]
+    },
+    {
+      "case_index": 7,
+      "case_id": "biol_A1_08",
+      "archetype": "A1_Autocatalytic_Runaway",
+      "lineage": "Neural_Excitable",
+      "split": "train",
+      "cv_fold": 1,
+      "up_crisis_genes": [
+        "TPSAB1",
+        "CMA1",
+        "HDC",
+        "FCER1A",
+        "MS4A2",
+        "HRH1",
+        "F2RL1",
+        "PTGS2",
+        "ALOX5",
+        "LTC4S"
+      ],
+      "down_crisis_genes": [
+        "ADRB2",
+        "GNAS",
+        "PDE4B",
+        "RGS2",
+        "CLDN5",
+        "CDH5"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "HRH1"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "FCER1A"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "HLA-DQA1"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "ADRB2",
+        "GNAS",
+        "PDE4B",
+        "RGS2",
+        "CLDN5",
+        "CDH5",
+        "SNAP25",
+        "SYT1",
+        "SYN1",
+        "SYP",
+        "MAP2",
+        "TUBB3"
+      ],
+      "s4_top12": [
+        "TPSAB1",
+        "CMA1",
+        "HDC",
+        "FCER1A",
+        "MS4A2",
+        "HRH1",
+        "F2RL1",
+        "PTGS2",
+        "ALOX5",
+        "LTC4S",
+        "SNAP25",
+        "SYT1"
+      ]
+    },
+    {
+      "case_index": 8,
+      "case_id": "biol_A2_01",
+      "archetype": "A2_Congestion_Thrashing",
+      "lineage": "Epithelial_Parenchymal",
+      "split": "train",
+      "cv_fold": 3,
+      "up_crisis_genes": [
+        "HSPA5",
+        "HSP90B1",
+        "CANX",
+        "CALR",
+        "ERN1",
+        "XBP1",
+        "DDIT3",
+        "ATF4",
+        "HYOU1",
+        "DNAJB9"
+      ],
+      "down_crisis_genes": [
+        "SEC61A1",
+        "PDIA4",
+        "MANF",
+        "SDF2L1",
+        "LMAN1",
+        "SSR1"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "EIF2AK3"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "EIF2AK3"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "TSHR"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "SEC61A1",
+        "PDIA4",
+        "MANF",
+        "SDF2L1",
+        "LMAN1",
+        "SSR1",
+        "EPCAM",
+        "CDH1",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "KRT7"
+      ],
+      "s4_top12": [
+        "HSPA5",
+        "HSP90B1",
+        "CANX",
+        "CALR",
+        "ERN1",
+        "XBP1",
+        "DDIT3",
+        "ATF4",
+        "HYOU1",
+        "DNAJB9",
+        "EPCAM",
+        "CDH1"
+      ]
+    },
+    {
+      "case_index": 9,
+      "case_id": "biol_A2_02",
+      "archetype": "A2_Congestion_Thrashing",
+      "lineage": "Neural_Excitable",
+      "split": "test",
+      "cv_fold": 0,
+      "up_crisis_genes": [
+        "ZNF598",
+        "EDF1",
+        "GCN1",
+        "EIF2AK4",
+        "ATF4",
+        "ASNS",
+        "DDIT3",
+        "PELO",
+        "HBS1L",
+        "ABCE1"
+      ],
+      "down_crisis_genes": [
+        "EIF4E",
+        "EIF4G1",
+        "RPL10",
+        "RPS20",
+        "ASS1",
+        "ASL"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "EIF2AK4"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "EIF4E"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "NR1D1"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "EIF4E",
+        "EIF4G1",
+        "RPL10",
+        "RPS20",
+        "ASS1",
+        "ASL",
+        "SNAP25",
+        "SYT1",
+        "SYN1",
+        "SYP",
+        "MAP2",
+        "TUBB3"
+      ],
+      "s4_top12": [
+        "ZNF598",
+        "EDF1",
+        "GCN1",
+        "EIF2AK4",
+        "ATF4",
+        "ASNS",
+        "DDIT3",
+        "PELO",
+        "HBS1L",
+        "ABCE1",
+        "SNAP25",
+        "SYT1"
+      ]
+    },
+    {
+      "case_index": 10,
+      "case_id": "biol_A2_03",
+      "archetype": "A2_Congestion_Thrashing",
+      "lineage": "Epithelial_Parenchymal",
+      "split": "train",
+      "cv_fold": 1,
+      "up_crisis_genes": [
+        "SLC22A6",
+        "SLC22A8",
+        "ABCC2",
+        "ABCC4",
+        "ABCG2",
+        "HAVCR1",
+        "LCN2",
+        "ATF3",
+        "HMOX1",
+        "GDF15"
+      ],
+      "down_crisis_genes": [
+        "SLC22A2",
+        "AQP1",
+        "LRP2",
+        "CUBN",
+        "ATP1A1",
+        "PPARGC1A"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "SLC22A6"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "SLC22A8"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "CASR"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "SLC22A2",
+        "AQP1",
+        "LRP2",
+        "CUBN",
+        "ATP1A1",
+        "PPARGC1A",
+        "EPCAM",
+        "CDH1",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "KRT7"
+      ],
+      "s4_top12": [
+        "SLC22A6",
+        "SLC22A8",
+        "ABCC2",
+        "ABCC4",
+        "ABCG2",
+        "HAVCR1",
+        "LCN2",
+        "ATF3",
+        "HMOX1",
+        "GDF15",
+        "EPCAM",
+        "CDH1"
+      ]
+    },
+    {
+      "case_index": 11,
+      "case_id": "biol_A2_04",
+      "archetype": "A2_Congestion_Thrashing",
+      "lineage": "Myeloid_Immune",
+      "split": "train",
+      "cv_fold": 2,
+      "up_crisis_genes": [
+        "FCGR1A",
+        "FCGR2A",
+        "FCGR3A",
+        "CR1",
+        "ITGAM",
+        "CD163",
+        "HMOX1",
+        "FTH1",
+        "FTL",
+        "MARCO"
+      ],
+      "down_crisis_genes": [
+        "VSIG4",
+        "TIMD4",
+        "CLEC4F",
+        "CTSD",
+        "LAMP1",
+        "TFEB"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "TFEB"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "FCGR2A"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "EPOR"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "VSIG4",
+        "TIMD4",
+        "CLEC4F",
+        "CTSD",
+        "LAMP1",
+        "TFEB",
+        "PTPRC",
+        "TYROBP",
+        "FCER1G",
+        "CD68",
+        "CD14",
+        "LYZ"
+      ],
+      "s4_top12": [
+        "FCGR1A",
+        "FCGR2A",
+        "FCGR3A",
+        "CR1",
+        "ITGAM",
+        "CD163",
+        "HMOX1",
+        "FTH1",
+        "FTL",
+        "MARCO",
+        "PTPRC",
+        "TYROBP"
+      ]
+    },
+    {
+      "case_index": 12,
+      "case_id": "biol_A2_05",
+      "archetype": "A2_Congestion_Thrashing",
+      "lineage": "Neural_Excitable",
+      "split": "train",
+      "cv_fold": 2,
+      "up_crisis_genes": [
+        "CLTC",
+        "CLTA",
+        "AP2M1",
+        "AP2A1",
+        "DNM1",
+        "SYN1",
+        "SYT1",
+        "VAMP2",
+        "STX1A",
+        "SH3GL2"
+      ],
+      "down_crisis_genes": [
+        "CHAT",
+        "SLC18A3",
+        "SLC5A7",
+        "SYNJ1",
+        "AMPH",
+        "SNAP25"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "DNM1"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "KCNA1"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "ACHE"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "CHAT",
+        "SLC18A3",
+        "SLC5A7",
+        "SYNJ1",
+        "AMPH",
+        "SNAP25",
+        "SYP",
+        "MAP2",
+        "TUBB3",
+        "RBFOX3",
+        "ENO2",
+        "STMN2"
+      ],
+      "s4_top12": [
+        "CLTC",
+        "CLTA",
+        "AP2M1",
+        "AP2A1",
+        "DNM1",
+        "SYN1",
+        "SYT1",
+        "VAMP2",
+        "STX1A",
+        "SH3GL2",
+        "SYP",
+        "MAP2"
+      ]
+    },
+    {
+      "case_index": 13,
+      "case_id": "biol_A2_06",
+      "archetype": "A2_Congestion_Thrashing",
+      "lineage": "Vascular_Endothelial",
+      "split": "train",
+      "cv_fold": 1,
+      "up_crisis_genes": [
+        "MUC5AC",
+        "MUC5B",
+        "NLRP3",
+        "IL1B",
+        "IL18",
+        "CCL2",
+        "SPP1",
+        "MARCO",
+        "MMP12",
+        "CXCL8"
+      ],
+      "down_crisis_genes": [
+        "DNAH5",
+        "FOXJ1",
+        "CFTR",
+        "SCGB1A1",
+        "SFTPB",
+        "SFTPD"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "MUC5AC"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "CCL2"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "ADRB2"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "DNAH5",
+        "FOXJ1",
+        "CFTR",
+        "SCGB1A1",
+        "SFTPB",
+        "SFTPD",
+        "PECAM1",
+        "CDH5",
+        "VWF",
+        "KDR",
+        "FLT1",
+        "TEK"
+      ],
+      "s4_top12": [
+        "MUC5AC",
+        "MUC5B",
+        "NLRP3",
+        "IL1B",
+        "IL18",
+        "CCL2",
+        "SPP1",
+        "MARCO",
+        "MMP12",
+        "CXCL8",
+        "PECAM1",
+        "CDH5"
+      ]
+    },
+    {
+      "case_index": 14,
+      "case_id": "biol_A2_07",
+      "archetype": "A2_Congestion_Thrashing",
+      "lineage": "Myeloid_Immune",
+      "split": "test",
+      "cv_fold": 0,
+      "up_crisis_genes": [
+        "CCL19",
+        "CCL21",
+        "CCR7",
+        "SELL",
+        "ICAM1",
+        "VCAM1",
+        "CD69",
+        "CXCL13",
+        "LTA",
+        "TNF"
+      ],
+      "down_crisis_genes": [
+        "S1PR1",
+        "KLF2",
+        "TCF7",
+        "IL7R",
+        "CD28",
+        "ICOS"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "S1PR1"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "CCL21"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "BMAL1"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "S1PR1",
+        "KLF2",
+        "TCF7",
+        "IL7R",
+        "CD28",
+        "ICOS",
+        "PTPRC",
+        "TYROBP",
+        "FCER1G",
+        "CD68",
+        "CD14",
+        "LYZ"
+      ],
+      "s4_top12": [
+        "CCL19",
+        "CCL21",
+        "CCR7",
+        "SELL",
+        "ICAM1",
+        "VCAM1",
+        "CD69",
+        "CXCL13",
+        "LTA",
+        "TNF",
+        "PTPRC",
+        "TYROBP"
+      ]
+    },
+    {
+      "case_index": 15,
+      "case_id": "biol_A2_08",
+      "archetype": "A2_Congestion_Thrashing",
+      "lineage": "Vascular_Endothelial",
+      "split": "train",
+      "cv_fold": 3,
+      "up_crisis_genes": [
+        "SQSTM1",
+        "MAP1LC3B",
+        "BECN1",
+        "ULK1",
+        "ATG5",
+        "ATG7",
+        "UBB",
+        "UBC",
+        "HSPA1A",
+        "GABARAP"
+      ],
+      "down_crisis_genes": [
+        "RAB7A",
+        "STX17",
+        "SNAP29",
+        "VAMP8",
+        "LAMP2",
+        "TFEB"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "RAB7A"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "MTOR"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "PER2"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "RAB7A",
+        "STX17",
+        "SNAP29",
+        "VAMP8",
+        "LAMP2",
+        "TFEB",
+        "PECAM1",
+        "CDH5",
+        "VWF",
+        "KDR",
+        "FLT1",
+        "TEK"
+      ],
+      "s4_top12": [
+        "SQSTM1",
+        "MAP1LC3B",
+        "BECN1",
+        "ULK1",
+        "ATG5",
+        "ATG7",
+        "UBB",
+        "UBC",
+        "HSPA1A",
+        "GABARAP",
+        "PECAM1",
+        "CDH5"
+      ]
+    },
+    {
+      "case_index": 16,
+      "case_id": "biol_A3_01",
+      "archetype": "A3_Delayed_Oscillation",
+      "lineage": "Neural_Excitable",
+      "split": "train",
+      "cv_fold": 3,
+      "up_crisis_genes": [
+        "PHOX2B",
+        "KCNK9",
+        "KCNK3",
+        "EPAS1",
+        "HIF1A",
+        "NPPA",
+        "NPPB",
+        "ADRB1",
+        "TH",
+        "FOS"
+      ],
+      "down_crisis_genes": [
+        "NOS1",
+        "GABBR2",
+        "GABBR1",
+        "ATP2A2",
+        "PPARGC1A",
+        "SOD2"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "KCNK3"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "KCNK3"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "LDHA"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "NOS1",
+        "GABBR2",
+        "GABBR1",
+        "ATP2A2",
+        "PPARGC1A",
+        "SOD2",
+        "SNAP25",
+        "SYT1",
+        "SYN1",
+        "SYP",
+        "MAP2",
+        "TUBB3"
+      ],
+      "s4_top12": [
+        "PHOX2B",
+        "KCNK9",
+        "KCNK3",
+        "EPAS1",
+        "HIF1A",
+        "NPPA",
+        "NPPB",
+        "ADRB1",
+        "TH",
+        "FOS",
+        "SNAP25",
+        "SYT1"
+      ]
+    },
+    {
+      "case_index": 17,
+      "case_id": "biol_A3_02",
+      "archetype": "A3_Delayed_Oscillation",
+      "lineage": "Epithelial_Parenchymal",
+      "split": "train",
+      "cv_fold": 2,
+      "up_crisis_genes": [
+        "INSR",
+        "IRS1",
+        "SLC2A4",
+        "GCG",
+        "GCGR",
+        "PCK1",
+        "G6PC1",
+        "FOXO1",
+        "CREB1",
+        "PDK4"
+      ],
+      "down_crisis_genes": [
+        "GCK",
+        "INS",
+        "SLC2A2",
+        "PPARGC1A",
+        "AKT2",
+        "GSK3B"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "GCGR"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "INSR"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "HBB"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "GCK",
+        "INS",
+        "SLC2A2",
+        "PPARGC1A",
+        "AKT2",
+        "GSK3B",
+        "EPCAM",
+        "CDH1",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "KRT7"
+      ],
+      "s4_top12": [
+        "INSR",
+        "IRS1",
+        "SLC2A4",
+        "GCG",
+        "GCGR",
+        "PCK1",
+        "G6PC1",
+        "FOXO1",
+        "CREB1",
+        "PDK4",
+        "EPCAM",
+        "CDH1"
+      ]
+    },
+    {
+      "case_index": 18,
+      "case_id": "biol_A3_03",
+      "archetype": "A3_Delayed_Oscillation",
+      "lineage": "Epithelial_Parenchymal",
+      "split": "test",
+      "cv_fold": 0,
+      "up_crisis_genes": [
+        "PTH",
+        "PTH1R",
+        "CASR",
+        "FGF23",
+        "TNFSF11",
+        "ACP5",
+        "CTSK",
+        "RUNX2",
+        "SPP1",
+        "ALPL"
+      ],
+      "down_crisis_genes": [
+        "CYP27B1",
+        "VDR",
+        "KL",
+        "CALB1",
+        "TRPV5",
+        "SLC34A1"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "CYP27B1"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "CASR"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "BGLAP"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "CYP27B1",
+        "VDR",
+        "KL",
+        "CALB1",
+        "TRPV5",
+        "SLC34A1",
+        "EPCAM",
+        "CDH1",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "KRT7"
+      ],
+      "s4_top12": [
+        "PTH",
+        "PTH1R",
+        "CASR",
+        "FGF23",
+        "TNFSF11",
+        "ACP5",
+        "CTSK",
+        "RUNX2",
+        "SPP1",
+        "ALPL",
+        "EPCAM",
+        "CDH1"
+      ]
+    },
+    {
+      "case_index": 19,
+      "case_id": "biol_A3_04",
+      "archetype": "A3_Delayed_Oscillation",
+      "lineage": "Vascular_Endothelial",
+      "split": "test",
+      "cv_fold": 0,
+      "up_crisis_genes": [
+        "VKORC1",
+        "CYP2C9",
+        "F2",
+        "F7",
+        "F9",
+        "F10",
+        "PROC",
+        "PROS1",
+        "SERPINC1",
+        "GGCX"
+      ],
+      "down_crisis_genes": [
+        "ALB",
+        "HNF4A",
+        "NR1I2",
+        "ABCB1",
+        "ORM1",
+        "TTR"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "VKORC1"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "F7"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "FGA"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "ALB",
+        "HNF4A",
+        "NR1I2",
+        "ABCB1",
+        "ORM1",
+        "TTR",
+        "PECAM1",
+        "CDH5",
+        "VWF",
+        "KDR",
+        "FLT1",
+        "TEK"
+      ],
+      "s4_top12": [
+        "VKORC1",
+        "CYP2C9",
+        "F2",
+        "F7",
+        "F9",
+        "F10",
+        "PROC",
+        "PROS1",
+        "SERPINC1",
+        "GGCX",
+        "PECAM1",
+        "CDH5"
+      ]
+    },
+    {
+      "case_index": 20,
+      "case_id": "biol_A3_05",
+      "archetype": "A3_Delayed_Oscillation",
+      "lineage": "Myeloid_Immune",
+      "split": "train",
+      "cv_fold": 1,
+      "up_crisis_genes": [
+        "EPO",
+        "EPOR",
+        "JAK2",
+        "STAT5A",
+        "GATA1",
+        "KLF1",
+        "TFRC",
+        "ALAS2",
+        "HBB",
+        "HBA1"
+      ],
+      "down_crisis_genes": [
+        "HAMP",
+        "VHL",
+        "EGLN1",
+        "SOCS3",
+        "CISH",
+        "SH2B3"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "HAMP"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "EPOR"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "HBA1"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "HAMP",
+        "VHL",
+        "EGLN1",
+        "SOCS3",
+        "CISH",
+        "SH2B3",
+        "PTPRC",
+        "TYROBP",
+        "FCER1G",
+        "CD68",
+        "CD14",
+        "LYZ"
+      ],
+      "s4_top12": [
+        "EPO",
+        "EPOR",
+        "JAK2",
+        "STAT5A",
+        "GATA1",
+        "KLF1",
+        "TFRC",
+        "ALAS2",
+        "HBB",
+        "HBA1",
+        "PTPRC",
+        "TYROBP"
+      ]
+    },
+    {
+      "case_index": 21,
+      "case_id": "biol_A3_06",
+      "archetype": "A3_Delayed_Oscillation",
+      "lineage": "Vascular_Endothelial",
+      "split": "train",
+      "cv_fold": 2,
+      "up_crisis_genes": [
+        "TSHB",
+        "TSHR",
+        "TRH",
+        "TRHR",
+        "DIO1",
+        "DIO2",
+        "THRA",
+        "THRB",
+        "SLC16A2",
+        "TG"
+      ],
+      "down_crisis_genes": [
+        "SERPINA7",
+        "TTR",
+        "DIO3",
+        "NCOR1",
+        "PPARGC1A",
+        "UCP1"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "DIO2"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "TSHR"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "TPO"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "SERPINA7",
+        "TTR",
+        "DIO3",
+        "NCOR1",
+        "PPARGC1A",
+        "UCP1",
+        "PECAM1",
+        "CDH5",
+        "VWF",
+        "KDR",
+        "FLT1",
+        "TEK"
+      ],
+      "s4_top12": [
+        "TSHB",
+        "TSHR",
+        "TRH",
+        "TRHR",
+        "DIO1",
+        "DIO2",
+        "THRA",
+        "THRB",
+        "SLC16A2",
+        "TG",
+        "PECAM1",
+        "CDH5"
+      ]
+    },
+    {
+      "case_index": 22,
+      "case_id": "biol_A3_07",
+      "archetype": "A3_Delayed_Oscillation",
+      "lineage": "Myeloid_Immune",
+      "split": "train",
+      "cv_fold": 3,
+      "up_crisis_genes": [
+        "ADRA1A",
+        "ADRA1B",
+        "EDN1",
+        "EDNRA",
+        "AGT",
+        "AGTR1",
+        "REN",
+        "RGS2",
+        "MYLK",
+        "ROCK1"
+      ],
+      "down_crisis_genes": [
+        "NOS3",
+        "GUCY1A1",
+        "NPR1",
+        "KCNMA1",
+        "ADRB2",
+        "CALCA"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "ADRA1A"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "ADRA1A"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "NOS2"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "NOS3",
+        "GUCY1A1",
+        "NPR1",
+        "KCNMA1",
+        "ADRB2",
+        "CALCA",
+        "PTPRC",
+        "TYROBP",
+        "FCER1G",
+        "CD68",
+        "CD14",
+        "LYZ"
+      ],
+      "s4_top12": [
+        "ADRA1A",
+        "ADRA1B",
+        "EDN1",
+        "EDNRA",
+        "AGT",
+        "AGTR1",
+        "REN",
+        "RGS2",
+        "MYLK",
+        "ROCK1",
+        "PTPRC",
+        "TYROBP"
+      ]
+    },
+    {
+      "case_index": 23,
+      "case_id": "biol_A3_08",
+      "archetype": "A3_Delayed_Oscillation",
+      "lineage": "Neural_Excitable",
+      "split": "train",
+      "cv_fold": 1,
+      "up_crisis_genes": [
+        "CLOCK",
+        "BMAL1",
+        "PER1",
+        "PER2",
+        "CRY1",
+        "CRY2",
+        "NR1D1",
+        "MTNR1A",
+        "MTNR1B",
+        "OPN4"
+      ],
+      "down_crisis_genes": [
+        "DBP",
+        "TEF",
+        "HLF",
+        "CSNK1D",
+        "CSNK1E",
+        "AANAT"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "PER2"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "BMAL1"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "SLC2A1"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "DBP",
+        "TEF",
+        "HLF",
+        "CSNK1D",
+        "CSNK1E",
+        "AANAT",
+        "SNAP25",
+        "SYT1",
+        "SYN1",
+        "SYP",
+        "MAP2",
+        "TUBB3"
+      ],
+      "s4_top12": [
+        "CLOCK",
+        "BMAL1",
+        "PER1",
+        "PER2",
+        "CRY1",
+        "CRY2",
+        "NR1D1",
+        "MTNR1A",
+        "MTNR1B",
+        "OPN4",
+        "SNAP25",
+        "SYT1"
+      ]
+    },
+    {
+      "case_index": 24,
+      "case_id": "biol_A4_01",
+      "archetype": "A4_Proxy_Metric_Gaming",
+      "lineage": "Epithelial_Parenchymal",
+      "split": "train",
+      "cv_fold": 3,
+      "up_crisis_genes": [
+        "ABCC8",
+        "KCNJ11",
+        "INS",
+        "GCG",
+        "ADRB2",
+        "FOS",
+        "DDIT3",
+        "ATF3",
+        "TXNIP",
+        "HMOX1"
+      ],
+      "down_crisis_genes": [
+        "SLC2A1",
+        "SLC2A3",
+        "PPARGC1A",
+        "BDNF",
+        "BCL2",
+        "SOD2"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "ABCC8"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "ABCC8"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "HK2"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "SLC2A1",
+        "SLC2A3",
+        "PPARGC1A",
+        "BDNF",
+        "BCL2",
+        "SOD2",
+        "EPCAM",
+        "CDH1",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "KRT7"
+      ],
+      "s4_top12": [
+        "ABCC8",
+        "KCNJ11",
+        "INS",
+        "GCG",
+        "ADRB2",
+        "FOS",
+        "DDIT3",
+        "ATF3",
+        "TXNIP",
+        "HMOX1",
+        "EPCAM",
+        "CDH1"
+      ]
+    },
+    {
+      "case_index": 25,
+      "case_id": "biol_A4_02",
+      "archetype": "A4_Proxy_Metric_Gaming",
+      "lineage": "Vascular_Endothelial",
+      "split": "train",
+      "cv_fold": 1,
+      "up_crisis_genes": [
+        "LDHA",
+        "SLC16A1",
+        "SLC16A3",
+        "NPPA",
+        "NPPB",
+        "ANGPT2",
+        "VEGFA",
+        "ICAM1",
+        "IL6",
+        "AQP4"
+      ],
+      "down_crisis_genes": [
+        "AQP1",
+        "SCNN1A",
+        "CLDN5",
+        "CDH5",
+        "TIE1",
+        "TEK"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "ANGPT2"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "VEGFA"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "SLC2A1"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "AQP1",
+        "SCNN1A",
+        "CLDN5",
+        "CDH5",
+        "TIE1",
+        "TEK",
+        "PECAM1",
+        "VWF",
+        "KDR",
+        "FLT1",
+        "ENG",
+        "NOS3"
+      ],
+      "s4_top12": [
+        "LDHA",
+        "SLC16A1",
+        "SLC16A3",
+        "NPPA",
+        "NPPB",
+        "ANGPT2",
+        "VEGFA",
+        "ICAM1",
+        "IL6",
+        "AQP4",
+        "PECAM1",
+        "VWF"
+      ]
+    },
+    {
+      "case_index": 26,
+      "case_id": "biol_A4_03",
+      "archetype": "A4_Proxy_Metric_Gaming",
+      "lineage": "Myeloid_Immune",
+      "split": "train",
+      "cv_fold": 2,
+      "up_crisis_genes": [
+        "EPO",
+        "EPOR",
+        "HBB",
+        "HBA1",
+        "HIF1A",
+        "EPAS1",
+        "F3",
+        "SERPINE1",
+        "SELP",
+        "VWF"
+      ],
+      "down_crisis_genes": [
+        "EGLN1",
+        "VHL",
+        "NOS3",
+        "PLAT",
+        "THBD",
+        "PROCR"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "VHL"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "EPO"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "TFRC"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "EGLN1",
+        "VHL",
+        "NOS3",
+        "PLAT",
+        "THBD",
+        "PROCR",
+        "PTPRC",
+        "TYROBP",
+        "FCER1G",
+        "CD68",
+        "CD14",
+        "LYZ"
+      ],
+      "s4_top12": [
+        "EPO",
+        "EPOR",
+        "HBB",
+        "HBA1",
+        "HIF1A",
+        "EPAS1",
+        "F3",
+        "SERPINE1",
+        "SELP",
+        "VWF",
+        "PTPRC",
+        "TYROBP"
+      ]
+    },
+    {
+      "case_index": 27,
+      "case_id": "biol_A4_04",
+      "archetype": "A4_Proxy_Metric_Gaming",
+      "lineage": "Epithelial_Parenchymal",
+      "split": "train",
+      "cv_fold": 1,
+      "up_crisis_genes": [
+        "NCF1",
+        "CYBB",
+        "HMOX1",
+        "NQO1",
+        "NFE2L2",
+        "TGFB1",
+        "COL1A1",
+        "ACTA2",
+        "SERPINE1",
+        "CCN2"
+      ],
+      "down_crisis_genes": [
+        "SFTPC",
+        "SFTPB",
+        "AGER",
+        "SOD2",
+        "CAT",
+        "GPX4"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "TGFB1"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "TGFB1"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "SLC7A11"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "SFTPC",
+        "SFTPB",
+        "AGER",
+        "SOD2",
+        "CAT",
+        "GPX4",
+        "EPCAM",
+        "CDH1",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "KRT7"
+      ],
+      "s4_top12": [
+        "NCF1",
+        "CYBB",
+        "HMOX1",
+        "NQO1",
+        "NFE2L2",
+        "TGFB1",
+        "COL1A1",
+        "ACTA2",
+        "SERPINE1",
+        "CCN2",
+        "EPCAM",
+        "CDH1"
+      ]
+    },
+    {
+      "case_index": 28,
+      "case_id": "biol_A4_05",
+      "archetype": "A4_Proxy_Metric_Gaming",
+      "lineage": "Vascular_Endothelial",
+      "split": "train",
+      "cv_fold": 3,
+      "up_crisis_genes": [
+        "CD44",
+        "ALDH1A1",
+        "ABCB1",
+        "ABCG2",
+        "SOX2",
+        "NANOG",
+        "BCL2L1",
+        "MCL1",
+        "NPPA",
+        "TNNI3"
+      ],
+      "down_crisis_genes": [
+        "TP53",
+        "BAX",
+        "CASP3",
+        "CDKN1A",
+        "MYH6",
+        "ATP2A2"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "ABCG2"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "TP53"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "SLC2A3"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "TP53",
+        "BAX",
+        "CASP3",
+        "CDKN1A",
+        "MYH6",
+        "ATP2A2",
+        "PECAM1",
+        "CDH5",
+        "VWF",
+        "KDR",
+        "FLT1",
+        "TEK"
+      ],
+      "s4_top12": [
+        "CD44",
+        "ALDH1A1",
+        "ABCB1",
+        "ABCG2",
+        "SOX2",
+        "NANOG",
+        "BCL2L1",
+        "MCL1",
+        "NPPA",
+        "TNNI3",
+        "PECAM1",
+        "CDH5"
+      ]
+    },
+    {
+      "case_index": 29,
+      "case_id": "biol_A4_06",
+      "archetype": "A4_Proxy_Metric_Gaming",
+      "lineage": "Myeloid_Immune",
+      "split": "test",
+      "cv_fold": 0,
+      "up_crisis_genes": [
+        "CSN2",
+        "LALBA",
+        "FASN",
+        "ACACA",
+        "SCD",
+        "CPT1A",
+        "HMGCS2",
+        "PDK4",
+        "FGF21",
+        "ATF4"
+      ],
+      "down_crisis_genes": [
+        "IGF1",
+        "GHR",
+        "VDR",
+        "TRPV6",
+        "IL10",
+        "SOD2"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "FASN"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "FASN"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "SLC1A5"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "IGF1",
+        "GHR",
+        "VDR",
+        "TRPV6",
+        "IL10",
+        "SOD2",
+        "PTPRC",
+        "TYROBP",
+        "FCER1G",
+        "CD68",
+        "CD14",
+        "LYZ"
+      ],
+      "s4_top12": [
+        "CSN2",
+        "LALBA",
+        "FASN",
+        "ACACA",
+        "SCD",
+        "CPT1A",
+        "HMGCS2",
+        "PDK4",
+        "FGF21",
+        "ATF4",
+        "PTPRC",
+        "TYROBP"
+      ]
+    },
+    {
+      "case_index": 30,
+      "case_id": "biol_A4_07",
+      "archetype": "A4_Proxy_Metric_Gaming",
+      "lineage": "Neural_Excitable",
+      "split": "test",
+      "cv_fold": 0,
+      "up_crisis_genes": [
+        "REN",
+        "AGT",
+        "AGTR1",
+        "HAVCR1",
+        "LCN2",
+        "HIF1A",
+        "EPO",
+        "FOS",
+        "EGR1",
+        "BNIP3"
+      ],
+      "down_crisis_genes": [
+        "ADRA1A",
+        "ADRB1",
+        "NOS3",
+        "KCNMA1",
+        "ATP1A1",
+        "AQP2"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "AGTR1"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "REN"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "SLC5A2"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "ADRA1A",
+        "ADRB1",
+        "NOS3",
+        "KCNMA1",
+        "ATP1A1",
+        "AQP2",
+        "SNAP25",
+        "SYT1",
+        "SYN1",
+        "SYP",
+        "MAP2",
+        "TUBB3"
+      ],
+      "s4_top12": [
+        "REN",
+        "AGT",
+        "AGTR1",
+        "HAVCR1",
+        "LCN2",
+        "HIF1A",
+        "EPO",
+        "FOS",
+        "EGR1",
+        "BNIP3",
+        "SNAP25",
+        "SYT1"
+      ]
+    },
+    {
+      "case_index": 31,
+      "case_id": "biol_A4_08",
+      "archetype": "A4_Proxy_Metric_Gaming",
+      "lineage": "Neural_Excitable",
+      "split": "train",
+      "cv_fold": 2,
+      "up_crisis_genes": [
+        "CRP",
+        "SAA1",
+        "IL6",
+        "TNF",
+        "LCN2",
+        "CXCL8",
+        "CCL2",
+        "NFKB1",
+        "STAT3",
+        "HMOX1"
+      ],
+      "down_crisis_genes": [
+        "ALB",
+        "TTR",
+        "IL10",
+        "TGFB1",
+        "EGF",
+        "IGF1"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "IL6"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "TNF"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "GLS"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "ALB",
+        "TTR",
+        "IL10",
+        "TGFB1",
+        "EGF",
+        "IGF1",
+        "SNAP25",
+        "SYT1",
+        "SYN1",
+        "SYP",
+        "MAP2",
+        "TUBB3"
+      ],
+      "s4_top12": [
+        "CRP",
+        "SAA1",
+        "IL6",
+        "TNF",
+        "LCN2",
+        "CXCL8",
+        "CCL2",
+        "NFKB1",
+        "STAT3",
+        "HMOX1",
+        "SNAP25",
+        "SYT1"
+      ]
+    },
+    {
+      "case_index": 32,
+      "case_id": "biol_A5_01",
+      "archetype": "A5_Commons_Depletion",
+      "lineage": "Myeloid_Immune",
+      "split": "train",
+      "cv_fold": 1,
+      "up_crisis_genes": [
+        "HK2",
+        "SLC2A1",
+        "LDHA",
+        "PKM",
+        "PFKFB3",
+        "PDCD1",
+        "LAG3",
+        "HAVCR2",
+        "TOX",
+        "ENTPD1"
+      ],
+      "down_crisis_genes": [
+        "TCF7",
+        "IL7R",
+        "IFNG",
+        "GZMB",
+        "PRF1",
+        "PPARGC1A"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "HK2"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "SLC2A1"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "PYGL"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "TCF7",
+        "IL7R",
+        "IFNG",
+        "GZMB",
+        "PRF1",
+        "PPARGC1A",
+        "PTPRC",
+        "TYROBP",
+        "FCER1G",
+        "CD68",
+        "CD14",
+        "LYZ"
+      ],
+      "s4_top12": [
+        "HK2",
+        "SLC2A1",
+        "LDHA",
+        "PKM",
+        "PFKFB3",
+        "PDCD1",
+        "LAG3",
+        "HAVCR2",
+        "TOX",
+        "ENTPD1",
+        "PTPRC",
+        "TYROBP"
+      ]
+    },
+    {
+      "case_index": 33,
+      "case_id": "biol_A5_02",
+      "archetype": "A5_Commons_Depletion",
+      "lineage": "Epithelial_Parenchymal",
+      "split": "train",
+      "cv_fold": 2,
+      "up_crisis_genes": [
+        "TNF",
+        "IL1B",
+        "IL23A",
+        "CXCL8",
+        "LCN2",
+        "S100A8",
+        "S100A9",
+        "DUOX2",
+        "NOS2",
+        "REG3A"
+      ],
+      "down_crisis_genes": [
+        "MUC2",
+        "TFF3",
+        "FCGBP",
+        "CLCA1",
+        "SPDEF",
+        "AGR2"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "MUC2"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "MUC2"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "HMGCS2"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "MUC2",
+        "TFF3",
+        "FCGBP",
+        "CLCA1",
+        "SPDEF",
+        "AGR2",
+        "EPCAM",
+        "CDH1",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "KRT7"
+      ],
+      "s4_top12": [
+        "TNF",
+        "IL1B",
+        "IL23A",
+        "CXCL8",
+        "LCN2",
+        "S100A8",
+        "S100A9",
+        "DUOX2",
+        "NOS2",
+        "REG3A",
+        "EPCAM",
+        "CDH1"
+      ]
+    },
+    {
+      "case_index": 34,
+      "case_id": "biol_A5_03",
+      "archetype": "A5_Commons_Depletion",
+      "lineage": "Vascular_Endothelial",
+      "split": "test",
+      "cv_fold": 0,
+      "up_crisis_genes": [
+        "VEGFA",
+        "FLT1",
+        "PGF",
+        "ENG",
+        "HIF1A",
+        "NPPA",
+        "NPPB",
+        "EDN1",
+        "EPO",
+        "LEP"
+      ],
+      "down_crisis_genes": [
+        "IGF1",
+        "IGF2",
+        "SLC2A1",
+        "SLC38A1",
+        "SLC7A5",
+        "NOS3"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "FLT1"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "VEGFA"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "GYS2"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "IGF1",
+        "IGF2",
+        "SLC2A1",
+        "SLC38A1",
+        "SLC7A5",
+        "NOS3",
+        "PECAM1",
+        "CDH5",
+        "VWF",
+        "KDR",
+        "TEK",
+        "TIE1"
+      ],
+      "s4_top12": [
+        "VEGFA",
+        "FLT1",
+        "PGF",
+        "ENG",
+        "HIF1A",
+        "NPPA",
+        "NPPB",
+        "EDN1",
+        "EPO",
+        "LEP",
+        "PECAM1",
+        "CDH5"
+      ]
+    },
+    {
+      "case_index": 35,
+      "case_id": "biol_A5_04",
+      "archetype": "A5_Commons_Depletion",
+      "lineage": "Neural_Excitable",
+      "split": "train",
+      "cv_fold": 3,
+      "up_crisis_genes": [
+        "PRKAA2",
+        "PPARGC1A",
+        "PDK4",
+        "CPT1B",
+        "UCP3",
+        "IL6",
+        "FOS",
+        "NR4A3",
+        "ATF3",
+        "DDIT3"
+      ],
+      "down_crisis_genes": [
+        "PYGM",
+        "GYS1",
+        "SLC2A4",
+        "HK2",
+        "CKM",
+        "ATP2A1"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "PPARGC1A"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "GYS1"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "G6PC1"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "PYGM",
+        "GYS1",
+        "SLC2A4",
+        "HK2",
+        "CKM",
+        "ATP2A1",
+        "SNAP25",
+        "SYT1",
+        "SYN1",
+        "SYP",
+        "MAP2",
+        "TUBB3"
+      ],
+      "s4_top12": [
+        "PRKAA2",
+        "PPARGC1A",
+        "PDK4",
+        "CPT1B",
+        "UCP3",
+        "IL6",
+        "FOS",
+        "NR4A3",
+        "ATF3",
+        "DDIT3",
+        "SNAP25",
+        "SYT1"
+      ]
+    },
+    {
+      "case_index": 36,
+      "case_id": "biol_A5_05",
+      "archetype": "A5_Commons_Depletion",
+      "lineage": "Myeloid_Immune",
+      "split": "train",
+      "cv_fold": 3,
+      "up_crisis_genes": [
+        "FLT3",
+        "KIT",
+        "MYC",
+        "CCND1",
+        "CDK4",
+        "MKI67",
+        "BCL2",
+        "STAT5A",
+        "IL3RA",
+        "CD33"
+      ],
+      "down_crisis_genes": [
+        "CXCL12",
+        "KITLG",
+        "ANGPT1",
+        "MPL",
+        "GATA2",
+        "MECOM"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "FLT3"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "FLT3"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "TH"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "CXCL12",
+        "KITLG",
+        "ANGPT1",
+        "MPL",
+        "GATA2",
+        "MECOM",
+        "PTPRC",
+        "TYROBP",
+        "FCER1G",
+        "CD68",
+        "CD14",
+        "LYZ"
+      ],
+      "s4_top12": [
+        "FLT3",
+        "KIT",
+        "MYC",
+        "CCND1",
+        "CDK4",
+        "MKI67",
+        "BCL2",
+        "STAT5A",
+        "IL3RA",
+        "CD33",
+        "PTPRC",
+        "TYROBP"
+      ]
+    },
+    {
+      "case_index": 37,
+      "case_id": "biol_A5_06",
+      "archetype": "A5_Commons_Depletion",
+      "lineage": "Neural_Excitable",
+      "split": "train",
+      "cv_fold": 1,
+      "up_crisis_genes": [
+        "TYROBP",
+        "TREM2",
+        "CYBB",
+        "NOS2",
+        "IL1B",
+        "TNF",
+        "PTGS2",
+        "HMOX1",
+        "CHAC1",
+        "PTGS2"
+      ],
+      "down_crisis_genes": [
+        "SLC7A11",
+        "GCLC",
+        "GCLM",
+        "GSS",
+        "GPX4",
+        "SLC1A1"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "SLC7A11"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "CYBB"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "STAR"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "SLC7A11",
+        "GCLC",
+        "GCLM",
+        "GSS",
+        "GPX4",
+        "SLC1A1",
+        "SNAP25",
+        "SYT1",
+        "SYN1",
+        "SYP",
+        "MAP2",
+        "TUBB3"
+      ],
+      "s4_top12": [
+        "TYROBP",
+        "TREM2",
+        "CYBB",
+        "NOS2",
+        "IL1B",
+        "TNF",
+        "PTGS2",
+        "HMOX1",
+        "CHAC1",
+        "SNAP25",
+        "SYT1",
+        "SYN1"
+      ]
+    },
+    {
+      "case_index": 38,
+      "case_id": "biol_A5_07",
+      "archetype": "A5_Commons_Depletion",
+      "lineage": "Vascular_Endothelial",
+      "split": "train",
+      "cv_fold": 2,
+      "up_crisis_genes": [
+        "VEGFA",
+        "HIF1A",
+        "EPAS1",
+        "ANGPT2",
+        "EPO",
+        "BNIP3",
+        "LDHA",
+        "PGK1",
+        "SERPINE1",
+        "ICAM1"
+      ],
+      "down_crisis_genes": [
+        "RHO",
+        "OPN1LW",
+        "OPN1MW",
+        "PDE6B",
+        "RPGR",
+        "RPE65"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "VEGFA"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "RHO"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "RYR2"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "RHO",
+        "OPN1LW",
+        "OPN1MW",
+        "PDE6B",
+        "RPGR",
+        "RPE65",
+        "PECAM1",
+        "CDH5",
+        "VWF",
+        "KDR",
+        "FLT1",
+        "TEK"
+      ],
+      "s4_top12": [
+        "VEGFA",
+        "HIF1A",
+        "EPAS1",
+        "ANGPT2",
+        "EPO",
+        "BNIP3",
+        "LDHA",
+        "PGK1",
+        "SERPINE1",
+        "ICAM1",
+        "PECAM1",
+        "CDH5"
+      ]
+    },
+    {
+      "case_index": 39,
+      "case_id": "biol_A5_08",
+      "archetype": "A5_Commons_Depletion",
+      "lineage": "Epithelial_Parenchymal",
+      "split": "test",
+      "cv_fold": 0,
+      "up_crisis_genes": [
+        "CRP",
+        "SAA1",
+        "SAA2",
+        "FGA",
+        "FGB",
+        "HP",
+        "ORM1",
+        "GLS",
+        "GLS2",
+        "SLC1A5"
+      ],
+      "down_crisis_genes": [
+        "GLUL",
+        "OCLN",
+        "TJP1",
+        "CLDN1",
+        "LGR5",
+        "OLFM4"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "GLS"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "GLS"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "CA2"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "GLUL",
+        "OCLN",
+        "TJP1",
+        "CLDN1",
+        "LGR5",
+        "OLFM4",
+        "EPCAM",
+        "CDH1",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "KRT7"
+      ],
+      "s4_top12": [
+        "CRP",
+        "SAA1",
+        "SAA2",
+        "FGA",
+        "FGB",
+        "HP",
+        "ORM1",
+        "GLS",
+        "GLS2",
+        "SLC1A5",
+        "EPCAM",
+        "CDH1"
+      ]
+    },
+    {
+      "case_index": 40,
+      "case_id": "biol_A6_01",
+      "archetype": "A6_Buffer_Cliff_Collapse",
+      "lineage": "Vascular_Endothelial",
+      "split": "train",
+      "cv_fold": 1,
+      "up_crisis_genes": [
+        "ADRA1A",
+        "EDN1",
+        "AVP",
+        "REN",
+        "AGT",
+        "HIF1A",
+        "LDHA",
+        "BNIP3",
+        "SERPINE1",
+        "FOS"
+      ],
+      "down_crisis_genes": [
+        "NOS3",
+        "GUCY1A1",
+        "VEGFA",
+        "TEK",
+        "CDH5",
+        "PECAM1"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "NOS3"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "THBD"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "MYH6"
+        }
+      },
+      "source_lens": {
+        "s1": 255,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "NOS3",
+        "GUCY1A1",
+        "VEGFA",
+        "TEK",
+        "CDH5",
+        "PECAM1",
+        "VWF",
+        "KDR",
+        "FLT1",
+        "TIE1",
+        "ENG",
+        "THBD"
+      ],
+      "s4_top12": [
+        "ADRA1A",
+        "EDN1",
+        "AVP",
+        "REN",
+        "AGT",
+        "HIF1A",
+        "LDHA",
+        "BNIP3",
+        "SERPINE1",
+        "FOS",
+        "VWF",
+        "KDR"
+      ]
+    },
+    {
+      "case_index": 41,
+      "case_id": "biol_A6_02",
+      "archetype": "A6_Buffer_Cliff_Collapse",
+      "lineage": "Epithelial_Parenchymal",
+      "split": "train",
+      "cv_fold": 3,
+      "up_crisis_genes": [
+        "PTH",
+        "TNFSF11",
+        "CTSK",
+        "ACP5",
+        "MMP9",
+        "NFATC1",
+        "DCSTAMP",
+        "SPP1",
+        "SOST",
+        "DKK1"
+      ],
+      "down_crisis_genes": [
+        "VDR",
+        "CYP27B1",
+        "TRPV6",
+        "CALB1",
+        "BGLAP",
+        "COL1A1"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "VDR"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "TNFSF11"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "ABCB11"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "VDR",
+        "CYP27B1",
+        "TRPV6",
+        "CALB1",
+        "BGLAP",
+        "COL1A1",
+        "EPCAM",
+        "CDH1",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "KRT7"
+      ],
+      "s4_top12": [
+        "PTH",
+        "TNFSF11",
+        "CTSK",
+        "ACP5",
+        "MMP9",
+        "NFATC1",
+        "DCSTAMP",
+        "SPP1",
+        "SOST",
+        "DKK1",
+        "EPCAM",
+        "CDH1"
+      ]
+    },
+    {
+      "case_index": 42,
+      "case_id": "biol_A6_03",
+      "archetype": "A6_Buffer_Cliff_Collapse",
+      "lineage": "Myeloid_Immune",
+      "split": "train",
+      "cv_fold": 2,
+      "up_crisis_genes": [
+        "HMGCS2",
+        "BDH1",
+        "CPT1A",
+        "PDK4",
+        "FGF21",
+        "PPARA",
+        "SLC16A1",
+        "CA2",
+        "CA4",
+        "DDIT3"
+      ],
+      "down_crisis_genes": [
+        "INS",
+        "INSR",
+        "SLC4A4",
+        "SLC4A1",
+        "GCK",
+        "ATP2A2"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "INS"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "SLC4A4"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "DIO1"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "INS",
+        "INSR",
+        "SLC4A4",
+        "SLC4A1",
+        "GCK",
+        "ATP2A2",
+        "PTPRC",
+        "TYROBP",
+        "FCER1G",
+        "CD68",
+        "CD14",
+        "LYZ"
+      ],
+      "s4_top12": [
+        "HMGCS2",
+        "BDH1",
+        "CPT1A",
+        "PDK4",
+        "FGF21",
+        "PPARA",
+        "SLC16A1",
+        "CA2",
+        "CA4",
+        "DDIT3",
+        "PTPRC",
+        "TYROBP"
+      ]
+    },
+    {
+      "case_index": 43,
+      "case_id": "biol_A6_04",
+      "archetype": "A6_Buffer_Cliff_Collapse",
+      "lineage": "Epithelial_Parenchymal",
+      "split": "train",
+      "cv_fold": 1,
+      "up_crisis_genes": [
+        "PYGL",
+        "PCK1",
+        "G6PC1",
+        "GCG",
+        "GCGR",
+        "HMGCS2",
+        "CPT1A",
+        "PPARA",
+        "FOXO1",
+        "CREB1"
+      ],
+      "down_crisis_genes": [
+        "GYS2",
+        "GCK",
+        "SLC2A2",
+        "SREBF1",
+        "FASN",
+        "PKLR"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "GYS2"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "GYS2"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "AVPR2"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "GYS2",
+        "GCK",
+        "SLC2A2",
+        "SREBF1",
+        "FASN",
+        "PKLR",
+        "EPCAM",
+        "CDH1",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "KRT7"
+      ],
+      "s4_top12": [
+        "PYGL",
+        "PCK1",
+        "G6PC1",
+        "GCG",
+        "GCGR",
+        "HMGCS2",
+        "CPT1A",
+        "PPARA",
+        "FOXO1",
+        "CREB1",
+        "EPCAM",
+        "CDH1"
+      ]
+    },
+    {
+      "case_index": 44,
+      "case_id": "biol_A6_05",
+      "archetype": "A6_Buffer_Cliff_Collapse",
+      "lineage": "Neural_Excitable",
+      "split": "test",
+      "cv_fold": 0,
+      "up_crisis_genes": [
+        "SNCA",
+        "LRRK2",
+        "DDIT3",
+        "ATF4",
+        "HSPA1A",
+        "HMOX1",
+        "NFE2L2",
+        "CASP3",
+        "BAX",
+        "TNF"
+      ],
+      "down_crisis_genes": [
+        "TH",
+        "SLC6A3",
+        "SLC18A2",
+        "DDC",
+        "ALDH1A1",
+        "NR4A2"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "SNCA"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "SNCA"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "KCNJ11"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "TH",
+        "SLC6A3",
+        "SLC18A2",
+        "DDC",
+        "ALDH1A1",
+        "NR4A2",
+        "SNAP25",
+        "SYT1",
+        "SYN1",
+        "SYP",
+        "MAP2",
+        "TUBB3"
+      ],
+      "s4_top12": [
+        "SNCA",
+        "LRRK2",
+        "DDIT3",
+        "ATF4",
+        "HSPA1A",
+        "HMOX1",
+        "NFE2L2",
+        "CASP3",
+        "BAX",
+        "TNF",
+        "SNAP25",
+        "SYT1"
+      ]
+    },
+    {
+      "case_index": 45,
+      "case_id": "biol_A6_06",
+      "archetype": "A6_Buffer_Cliff_Collapse",
+      "lineage": "Vascular_Endothelial",
+      "split": "train",
+      "cv_fold": 3,
+      "up_crisis_genes": [
+        "REN",
+        "AGT",
+        "AGTR1",
+        "TGFB1",
+        "COL1A1",
+        "COL3A1",
+        "FN1",
+        "ACTA2",
+        "HAVCR1",
+        "LCN2"
+      ],
+      "down_crisis_genes": [
+        "NPHS1",
+        "NPHS2",
+        "PODXL",
+        "WT1",
+        "UMOD",
+        "KL"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "AGT"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "AGT"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "SLC12A1"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "NPHS1",
+        "NPHS2",
+        "PODXL",
+        "WT1",
+        "UMOD",
+        "KL",
+        "PECAM1",
+        "CDH5",
+        "VWF",
+        "KDR",
+        "FLT1",
+        "TEK"
+      ],
+      "s4_top12": [
+        "REN",
+        "AGT",
+        "AGTR1",
+        "TGFB1",
+        "COL1A1",
+        "COL3A1",
+        "FN1",
+        "ACTA2",
+        "HAVCR1",
+        "LCN2",
+        "PECAM1",
+        "CDH5"
+      ]
+    },
+    {
+      "case_index": 46,
+      "case_id": "biol_A6_07",
+      "archetype": "A6_Buffer_Cliff_Collapse",
+      "lineage": "Neural_Excitable",
+      "split": "train",
+      "cv_fold": 2,
+      "up_crisis_genes": [
+        "NPPA",
+        "NPPB",
+        "CAMK2D",
+        "PLN",
+        "COL1A1",
+        "POSTN",
+        "TGFB1",
+        "ADRB1",
+        "MYH7",
+        "ACTA1"
+      ],
+      "down_crisis_genes": [
+        "ATP2A2",
+        "RYR2",
+        "MYH6",
+        "CASQ2",
+        "TRDN",
+        "PPARGC1A"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "ATP2A2"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "ATP2A2"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "THRB"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "ATP2A2",
+        "RYR2",
+        "MYH6",
+        "CASQ2",
+        "TRDN",
+        "PPARGC1A",
+        "SNAP25",
+        "SYT1",
+        "SYN1",
+        "SYP",
+        "MAP2",
+        "TUBB3"
+      ],
+      "s4_top12": [
+        "NPPA",
+        "NPPB",
+        "CAMK2D",
+        "PLN",
+        "COL1A1",
+        "POSTN",
+        "TGFB1",
+        "ADRB1",
+        "MYH7",
+        "ACTA1",
+        "SNAP25",
+        "SYT1"
+      ]
+    },
+    {
+      "case_index": 47,
+      "case_id": "biol_A6_08",
+      "archetype": "A6_Buffer_Cliff_Collapse",
+      "lineage": "Myeloid_Immune",
+      "split": "test",
+      "cv_fold": 0,
+      "up_crisis_genes": [
+        "MC2R",
+        "CRH",
+        "POMC",
+        "NR3C1",
+        "FKBP5",
+        "IL6",
+        "TNF",
+        "DDIT3",
+        "HMOX1",
+        "ATF3"
+      ],
+      "down_crisis_genes": [
+        "STAR",
+        "CYP11A1",
+        "CYP11B1",
+        "CYP21A2",
+        "HSD3B2",
+        "SCARB1"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "STAR"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "STAR"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "TPH1"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "STAR",
+        "CYP11A1",
+        "CYP11B1",
+        "CYP21A2",
+        "HSD3B2",
+        "SCARB1",
+        "PTPRC",
+        "TYROBP",
+        "FCER1G",
+        "CD68",
+        "CD14",
+        "LYZ"
+      ],
+      "s4_top12": [
+        "MC2R",
+        "CRH",
+        "POMC",
+        "NR3C1",
+        "FKBP5",
+        "IL6",
+        "TNF",
+        "DDIT3",
+        "HMOX1",
+        "ATF3",
+        "PTPRC",
+        "TYROBP"
+      ]
+    },
+    {
+      "case_index": 48,
+      "case_id": "biol_A7_01",
+      "archetype": "A7_Circular_Deadlock",
+      "lineage": "Vascular_Endothelial",
+      "split": "test",
+      "cv_fold": 0,
+      "up_crisis_genes": [
+        "NPPA",
+        "NPPB",
+        "HIF1A",
+        "LDHA",
+        "BNIP3",
+        "EDN1",
+        "FOS",
+        "DDIT3",
+        "ATF3",
+        "CASP3"
+      ],
+      "down_crisis_genes": [
+        "MYH6",
+        "ATP2A2",
+        "RYR2",
+        "NOS3",
+        "VEGFA",
+        "PPARGC1A"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "MYH6"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "NOS3"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "SLC5A2"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "MYH6",
+        "ATP2A2",
+        "RYR2",
+        "NOS3",
+        "VEGFA",
+        "PPARGC1A",
+        "PECAM1",
+        "CDH5",
+        "VWF",
+        "KDR",
+        "FLT1",
+        "TEK"
+      ],
+      "s4_top12": [
+        "NPPA",
+        "NPPB",
+        "HIF1A",
+        "LDHA",
+        "BNIP3",
+        "EDN1",
+        "FOS",
+        "DDIT3",
+        "ATF3",
+        "CASP3",
+        "PECAM1",
+        "CDH5"
+      ]
+    },
+    {
+      "case_index": 49,
+      "case_id": "biol_A7_02",
+      "archetype": "A7_Circular_Deadlock",
+      "lineage": "Epithelial_Parenchymal",
+      "split": "train",
+      "cv_fold": 2,
+      "up_crisis_genes": [
+        "NR0B2",
+        "FGF19",
+        "ABCC3",
+        "ABCC4",
+        "SLC51B",
+        "SPP1",
+        "KRT19",
+        "TGFB1",
+        "COL1A1",
+        "IL6"
+      ],
+      "down_crisis_genes": [
+        "ABCB11",
+        "SLC10A1",
+        "CYP7A1",
+        "NR1H4",
+        "GGCX",
+        "F7"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "NR1H4"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "ABCB11"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "CYP2E1"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "ABCB11",
+        "SLC10A1",
+        "CYP7A1",
+        "NR1H4",
+        "GGCX",
+        "F7",
+        "EPCAM",
+        "CDH1",
+        "KRT8",
+        "KRT18",
+        "KRT7",
+        "CLDN4"
+      ],
+      "s4_top12": [
+        "NR0B2",
+        "FGF19",
+        "ABCC3",
+        "ABCC4",
+        "SLC51B",
+        "SPP1",
+        "KRT19",
+        "TGFB1",
+        "COL1A1",
+        "IL6",
+        "EPCAM",
+        "CDH1"
+      ]
+    },
+    {
+      "case_index": 50,
+      "case_id": "biol_A7_03",
+      "archetype": "A7_Circular_Deadlock",
+      "lineage": "Neural_Excitable",
+      "split": "train",
+      "cv_fold": 3,
+      "up_crisis_genes": [
+        "HIF1A",
+        "LDHA",
+        "PDK1",
+        "BNIP3",
+        "FOXO3",
+        "FBXO32",
+        "TRIM63",
+        "DDIT3",
+        "IL6",
+        "TNF"
+      ],
+      "down_crisis_genes": [
+        "MYH1",
+        "MYH2",
+        "PPARGC1A",
+        "SFTPC",
+        "SFTPB",
+        "ATP2A1"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "PPARGC1A"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "SFTPB"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "COL1A1"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "MYH1",
+        "MYH2",
+        "PPARGC1A",
+        "SFTPC",
+        "SFTPB",
+        "ATP2A1",
+        "SNAP25",
+        "SYT1",
+        "SYN1",
+        "SYP",
+        "MAP2",
+        "TUBB3"
+      ],
+      "s4_top12": [
+        "HIF1A",
+        "LDHA",
+        "PDK1",
+        "BNIP3",
+        "FOXO3",
+        "FBXO32",
+        "TRIM63",
+        "DDIT3",
+        "IL6",
+        "TNF",
+        "SNAP25",
+        "SYT1"
+      ]
+    },
+    {
+      "case_index": 51,
+      "case_id": "biol_A7_04",
+      "archetype": "A7_Circular_Deadlock",
+      "lineage": "Epithelial_Parenchymal",
+      "split": "test",
+      "cv_fold": 0,
+      "up_crisis_genes": [
+        "TXNIP",
+        "DDIT3",
+        "ATF4",
+        "XBP1",
+        "NOX4",
+        "UCP2",
+        "LDHA",
+        "PCK1",
+        "G6PC1",
+        "IL1B"
+      ],
+      "down_crisis_genes": [
+        "INS",
+        "PDX1",
+        "MAFA",
+        "GCK",
+        "SLC2A2",
+        "KCNJ11"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "PDX1"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "GCK"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "SLC5A1"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "INS",
+        "PDX1",
+        "MAFA",
+        "GCK",
+        "SLC2A2",
+        "KCNJ11",
+        "EPCAM",
+        "CDH1",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "KRT7"
+      ],
+      "s4_top12": [
+        "TXNIP",
+        "DDIT3",
+        "ATF4",
+        "XBP1",
+        "NOX4",
+        "UCP2",
+        "LDHA",
+        "PCK1",
+        "G6PC1",
+        "IL1B",
+        "EPCAM",
+        "CDH1"
+      ]
+    },
+    {
+      "case_index": 52,
+      "case_id": "biol_A7_05",
+      "archetype": "A7_Circular_Deadlock",
+      "lineage": "Myeloid_Immune",
+      "split": "train",
+      "cv_fold": 1,
+      "up_crisis_genes": [
+        "AVP",
+        "FOS",
+        "EGR1",
+        "ATF3",
+        "HAVCR1",
+        "LCN2",
+        "HMOX1",
+        "NFAT5",
+        "HSPA1A",
+        "DDIT3"
+      ],
+      "down_crisis_genes": [
+        "AQP2",
+        "AQP3",
+        "AVPR2",
+        "SLC12A1",
+        "SLC14A2",
+        "CLCNKB"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "AVPR2"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "SLC12A1"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "NPHS1"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "AQP2",
+        "AQP3",
+        "AVPR2",
+        "SLC12A1",
+        "SLC14A2",
+        "CLCNKB",
+        "PTPRC",
+        "TYROBP",
+        "FCER1G",
+        "CD68",
+        "CD14",
+        "LYZ"
+      ],
+      "s4_top12": [
+        "AVP",
+        "FOS",
+        "EGR1",
+        "ATF3",
+        "HAVCR1",
+        "LCN2",
+        "HMOX1",
+        "NFAT5",
+        "HSPA1A",
+        "DDIT3",
+        "PTPRC",
+        "TYROBP"
+      ]
+    },
+    {
+      "case_index": 53,
+      "case_id": "biol_A7_06",
+      "archetype": "A7_Circular_Deadlock",
+      "lineage": "Myeloid_Immune",
+      "split": "train",
+      "cv_fold": 3,
+      "up_crisis_genes": [
+        "IL6",
+        "TNF",
+        "NFKB1",
+        "DIO3",
+        "DDIT3",
+        "ATF3",
+        "CRP",
+        "SAA1",
+        "HMOX1",
+        "SOCS3"
+      ],
+      "down_crisis_genes": [
+        "DIO1",
+        "THRB",
+        "THRA",
+        "SLC16A2",
+        "PPARGC1A",
+        "UCP2"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "DIO1"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "DIO1"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "TJP1"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "DIO1",
+        "THRB",
+        "THRA",
+        "SLC16A2",
+        "PPARGC1A",
+        "UCP2",
+        "PTPRC",
+        "TYROBP",
+        "FCER1G",
+        "CD68",
+        "CD14",
+        "LYZ"
+      ],
+      "s4_top12": [
+        "IL6",
+        "TNF",
+        "NFKB1",
+        "DIO3",
+        "DDIT3",
+        "ATF3",
+        "CRP",
+        "SAA1",
+        "HMOX1",
+        "SOCS3",
+        "PTPRC",
+        "TYROBP"
+      ]
+    },
+    {
+      "case_index": 54,
+      "case_id": "biol_A7_07",
+      "archetype": "A7_Circular_Deadlock",
+      "lineage": "Neural_Excitable",
+      "split": "train",
+      "cv_fold": 1,
+      "up_crisis_genes": [
+        "IL6",
+        "TNF",
+        "NOS2",
+        "PTGS2",
+        "CCL2",
+        "CXCL8",
+        "DDIT3",
+        "HMOX1",
+        "ATF3",
+        "LCN2"
+      ],
+      "down_crisis_genes": [
+        "FFAR2",
+        "FFAR3",
+        "SLC16A1",
+        "TPH1",
+        "HTR4",
+        "MYH11"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "FFAR2"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "SLC16A1"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "OCLN"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "FFAR2",
+        "FFAR3",
+        "SLC16A1",
+        "TPH1",
+        "HTR4",
+        "MYH11",
+        "SNAP25",
+        "SYT1",
+        "SYN1",
+        "SYP",
+        "MAP2",
+        "TUBB3"
+      ],
+      "s4_top12": [
+        "IL6",
+        "TNF",
+        "NOS2",
+        "PTGS2",
+        "CCL2",
+        "CXCL8",
+        "DDIT3",
+        "HMOX1",
+        "ATF3",
+        "LCN2",
+        "SNAP25",
+        "SYT1"
+      ]
+    },
+    {
+      "case_index": 55,
+      "case_id": "biol_A7_08",
+      "archetype": "A7_Circular_Deadlock",
+      "lineage": "Vascular_Endothelial",
+      "split": "train",
+      "cv_fold": 2,
+      "up_crisis_genes": [
+        "ANGPT2",
+        "SERPINE1",
+        "ICAM1",
+        "VCAM1",
+        "SELE",
+        "VWF",
+        "IL6",
+        "TNF",
+        "CASP3",
+        "DDIT3"
+      ],
+      "down_crisis_genes": [
+        "MPL",
+        "THPO",
+        "PF4",
+        "PPBP",
+        "ITGA2B",
+        "S1PR1"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "MPL"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "S1PR1"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "KDR"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "MPL",
+        "THPO",
+        "PF4",
+        "PPBP",
+        "ITGA2B",
+        "S1PR1",
+        "PECAM1",
+        "CDH5",
+        "KDR",
+        "FLT1",
+        "TEK",
+        "TIE1"
+      ],
+      "s4_top12": [
+        "ANGPT2",
+        "SERPINE1",
+        "ICAM1",
+        "VCAM1",
+        "SELE",
+        "VWF",
+        "IL6",
+        "TNF",
+        "CASP3",
+        "DDIT3",
+        "PECAM1",
+        "CDH5"
+      ]
+    },
+    {
+      "case_index": 56,
+      "case_id": "biol_A8_01",
+      "archetype": "A8_Cascading_Spillover",
+      "lineage": "Vascular_Endothelial",
+      "split": "train",
+      "cv_fold": 1,
+      "up_crisis_genes": [
+        "SLC5A2",
+        "AGTR1",
+        "TGFB1",
+        "COL1A1",
+        "FN1",
+        "ACTA2",
+        "SERPINE1",
+        "CCN2",
+        "HAVCR1",
+        "LCN2"
+      ],
+      "down_crisis_genes": [
+        "NPHS1",
+        "NPHS2",
+        "PODXL",
+        "SYNPO",
+        "WT1",
+        "NOS3"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "SLC5A2"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "AGTR1"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "C5"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "NPHS1",
+        "NPHS2",
+        "PODXL",
+        "SYNPO",
+        "WT1",
+        "NOS3",
+        "PECAM1",
+        "CDH5",
+        "VWF",
+        "KDR",
+        "FLT1",
+        "TEK"
+      ],
+      "s4_top12": [
+        "SLC5A2",
+        "AGTR1",
+        "TGFB1",
+        "COL1A1",
+        "FN1",
+        "ACTA2",
+        "SERPINE1",
+        "CCN2",
+        "HAVCR1",
+        "LCN2",
+        "PECAM1",
+        "CDH5"
+      ]
+    },
+    {
+      "case_index": 57,
+      "case_id": "biol_A8_02",
+      "archetype": "A8_Cascading_Spillover",
+      "lineage": "Vascular_Endothelial",
+      "split": "train",
+      "cv_fold": 3,
+      "up_crisis_genes": [
+        "NPPA",
+        "NPPB",
+        "MYH7",
+        "POSTN",
+        "COL1A1",
+        "COL3A1",
+        "TGFB1",
+        "MMP2",
+        "MMP9",
+        "BAX"
+      ],
+      "down_crisis_genes": [
+        "MYH6",
+        "ATP2A2",
+        "GJA1",
+        "RYR2",
+        "PPARGC1A",
+        "BCL2"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "MMP9"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "ADRB1"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "IL1B"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "MYH6",
+        "ATP2A2",
+        "GJA1",
+        "RYR2",
+        "PPARGC1A",
+        "BCL2",
+        "PECAM1",
+        "CDH5",
+        "VWF",
+        "KDR",
+        "FLT1",
+        "TEK"
+      ],
+      "s4_top12": [
+        "NPPA",
+        "NPPB",
+        "MYH7",
+        "POSTN",
+        "COL1A1",
+        "COL3A1",
+        "TGFB1",
+        "MMP2",
+        "MMP9",
+        "BAX",
+        "PECAM1",
+        "CDH5"
+      ]
+    },
+    {
+      "case_index": 58,
+      "case_id": "biol_A8_03",
+      "archetype": "A8_Cascading_Spillover",
+      "lineage": "Epithelial_Parenchymal",
+      "split": "train",
+      "cv_fold": 3,
+      "up_crisis_genes": [
+        "CYP2E1",
+        "CYP1A2",
+        "HMOX1",
+        "NQO1",
+        "DDIT3",
+        "ATF3",
+        "TNF",
+        "IL6",
+        "CCL2",
+        "SERPINE1"
+      ],
+      "down_crisis_genes": [
+        "GCLC",
+        "GCLM",
+        "GSS",
+        "GPX4",
+        "CPS1",
+        "OTC"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "CYP2E1"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "CYP2E1"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "TLR4"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "GCLC",
+        "GCLM",
+        "GSS",
+        "GPX4",
+        "CPS1",
+        "OTC",
+        "EPCAM",
+        "CDH1",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "KRT7"
+      ],
+      "s4_top12": [
+        "CYP2E1",
+        "CYP1A2",
+        "HMOX1",
+        "NQO1",
+        "DDIT3",
+        "ATF3",
+        "TNF",
+        "IL6",
+        "CCL2",
+        "SERPINE1",
+        "EPCAM",
+        "CDH1"
+      ]
+    },
+    {
+      "case_index": 59,
+      "case_id": "biol_A8_04",
+      "archetype": "A8_Cascading_Spillover",
+      "lineage": "Myeloid_Immune",
+      "split": "train",
+      "cv_fold": 2,
+      "up_crisis_genes": [
+        "IL6",
+        "CXCL8",
+        "CCL2",
+        "SERPINE1",
+        "MMP9",
+        "TGFB1",
+        "COL1A1",
+        "ACTA2",
+        "ICAM1",
+        "AGER"
+      ],
+      "down_crisis_genes": [
+        "SFTPC",
+        "SFTPB",
+        "SFTPA1",
+        "ABCA3",
+        "CLDN18",
+        "AQP5"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "MMP9"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "IL6"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "ELANE"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "SFTPC",
+        "SFTPB",
+        "SFTPA1",
+        "ABCA3",
+        "CLDN18",
+        "AQP5",
+        "PTPRC",
+        "TYROBP",
+        "FCER1G",
+        "CD68",
+        "CD14",
+        "LYZ"
+      ],
+      "s4_top12": [
+        "IL6",
+        "CXCL8",
+        "CCL2",
+        "SERPINE1",
+        "MMP9",
+        "TGFB1",
+        "COL1A1",
+        "ACTA2",
+        "ICAM1",
+        "AGER",
+        "PTPRC",
+        "TYROBP"
+      ]
+    },
+    {
+      "case_index": 60,
+      "case_id": "biol_A8_05",
+      "archetype": "A8_Cascading_Spillover",
+      "lineage": "Myeloid_Immune",
+      "split": "test",
+      "cv_fold": 0,
+      "up_crisis_genes": [
+        "MMP1",
+        "MMP3",
+        "MMP13",
+        "ADAMTS4",
+        "IL1B",
+        "PTGS2",
+        "TGFB1",
+        "POSTN",
+        "COL3A1",
+        "FOS"
+      ],
+      "down_crisis_genes": [
+        "COL1A1",
+        "COL1A2",
+        "SCX",
+        "MKX",
+        "TNMD",
+        "LOX"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "MMP13"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "MMP13"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "TNF"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "COL1A1",
+        "COL1A2",
+        "SCX",
+        "MKX",
+        "TNMD",
+        "LOX",
+        "PTPRC",
+        "TYROBP",
+        "FCER1G",
+        "CD68",
+        "CD14",
+        "LYZ"
+      ],
+      "s4_top12": [
+        "MMP1",
+        "MMP3",
+        "MMP13",
+        "ADAMTS4",
+        "IL1B",
+        "PTGS2",
+        "TGFB1",
+        "POSTN",
+        "COL3A1",
+        "FOS",
+        "PTPRC",
+        "TYROBP"
+      ]
+    },
+    {
+      "case_index": 61,
+      "case_id": "biol_A8_06",
+      "archetype": "A8_Cascading_Spillover",
+      "lineage": "Epithelial_Parenchymal",
+      "split": "train",
+      "cv_fold": 1,
+      "up_crisis_genes": [
+        "DDIT3",
+        "HSPA5",
+        "ERN1",
+        "XBP1",
+        "ATF4",
+        "TXNIP",
+        "BAX",
+        "CASP3",
+        "CXCL10",
+        "HLA-A"
+      ],
+      "down_crisis_genes": [
+        "INS",
+        "MAFA",
+        "PDX1",
+        "NKX6-1",
+        "SLC30A8",
+        "PCSK1"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "TXNIP"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "ABCC8"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "IFNG"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "INS",
+        "MAFA",
+        "PDX1",
+        "NKX6-1",
+        "SLC30A8",
+        "PCSK1",
+        "EPCAM",
+        "CDH1",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "KRT7"
+      ],
+      "s4_top12": [
+        "DDIT3",
+        "HSPA5",
+        "ERN1",
+        "XBP1",
+        "ATF4",
+        "TXNIP",
+        "BAX",
+        "CASP3",
+        "CXCL10",
+        "HLA-A",
+        "EPCAM",
+        "CDH1"
+      ]
+    },
+    {
+      "case_index": 62,
+      "case_id": "biol_A8_07",
+      "archetype": "A8_Cascading_Spillover",
+      "lineage": "Neural_Excitable",
+      "split": "test",
+      "cv_fold": 0,
+      "up_crisis_genes": [
+        "TNF",
+        "IL1B",
+        "CXCL8",
+        "CCL2",
+        "MYLK",
+        "MMP9",
+        "LCN2",
+        "NOS2",
+        "CASP3",
+        "BAX"
+      ],
+      "down_crisis_genes": [
+        "TJP1",
+        "OCLN",
+        "CLDN1",
+        "CLDN4",
+        "CDH1",
+        "LGR5"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "knockdown",
+          "gene": "MYLK"
+        },
+        "backfire": {
+          "mode": "activation",
+          "gene": "MYLK"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "TNFRSF1A"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "TJP1",
+        "OCLN",
+        "CLDN1",
+        "CLDN4",
+        "CDH1",
+        "LGR5",
+        "SNAP25",
+        "SYT1",
+        "SYN1",
+        "SYP",
+        "MAP2",
+        "TUBB3"
+      ],
+      "s4_top12": [
+        "TNF",
+        "IL1B",
+        "CXCL8",
+        "CCL2",
+        "MYLK",
+        "MMP9",
+        "LCN2",
+        "NOS2",
+        "CASP3",
+        "BAX",
+        "SNAP25",
+        "SYT1"
+      ]
+    },
+    {
+      "case_index": 63,
+      "case_id": "biol_A8_08",
+      "archetype": "A8_Cascading_Spillover",
+      "lineage": "Neural_Excitable",
+      "split": "train",
+      "cv_fold": 2,
+      "up_crisis_genes": [
+        "GAP43",
+        "ATF3",
+        "DDIT3",
+        "HSPA5",
+        "CASP3",
+        "BAX",
+        "FBXO32",
+        "TRIM63",
+        "NEFL",
+        "GFAP"
+      ],
+      "down_crisis_genes": [
+        "CHAT",
+        "MNX1",
+        "ISL1",
+        "KIF5A",
+        "DCTN1",
+        "SLC18A3"
+      ],
+      "interventions": {
+        "stabilize": {
+          "mode": "activation",
+          "gene": "KIF5A"
+        },
+        "backfire": {
+          "mode": "knockdown",
+          "gene": "KIF5A"
+        },
+        "mismatch": {
+          "mode": "knockdown",
+          "gene": "GRIN2B"
+        }
+      },
+      "source_lens": {
+        "s1": 256,
+        "s2": 256,
+        "s3": 256,
+        "s4": 256
+      },
+      "s1_top12": [
+        "CHAT",
+        "MNX1",
+        "ISL1",
+        "KIF5A",
+        "DCTN1",
+        "SLC18A3",
+        "SNAP25",
+        "SYT1",
+        "SYN1",
+        "SYP",
+        "MAP2",
+        "TUBB3"
+      ],
+      "s4_top12": [
+        "GAP43",
+        "ATF3",
+        "DDIT3",
+        "HSPA5",
+        "CASP3",
+        "BAX",
+        "FBXO32",
+        "TRIM63",
+        "NEFL",
+        "GFAP",
+        "SNAP25",
+        "SYT1"
+      ]
+    }
+  ]
+}

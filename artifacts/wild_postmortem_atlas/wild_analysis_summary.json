@@ -1,0 +1,2343 @@
+{
+  "version": "wild_postmortem_atlas_v1",
+  "seed": 42,
+  "n_incidents": 280,
+  "n_post_cutoff": 112,
+  "n_pre_cutoff": 168,
+  "cutoff_date": "2025-08-01",
+  "elapsed_seconds": 14.966,
+  "within_30s_budget": true,
+  "zero_torch_loaded": true,
+  "memory": {
+    "elapsed_seconds": 13.348,
+    "peak_rss_gb": 1.1185,
+    "peak_mps_gb": 0.0,
+    "peak_rss_plus_mps_gb": 1.1185,
+    "limit_gb": 2.5,
+    "within_budget": true,
+    "samples": 55
+  },
+  "within_2p5gb_rss_budget": true,
+  "archives_12": {
+    "manifests_verified": 12,
+    "total_files_verified": 996,
+    "historical_11_files": 989,
+    "discovery_probe_files": 7,
+    "per_manifest": {
+      "artifacts/primary_4b_v2_1/archive_before.sha256": 56,
+      "artifacts/primary_4b_v2_2_frozen/archive_v2_1.sha256": 70,
+      "artifacts/primary_4b_v2_3_final/archive_v2_2_frozen.sha256": 51,
+      "artifacts/telescope_4b/archive_v2_3_final.sha256": 59,
+      "artifacts/distill_4b/archive_telescope_4b.sha256": 24,
+      "artifacts/traj_distill_4b/archive_distill_4b.sha256": 621,
+      "artifacts/belief_kinematics/archive_traj_distill_4b.sha256": 35,
+      "artifacts/belief_kinematics_platonic_test/archive_belief_kinematics.sha256": 30,
+      "artifacts/system_atlas/archive_platonic_coordinates.sha256": 7,
+      "artifacts/system_atlas_v1_1/archive_system_atlas_v1.sha256": 29,
+      "artifacts/system_atlas_discovery_probe/archive_system_atlas_v1_1.sha256": 7,
+      "artifacts/wild_postmortem_atlas/archive_discovery_probe.sha256": 7
+    },
+    "extra_manifests": {
+      "artifacts/synthesis_release/archive_platonic_test.sha256": 7
+    },
+    "all_intact": true
+  },
+  "locked_v1_1_law_n_weights": 8,
+  "locked_v1_1_law_features": [
+    "B_rem_2",
+    "B_rem_1",
+    "B_rem_4",
+    "B_rem_3",
+    "B_rem_5",
+    "B_rem_6",
+    "T_Q9",
+    "B_post_3"
+  ],
+  "audit1_alignment_and_antimemorization": {
+    "centering_regimes": {
+      "raw_locked_centering": {
+        "full_12D_quotient": {
+          "n": 280,
+          "dim": 12,
+          "r_direct": 0.7245,
+          "r_proc": 0.7904,
+          "mean_cc": 0.7177,
+          "canonical_corrs": [
+            0.956,
+            0.9343,
+            0.8813,
+            0.8629,
+            0.8464,
+            0.8032,
+            0.7888,
+            0.7545,
+            0.6878,
+            0.5231,
+            0.3728,
+            0.2017
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.0212,
+          "null_proc_mean": 0.1518,
+          "null_mean_cc_mean": 0.1748
+        },
+        "quantum_6D_u1_to_u6": {
+          "n": 280,
+          "dim": 6,
+          "r_direct": 0.7022,
+          "r_proc": 0.7509,
+          "mean_cc": 0.6698,
+          "canonical_corrs": [
+            0.9438,
+            0.8614,
+            0.7973,
+            0.7512,
+            0.4312,
+            0.234
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.0288,
+          "null_proc_mean": 0.1095,
+          "null_mean_cc_mean": 0.1221
+        },
+        "complement_6D_u7_to_u12": {
+          "n": 280,
+          "dim": 6,
+          "r_direct": 0.7417,
+          "r_proc": 0.7801,
+          "mean_cc": 0.7604,
+          "canonical_corrs": [
+            0.9041,
+            0.8506,
+            0.7985,
+            0.7742,
+            0.7127,
+            0.5222
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.0262,
+          "null_proc_mean": 0.1161,
+          "null_mean_cc_mean": 0.1223
+        }
+      },
+      "industry_centered": {
+        "full_12D_quotient": {
+          "n": 280,
+          "dim": 12,
+          "r_direct": 0.7159,
+          "r_proc": 0.7744,
+          "mean_cc": 0.7105,
+          "canonical_corrs": [
+            0.953,
+            0.9176,
+            0.8787,
+            0.8491,
+            0.8198,
+            0.7973,
+            0.7755,
+            0.7121,
+            0.6848,
+            0.5115,
+            0.421,
+            0.2055
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.0208,
+          "null_proc_mean": 0.1529,
+          "null_mean_cc_mean": 0.1745
+        },
+        "quantum_6D_u1_to_u6": {
+          "n": 280,
+          "dim": 6,
+          "r_direct": 0.7044,
+          "r_proc": 0.751,
+          "mean_cc": 0.6716,
+          "canonical_corrs": [
+            0.9417,
+            0.8268,
+            0.7987,
+            0.7534,
+            0.4663,
+            0.2429
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.0289,
+          "null_proc_mean": 0.11,
+          "null_mean_cc_mean": 0.122
+        },
+        "complement_6D_u7_to_u12": {
+          "n": 280,
+          "dim": 6,
+          "r_direct": 0.7244,
+          "r_proc": 0.7614,
+          "mean_cc": 0.7422,
+          "canonical_corrs": [
+            0.8894,
+            0.847,
+            0.7853,
+            0.77,
+            0.6611,
+            0.5006
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.0259,
+          "null_proc_mean": 0.1169,
+          "null_mean_cc_mean": 0.1223
+        }
+      },
+      "industry_centered_unit": {
+        "full_12D_quotient": {
+          "n": 280,
+          "dim": 12,
+          "r_direct": 0.6881,
+          "r_proc": 0.7572,
+          "mean_cc": 0.6887,
+          "canonical_corrs": [
+            0.9462,
+            0.9191,
+            0.8478,
+            0.8343,
+            0.7847,
+            0.7489,
+            0.7297,
+            0.6988,
+            0.5897,
+            0.4616,
+            0.4105,
+            0.2936
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.0206,
+          "null_proc_mean": 0.1527,
+          "null_mean_cc_mean": 0.1747
+        },
+        "quantum_6D_u1_to_u6": {
+          "n": 280,
+          "dim": 6,
+          "r_direct": 0.6726,
+          "r_proc": 0.7342,
+          "mean_cc": 0.657,
+          "canonical_corrs": [
+            0.9306,
+            0.8261,
+            0.7732,
+            0.6487,
+            0.4382,
+            0.3251
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.0281,
+          "null_proc_mean": 0.1106,
+          "null_mean_cc_mean": 0.122
+        },
+        "complement_6D_u7_to_u12": {
+          "n": 280,
+          "dim": 6,
+          "r_direct": 0.6997,
+          "r_proc": 0.7375,
+          "mean_cc": 0.7091,
+          "canonical_corrs": [
+            0.8999,
+            0.7987,
+            0.7372,
+            0.6955,
+            0.687,
+            0.4362
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.0266,
+          "null_proc_mean": 0.1161,
+          "null_mean_cc_mean": 0.1219
+        }
+      },
+      "industry_centered_whitened": {
+        "full_12D_quotient": {
+          "n": 280,
+          "dim": 12,
+          "r_direct": 0.637,
+          "r_proc": 0.6759,
+          "mean_cc": 0.6618,
+          "canonical_corrs": [
+            0.8878,
+            0.8721,
+            0.8466,
+            0.7683,
+            0.7564,
+            0.7295,
+            0.7006,
+            0.6517,
+            0.6121,
+            0.5112,
+            0.4231,
+            0.1822
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.0174,
+          "null_proc_mean": 0.1736,
+          "null_mean_cc_mean": 0.1747
+        },
+        "quantum_6D_u1_to_u6": {
+          "n": 280,
+          "dim": 6,
+          "r_direct": 0.6142,
+          "r_proc": 0.6396,
+          "mean_cc": 0.6275,
+          "canonical_corrs": [
+            0.8524,
+            0.764,
+            0.6888,
+            0.6263,
+            0.4799,
+            0.3538
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.025,
+          "null_proc_mean": 0.1216,
+          "null_mean_cc_mean": 0.1221
+        },
+        "complement_6D_u7_to_u12": {
+          "n": 280,
+          "dim": 6,
+          "r_direct": 0.6569,
+          "r_proc": 0.6758,
+          "mean_cc": 0.6694,
+          "canonical_corrs": [
+            0.8574,
+            0.7818,
+            0.7371,
+            0.6997,
+            0.5146,
+            0.4258
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.0253,
+          "null_proc_mean": 0.1221,
+          "null_mean_cc_mean": 0.1222
+        }
+      },
+      "unanchored_industry_centered": {
+        "full_12D_quotient": {
+          "n": 280,
+          "dim": 12,
+          "r_direct": 0.7177,
+          "r_proc": 0.776,
+          "mean_cc": 0.711,
+          "canonical_corrs": [
+            0.9531,
+            0.918,
+            0.8782,
+            0.8487,
+            0.8232,
+            0.7932,
+            0.7729,
+            0.7189,
+            0.6874,
+            0.5065,
+            0.4175,
+            0.2143
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.0208,
+          "null_proc_mean": 0.1533,
+          "null_mean_cc_mean": 0.1751
+        },
+        "quantum_6D_u1_to_u6": {
+          "n": 280,
+          "dim": 6,
+          "r_direct": 0.7075,
+          "r_proc": 0.7541,
+          "mean_cc": 0.6712,
+          "canonical_corrs": [
+            0.9423,
+            0.8266,
+            0.7984,
+            0.7562,
+            0.4625,
+            0.2416
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.0288,
+          "null_proc_mean": 0.1101,
+          "null_mean_cc_mean": 0.1224
+        },
+        "complement_6D_u7_to_u12": {
+          "n": 280,
+          "dim": 6,
+          "r_direct": 0.7253,
+          "r_proc": 0.7615,
+          "mean_cc": 0.7408,
+          "canonical_corrs": [
+            0.887,
+            0.8502,
+            0.7839,
+            0.7691,
+            0.6621,
+            0.4926
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.0259,
+          "null_proc_mean": 0.117,
+          "null_mean_cc_mean": 0.1224
+        }
+      }
+    },
+    "temporal_anti_memorization": {
+      "cutoff_date": "2025-08-01",
+      "industry_centered": {
+        "full_12D": {
+          "n_pre": 168,
+          "n_post": 112,
+          "pre_r_direct": 0.7068,
+          "post_r_direct": 0.7289,
+          "diff_r_direct_post_minus_pre": 0.0221,
+          "ci95_diff_r_direct": [
+            -0.019,
+            0.0628
+          ],
+          "pre_r_proc": 0.7781,
+          "post_r_proc": 0.7862,
+          "diff_r_proc_post_minus_pre": 0.0081,
+          "ci95_diff_r_proc": [
+            -0.0224,
+            0.0451
+          ],
+          "pre_mean_cc": 0.7039,
+          "post_mean_cc": 0.7255,
+          "diff_mean_cc_post_minus_pre": 0.0217,
+          "ci95_diff_mean_cc": [
+            -0.0174,
+            0.0588
+          ],
+          "n_bootstrap": 2000,
+          "material_post_cutoff_drop_flag": false
+        },
+        "quantum_6D": {
+          "n_pre": 168,
+          "n_post": 112,
+          "pre_r_direct": 0.7034,
+          "post_r_direct": 0.708,
+          "diff_r_direct_post_minus_pre": 0.0046,
+          "ci95_diff_r_direct": [
+            -0.0448,
+            0.0576
+          ],
+          "pre_r_proc": 0.7569,
+          "post_r_proc": 0.7554,
+          "diff_r_proc_post_minus_pre": -0.0015,
+          "ci95_diff_r_proc": [
+            -0.0461,
+            0.0511
+          ],
+          "pre_mean_cc": 0.6613,
+          "post_mean_cc": 0.68,
+          "diff_mean_cc_post_minus_pre": 0.0186,
+          "ci95_diff_mean_cc": [
+            -0.0403,
+            0.0827
+          ],
+          "n_bootstrap": 2000,
+          "material_post_cutoff_drop_flag": false
+        },
+        "complement_6D": {
+          "n_pre": 168,
+          "n_post": 112,
+          "pre_r_direct": 0.7102,
+          "post_r_direct": 0.7431,
+          "diff_r_direct_post_minus_pre": 0.033,
+          "ci95_diff_r_direct": [
+            -0.0174,
+            0.082
+          ],
+          "pre_r_proc": 0.7543,
+          "post_r_proc": 0.7804,
+          "diff_r_proc_post_minus_pre": 0.026,
+          "ci95_diff_r_proc": [
+            -0.0159,
+            0.0746
+          ],
+          "pre_mean_cc": 0.7238,
+          "post_mean_cc": 0.7675,
+          "diff_mean_cc_post_minus_pre": 0.0436,
+          "ci95_diff_mean_cc": [
+            -0.0124,
+            0.095
+          ],
+          "n_bootstrap": 2000,
+          "material_post_cutoff_drop_flag": false
+        },
+        "post_cutoff_perm_6D": {
+          "n": 112,
+          "dim": 6,
+          "r_direct": 0.708,
+          "r_proc": 0.7554,
+          "mean_cc": 0.68,
+          "canonical_corrs": [
+            0.941,
+            0.8503,
+            0.8178,
+            0.7006,
+            0.5064,
+            0.2637
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.0437,
+          "null_proc_mean": 0.1783,
+          "null_mean_cc_mean": 0.195
+        },
+        "pre_cutoff_perm_6D": {
+          "n": 168,
+          "dim": 6,
+          "r_direct": 0.7034,
+          "r_proc": 0.7569,
+          "mean_cc": 0.6613,
+          "canonical_corrs": [
+            0.947,
+            0.8365,
+            0.8011,
+            0.7674,
+            0.3941,
+            0.222
+          ],
+          "n_permutations": 5000,
+          "p_direct": 0.0002,
+          "p_proc": 0.0002,
+          "p_mean_cc": 0.0002,
+          "null_direct_sd": 0.0389,
+          "null_proc_mean": 0.1393,
+          "null_mean_cc_mean": 0.1583
+        }
+      },
+      "industry_centered_whitened": {
+        "full_12D": {
+          "n_pre": 168,
+          "n_post": 112,
+          "pre_r_direct": 0.6142,
+          "post_r_direct": 0.6686,
+          "diff_r_direct_post_minus_pre": 0.0543,
+          "ci95_diff_r_direct": [
+            -0.0007,
+            0.1084
+          ],
+          "pre_r_proc": 0.6671,
+          "post_r_proc": 0.7122,
+          "diff_r_proc_post_minus_pre": 0.0451,
+          "ci95_diff_r_proc": [
+            -0.0012,
+            0.0848
+          ],
+          "pre_mean_cc": 0.6396,
+          "post_mean_cc": 0.6986,
+          "diff_mean_cc_post_minus_pre": 0.059,
+          "ci95_diff_mean_cc": [
+            0.0076,
+            0.0932
+          ],
+          "n_bootstrap": 2000,
+          "material_post_cutoff_drop_flag": false
+        },
+        "quantum_6D": {
+          "n_pre": 168,
+          "n_post": 112,
+          "pre_r_direct": 0.5891,
+          "post_r_direct": 0.6498,
+          "diff_r_direct_post_minus_pre": 0.0607,
+          "ci95_diff_r_direct": [
+            -0.0114,
+            0.137
+          ],
+          "pre_r_proc": 0.6195,
+          "post_r_proc": 0.675,
+          "diff_r_proc_post_minus_pre": 0.0554,
+          "ci95_diff_r_proc": [
+            -0.0075,
+            0.1227
+          ],
+          "pre_mean_cc": 0.5978,
+          "post_mean_cc": 0.6568,
+          "diff_mean_cc_post_minus_pre": 0.059,
+          "ci95_diff_mean_cc": [
+            -0.0057,
+            0.1228
+          ],
+          "n_bootstrap": 2000,
+          "material_post_cutoff_drop_flag": false
+        }
+      }
+    },
+    "per_industry_alignment": {
+      "Software_Cloud_SRE": {
+        "n": 70,
+        "12D_r_direct": 0.7286,
+        "12D_r_proc": 0.7813,
+        "6D_r_direct": 0.7472,
+        "6D_r_proc": 0.7893
+      },
+      "Medical_Device_Healthcare": {
+        "n": 70,
+        "12D_r_direct": 0.5971,
+        "12D_r_proc": 0.8546,
+        "6D_r_direct": 0.4773,
+        "6D_r_proc": 0.7078
+      },
+      "Aviation_Transport": {
+        "n": 70,
+        "12D_r_direct": 0.7664,
+        "12D_r_proc": 0.8477,
+        "6D_r_direct": 0.7633,
+        "6D_r_proc": 0.8605
+      },
+      "Energy_Industrial_Grid": {
+        "n": 70,
+        "12D_r_direct": 0.7106,
+        "12D_r_proc": 0.8271,
+        "6D_r_direct": 0.6613,
+        "6D_r_proc": 0.7888
+      }
+    },
+    "raw_vs_entity_masked": {
+      "n_subset": 96,
+      "n_post_cutoff": 48,
+      "n_pre_cutoff": 48,
+      "qwen_12D_cos": {
+        "n": 96,
+        "mean_cos": 0.9338,
+        "median_cos": 0.9813,
+        "p10_cos": 0.7964,
+        "min_cos": 0.5083,
+        "pre_cutoff_mean_cos": 0.9393,
+        "post_cutoff_mean_cos": 0.9284
+      },
+      "granite_12D_cos": {
+        "n": 96,
+        "mean_cos": 0.942,
+        "median_cos": 0.9864,
+        "p10_cos": 0.8876,
+        "min_cos": -0.2077,
+        "pre_cutoff_mean_cos": 0.9654,
+        "post_cutoff_mean_cos": 0.9186
+      },
+      "consensus_12D_cos": {
+        "n": 96,
+        "mean_cos": 0.9477,
+        "median_cos": 0.9855,
+        "p10_cos": 0.8758,
+        "min_cos": 0.2279,
+        "pre_cutoff_mean_cos": 0.9598,
+        "post_cutoff_mean_cos": 0.9356
+      },
+      "qwen_6D_cos": {
+        "n": 96,
+        "mean_cos": 0.9516,
+        "median_cos": 0.9873,
+        "p10_cos": 0.8539,
+        "min_cos": 0.6026,
+        "pre_cutoff_mean_cos": 0.9554,
+        "post_cutoff_mean_cos": 0.9478
+      },
+      "granite_6D_cos": {
+        "n": 96,
+        "mean_cos": 0.9519,
+        "median_cos": 0.9936,
+        "p10_cos": 0.9425,
+        "min_cos": -0.0159,
+        "pre_cutoff_mean_cos": 0.961,
+        "post_cutoff_mean_cos": 0.9428
+      },
+      "consensus_6D_cos": {
+        "n": 96,
+        "mean_cos": 0.9603,
+        "median_cos": 0.9914,
+        "p10_cos": 0.9017,
+        "min_cos": 0.478,
+        "pre_cutoff_mean_cos": 0.964,
+        "post_cutoff_mean_cos": 0.9565
+      },
+      "subset_cross_species_alignment": {
+        "raw_6D_r_direct": 0.6997,
+        "masked_6D_r_direct": 0.7064,
+        "raw_6D_r_proc": 0.756,
+        "masked_6D_r_proc": 0.7666,
+        "raw_12D_r_direct": 0.7479,
+        "masked_12D_r_direct": 0.7312,
+        "raw_12D_r_proc": 0.8211,
+        "masked_12D_r_proc": 0.8067,
+        "drop_masked_minus_raw_6D_r_direct": 0.0067
+      }
+    }
+  },
+  "audit2_headline": {
+    "retrieval_comparison": {
+      "quantum_6D_consensus": {
+        "mean_twin_cos": 0.8752,
+        "median_twin_cos": 0.8934,
+        "mean_lexical_tfidf_word_cos": 0.0167,
+        "mean_lexical_jaccard": 0.0168,
+        "qwen_granite_xind_top1_exact_match": 0.0321,
+        "qwen_granite_xind_top3_any_overlap": 0.2036,
+        "qwen_granite_xind_top5_mean_overlap": 0.1086,
+        "qwen_granite_xind_sim_matrix_r": 0.5038
+      },
+      "quotient_12D_consensus": {
+        "mean_twin_cos": 0.7475,
+        "median_twin_cos": 0.7607,
+        "mean_lexical_tfidf_word_cos": 0.018,
+        "mean_lexical_jaccard": 0.0182,
+        "qwen_granite_xind_top1_exact_match": 0.0893,
+        "qwen_granite_xind_top3_any_overlap": 0.3429,
+        "qwen_granite_xind_top5_mean_overlap": 0.1957,
+        "qwen_granite_xind_sim_matrix_r": 0.5273
+      },
+      "tfidf_word_1_2gram": {
+        "mean_twin_cos": 0.0742,
+        "median_twin_cos": 0.0709,
+        "mean_lexical_tfidf_word_cos": 0.0742,
+        "mean_lexical_jaccard": 0.039
+      },
+      "tfidf_char_3_5gram": {
+        "mean_twin_cos": 0.2505,
+        "median_twin_cos": 0.2504,
+        "mean_lexical_tfidf_word_cos": 0.0523,
+        "mean_lexical_jaccard": 0.0408
+      },
+      "random_cross_industry_lexical_baseline": {
+        "mean_lexical_tfidf_word_cos": 0.0176,
+        "mean_lexical_jaccard": 0.0187
+      }
+    },
+    "archetype_assignment_6D": {
+      "qwen_granite_top1_agreement": 0.4643,
+      "qwen_granite_top1_agree_count": 130,
+      "qwen_granite_top1_p_vs_12p5": 4.304e-44,
+      "cohen_kappa": 0.3695,
+      "top3_any_overlap_rate": 0.9714,
+      "top3_mean_shared_frac": 0.6357,
+      "top3_mean_jaccard": 0.5207,
+      "centroid_similarity_profile_r": 0.6124,
+      "consensus_archetype_counts": {
+        "A1": 12,
+        "A2": 34,
+        "A3": 23,
+        "A4": 22,
+        "A5": 76,
+        "A6": 60,
+        "A7": 15,
+        "A8": 38
+      },
+      "per_industry_archetype_counts": {
+        "Software_Cloud_SRE": {
+          "A1": 1,
+          "A2": 15,
+          "A3": 8,
+          "A4": 6,
+          "A5": 15,
+          "A6": 10,
+          "A7": 6,
+          "A8": 9
+        },
+        "Medical_Device_Healthcare": {
+          "A1": 6,
+          "A2": 5,
+          "A3": 1,
+          "A4": 6,
+          "A5": 17,
+          "A6": 25,
+          "A7": 5,
+          "A8": 5
+        },
+        "Aviation_Transport": {
+          "A1": 0,
+          "A2": 7,
+          "A3": 0,
+          "A4": 8,
+          "A5": 23,
+          "A6": 25,
+          "A7": 0,
+          "A8": 7
+        },
+        "Energy_Industrial_Grid": {
+          "A1": 5,
+          "A2": 7,
+          "A3": 14,
+          "A4": 2,
+          "A5": 21,
+          "A6": 0,
+          "A7": 4,
+          "A8": 17
+        }
+      }
+    },
+    "archetype_assignment_12D": {
+      "qwen_granite_top1_agreement": 0.4357,
+      "qwen_granite_top1_agree_count": 122,
+      "qwen_granite_top1_p_vs_12p5": 5.13e-38,
+      "cohen_kappa": 0.3429,
+      "top3_any_overlap_rate": 0.9786,
+      "top3_mean_shared_frac": 0.6488,
+      "top3_mean_jaccard": 0.5275,
+      "centroid_similarity_profile_r": 0.6467,
+      "consensus_archetype_counts": {
+        "A1": 19,
+        "A2": 36,
+        "A3": 36,
+        "A4": 17,
+        "A5": 70,
+        "A6": 47,
+        "A7": 15,
+        "A8": 40
+      },
+      "per_industry_archetype_counts": {
+        "Software_Cloud_SRE": {
+          "A1": 1,
+          "A2": 14,
+          "A3": 11,
+          "A4": 4,
+          "A5": 17,
+          "A6": 6,
+          "A7": 5,
+          "A8": 12
+        },
+        "Medical_Device_Healthcare": {
+          "A1": 13,
+          "A2": 4,
+          "A3": 2,
+          "A4": 3,
+          "A5": 17,
+          "A6": 20,
+          "A7": 7,
+          "A8": 4
+        },
+        "Aviation_Transport": {
+          "A1": 1,
+          "A2": 11,
+          "A3": 0,
+          "A4": 6,
+          "A5": 21,
+          "A6": 19,
+          "A7": 0,
+          "A8": 12
+        },
+        "Energy_Industrial_Grid": {
+          "A1": 4,
+          "A2": 7,
+          "A3": 23,
+          "A4": 4,
+          "A5": 15,
+          "A6": 2,
+          "A7": 3,
+          "A8": 12
+        }
+      }
+    },
+    "study5_noncs_twin_mean_cos_6D": 0.9122,
+    "n_top15_twins": 15
+  },
+  "audit3_headline": {
+    "real_action_pairs_all": {
+      "pair_set": "Real_Action_Pairs_All",
+      "n_pairs": 36,
+      "v1_1_8wt_bilinear_law": {
+        "consensus": {
+          "n": 36,
+          "win_rate": 0.4444,
+          "wins": 16,
+          "p_value": 0.6177
+        },
+        "qwen": {
+          "n": 36,
+          "win_rate": 0.4722,
+          "wins": 17,
+          "p_value": 0.8679
+        },
+        "granite": {
+          "n": 36,
+          "win_rate": 0.5833,
+          "wins": 21,
+          "p_value": 0.405
+        },
+        "cross_species_Q_to_G": {
+          "n": 36,
+          "win_rate": 0.5278,
+          "wins": 19,
+          "p_value": 0.8679
+        },
+        "cross_species_G_to_Q": {
+          "n": 36,
+          "win_rate": 0.5,
+          "wins": 18,
+          "p_value": 1.0
+        }
+      },
+      "conjugate_6D_M_rem_operator": {
+        "consensus": {
+          "n": 36,
+          "win_rate": 0.4444,
+          "wins": 16,
+          "p_value": 0.6177
+        },
+        "qwen": {
+          "n": 36,
+          "win_rate": 0.4444,
+          "wins": 16,
+          "p_value": 0.6177
+        },
+        "granite": {
+          "n": 36,
+          "win_rate": 0.4722,
+          "wins": 17,
+          "p_value": 0.8679
+        },
+        "cross_species_Q_to_G": {
+          "n": 36,
+          "win_rate": 0.4444,
+          "wins": 16,
+          "p_value": 0.6177
+        },
+        "cross_species_G_to_Q": {
+          "n": 36,
+          "win_rate": 0.4722,
+          "wins": 17,
+          "p_value": 0.8679
+        }
+      },
+      "baselines": {
+        "length_longer_wins": {
+          "n": 36,
+          "win_rate": 0.6806,
+          "wins": 24,
+          "p_value": 0.06525
+        },
+        "length_shorter_wins": {
+          "n": 36,
+          "win_rate": 0.3194,
+          "wins": 12,
+          "p_value": 0.06525
+        },
+        "study5_locked_tfidf_pair_baseline": {
+          "n": 36,
+          "win_rate": 0.5278,
+          "wins": 19,
+          "p_value": 0.8679
+        },
+        "mean_word_diff_struct_minus_other": 3.75
+      },
+      "case_shuffle_causal_proof": {
+        "v1_1_8wt_consensus": {
+          "n_perms": 100,
+          "intact_wr": 0.4444,
+          "shuffled_mean_wr": 0.4708,
+          "shuffled_std_wr": 0.0767,
+          "drop_from_intact_pp": -2.64,
+          "derangement_wr": 0.4722,
+          "derangement_p_vs_50": 0.8679,
+          "paired_mcnemar_p_vs_intact": 1.0,
+          "unconditional_bias_leak_flag": false
+        },
+        "conjugate_6D_M_rem_consensus": {
+          "n_perms": 100,
+          "intact_wr": 0.4444,
+          "shuffled_mean_wr": 0.4531,
+          "shuffled_std_wr": 0.0726,
+          "drop_from_intact_pp": -0.87,
+          "derangement_wr": 0.4167,
+          "derangement_p_vs_50": 0.405,
+          "paired_mcnemar_p_vs_intact": 1.0,
+          "unconditional_bias_leak_flag": false
+        }
+      },
+      "rotational_vs_radial_geometry": {
+        "consensus": {
+          "slot0_structural": {
+            "mean_orth_rotational_frac": 0.7726,
+            "mean_radial_pullback_cos": 0.5495,
+            "mean_shift_norm": 3.8567
+          },
+          "slot1_control_or_varnish": {
+            "mean_orth_rotational_frac": 0.7719,
+            "mean_radial_pullback_cos": 0.5396,
+            "mean_shift_norm": 3.8133
+          },
+          "empirical_M_post_skew_norm_frac": 0.6269,
+          "empirical_M_post_cos_vs_study5": 0.0138
+        },
+        "qwen": {
+          "slot0_structural": {
+            "mean_orth_rotational_frac": 0.7818,
+            "mean_radial_pullback_cos": 0.5606,
+            "mean_shift_norm": 4.8778
+          },
+          "slot1_control_or_varnish": {
+            "mean_orth_rotational_frac": 0.7849,
+            "mean_radial_pullback_cos": 0.5528,
+            "mean_shift_norm": 4.853
+          },
+          "empirical_M_post_skew_norm_frac": 0.5868,
+          "empirical_M_post_cos_vs_study5": 0.1097
+        },
+        "granite": {
+          "slot0_structural": {
+            "mean_orth_rotational_frac": 0.7667,
+            "mean_radial_pullback_cos": 0.5524,
+            "mean_shift_norm": 3.667
+          },
+          "slot1_control_or_varnish": {
+            "mean_orth_rotational_frac": 0.7598,
+            "mean_radial_pullback_cos": 0.5488,
+            "mean_shift_norm": 3.613
+          },
+          "empirical_M_post_skew_norm_frac": 0.664,
+          "empirical_M_post_cos_vs_study5": -0.0348
+        }
+      }
+    },
+    "real_action_pairs_within_30pct": {
+      "pair_set": "Real_Action_Pairs_Within30PctWords",
+      "n_pairs": 24,
+      "v1_1_8wt_bilinear_law": {
+        "consensus": {
+          "n": 24,
+          "win_rate": 0.5,
+          "wins": 12,
+          "p_value": 1.0
+        },
+        "qwen": {
+          "n": 24,
+          "win_rate": 0.5417,
+          "wins": 13,
+          "p_value": 0.8388
+        },
+        "granite": {
+          "n": 24,
+          "win_rate": 0.625,
+          "wins": 15,
+          "p_value": 0.3075
+        },
+        "cross_species_Q_to_G": {
+          "n": 24,
+          "win_rate": 0.5417,
+          "wins": 13,
+          "p_value": 0.8388
+        },
+        "cross_species_G_to_Q": {
+          "n": 24,
+          "win_rate": 0.5417,
+          "wins": 13,
+          "p_value": 0.8388
+        }
+      },
+      "conjugate_6D_M_rem_operator": {
+        "consensus": {
+          "n": 24,
+          "win_rate": 0.4583,
+          "wins": 11,
+          "p_value": 0.8388
+        },
+        "qwen": {
+          "n": 24,
+          "win_rate": 0.5,
+          "wins": 12,
+          "p_value": 1.0
+        },
+        "granite": {
+          "n": 24,
+          "win_rate": 0.5417,
+          "wins": 13,
+          "p_value": 0.8388
+        },
+        "cross_species_Q_to_G": {
+          "n": 24,
+          "win_rate": 0.4583,
+          "wins": 11,
+          "p_value": 0.8388
+        },
+        "cross_species_G_to_Q": {
+          "n": 24,
+          "win_rate": 0.5417,
+          "wins": 13,
+          "p_value": 0.8388
+        }
+      },
+      "baselines": {
+        "length_longer_wins": {
+          "n": 24,
+          "win_rate": 0.6458,
+          "wins": 16,
+          "p_value": 0.1516
+        },
+        "length_shorter_wins": {
+          "n": 24,
+          "win_rate": 0.3542,
+          "wins": 8,
+          "p_value": 0.1516
+        },
+        "study5_locked_tfidf_pair_baseline": {
+          "n": 24,
+          "win_rate": 0.5417,
+          "wins": 13,
+          "p_value": 0.8388
+        },
+        "mean_word_diff_struct_minus_other": 1.375
+      },
+      "case_shuffle_causal_proof": {
+        "v1_1_8wt_consensus": {
+          "n_perms": 100,
+          "intact_wr": 0.5,
+          "shuffled_mean_wr": 0.4833,
+          "shuffled_std_wr": 0.0878,
+          "drop_from_intact_pp": 1.67,
+          "derangement_wr": 0.5,
+          "derangement_p_vs_50": 1.0,
+          "paired_mcnemar_p_vs_intact": 1.0,
+          "unconditional_bias_leak_flag": false
+        },
+        "conjugate_6D_M_rem_consensus": {
+          "n_perms": 100,
+          "intact_wr": 0.4583,
+          "shuffled_mean_wr": 0.4646,
+          "shuffled_std_wr": 0.0951,
+          "drop_from_intact_pp": -0.63,
+          "derangement_wr": 0.4167,
+          "derangement_p_vs_50": 0.5413,
+          "paired_mcnemar_p_vs_intact": 1.0,
+          "unconditional_bias_leak_flag": false
+        }
+      },
+      "rotational_vs_radial_geometry": {
+        "consensus": {
+          "slot0_structural": {
+            "mean_orth_rotational_frac": 0.794,
+            "mean_radial_pullback_cos": 0.5093,
+            "mean_shift_norm": 3.7807
+          },
+          "slot1_control_or_varnish": {
+            "mean_orth_rotational_frac": 0.7979,
+            "mean_radial_pullback_cos": 0.4957,
+            "mean_shift_norm": 3.7042
+          },
+          "empirical_M_post_skew_norm_frac": 0.5657,
+          "empirical_M_post_cos_vs_study5": -0.0025
+        },
+        "qwen": {
+          "slot0_structural": {
+            "mean_orth_rotational_frac": 0.7961,
+            "mean_radial_pullback_cos": 0.5283,
+            "mean_shift_norm": 4.7942
+          },
+          "slot1_control_or_varnish": {
+            "mean_orth_rotational_frac": 0.8011,
+            "mean_radial_pullback_cos": 0.5192,
+            "mean_shift_norm": 4.717
+          },
+          "empirical_M_post_skew_norm_frac": 0.5355,
+          "empirical_M_post_cos_vs_study5": 0.0665
+        },
+        "granite": {
+          "slot0_structural": {
+            "mean_orth_rotational_frac": 0.7889,
+            "mean_radial_pullback_cos": 0.5211,
+            "mean_shift_norm": 3.5985
+          },
+          "slot1_control_or_varnish": {
+            "mean_orth_rotational_frac": 0.7889,
+            "mean_radial_pullback_cos": 0.5097,
+            "mean_shift_norm": 3.5484
+          },
+          "empirical_M_post_skew_norm_frac": 0.6764,
+          "empirical_M_post_cos_vs_study5": -0.0061
+        }
+      }
+    },
+    "synthetic_placebo_pairs": {
+      "pair_set": "Synthetic_Placebo_Pairs",
+      "n_pairs": 93,
+      "v1_1_8wt_bilinear_law": {
+        "consensus": {
+          "n": 93,
+          "win_rate": 0.5591,
+          "wins": 52,
+          "p_value": 0.2997
+        },
+        "qwen": {
+          "n": 93,
+          "win_rate": 0.5699,
+          "wins": 53,
+          "p_value": 0.2132
+        },
+        "granite": {
+          "n": 93,
+          "win_rate": 0.5054,
+          "wins": 47,
+          "p_value": 1.0
+        },
+        "cross_species_Q_to_G": {
+          "n": 93,
+          "win_rate": 0.5054,
+          "wins": 47,
+          "p_value": 1.0
+        },
+        "cross_species_G_to_Q": {
+          "n": 93,
+          "win_rate": 0.5591,
+          "wins": 52,
+          "p_value": 0.2997
+        }
+      },
+      "conjugate_6D_M_rem_operator": {
+        "consensus": {
+          "n": 93,
+          "win_rate": 0.5699,
+          "wins": 53,
+          "p_value": 0.2132
+        },
+        "qwen": {
+          "n": 93,
+          "win_rate": 0.5914,
+          "wins": 55,
+          "p_value": 0.09657
+        },
+        "granite": {
+          "n": 93,
+          "win_rate": 0.5591,
+          "wins": 52,
+          "p_value": 0.2997
+        },
+        "cross_species_Q_to_G": {
+          "n": 93,
+          "win_rate": 0.5269,
+          "wins": 49,
+          "p_value": 0.6785
+        },
+        "cross_species_G_to_Q": {
+          "n": 93,
+          "win_rate": 0.6022,
+          "wins": 56,
+          "p_value": 0.06139
+        }
+      },
+      "baselines": {
+        "length_longer_wins": {
+          "n": 93,
+          "win_rate": 0.4194,
+          "wins": 39,
+          "p_value": 0.1462
+        },
+        "length_shorter_wins": {
+          "n": 93,
+          "win_rate": 0.5806,
+          "wins": 54,
+          "p_value": 0.1462
+        },
+        "study5_locked_tfidf_pair_baseline": {
+          "n": 93,
+          "win_rate": 0.4516,
+          "wins": 42,
+          "p_value": 0.4069
+        },
+        "mean_word_diff_struct_minus_other": 0.3763
+      },
+      "case_shuffle_causal_proof": {
+        "v1_1_8wt_consensus": {
+          "n_perms": 100,
+          "intact_wr": 0.5591,
+          "shuffled_mean_wr": 0.5295,
+          "shuffled_std_wr": 0.0386,
+          "drop_from_intact_pp": 2.96,
+          "derangement_wr": 0.4946,
+          "derangement_p_vs_50": 1.0,
+          "paired_mcnemar_p_vs_intact": 0.4514,
+          "unconditional_bias_leak_flag": false
+        },
+        "conjugate_6D_M_rem_consensus": {
+          "n_perms": 100,
+          "intact_wr": 0.5699,
+          "shuffled_mean_wr": 0.541,
+          "shuffled_std_wr": 0.0408,
+          "drop_from_intact_pp": 2.89,
+          "derangement_wr": 0.5376,
+          "derangement_p_vs_50": 0.5341,
+          "paired_mcnemar_p_vs_intact": 0.766,
+          "unconditional_bias_leak_flag": false
+        }
+      },
+      "rotational_vs_radial_geometry": {
+        "consensus": {
+          "slot0_structural": {
+            "mean_orth_rotational_frac": 0.732,
+            "mean_radial_pullback_cos": 0.6177,
+            "mean_shift_norm": 3.8727
+          },
+          "slot1_control_or_varnish": {
+            "mean_orth_rotational_frac": 0.7204,
+            "mean_radial_pullback_cos": 0.6283,
+            "mean_shift_norm": 3.827
+          },
+          "empirical_M_post_skew_norm_frac": 0.7653,
+          "empirical_M_post_cos_vs_study5": 0.038
+        },
+        "qwen": {
+          "slot0_structural": {
+            "mean_orth_rotational_frac": 0.7493,
+            "mean_radial_pullback_cos": 0.6154,
+            "mean_shift_norm": 4.6197
+          },
+          "slot1_control_or_varnish": {
+            "mean_orth_rotational_frac": 0.7407,
+            "mean_radial_pullback_cos": 0.625,
+            "mean_shift_norm": 4.5382
+          },
+          "empirical_M_post_skew_norm_frac": 0.6204,
+          "empirical_M_post_cos_vs_study5": 0.0809
+        },
+        "granite": {
+          "slot0_structural": {
+            "mean_orth_rotational_frac": 0.7219,
+            "mean_radial_pullback_cos": 0.6282,
+            "mean_shift_norm": 3.8621
+          },
+          "slot1_control_or_varnish": {
+            "mean_orth_rotational_frac": 0.7189,
+            "mean_radial_pullback_cos": 0.6279,
+            "mean_shift_norm": 3.9088
+          },
+          "empirical_M_post_skew_norm_frac": 0.7651,
+          "empirical_M_post_cos_vs_study5": 0.0267
+        }
+      }
+    },
+    "wild_4quartile_trajectory_curl": {
+      "n_incidents": 280,
+      "n_transitions_per_model": 840,
+      "study5_reference_curl_norm_frac": [
+        0.2788,
+        0.2793
+      ],
+      "qwen_curl_norm_frac": 0.132,
+      "granite_curl_norm_frac": 0.1732,
+      "qwen_imag_eig_energy_frac": 0.0061,
+      "granite_imag_eig_energy_frac": 0.0097,
+      "L_cross_species_frob_cos": 0.9773,
+      "L_cross_species_p": 0.0002,
+      "S_grad_cross_species_frob_cos": 0.9868,
+      "S_grad_cross_species_p": 0.0002,
+      "J_curl_cross_species_frob_cos": 0.6102,
+      "J_curl_cross_species_p": 0.0002,
+      "J_curl_null_sd": 0.1028,
+      "study5_to_wild_transfer": {
+        "qwen_cos_L_S_J": [
+          0.8976,
+          0.938,
+          0.1289
+        ],
+        "granite_cos_L_S_J": [
+          0.8792,
+          0.9162,
+          0.263
+        ],
+        "qwen_zeroshot_s5_r2_L_vs_S": [
+          0.4021,
+          0.4261
+        ],
+        "granite_zeroshot_s5_r2_L_vs_S": [
+          0.3608,
+          0.3751
+        ],
+        "qwen_curl_r2_lift_pp": -2.41,
+        "granite_curl_r2_lift_pp": -1.44
+      },
+      "sym_skew_err_max": 0.0
+    }
+  },
+  "audit4_wild_isotopes": {
+    "A2_Congestion_Thrashing": {
+      "study5_physical_hypothesis": "Pole+ (Internal recovery/state-switching thrashing) vs. Pole- (Spatial/queue-slot reshuffling gridlock)",
+      "study5_noncs_axis_cos_qg": 0.9696,
+      "consensus_assigned_hard": {
+        "n": 34,
+        "underpowered": false,
+        "pearson_r": 0.8088,
+        "pearson_p": 7.141e-09,
+        "spearman_rho": 0.751,
+        "spearman_p": 3.118e-07,
+        "sign_agreement_raw_zero": 0.8235,
+        "sign_agree_count_raw_zero": 28,
+        "binom_p_raw_zero": 9.756e-05,
+        "sign_agreement_centered": 0.8235,
+        "sign_agree_count_centered": 28,
+        "binom_p_centered": 9.756e-05,
+        "pole_industry_entropy_norm": [
+          0.9212,
+          0.8691
+        ],
+        "top5_pole_plus": [
+          {
+            "incident_id": "avi_054",
+            "industry": "Aviation_Transport",
+            "incident_date": "2025-08-23",
+            "is_post_cutoff": true,
+            "title": "Uncontrolled launching of fast rescue craft from Lord of the Isles during a training exercise",
+            "source_url": "https://www.gov.uk/maib-reports/uncontrolled-launching-of-fast-rescue-craft-from-lord-of-the-isles-during-a-training-exercise",
+            "score_qwen": 0.3239,
+            "score_granite": 0.6747,
+            "score_consensus": 0.4993,
+            "excerpt": "Completed preliminary assessment (PA) summary 1/25: Lord of the Isles. At 1645 on 23 August 2025, the crew of the passenger/car ferry Lord of the Isles were carrying out an exercise involving the launch of the vessel's fast rescue craft..."
+          },
+          {
+            "incident_id": "sre_066",
+            "industry": "Software_Cloud_SRE",
+            "incident_date": "2026-11-15",
+            "is_post_cutoff": true,
+            "title": "2026-11-15: Gitaly disk space predicted to hit capacity within 6h",
+            "source_url": "https://gitlab.com/gitlab-com/gl-infra/production/-/work_items/23494",
+            "score_qwen": 0.3879,
+            "score_granite": 0.5388,
+            "score_consensus": 0.4634,
+            "excerpt": "Gitaly disk space predicted to hit capacity within 6h (Severity 3). Problem: We have excessive concurrent cloning of a repository over 200 GB, which caused disk usage on one Gitaly server to rise; it increased again when the cloning..."
+          },
+          {
+            "incident_id": "avi_035",
+            "industry": "Aviation_Transport",
+            "incident_date": "2025-05-01",
+            "is_post_cutoff": false,
+            "title": "Man overboard from the potting vessel Wilaya (M36) with the loss of 1 life",
+            "source_url": "https://www.gov.uk/maib-reports/man-overboard-from-the-potting-vessel-wilaya-m36-with-the-loss-of-1-life",
+            "score_qwen": 0.2983,
+            "score_granite": 0.483,
+            "score_consensus": 0.3906,
+            "excerpt": "At about 1330 on 1 May 2025, a deckhand on the UK registered potting vessel Wilaya was dragged overboard by the deploying gear after his foot became caught in a bight of rope. The unresponsive deckhand was promptly recovered on board."
+          },
+          {
+            "incident_id": "eng_034",
+            "industry": "Energy_Industrial_Grid",
+            "incident_date": "2025-06-30",
+            "is_post_cutoff": false,
+            "title": "NRC EN 57791 (IRIS NDT)",
+            "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250630en#en57791",
+            "score_qwen": 0.3789,
+            "score_granite": 0.4015,
+            "score_consensus": 0.3902,
+            "excerpt": "On June 30, 2025, the licensee was performing radiography at a temporary jobsite at the HF Sinclair Refinery with a SPEC-150 camera using a 1.474 Tbq Ir-192 source. With the source extended, a crankout came into contact with a hot pipe,..."
+          },
+          {
+            "incident_id": "sre_061",
+            "industry": "Software_Cloud_SRE",
+            "incident_date": "2026-11-04",
+            "is_post_cutoff": true,
+            "title": "2026-11-04: Persistent volume claim storage-mimir-store-gateway-us-east1-b-0 nearing capacity",
+            "source_url": "https://gitlab.com/gitlab-com/gl-infra/production/-/work_items/23412",
+            "score_qwen": 0.3629,
+            "score_granite": 0.2966,
+            "score_consensus": 0.3298,
+            "excerpt": "Persistent volume claim storage-mimir-store-gateway-us-east1-b-0 nearing capacity (Severity 4). Problem: Ops Mimir store-gateway storage approached capacity, with the fullest PVC at 90% utilization and two others above 85%."
+          }
+        ],
+        "top5_pole_minus": [
+          {
+            "incident_id": "sre_018",
+            "industry": "Software_Cloud_SRE",
+            "incident_date": "2023-01-17",
+            "is_post_cutoff": false,
+            "title": "2023-01-17 asw-b2-codfw failure redux",
+            "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2023-01-17_asw-b2-codfw_failure_redux",
+            "score_qwen": -0.6089,
+            "score_granite": -0.5881,
+            "score_consensus": -0.5985,
+            "excerpt": "Two main issues happened during this window:. # The prep work to bring online the replacement switch from the prior incident triggered a Junos bug which brought instability in row B (mostly impacting connectivity between the different..."
+          },
+          {
+            "incident_id": "sre_010",
+            "industry": "Software_Cloud_SRE",
+            "incident_date": "2022-07-11",
+            "is_post_cutoff": false,
+            "title": "2022-07-11 Shellbox and parsoid saturation",
+            "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2022-07-11_Shellbox_and_parsoid_saturation",
+            "score_qwen": -0.5119,
+            "score_granite": -0.4998,
+            "score_consensus": -0.5059,
+            "excerpt": "The reason appears to be background parsing associated with VisualEditor. The MWExtensionDialog as used in Score has the default 0.25s debounce preview, meaning we're shelling out to Lilypond through Shellbox every quarter-second while..."
+          },
+          {
+            "incident_id": "med_001",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2023-05-22",
+            "is_post_cutoff": false,
+            "title": "FDA Device Recall 92659: Universal Meditech Inc. was violatively distributing PrestiBio\" Breastmilk Alcohol Test Strip, DiagnosUS",
+            "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:201983",
+            "score_qwen": -0.3482,
+            "score_granite": -0.5434,
+            "score_consensus": -0.4458,
+            "excerpt": "Medical device operational context: One Step Pregnancy Test REF 100-01. Failure mechanism and clinical hazard: Universal Meditech Inc. was violatively distributing PrestiBio\" Breastmilk Alcohol Test Strip, DiagnosUS SARS-CoV-2 Antibody..."
+          },
+          {
+            "incident_id": "sre_007",
+            "industry": "Software_Cloud_SRE",
+            "incident_date": "2022-03-31",
+            "is_post_cutoff": false,
+            "title": "2022-03-31 api errors",
+            "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2022-03-31_api_errors",
+            "score_qwen": -0.2808,
+            "score_granite": -0.5846,
+            "score_consensus": -0.4327,
+            "excerpt": "After a code change [https://gerrit.wikimedia.org/r/c/mediawiki/extensions/CentralAuth/+/773913 rolled out in this week's train, the GlobalUsersPager class (part of CentralAuth) produced expensive DB queries that exhausted resources on..."
+          },
+          {
+            "incident_id": "avi_065",
+            "industry": "Aviation_Transport",
+            "incident_date": "2026-01-07",
+            "is_post_cutoff": true,
+            "title": "Contact of the roll-on/roll-off passenger ferry Stena Estrid with a jetty, resulting in a hull puncture and engine room flooding",
+            "source_url": "https://www.gov.uk/maib-reports/contact-of-the-roll-on-slash-roll-off-passenger-ferry-stena-estrid-with-a-jetty-resulting-in-a-hull-puncture-and-engine-room-flooding",
+            "score_qwen": -0.5163,
+            "score_granite": -0.3319,
+            "score_consensus": -0.4241,
+            "excerpt": "Completed preliminary assessment (PA) summary 3/2026: Stena Estrid. At 0750 on 7 January 2026, the roll-on/roll-off passenger (RoPax) ferry Stena Estrid, operating its regular route from Dublin, Ireland, made contact with an unprotected..."
+          }
+        ]
+      },
+      "top32_affinity_sensitivity": {
+        "n": 32,
+        "underpowered": false,
+        "pearson_r": 0.8678,
+        "pearson_p": 1.274e-10,
+        "spearman_rho": 0.7687,
+        "spearman_p": 2.771e-07,
+        "sign_agreement_raw_zero": 0.8438,
+        "sign_agree_count_raw_zero": 27,
+        "binom_p_raw_zero": 5.654e-05,
+        "sign_agreement_centered": 0.7812,
+        "sign_agree_count_centered": 25,
+        "binom_p_centered": 0.001051,
+        "pole_industry_entropy_norm": [
+          0.7309,
+          0.7733
+        ],
+        "top5_pole_plus": [
+          {
+            "incident_id": "avi_019",
+            "industry": "Aviation_Transport",
+            "incident_date": "2024-12-13",
+            "is_post_cutoff": false,
+            "title": "Report 09/2025: Buffer stop collision at London Bridge station",
+            "source_url": "https://www.gov.uk/raib-reports/report-09-slash-2025-buffer-stop-collision-at-london-bridge-station",
+            "score_qwen": 0.5561,
+            "score_granite": 0.5918,
+            "score_consensus": 0.5739,
+            "excerpt": "At around 15:45 on Friday 13 December 2024, a passenger train operated by Southern Railway struck the buffer stop on arrival in platform 12 at London Bridge station at a speed of around 2.3 mph (3.7 km/h). There were no reported..."
+          },
+          {
+            "incident_id": "avi_054",
+            "industry": "Aviation_Transport",
+            "incident_date": "2025-08-23",
+            "is_post_cutoff": true,
+            "title": "Uncontrolled launching of fast rescue craft from Lord of the Isles during a training exercise",
+            "source_url": "https://www.gov.uk/maib-reports/uncontrolled-launching-of-fast-rescue-craft-from-lord-of-the-isles-during-a-training-exercise",
+            "score_qwen": 0.3239,
+            "score_granite": 0.6747,
+            "score_consensus": 0.4993,
+            "excerpt": "Completed preliminary assessment (PA) summary 1/25: Lord of the Isles. At 1645 on 23 August 2025, the crew of the passenger/car ferry Lord of the Isles were carrying out an exercise involving the launch of the vessel's fast rescue craft..."
+          },
+          {
+            "incident_id": "sre_066",
+            "industry": "Software_Cloud_SRE",
+            "incident_date": "2026-11-15",
+            "is_post_cutoff": true,
+            "title": "2026-11-15: Gitaly disk space predicted to hit capacity within 6h",
+            "source_url": "https://gitlab.com/gitlab-com/gl-infra/production/-/work_items/23494",
+            "score_qwen": 0.3879,
+            "score_granite": 0.5388,
+            "score_consensus": 0.4634,
+            "excerpt": "Gitaly disk space predicted to hit capacity within 6h (Severity 3). Problem: We have excessive concurrent cloning of a repository over 200 GB, which caused disk usage on one Gitaly server to rise; it increased again when the cloning..."
+          },
+          {
+            "incident_id": "avi_050",
+            "industry": "Aviation_Transport",
+            "incident_date": "2025-08-09",
+            "is_post_cutoff": true,
+            "title": "Report 11/2026: Unsafe movement of locomotives being coupled on the Bluebell Railway",
+            "source_url": "https://www.gov.uk/raib-reports/report-11-slash-2026-unsafe-movement-of-locomotives-being-coupled-on-the-bluebell-railway",
+            "score_qwen": 0.3922,
+            "score_granite": 0.4408,
+            "score_consensus": 0.4165,
+            "excerpt": "At around 15:00 on Saturday 9 August 2025, a shunter was coupling two steam locomotives together when they unexpectedly moved while the shunter was in between them. The locomotives moved around 3 metres (10 feet) before the movement was..."
+          },
+          {
+            "incident_id": "avi_035",
+            "industry": "Aviation_Transport",
+            "incident_date": "2025-05-01",
+            "is_post_cutoff": false,
+            "title": "Man overboard from the potting vessel Wilaya (M36) with the loss of 1 life",
+            "source_url": "https://www.gov.uk/maib-reports/man-overboard-from-the-potting-vessel-wilaya-m36-with-the-loss-of-1-life",
+            "score_qwen": 0.2983,
+            "score_granite": 0.483,
+            "score_consensus": 0.3906,
+            "excerpt": "At about 1330 on 1 May 2025, a deckhand on the UK registered potting vessel Wilaya was dragged overboard by the deploying gear after his foot became caught in a bight of rope. The unresponsive deckhand was promptly recovered on board."
+          }
+        ],
+        "top5_pole_minus": [
+          {
+            "incident_id": "sre_018",
+            "industry": "Software_Cloud_SRE",
+            "incident_date": "2023-01-17",
+            "is_post_cutoff": false,
+            "title": "2023-01-17 asw-b2-codfw failure redux",
+            "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2023-01-17_asw-b2-codfw_failure_redux",
+            "score_qwen": -0.6089,
+            "score_granite": -0.5881,
+            "score_consensus": -0.5985,
+            "excerpt": "Two main issues happened during this window:. # The prep work to bring online the replacement switch from the prior incident triggered a Junos bug which brought instability in row B (mostly impacting connectivity between the different..."
+          },
+          {
+            "incident_id": "sre_010",
+            "industry": "Software_Cloud_SRE",
+            "incident_date": "2022-07-11",
+            "is_post_cutoff": false,
+            "title": "2022-07-11 Shellbox and parsoid saturation",
+            "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2022-07-11_Shellbox_and_parsoid_saturation",
+            "score_qwen": -0.5119,
+            "score_granite": -0.4998,
+            "score_consensus": -0.5059,
+            "excerpt": "The reason appears to be background parsing associated with VisualEditor. The MWExtensionDialog as used in Score has the default 0.25s debounce preview, meaning we're shelling out to Lilypond through Shellbox every quarter-second while..."
+          },
+          {
+            "incident_id": "med_001",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2023-05-22",
+            "is_post_cutoff": false,
+            "title": "FDA Device Recall 92659: Universal Meditech Inc. was violatively distributing PrestiBio\" Breastmilk Alcohol Test Strip, DiagnosUS",
+            "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:201983",
+            "score_qwen": -0.3482,
+            "score_granite": -0.5434,
+            "score_consensus": -0.4458,
+            "excerpt": "Medical device operational context: One Step Pregnancy Test REF 100-01. Failure mechanism and clinical hazard: Universal Meditech Inc. was violatively distributing PrestiBio\" Breastmilk Alcohol Test Strip, DiagnosUS SARS-CoV-2 Antibody..."
+          },
+          {
+            "incident_id": "med_055",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2026-08-12",
+            "is_post_cutoff": true,
+            "title": "FDA Device Recall 99701: Medtronic identified through donor record review that the donor for Medtronic batch",
+            "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:222236",
+            "score_qwen": -0.2542,
+            "score_granite": -0.3737,
+            "score_consensus": -0.3139,
+            "excerpt": "Medical device operational context: Grafton\" DBM and Grafton Plus\" DBM contain demineralized human bone tissue combined with an inert additive to yield a demineralized bone matrix (DBM) allograft product having a particular physical..."
+          },
+          {
+            "incident_id": "sre_011",
+            "industry": "Software_Cloud_SRE",
+            "incident_date": "2022-07-20",
+            "is_post_cutoff": false,
+            "title": "2022-07-20 network interruption",
+            "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2022-07-20_network_interruption",
+            "score_qwen": -0.218,
+            "score_granite": -0.2516,
+            "score_consensus": -0.2348,
+            "excerpt": "At 03:16, the top-of-rack switch asw2-c-eqiad virtual chassis lost connectivity to FPC5, partitioning the network. This caused a hard down event for all hosts in rack C5 (netbox)."
+          }
+        ]
+      }
+    },
+    "A8_Cascading_Spillover": {
+      "study5_physical_hypothesis": "Pole+ (Continuum/border-zone stress redistribution) vs. Pole- (Discrete node-to-node rerouting cascade)",
+      "study5_noncs_axis_cos_qg": 0.9233,
+      "consensus_assigned_hard": {
+        "n": 38,
+        "underpowered": false,
+        "pearson_r": 0.623,
+        "pearson_p": 2.946e-05,
+        "spearman_rho": 0.5181,
+        "spearman_p": 0.0008626,
+        "sign_agreement_raw_zero": 0.7105,
+        "sign_agree_count_raw_zero": 27,
+        "binom_p_raw_zero": 0.006926,
+        "sign_agreement_centered": 0.7895,
+        "sign_agree_count_centered": 30,
+        "binom_p_centered": 0.000236,
+        "pole_industry_entropy_norm": [
+          0.755,
+          0.8565
+        ],
+        "top5_pole_plus": [
+          {
+            "incident_id": "med_041",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2025-08-28",
+            "is_post_cutoff": true,
+            "title": "FDA Device Recall 97607: A software defect in version v1.15.0 of the G6 Android app can",
+            "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:216085",
+            "score_qwen": 0.5597,
+            "score_granite": 0.6852,
+            "score_consensus": 0.6225,
+            "excerpt": "Medical device operational context: Brand Name: Dexcom G6 Continuous Glucose Monitoring System Product Name: Dexcom G6 and G6 Pro Android US CGM App Model/Catalog Number: SW11678 Software Version: version 1.15.0 Product Description:..."
+          },
+          {
+            "incident_id": "eng_002",
+            "industry": "Energy_Industrial_Grid",
+            "incident_date": "2024-12-24",
+            "is_post_cutoff": false,
+            "title": "NRC EN 57481 (Mitsubishi Chemical America, Inc.): AGREEMENT STATE REPORT - DAMAGED SAFETY INSTRUMENT",
+            "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2024/20241224en#en57481",
+            "score_qwen": 0.4079,
+            "score_granite": 0.2716,
+            "score_consensus": 0.3398,
+            "excerpt": "At approximately 2100 EST, on December 24, 2024, the licensee's staff noticed a tear in the Mylar window on one of their Thermo-Fisher FC-185 beta gauges, thus causing the system to be shut down. The system was put back into service at..."
+          },
+          {
+            "incident_id": "eng_062",
+            "industry": "Energy_Industrial_Grid",
+            "incident_date": "2026-10-30",
+            "is_post_cutoff": true,
+            "title": "NRC EN 58522 (Delgado Cardiovascular Associates)",
+            "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2026/20261112en#en58522",
+            "score_qwen": 0.1587,
+            "score_granite": 0.4859,
+            "score_consensus": 0.3223,
+            "excerpt": "AGREEMENT STATE REPORT - UNPLANNED CONTAMINATION. \"On October 30, 2026, while changing out a rubidium-82 generator, the technician exchanging the generator observed a leak which resulted in an estimated 3-milliliter release of liquid."
+          },
+          {
+            "incident_id": "avi_002",
+            "industry": "Aviation_Transport",
+            "incident_date": "2023-02-24",
+            "is_post_cutoff": false,
+            "title": "Girting and capsize of tug Biter with the loss of two lives while assisting passenger vessel Hebridean Princess",
+            "source_url": "https://www.gov.uk/maib-reports/girting-and-capsize-of-tug-biter-with-the-loss-of-two-lives-while-assisting-passenger-vessel-hebridean-princess",
+            "score_qwen": 0.4771,
+            "score_granite": 0.125,
+            "score_consensus": 0.3011,
+            "excerpt": "At about 1527 on 24 February 2023, the twin screw conventional tug Biter girted and capsized off Greenock, Scotland while attached to the stern of the passenger vessel Hebridean Princess, which was making its approach to James Watt..."
+          },
+          {
+            "incident_id": "avi_006",
+            "industry": "Aviation_Transport",
+            "incident_date": "2023-12-13",
+            "is_post_cutoff": false,
+            "title": "Fall overboard from the crab potting vessel Amadeus (TH7) with the loss of 1 life",
+            "source_url": "https://www.gov.uk/maib-reports/fall-overboard-from-the-crab-potting-vessel-amadeus-th7-with-the-loss-of-1-life",
+            "score_qwen": 0.4396,
+            "score_granite": 0.1191,
+            "score_consensus": 0.2794,
+            "excerpt": "At about 0009 on 13 December 2023, a deckhand on the UK registered crab potting vessel Amadeus fell overboard while recovering crab pots in rough seas in the German Bight, North Sea. Despite immediate recovery attempts, the deckhand..."
+          }
+        ],
+        "top5_pole_minus": [
+          {
+            "incident_id": "med_051",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2025-10-29",
+            "is_post_cutoff": true,
+            "title": "FDA MDR 16371353: VENTILATOR, NON-CONTINUOUS (RESPIRATOR)",
+            "source_url": "https://api.fda.gov/device/event.json?search=mdr_report_key:16371353",
+            "score_qwen": -0.584,
+            "score_granite": -0.3998,
+            "score_consensus": -0.4919,
+            "excerpt": "The manufacturer was contacted in reference to the voluntary field safety notice / recall notification related to the sound abatement foam in certain cpap, bipap, and mechanical ventilator devices. The manufacturer received information..."
+          },
+          {
+            "incident_id": "med_054",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2026-02-02",
+            "is_post_cutoff": true,
+            "title": "FDA MDR 19194766: LAPAROSCOPE, GYNECOLOGIC",
+            "source_url": "https://api.fda.gov/device/event.json?search=mdr_report_key:19194766",
+            "score_qwen": -0.1297,
+            "score_granite": -0.5499,
+            "score_consensus": -0.3398,
+            "excerpt": "It was reported the subject device had a problem with the image (image disappears, no images). The issue occurred during an inguinal hernia procedure."
+          },
+          {
+            "incident_id": "med_024",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2024-06-18",
+            "is_post_cutoff": false,
+            "title": "FDA MDR 12358290: VENTILATOR, CONTINUOUS, FACILITY USE",
+            "source_url": "https://api.fda.gov/device/event.json?search=mdr_report_key:12358290",
+            "score_qwen": -0.2634,
+            "score_granite": -0.3856,
+            "score_consensus": -0.3245,
+            "excerpt": "The manufacturer received information alleging a ventilator powered off and failed to power back on. There was no harm or injury reported."
+          },
+          {
+            "incident_id": "sre_063",
+            "industry": "Software_Cloud_SRE",
+            "incident_date": "2026-11-11",
+            "is_post_cutoff": true,
+            "title": "2026-11-11: Increated ingestion latency on DIP with garbaged messages",
+            "source_url": "https://gitlab.com/gitlab-com/gl-infra/production/-/work_items/23463",
+            "score_qwen": -0.1066,
+            "score_granite": -0.4298,
+            "score_consensus": -0.2682,
+            "excerpt": "Increated ingestion latency on DIP with garbaged messages (Severity 3). Problem: We received four malformed, oversized Snowplow requests that repeatedly retried and could not be processed, adding pressure to ingestion systems."
+          },
+          {
+            "incident_id": "avi_070",
+            "industry": "Aviation_Transport",
+            "incident_date": "2026-06-04",
+            "is_post_cutoff": true,
+            "title": "AAIB Annual Safety Review 2025",
+            "source_url": "https://www.gov.uk/aaib-reports/aaib-annual-safety-review-2025",
+            "score_qwen": -0.1968,
+            "score_granite": -0.1232,
+            "score_consensus": -0.16,
+            "excerpt": "The Air Accidents Investigation Branch (AAIB) has published its Annual Safety Review which provides an overview of occurrences notified to the AAIB in 2025 as well as the safety action taken or planned in response to AAIB investigations..."
+          }
+        ]
+      },
+      "top32_affinity_sensitivity": {
+        "n": 32,
+        "underpowered": false,
+        "pearson_r": 0.5999,
+        "pearson_p": 0.0002846,
+        "spearman_rho": 0.5513,
+        "spearman_p": 0.001074,
+        "sign_agreement_raw_zero": 0.625,
+        "sign_agree_count_raw_zero": 20,
+        "binom_p_raw_zero": 0.1077,
+        "sign_agreement_centered": 0.6875,
+        "sign_agree_count_centered": 22,
+        "binom_p_centered": 0.02505,
+        "pole_industry_entropy_norm": [
+          0.7743,
+          0.8365
+        ],
+        "top5_pole_plus": [
+          {
+            "incident_id": "avi_046",
+            "industry": "Aviation_Transport",
+            "incident_date": "2025-07-03",
+            "is_post_cutoff": false,
+            "title": "AAIB investigation to Z-1RA Stummelflitzer, G-ZIRA, 3 March 2026",
+            "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-z-1ra-stummelflitzer-g-zira-3-march-2026",
+            "score_qwen": 0.3662,
+            "score_granite": 0.3672,
+            "score_consensus": 0.3667,
+            "excerpt": "On the day of the accident the pilot conducted two flights in the aircraft. Prior to the first flight, the pilot performed a full pre-flight inspection, including a fuel drain check for water."
+          },
+          {
+            "incident_id": "eng_062",
+            "industry": "Energy_Industrial_Grid",
+            "incident_date": "2026-10-30",
+            "is_post_cutoff": true,
+            "title": "NRC EN 58522 (Delgado Cardiovascular Associates)",
+            "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2026/20261112en#en58522",
+            "score_qwen": 0.1587,
+            "score_granite": 0.4859,
+            "score_consensus": 0.3223,
+            "excerpt": "AGREEMENT STATE REPORT - UNPLANNED CONTAMINATION. \"On October 30, 2026, while changing out a rubidium-82 generator, the technician exchanging the generator observed a leak which resulted in an estimated 3-milliliter release of liquid."
+          },
+          {
+            "incident_id": "avi_052",
+            "industry": "Aviation_Transport",
+            "incident_date": "2025-08-16",
+            "is_post_cutoff": true,
+            "title": "AAIB investigation to LAK-17B FES Mini, G-CLTX",
+            "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-lak-17b-fes-mini-g-cltx",
+            "score_qwen": 0.1612,
+            "score_granite": 0.4569,
+            "score_consensus": 0.3091,
+            "excerpt": "During a winch launch there was an uncommanded deployment of the glider's airbrakes. This was not noticed by the pilot, but the aircraft's sink rate and low airspeed caused him to immediately attempt a landing."
+          },
+          {
+            "incident_id": "avi_002",
+            "industry": "Aviation_Transport",
+            "incident_date": "2023-02-24",
+            "is_post_cutoff": false,
+            "title": "Girting and capsize of tug Biter with the loss of two lives while assisting passenger vessel Hebridean Princess",
+            "source_url": "https://www.gov.uk/maib-reports/girting-and-capsize-of-tug-biter-with-the-loss-of-two-lives-while-assisting-passenger-vessel-hebridean-princess",
+            "score_qwen": 0.4771,
+            "score_granite": 0.125,
+            "score_consensus": 0.3011,
+            "excerpt": "At about 1527 on 24 February 2023, the twin screw conventional tug Biter girted and capsized off Greenock, Scotland while attached to the stern of the passenger vessel Hebridean Princess, which was making its approach to James Watt..."
+          },
+          {
+            "incident_id": "avi_051",
+            "industry": "Aviation_Transport",
+            "incident_date": "2025-08-14",
+            "is_post_cutoff": true,
+            "title": "Allision of the rigid inflatable boat Peaky Blinder with a navigation beacon with the loss of 2 lives",
+            "source_url": "https://www.gov.uk/maib-reports/allision-of-the-rigid-inflatable-boat-peaky-blinder-with-a-navigation-beacon-with-the-loss-of-2-lives",
+            "score_qwen": 0.3283,
+            "score_granite": 0.1589,
+            "score_consensus": 0.2436,
+            "excerpt": "In the evening of 14 August 2025, the rigid inflatable boat (RIB) Peaky Blinder allided with navigation beacon 81 in Portsmouth Harbour. The owner, who was driving the boat, and the two passengers on board were ejected into the water."
+          }
+        ],
+        "top5_pole_minus": [
+          {
+            "incident_id": "med_051",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2025-10-29",
+            "is_post_cutoff": true,
+            "title": "FDA MDR 16371353: VENTILATOR, NON-CONTINUOUS (RESPIRATOR)",
+            "source_url": "https://api.fda.gov/device/event.json?search=mdr_report_key:16371353",
+            "score_qwen": -0.584,
+            "score_granite": -0.3998,
+            "score_consensus": -0.4919,
+            "excerpt": "The manufacturer was contacted in reference to the voluntary field safety notice / recall notification related to the sound abatement foam in certain cpap, bipap, and mechanical ventilator devices. The manufacturer received information..."
+          },
+          {
+            "incident_id": "med_054",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2026-02-02",
+            "is_post_cutoff": true,
+            "title": "FDA MDR 19194766: LAPAROSCOPE, GYNECOLOGIC",
+            "source_url": "https://api.fda.gov/device/event.json?search=mdr_report_key:19194766",
+            "score_qwen": -0.1297,
+            "score_granite": -0.5499,
+            "score_consensus": -0.3398,
+            "excerpt": "It was reported the subject device had a problem with the image (image disappears, no images). The issue occurred during an inguinal hernia procedure."
+          },
+          {
+            "incident_id": "med_024",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2024-06-18",
+            "is_post_cutoff": false,
+            "title": "FDA MDR 12358290: VENTILATOR, CONTINUOUS, FACILITY USE",
+            "source_url": "https://api.fda.gov/device/event.json?search=mdr_report_key:12358290",
+            "score_qwen": -0.2634,
+            "score_granite": -0.3856,
+            "score_consensus": -0.3245,
+            "excerpt": "The manufacturer received information alleging a ventilator powered off and failed to power back on. There was no harm or injury reported."
+          },
+          {
+            "incident_id": "sre_057",
+            "industry": "Software_Cloud_SRE",
+            "incident_date": "2026-11-02",
+            "is_post_cutoff": true,
+            "title": "2026-11-02: 1590.625 unacked PubSub messages delaying Elastic logs",
+            "source_url": "https://gitlab.com/gitlab-com/gl-infra/production/-/work_items/23382",
+            "score_qwen": -0.2016,
+            "score_granite": -0.2436,
+            "score_consensus": -0.2226,
+            "excerpt": "1590.625 unacked PubSub messages delaying Elastic logs (Severity 4). Problem: We're seeing delayed Elastic logs across the Sidekiq, Rails and Workhorse subscriptions, though the backlog is now shrinking."
+          },
+          {
+            "incident_id": "avi_070",
+            "industry": "Aviation_Transport",
+            "incident_date": "2026-06-04",
+            "is_post_cutoff": true,
+            "title": "AAIB Annual Safety Review 2025",
+            "source_url": "https://www.gov.uk/aaib-reports/aaib-annual-safety-review-2025",
+            "score_qwen": -0.1968,
+            "score_granite": -0.1232,
+            "score_consensus": -0.16,
+            "excerpt": "The Air Accidents Investigation Branch (AAIB) has published its Annual Safety Review which provides an overview of occurrences notified to the AAIB in 2025 as well as the safety action taken or planned in response to AAIB investigations..."
+          }
+        ]
+      }
+    },
+    "A6_Buffer_Cliff_Collapse": {
+      "study5_physical_hypothesis": "Study 5 rejected isotope check (Slow cumulative degradation vs. fast transient threshold cliff)",
+      "study5_noncs_axis_cos_qg": 0.8638,
+      "consensus_assigned_hard": {
+        "n": 60,
+        "underpowered": false,
+        "pearson_r": 0.7476,
+        "pearson_p": 6.754e-12,
+        "spearman_rho": 0.736,
+        "spearman_p": 2.077e-11,
+        "sign_agreement_raw_zero": 0.7,
+        "sign_agree_count_raw_zero": 42,
+        "binom_p_raw_zero": 0.001335,
+        "sign_agreement_centered": 0.7833,
+        "sign_agree_count_centered": 47,
+        "binom_p_centered": 6.073e-06,
+        "pole_industry_entropy_norm": [
+          0.6319,
+          0.7636
+        ],
+        "top5_pole_plus": [
+          {
+            "incident_id": "avi_061",
+            "industry": "Aviation_Transport",
+            "incident_date": "2025-10-30",
+            "is_post_cutoff": true,
+            "title": "AAIB investigation to Airbus A319-131, G-EUPS",
+            "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-airbus-a319-131-g-eups",
+            "score_qwen": 0.5814,
+            "score_granite": 0.6556,
+            "score_consensus": 0.6185,
+            "excerpt": "Shortly after takeoff from Edinburgh Airport, the Autopilot (AP) and Autothrust (A/THR) systems disconnected during the climb, followed by a loss of positional information from the Global Positioning Inertial Reference System (GPIRS)...."
+          },
+          {
+            "incident_id": "avi_004",
+            "industry": "Aviation_Transport",
+            "incident_date": "2023-10-05",
+            "is_post_cutoff": false,
+            "title": "AAIB investigation to Cagatay CGT-50, (UAS registration n/a)",
+            "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-cagatay-cgt-50-uas-registration-n-slash-a",
+            "score_qwen": 0.5457,
+            "score_granite": 0.4267,
+            "score_consensus": 0.4862,
+            "excerpt": "While conducting a demonstration flight at Radnor Range the right wing separated from the unmanned aircraft. The remainder of the aircraft descended rapidly, out of control and struck the ground close to personnel who were standing..."
+          },
+          {
+            "incident_id": "med_005",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2023-06-20",
+            "is_post_cutoff": false,
+            "title": "FDA MDR 12447769: COCHLEAR IMPLANT",
+            "source_url": "https://api.fda.gov/device/event.json?search=mdr_report_key:12447769",
+            "score_qwen": 0.452,
+            "score_granite": 0.5091,
+            "score_consensus": 0.4805,
+            "excerpt": "A review of test data indicates an impendence issue. The recipient reportedly will not be pursuing revision surgery."
+          },
+          {
+            "incident_id": "avi_020",
+            "industry": "Aviation_Transport",
+            "incident_date": "2024-12-23",
+            "is_post_cutoff": false,
+            "title": "AAIB investigation to Rockwell Commander 112 TCA, N4698W",
+            "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-rockwell-commander-112-tca-n4698w",
+            "score_qwen": 0.4539,
+            "score_granite": 0.5053,
+            "score_consensus": 0.4796,
+            "excerpt": "Shortly after takeoff from Fife Airport for a brief local flight, closed-circuit television. (CCTV) footage from the airport showed that the aircraft departed from controlled flight, possibly entering an incipient spin."
+          },
+          {
+            "incident_id": "med_004",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2023-06-16",
+            "is_post_cutoff": false,
+            "title": "FDA MDR 10673623: COCHLEAR IMPLANT",
+            "source_url": "https://api.fda.gov/device/event.json?search=mdr_report_key:10673623",
+            "score_qwen": 0.3807,
+            "score_granite": 0.5519,
+            "score_consensus": 0.4663,
+            "excerpt": "The recipient reportedly experienced decreased performance. Programming adjustments were made, and the issue resolved."
+          }
+        ],
+        "top5_pole_minus": [
+          {
+            "incident_id": "sre_068",
+            "industry": "Software_Cloud_SRE",
+            "incident_date": "2026-11-18",
+            "is_post_cutoff": true,
+            "title": "2026-11-18: Concurrency limit queue for Search::ExpireFinderCacheWorker holds 1.51 million jobs",
+            "source_url": "https://gitlab.com/gitlab-com/gl-infra/production/-/work_items/23531",
+            "score_qwen": -0.5997,
+            "score_granite": -0.5986,
+            "score_consensus": -0.5992,
+            "excerpt": "Concurrency limit queue for Search::ExpireFinderCacheWorker holds 1.51 million jobs (Severity 4). Problem: We had about 3.4 million Sidekiq jobs held in concurrency-limit queues for search cache expiry, pipeline schedule deactivation..."
+          },
+          {
+            "incident_id": "med_043",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2025-09-02",
+            "is_post_cutoff": true,
+            "title": "FDA Device Recall 97589: It has been found that when SPOT Fluoro is first turned on,",
+            "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:216012",
+            "score_qwen": -0.4407,
+            "score_granite": -0.0043,
+            "score_consensus": -0.2225,
+            "excerpt": "Medical device operational context: This device is a digital radiography/fluoroscopy system used in a diagnostic and interventional angiography configuration. The system is indicated for use in diagnostic and angiographic procedures for..."
+          },
+          {
+            "incident_id": "med_059",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2026-08-24",
+            "is_post_cutoff": true,
+            "title": "FDA Device Recall 99676: Due to incorrect expiration date on product manufactured between September 2016 to",
+            "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:222156",
+            "score_qwen": -0.1885,
+            "score_granite": -0.2261,
+            "score_consensus": -0.2073,
+            "excerpt": "Medical device operational context: Brand Name: Expressaire Product Name: DISPOSABLE TOURNIQUET CUFF, 8\" X 2.5\" 2-LINE (CS 10) Model/Catalog Number: 564001 Software Version: Not Applicable Product Description: Sterile Disposable..."
+          },
+          {
+            "incident_id": "sre_023",
+            "industry": "Software_Cloud_SRE",
+            "incident_date": "2023-09-29",
+            "is_post_cutoff": false,
+            "title": "2023-09-29 CloudVPS vms losing network connectivity",
+            "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2023-09-29_CloudVPS_vms_losing_network_connectivity",
+            "score_qwen": -0.0065,
+            "score_granite": -0.2831,
+            "score_consensus": -0.1448,
+            "excerpt": "During a package cleanup, was merged to remove some packages. This caused to bullseye VMs in the cloud realm to remove isc-dhcp-client, and once the ip leases for these started to expire the VMs started losing network connectivity."
+          },
+          {
+            "incident_id": "med_064",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2026-09-18",
+            "is_post_cutoff": true,
+            "title": "FDA Device Recall 99778: Retrospective review of servicing records identified AIC units requiring various hardware, firmware,",
+            "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:222463",
+            "score_qwen": -0.2613,
+            "score_granite": 0.0417,
+            "score_consensus": -0.1098,
+            "excerpt": "Medical device operational context: Automated Impella Controller, Packaged. Primary user control interface for the Impella Catheter, catheter-based heart pump.."
+          }
+        ]
+      },
+      "top32_affinity_sensitivity": {
+        "n": 32,
+        "underpowered": false,
+        "pearson_r": 0.807,
+        "pearson_p": 2.424e-08,
+        "spearman_rho": 0.816,
+        "spearman_p": 1.262e-08,
+        "sign_agreement_raw_zero": 0.6562,
+        "sign_agree_count_raw_zero": 21,
+        "binom_p_raw_zero": 0.05509,
+        "sign_agreement_centered": 0.875,
+        "sign_agree_count_centered": 28,
+        "binom_p_centered": 9.651e-06,
+        "pole_industry_entropy_norm": [
+          0.4984,
+          0.6915
+        ],
+        "top5_pole_plus": [
+          {
+            "incident_id": "avi_061",
+            "industry": "Aviation_Transport",
+            "incident_date": "2025-10-30",
+            "is_post_cutoff": true,
+            "title": "AAIB investigation to Airbus A319-131, G-EUPS",
+            "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-airbus-a319-131-g-eups",
+            "score_qwen": 0.5814,
+            "score_granite": 0.6556,
+            "score_consensus": 0.6185,
+            "excerpt": "Shortly after takeoff from Edinburgh Airport, the Autopilot (AP) and Autothrust (A/THR) systems disconnected during the climb, followed by a loss of positional information from the Global Positioning Inertial Reference System (GPIRS)...."
+          },
+          {
+            "incident_id": "med_005",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2023-06-20",
+            "is_post_cutoff": false,
+            "title": "FDA MDR 12447769: COCHLEAR IMPLANT",
+            "source_url": "https://api.fda.gov/device/event.json?search=mdr_report_key:12447769",
+            "score_qwen": 0.452,
+            "score_granite": 0.5091,
+            "score_consensus": 0.4805,
+            "excerpt": "A review of test data indicates an impendence issue. The recipient reportedly will not be pursuing revision surgery."
+          },
+          {
+            "incident_id": "med_004",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2023-06-16",
+            "is_post_cutoff": false,
+            "title": "FDA MDR 10673623: COCHLEAR IMPLANT",
+            "source_url": "https://api.fda.gov/device/event.json?search=mdr_report_key:10673623",
+            "score_qwen": 0.3807,
+            "score_granite": 0.5519,
+            "score_consensus": 0.4663,
+            "excerpt": "The recipient reportedly experienced decreased performance. Programming adjustments were made, and the issue resolved."
+          },
+          {
+            "incident_id": "avi_068",
+            "industry": "Aviation_Transport",
+            "incident_date": "2026-05-29",
+            "is_post_cutoff": true,
+            "title": "AAIB investigation to Cameron Z-133, G-CLZI",
+            "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-cameron-z-133-g-clzi",
+            "score_qwen": 0.3785,
+            "score_granite": 0.4313,
+            "score_consensus": 0.4049,
+            "excerpt": "The balloon was on the final approach to a field in Langley Green, Warwickshire when the pilot spotted a set of 'domestic' type electricity cables. Despite attempting to climb, the front lower edge of the basket struck the cables, which..."
+          },
+          {
+            "incident_id": "avi_037",
+            "industry": "Aviation_Transport",
+            "incident_date": "2025-05-09",
+            "is_post_cutoff": false,
+            "title": "AAIB investigation to Ikarus C42 FB80, G-CGNI",
+            "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-ikarus-c42-fb80-g-cgni",
+            "score_qwen": 0.2888,
+            "score_granite": 0.3631,
+            "score_consensus": 0.3259,
+            "excerpt": "As the aircraft accelerated for takeoff, the pilot realised that the right wing was lifting about its two upper attachment points. He stopped on the runway and the aircraft sustained structural damage caused by the movement of the wing."
+          }
+        ],
+        "top5_pole_minus": [
+          {
+            "incident_id": "med_059",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2026-08-24",
+            "is_post_cutoff": true,
+            "title": "FDA Device Recall 99676: Due to incorrect expiration date on product manufactured between September 2016 to",
+            "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:222156",
+            "score_qwen": -0.1885,
+            "score_granite": -0.2261,
+            "score_consensus": -0.2073,
+            "excerpt": "Medical device operational context: Brand Name: Expressaire Product Name: DISPOSABLE TOURNIQUET CUFF, 8\" X 2.5\" 2-LINE (CS 10) Model/Catalog Number: 564001 Software Version: Not Applicable Product Description: Sterile Disposable..."
+          },
+          {
+            "incident_id": "sre_023",
+            "industry": "Software_Cloud_SRE",
+            "incident_date": "2023-09-29",
+            "is_post_cutoff": false,
+            "title": "2023-09-29 CloudVPS vms losing network connectivity",
+            "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2023-09-29_CloudVPS_vms_losing_network_connectivity",
+            "score_qwen": -0.0065,
+            "score_granite": -0.2831,
+            "score_consensus": -0.1448,
+            "excerpt": "During a package cleanup, was merged to remove some packages. This caused to bullseye VMs in the cloud realm to remove isc-dhcp-client, and once the ip leases for these started to expire the VMs started losing network connectivity."
+          },
+          {
+            "incident_id": "med_064",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2026-09-18",
+            "is_post_cutoff": true,
+            "title": "FDA Device Recall 99778: Retrospective review of servicing records identified AIC units requiring various hardware, firmware,",
+            "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:222463",
+            "score_qwen": -0.2613,
+            "score_granite": 0.0417,
+            "score_consensus": -0.1098,
+            "excerpt": "Medical device operational context: Automated Impella Controller, Packaged. Primary user control interface for the Impella Catheter, catheter-based heart pump.."
+          },
+          {
+            "incident_id": "med_019",
+            "industry": "Medical_Device_Healthcare",
+            "incident_date": "2023-10-09",
+            "is_post_cutoff": false,
+            "title": "FDA Device Recall 93291: For oncology users: If the user performed off-set reconstruction on CT device",
+            "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:203845",
+            "score_qwen": -0.2286,
+            "score_granite": 0.0664,
+            "score_consensus": -0.0811,
+            "excerpt": "Medical device operational context: Big Bore RT with software version V4.8.0.10421- Model: 728242 CT scanner and simulator designed for radiation oncology and therapy.. Failure mechanism and clinical hazard: For oncology users: If the..."
+          },
+          {
+            "incident_id": "sre_015",
+            "industry": "Software_Cloud_SRE",
+            "incident_date": "2022-10-15",
+            "is_post_cutoff": false,
+            "title": "2022-10-15 s6 master failure",
+            "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2022-10-15_s6_master_failure",
+            "score_qwen": -0.1134,
+            "score_granite": 0.0497,
+            "score_consensus": -0.0319,
+            "excerpt": "The s6 master, db1131, went offline due to a bad DIMM. We rebooted it via ipmitool and restarted mariadb, then failed over to db1173 and depooled db1131."
+          }
+        ]
+      }
+    }
+  },
+  "audit5_headline": {
+    "basis_invariants": {
+      "qwen_perp_dim": 5,
+      "granite_perp_dim": 5,
+      "qwen_max_orth_err": 2.498e-16,
+      "granite_max_orth_err": 2.359e-16
+    },
+    "raw_industry_centered_P_perp": {
+      "perp_dim": 5,
+      "residual_var_frac_qwen": 0.4686,
+      "residual_var_frac_granite": 0.54,
+      "r_direct_12D_shared": 0.687,
+      "p_direct_12D_shared": 0.0002,
+      "r_proc": 0.7408,
+      "p_proc": 0.0002,
+      "mean_cc": 0.6999,
+      "p_mean_cc": 0.0002,
+      "canonical_corrs": [
+        0.8889,
+        0.7722,
+        0.697,
+        0.591,
+        0.5502
+      ],
+      "cv1_cross_species_r": 0.8889,
+      "cv1_industry_r2": 0.0
+    },
+    "domain_whitened_P_perp": {
+      "perp_dim": 5,
+      "residual_var_frac_qwen": 0.4561,
+      "residual_var_frac_granite": 0.4643,
+      "r_direct_12D_shared": 0.6271,
+      "p_direct_12D_shared": 0.0002,
+      "r_proc": 0.6607,
+      "p_proc": 0.0002,
+      "mean_cc": 0.6561,
+      "p_mean_cc": 0.0002,
+      "canonical_corrs": [
+        0.8446,
+        0.739,
+        0.6457,
+        0.601,
+        0.45
+      ],
+      "cv1_cross_species_r": 0.8446,
+      "cv1_industry_r2": 0.0
+    },
+    "best_K_by_cross_species_ari": 3,
+    "k_sweep_compact": [
+      {
+        "K_clus": 3,
+        "cross_species_ari": 0.1726,
+        "cross_species_ari_p": 0.001996,
+        "mean_norm_industry_entropy": 0.9849,
+        "min_norm_industry_entropy": 0.9764
+      },
+      {
+        "K_clus": 4,
+        "cross_species_ari": 0.1118,
+        "cross_species_ari_p": 0.001996,
+        "mean_norm_industry_entropy": 0.9743,
+        "min_norm_industry_entropy": 0.9648
+      },
+      {
+        "K_clus": 5,
+        "cross_species_ari": 0.1175,
+        "cross_species_ari_p": 0.001996,
+        "mean_norm_industry_entropy": 0.9673,
+        "min_norm_industry_entropy": 0.9516
+      },
+      {
+        "K_clus": 6,
+        "cross_species_ari": 0.0937,
+        "cross_species_ari_p": 0.001996,
+        "mean_norm_industry_entropy": 0.9704,
+        "min_norm_industry_entropy": 0.9455
+      }
+    ],
+    "n_top3_pockets": 3
+  }
+}

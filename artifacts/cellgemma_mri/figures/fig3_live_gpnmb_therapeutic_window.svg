@@ -1,0 +1,333 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 760" width="1480" height="760" role="img" aria-label="Live CellGemma GPNMB CAR-T Perturbation MRI, TPC-1 Survival-Shield Epistasis, and Healthy-Tissue Therapeutic Window">
+<defs>
+  <style>
+    .title { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16.5px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: #475569; }
+    .panel-title { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .panel-sub { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 9.8px; font-weight: 500; fill: #475569; }
+    .axis-label { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 9.8px; font-weight: 600; fill: #334155; }
+    .tick { font-family: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-size: 8.8px; fill: #64748b; }
+    .val { font-family: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-size: 8.8px; font-weight: 700; fill: #0f172a; }
+    .note { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 9.2px; fill: #475569; }
+    .badge { font-family: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-size: 8.2px; font-weight: 700; }
+  </style>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1480" height="760" fill="#ffffff" rx="10"/>
+
+<text x="24" y="30" class="title">Move 2: Live CellGemma-E4B Perturbation MRI — Non-Circular Table A.21, TPC-1 Combination Epistasis &amp; Off-Tumor Safety</text>
+<text x="24" y="48" class="subtitle">Full bfloat16 MPS forward passes (6 contexts × 19,881-gene untruncated signed log-odds + Stage 2 decoder) · Zero-label Live AUROC=0.000 (L23 Bio-LEACE cov_res=2.3e-16) · Lung AT2 &amp; Thyrocyte Therapeutic Window Gate</text>
+<rect x="22" y="64" width="494" height="674" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="36" y="88" class="panel-title">A. Non-Circular Live Table A.21 Resolution</text>
+<text x="36" y="104" class="panel-sub">3-Line Δℓ_GPNMB Heatmap + L23 Bio-LEACE Drug↔KD Concordance (AUROC=0.00)</text>
+<text x="36" y="132" class="axis-label">Compound (Target)</text>
+<text x="196" y="132" class="tick" text-anchor="middle">B-CPAP</text>
+<text x="244" y="132" class="tick" text-anchor="middle">IHH-4</text>
+<text x="292" y="132" class="tick" text-anchor="middle">TPC-1</text>
+<text x="372" y="132" class="tick" text-anchor="middle">L23 Drug↔KD</text>
+<text x="466" y="132" class="tick" text-anchor="middle">Wet-Lab</text>
+<line x1="34" y1="139" x2="504" y2="139" stroke="#cbd5e1" stroke-width="1"/>
+<text x="36" y="161" class="val">#1 NVP-BHG712</text>
+<text x="36" y="175" class="tick">EPHA2 · score=-0.12</text>
+<rect x="174" y="150" width="42" height="28" fill="#e04848" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="195" y="168" class="tick" text-anchor="middle" style="fill:#ffffff;font-weight:700">-10.20</text>
+<rect x="222" y="150" width="42" height="28" fill="#f5e0e2" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="243" y="168" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">-1.50</text>
+<rect x="270" y="150" width="42" height="28" fill="#f5e7e8" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="291" y="168" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">-1.11</text>
+<line x1="372" y1="151" x2="372" y2="177" stroke="#94a3b8" stroke-width="0.8"/>
+<rect x="372" y="156" width="9.5" height="14" fill="#0d9488" rx="2"/>
+<text x="372" y="183" class="tick" text-anchor="middle">+0.09</text>
+<rect x="436" y="154" width="62" height="20" fill="#dcfce7" rx="10"/>
+<text x="467" y="167" class="badge" text-anchor="middle" style="fill:#15803d">HIT 3/3</text>
+<rect x="30" y="190" width="478" height="42" fill="#ffffff" rx="4"/>
+<text x="36" y="207" class="val">#2 Tesaglitazar</text>
+<text x="36" y="221" class="tick">PPARA · score=+0.30</text>
+<rect x="174" y="196" width="42" height="28" fill="#ea9293" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="195" y="214" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">-5.97</text>
+<rect x="222" y="196" width="42" height="28" fill="#f2ccce" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="243" y="214" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">-2.62</text>
+<rect x="270" y="196" width="42" height="28" fill="#f1c3c5" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="291" y="214" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">-3.14</text>
+<line x1="372" y1="197" x2="372" y2="223" stroke="#94a3b8" stroke-width="0.8"/>
+<rect x="372" y="202" width="20.9" height="14" fill="#0d9488" rx="2"/>
+<text x="372" y="229" class="tick" text-anchor="middle">+0.19</text>
+<rect x="436" y="200" width="62" height="20" fill="#fee2e2" rx="10"/>
+<text x="467" y="213" class="badge" text-anchor="middle" style="fill:#b91c1c">FP</text>
+<text x="36" y="253" class="val">#3 TGX-221</text>
+<text x="36" y="267" class="tick">PIK3CB · score=+0.48</text>
+<rect x="174" y="242" width="42" height="28" fill="#f6edef" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="195" y="260" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">-0.74</text>
+<rect x="222" y="242" width="42" height="28" fill="#7dc5bf" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="243" y="260" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">+6.34</text>
+<rect x="270" y="242" width="42" height="28" fill="#86c8c4" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="291" y="260" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">+5.91</text>
+<line x1="372" y1="243" x2="372" y2="269" stroke="#94a3b8" stroke-width="0.8"/>
+<rect x="372" y="248" width="42.5" height="14" fill="#0d9488" rx="2"/>
+<text x="372" y="275" class="tick" text-anchor="middle">+0.39</text>
+<rect x="436" y="246" width="62" height="20" fill="#fee2e2" rx="10"/>
+<text x="467" y="259" class="badge" text-anchor="middle" style="fill:#b91c1c">FP</text>
+<rect x="30" y="282" width="478" height="42" fill="#ffffff" rx="4"/>
+<text x="36" y="299" class="val">#4 Prednisone</text>
+<text x="36" y="313" class="tick">NR3C1 · score=+0.03</text>
+<rect x="174" y="288" width="42" height="28" fill="#e25051" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="195" y="306" class="tick" text-anchor="middle" style="fill:#ffffff;font-weight:700">-9.72</text>
+<rect x="222" y="288" width="42" height="28" fill="#efb8ba" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="243" y="306" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">-3.76</text>
+<rect x="270" y="288" width="42" height="28" fill="#ea9394" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="291" y="306" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">-5.91</text>
+<line x1="372" y1="289" x2="372" y2="315" stroke="#94a3b8" stroke-width="0.8"/>
+<rect x="372" y="294" width="24.0" height="14" fill="#0d9488" rx="2"/>
+<text x="372" y="321" class="tick" text-anchor="middle">+0.22</text>
+<rect x="436" y="292" width="62" height="20" fill="#e0f2fe" rx="10"/>
+<text x="467" y="305" class="badge" text-anchor="middle" style="fill:#0369a1">UNTEST</text>
+<text x="36" y="345" class="val">#5 GO-6976</text>
+<text x="36" y="359" class="tick">PRKD1 · score=-0.07</text>
+<rect x="174" y="334" width="42" height="28" fill="#dd2c2c" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="195" y="352" class="tick" text-anchor="middle" style="fill:#ffffff;font-weight:700">-11.80</text>
+<rect x="222" y="334" width="42" height="28" fill="#e77778" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="243" y="352" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">-7.49</text>
+<rect x="270" y="334" width="42" height="28" fill="#e35d5e" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="291" y="352" class="tick" text-anchor="middle" style="fill:#ffffff;font-weight:700">-8.97</text>
+<line x1="372" y1="335" x2="372" y2="361" stroke="#94a3b8" stroke-width="0.8"/>
+<rect x="372" y="340" width="35.0" height="14" fill="#0d9488" rx="2"/>
+<text x="372" y="367" class="tick" text-anchor="middle">+0.32</text>
+<rect x="436" y="338" width="62" height="20" fill="#e0f2fe" rx="10"/>
+<text x="467" y="351" class="badge" text-anchor="middle" style="fill:#0369a1">UNTEST</text>
+<rect x="30" y="374" width="478" height="42" fill="#fefce8" stroke="#f59e0b" stroke-width="1.2" rx="5"/>
+<text x="36" y="391" class="val">#6 GS-9973</text>
+<text x="36" y="405" class="tick">SYK · score=+0.59</text>
+<rect x="174" y="380" width="42" height="28" fill="#f0c0c1" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="195" y="398" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">-3.34</text>
+<rect x="222" y="380" width="42" height="28" fill="#ecf5f6" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="243" y="398" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">+0.60</text>
+<rect x="270" y="380" width="42" height="28" fill="#9cd2ce" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="291" y="398" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">+4.77</text>
+<line x1="372" y1="381" x2="372" y2="407" stroke="#94a3b8" stroke-width="0.8"/>
+<rect x="372" y="386" width="35.4" height="14" fill="#0d9488" rx="2"/>
+<text x="372" y="413" class="tick" text-anchor="middle">+0.33</text>
+<rect x="436" y="384" width="62" height="20" fill="#fef3c7" rx="10"/>
+<text x="467" y="397" class="badge" text-anchor="middle" style="fill:#b45309">#6 LEAD</text>
+<text x="36" y="437" class="val">#7 Marimastat</text>
+<text x="36" y="451" class="tick">MMP2 · score=-0.05</text>
+<rect x="174" y="426" width="42" height="28" fill="#e35b5b" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="195" y="444" class="tick" text-anchor="middle" style="fill:#ffffff;font-weight:700">-9.12</text>
+<rect x="222" y="426" width="42" height="28" fill="#eaf4f5" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="243" y="444" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">+0.74</text>
+<rect x="270" y="426" width="42" height="28" fill="#e04646" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="291" y="444" class="tick" text-anchor="middle" style="fill:#ffffff;font-weight:700">-10.33</text>
+<line x1="372" y1="427" x2="372" y2="453" stroke="#94a3b8" stroke-width="0.8"/>
+<rect x="372" y="432" width="18.7" height="14" fill="#0d9488" rx="2"/>
+<text x="372" y="459" class="tick" text-anchor="middle">+0.17</text>
+<rect x="436" y="430" width="62" height="20" fill="#dcfce7" rx="10"/>
+<text x="467" y="443" class="badge" text-anchor="middle" style="fill:#15803d">HIT BCP</text>
+<rect x="30" y="466" width="478" height="42" fill="#ffffff" rx="4"/>
+<text x="36" y="483" class="val">#8 DMH-1</text>
+<text x="36" y="497" class="tick">BMPR1B · score=-0.53</text>
+<rect x="174" y="472" width="42" height="28" fill="#efb4b5" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="195" y="490" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">-4.00</text>
+<rect x="222" y="472" width="42" height="28" fill="#f6eaec" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="243" y="490" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">-0.93</text>
+<rect x="270" y="472" width="42" height="28" fill="#eeabac" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="291" y="490" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">-4.52</text>
+<line x1="372" y1="473" x2="372" y2="499" stroke="#94a3b8" stroke-width="0.8"/>
+<rect x="372" y="478" width="11.2" height="14" fill="#0d9488" rx="2"/>
+<text x="372" y="505" class="tick" text-anchor="middle">+0.10</text>
+<rect x="436" y="476" width="62" height="20" fill="#dcfce7" rx="10"/>
+<text x="467" y="489" class="badge" text-anchor="middle" style="fill:#15803d">HIT BCP</text>
+<text x="36" y="529" class="val">#9 Tazarotene</text>
+<text x="36" y="543" class="tick">RARB · score=-0.08</text>
+<rect x="174" y="518" width="42" height="28" fill="#dd2d2d" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="195" y="536" class="tick" text-anchor="middle" style="fill:#ffffff;font-weight:700">-11.73</text>
+<rect x="222" y="518" width="42" height="28" fill="#dc2727" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="243" y="536" class="tick" text-anchor="middle" style="fill:#ffffff;font-weight:700">-12.08</text>
+<rect x="270" y="518" width="42" height="28" fill="#dc2626" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="291" y="536" class="tick" text-anchor="middle" style="fill:#ffffff;font-weight:700">-12.14</text>
+<line x1="372" y1="519" x2="372" y2="545" stroke="#94a3b8" stroke-width="0.8"/>
+<rect x="372" y="524" width="44.0" height="14" fill="#0d9488" rx="2"/>
+<text x="372" y="551" class="tick" text-anchor="middle">+0.41</text>
+<rect x="436" y="522" width="62" height="20" fill="#e0f2fe" rx="10"/>
+<text x="467" y="535" class="badge" text-anchor="middle" style="fill:#0369a1">UNTEST</text>
+<rect x="30" y="558" width="478" height="42" fill="#ffffff" rx="4"/>
+<text x="36" y="575" class="val">#10 FR-180204</text>
+<text x="36" y="589" class="tick">MAPK3 · score=-0.56</text>
+<rect x="174" y="564" width="42" height="28" fill="#eb999a" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="195" y="582" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">-5.55</text>
+<rect x="222" y="564" width="42" height="28" fill="#f6edef" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="243" y="582" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">-0.73</text>
+<rect x="270" y="564" width="42" height="28" fill="#f4dadc" stroke="#e2e8f0" stroke-width="0.7" rx="3"/>
+<text x="291" y="582" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">-1.83</text>
+<line x1="372" y1="565" x2="372" y2="591" stroke="#94a3b8" stroke-width="0.8"/>
+<rect x="372" y="570" width="6.6" height="14" fill="#0d9488" rx="2"/>
+<text x="372" y="597" class="tick" text-anchor="middle">+0.06</text>
+<rect x="436" y="568" width="62" height="20" fill="#e0f2fe" rx="10"/>
+<text x="467" y="581" class="badge" text-anchor="middle" style="fill:#0369a1">UNTEST</text>
+<rect x="34" y="622" width="470" height="106" fill="#ffffff" stroke="#e2e8f0" rx="6"/>
+<text x="46" y="641" class="axis-label">Non-Circular Live Summary (Conditional log P(+g)−log P(−g), Zero Labels):</text>
+<text x="46" y="659" class="note">• Transcript/L23 composite AUROC=0.00 (CellGemma selects FPs high in mRNA)</text>
+<text x="46" y="677" class="note">• Surface-trafficking &amp; safety axes: −LysoTrap=0.83, Sheddase=0.67, TWI=0.67</text>
+<text x="46" y="695" class="note">• #1 Live Untested Lead: GS-9973 (SYK) score=+0.59 (TWI=+1.81)</text>
+<text x="46" y="713" class="note">• Bio-LEACE erased 6 stress/metabolic confounds (cov_res=2.3e-16)</text>
+<rect x="532" y="64" width="474" height="674" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="546" y="88" class="panel-title">B. TPC-1 Survival-Shield Vector Field &amp; Epistasis</text>
+<text x="546" y="104" class="panel-sub">2D Orthogonal Plane: Δℓ_GPNMB Antigen vs. Extrinsic CAR-T Cytolysis</text>
+<rect x="594" y="132" width="390" height="412" fill="#ffffff" stroke="#cbd5e1" rx="4"/>
+<rect x="779.3" y="132" width="204.7" height="259.2" fill="#ecfdf5" opacity="0.85"/>
+<text x="976" y="148" class="badge" text-anchor="end" style="fill:#047857">SENSITIZATION QUADRANT (+GPNMB &amp; +CYTOLYSIS)</text>
+<line x1="594" y1="391.2" x2="984" y2="391.2" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="779.3" y1="132" x2="779.3" y2="544" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="594.0" y="558" class="tick" text-anchor="middle">-12.96</text>
+<text x="588" y="547.0" class="tick" text-anchor="end">-7.54</text>
+<text x="691.5" y="558" class="tick" text-anchor="middle">-6.14</text>
+<text x="588" y="444.0" class="tick" text-anchor="end">-2.46</text>
+<text x="789.0" y="558" class="tick" text-anchor="middle">+0.68</text>
+<text x="588" y="341.0" class="tick" text-anchor="end">+2.63</text>
+<text x="886.5" y="558" class="tick" text-anchor="middle">+7.50</text>
+<text x="588" y="238.0" class="tick" text-anchor="end">+7.71</text>
+<text x="984.0" y="558" class="tick" text-anchor="middle">+14.32</text>
+<text x="588" y="135.0" class="tick" text-anchor="end">+12.79</text>
+<text x="789.0" y="574" class="axis-label" text-anchor="middle">Live Δℓ_GPNMB Antigen Shift in TPC-1 (vs DMSO)</text>
+<text x="550" y="338.0" class="axis-label" text-anchor="middle" transform="rotate(-90 550 338.0)">Orthogonal Extrinsic CAR-T Cytolysis Axis (Pro − Anti)</text>
+<line x1="763.4" y1="292.2" x2="876.4" y2="315.6" stroke="#0d9488" stroke-width="1.8" stroke-opacity="0.8" marker-end="url(#arr-teal)"/>
+<line x1="763.4" y1="292.2" x2="643.4" y2="297.5" stroke="#059669" stroke-width="1.8" stroke-opacity="0.8" marker-end="url(#arr-teal)"/>
+<line x1="763.4" y1="292.2" x2="858.4" y2="307.4" stroke="#0284c7" stroke-width="1.8" stroke-opacity="0.8" marker-end="url(#arr-teal)"/>
+<line x1="763.4" y1="292.2" x2="714.7" y2="354.8" stroke="#7c3aed" stroke-width="1.8" stroke-opacity="0.8" marker-end="url(#arr-purple)"/>
+<line x1="847.5" y1="196.7" x2="837.0" y2="290.5" stroke="#d97706" stroke-width="1.8" stroke-opacity="0.8" marker-end="url(#arr-amber)"/>
+<line x1="847.5" y1="196.7" x2="840.7" y2="249.9" stroke="#b45309" stroke-width="1.8" stroke-opacity="0.8" marker-end="url(#arr-amber)"/>
+<circle cx="763.4" cy="292.2" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="771.4" y="288.2" class="badge" text-anchor="start" style="fill:#2563eb">NVP-BHG712</text>
+<circle cx="847.5" cy="196.7" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<text x="855.5" y="192.7" class="badge" text-anchor="start" style="fill:#d97706">GS-9973</text>
+<circle cx="826.1" cy="215.2" r="4.5" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<text x="834.1" y="211.2" class="badge" text-anchor="start" style="fill:#64748b">Navitoclax</text>
+<circle cx="832.0" cy="289.6" r="4.5" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<text x="840.0" y="309.6" class="badge" text-anchor="start" style="fill:#64748b">A-1331852</text>
+<circle cx="918.1" cy="199.0" r="4.5" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<text x="910.1" y="231.0" class="badge" text-anchor="end" style="fill:#64748b">Birinapant</text>
+<circle cx="664.4" cy="491.0" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2"/>
+<text x="672.4" y="487.0" class="badge" text-anchor="start" style="fill:#7c3aed">IFN-γ</text>
+<circle cx="876.4" cy="315.6" r="6.0" fill="#0d9488" stroke="#0f172a" stroke-width="1.2"/>
+<text x="884.4" y="323.6" class="badge" text-anchor="start" style="fill:#0d9488">TPC1-H1a: +Navitoclax</text>
+<circle cx="643.4" cy="297.5" r="6.0" fill="#059669" stroke="#0f172a" stroke-width="1.2"/>
+<text x="651.4" y="293.5" class="badge" text-anchor="start" style="fill:#059669">TPC1-H1b: +A-1331852</text>
+<circle cx="858.4" cy="307.4" r="6.0" fill="#0284c7" stroke="#0f172a" stroke-width="1.2"/>
+<text x="866.4" y="339.4" class="badge" text-anchor="start" style="fill:#0284c7">TPC1-H2: +Birinapant</text>
+<circle cx="714.7" cy="354.8" r="6.0" fill="#7c3aed" stroke="#0f172a" stroke-width="1.2"/>
+<text x="722.7" y="350.8" class="badge" text-anchor="start" style="fill:#7c3aed">TPC1-H3: +IFNG</text>
+<circle cx="837.0" cy="290.5" r="6.0" fill="#d97706" stroke="#0f172a" stroke-width="1.2"/>
+<text x="845.0" y="358.5" class="badge" text-anchor="start" style="fill:#d97706">GS9973-H1b: +A-1331852</text>
+<circle cx="840.7" cy="249.9" r="6.0" fill="#b45309" stroke="#0f172a" stroke-width="1.2"/>
+<text x="848.7" y="245.9" class="badge" text-anchor="start" style="fill:#b45309">GS9973-H3: +IFNG</text>
+<rect x="544" y="586" width="450" height="138" fill="#ffffff" stroke="#e2e8f0" rx="6"/>
+<text x="556" y="604" class="axis-label">Shai Additivity vs. Live Epistasis in TPC-1 (δ_AB − (δ_A + δ_B)):</text>
+<text x="556" y="622" class="tick">TPC1-H1a   Navitoclax | GPN=+6.80 Cyt=+3.73 | cos_add=0.75 epi=0.45</text>
+<text x="984" y="622" class="badge" text-anchor="end" style="fill:#047857">SENSITIZED</text>
+<text x="556" y="639" class="tick">TPC1-H1b   A-1331852  | GPN=-9.50 Cyt=+4.62 | cos_add=0.48 epi=0.70</text>
+<text x="984" y="639" class="badge" text-anchor="end" style="fill:#64748b">PARTIAL</text>
+<text x="556" y="656" class="tick">TPC1-H2    Birinapant | GPN=+5.54 Cyt=+4.14 | cos_add=0.54 epi=0.52</text>
+<text x="984" y="656" class="badge" text-anchor="end" style="fill:#047857">SENSITIZED</text>
+<text x="556" y="673" class="tick">TPC1-H3    IFNG       | GPN=-4.52 Cyt=+1.80 | cos_add=0.64 epi=0.58</text>
+<text x="984" y="673" class="badge" text-anchor="end" style="fill:#64748b">PARTIAL</text>
+<text x="556" y="690" class="tick">GS9973-H1b A-1331852  | GPN=+4.04 Cyt=+4.97 | cos_add=0.53 epi=0.48</text>
+<text x="984" y="690" class="badge" text-anchor="end" style="fill:#047857">SENSITIZED</text>
+<text x="556" y="707" class="tick">GS9973-H3  IFNG       | GPN=+4.30 Cyt=+6.98 | cos_add=0.61 epi=0.44</text>
+<text x="984" y="707" class="badge" text-anchor="end" style="fill:#047857">SENSITIZED</text>
+<rect x="1022" y="64" width="436" height="674" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="1036" y="88" class="panel-title">C. Healthy-Tissue Therapeutic Window (TWI)</text>
+<text x="1036" y="104" class="panel-sub">Min Tumor Δℓ_GPNMB − Max(Lung AT2, Thyrocyte) Δℓ_GPNMB</text>
+<line x1="1266" y1="124" x2="1266" y2="600" stroke="#94a3b8" stroke-width="1"/>
+<text x="1266" y="120" class="tick" text-anchor="middle">TWI = 0</text>
+<text x="1164" y="120" class="tick" text-anchor="start">−5.22 (Off-Tumor)</text>
+<text x="1368" y="120" class="tick" text-anchor="end">+5.22 (Tumor-Safe)</text>
+<text x="1034" y="147" class="tick" style="fill:#0f172a;font-weight:700">NVP-BHG712+IFNG</text>
+<text x="1034" y="158" class="tick" style="font-size:7.6px">Tum=-8.44 AT2=-11.45 Thy=-14.61</text>
+<rect x="1266" y="140" width="58.9" height="13" fill="#0d9488" rx="2"/>
+<text x="1328.9" y="150" class="val" style="fill:#0d9488">+3.02</text>
+<rect x="1400" y="139" width="50" height="14" fill="#dcfce7" rx="7"/>
+<text x="1425" y="149" class="badge" text-anchor="middle" style="fill:#15803d;font-size:7.4px">SHIELD</text>
+<text x="1034" y="180" class="tick" style="fill:#0f172a;font-weight:700">GS-9973+IFNG</text>
+<text x="1034" y="191" class="tick" style="font-size:7.6px">Tum=-2.77 AT2=-5.39 Thy=-5.28</text>
+<rect x="1266" y="173" width="49.2" height="13" fill="#0d9488" rx="2"/>
+<text x="1319.2" y="183" class="val" style="fill:#0d9488">+2.52</text>
+<rect x="1400" y="172" width="50" height="14" fill="#dcfce7" rx="7"/>
+<text x="1425" y="182" class="badge" text-anchor="middle" style="fill:#15803d;font-size:7.4px">SHIELD</text>
+<text x="1034" y="213" class="tick" style="fill:#0f172a;font-weight:700">NVP-BHG712+Birinapan</text>
+<text x="1034" y="224" class="tick" style="font-size:7.6px">Tum=-2.00 AT2=-4.98 Thy=-3.84</text>
+<rect x="1266" y="206" width="36.0" height="13" fill="#0d9488" rx="2"/>
+<text x="1306.0" y="216" class="val" style="fill:#0d9488">+1.84</text>
+<rect x="1400" y="205" width="50" height="14" fill="#dcfce7" rx="7"/>
+<text x="1425" y="215" class="badge" text-anchor="middle" style="fill:#15803d;font-size:7.4px">SHIELD</text>
+<text x="1034" y="246" class="tick" style="fill:#0f172a;font-weight:700">GS-9973</text>
+<text x="1034" y="257" class="tick" style="font-size:7.6px">Tum=-3.34 AT2=-5.72 Thy=-5.16</text>
+<rect x="1266" y="239" width="35.4" height="13" fill="#0d9488" rx="2"/>
+<text x="1305.4" y="249" class="val" style="fill:#0d9488">+1.81</text>
+<rect x="1400" y="238" width="50" height="14" fill="#dcfce7" rx="7"/>
+<text x="1425" y="248" class="badge" text-anchor="middle" style="fill:#15803d;font-size:7.4px">SHIELD</text>
+<text x="1034" y="279" class="tick" style="fill:#0f172a;font-weight:700">NVP-BHG712+Navitocla</text>
+<text x="1034" y="290" class="tick" style="font-size:7.6px">Tum=-0.05 AT2=-1.45 Thy=-1.73</text>
+<rect x="1266" y="272" width="27.3" height="13" fill="#0d9488" rx="2"/>
+<text x="1297.3" y="282" class="val" style="fill:#0d9488">+1.40</text>
+<rect x="1400" y="271" width="50" height="14" fill="#dcfce7" rx="7"/>
+<text x="1425" y="281" class="badge" text-anchor="middle" style="fill:#15803d;font-size:7.4px">SHIELD</text>
+<text x="1034" y="312" class="tick" style="fill:#0f172a;font-weight:700">GS-9973+A-1331852</text>
+<text x="1034" y="323" class="tick" style="font-size:7.6px">Tum=-4.48 AT2=-5.16 Thy=-6.14</text>
+<rect x="1266" y="305" width="13.1" height="13" fill="#0d9488" rx="2"/>
+<text x="1283.1" y="315" class="val" style="fill:#0d9488">+0.67</text>
+<rect x="1400" y="304" width="50" height="14" fill="#dcfce7" rx="7"/>
+<text x="1425" y="314" class="badge" text-anchor="middle" style="fill:#15803d;font-size:7.4px">SHIELD</text>
+<text x="1034" y="345" class="tick" style="fill:#0f172a;font-weight:700">NVP-BHG712</text>
+<text x="1034" y="356" class="tick" style="font-size:7.6px">Tum=-10.20 AT2=-10.88 Thy=-13.27</text>
+<rect x="1266" y="338" width="13.1" height="13" fill="#0d9488" rx="2"/>
+<text x="1283.1" y="348" class="val" style="fill:#0d9488">+0.67</text>
+<rect x="1400" y="337" width="50" height="14" fill="#dcfce7" rx="7"/>
+<text x="1425" y="347" class="badge" text-anchor="middle" style="fill:#15803d;font-size:7.4px">SHIELD</text>
+<text x="1034" y="378" class="tick" style="fill:#0f172a;font-weight:700">TGX-221</text>
+<text x="1034" y="389" class="tick" style="font-size:7.6px">Tum=-0.74 AT2=-1.10 Thy=-1.04</text>
+<rect x="1266" y="371" width="5.8" height="13" fill="#0d9488" rx="2"/>
+<text x="1275.8" y="381" class="val" style="fill:#0d9488">+0.30</text>
+<rect x="1400" y="370" width="50" height="14" fill="#dcfce7" rx="7"/>
+<text x="1425" y="380" class="badge" text-anchor="middle" style="fill:#15803d;font-size:7.4px">SHIELD</text>
+<text x="1034" y="411" class="tick" style="fill:#0f172a;font-weight:700">Tazarotene</text>
+<text x="1034" y="422" class="tick" style="font-size:7.6px">Tum=-12.14 AT2=-10.81 Thy=-16.94</text>
+<rect x="1240.0" y="404" width="26.0" height="13" fill="#dc2626" rx="2"/>
+<text x="1236.0" y="414" class="val" text-anchor="end" style="fill:#dc2626">-1.33</text>
+<text x="1034" y="444" class="tick" style="fill:#0f172a;font-weight:700">DMH-1</text>
+<text x="1034" y="455" class="tick" style="font-size:7.6px">Tum=-4.52 AT2=-2.65 Thy=-11.00</text>
+<rect x="1229.5" y="437" width="36.5" height="13" fill="#dc2626" rx="2"/>
+<text x="1225.5" y="447" class="val" text-anchor="end" style="fill:#dc2626">-1.87</text>
+<text x="1034" y="477" class="tick" style="fill:#0f172a;font-weight:700">NVP-BHG712+A-1331852</text>
+<text x="1034" y="488" class="tick" style="font-size:7.6px">Tum=-18.97 AT2=-16.81 Thy=-20.28</text>
+<rect x="1223.9" y="470" width="42.1" height="13" fill="#dc2626" rx="2"/>
+<text x="1219.9" y="480" class="val" text-anchor="end" style="fill:#dc2626">-2.16</text>
+<rect x="1400" y="469" width="50" height="14" fill="#dcfce7" rx="7"/>
+<text x="1425" y="479" class="badge" text-anchor="middle" style="fill:#15803d;font-size:7.4px">SHIELD</text>
+<text x="1034" y="510" class="tick" style="fill:#0f172a;font-weight:700">FR-180204</text>
+<text x="1034" y="521" class="tick" style="font-size:7.6px">Tum=-5.55 AT2=-2.42 Thy=-9.69</text>
+<rect x="1204.9" y="503" width="61.1" height="13" fill="#dc2626" rx="2"/>
+<text x="1200.9" y="513" class="val" text-anchor="end" style="fill:#dc2626">-3.12</text>
+<text x="1034" y="543" class="tick" style="fill:#0f172a;font-weight:700">Prednisone</text>
+<text x="1034" y="554" class="tick" style="font-size:7.6px">Tum=-9.72 AT2=-5.91 Thy=-14.72</text>
+<rect x="1191.5" y="536" width="74.5" height="13" fill="#dc2626" rx="2"/>
+<text x="1187.5" y="546" class="val" text-anchor="end" style="fill:#dc2626">-3.81</text>
+<text x="1034" y="576" class="tick" style="fill:#0f172a;font-weight:700">Marimastat</text>
+<text x="1034" y="587" class="tick" style="font-size:7.6px">Tum=-10.33 AT2=-5.11 Thy=-12.31</text>
+<rect x="1164.0" y="569" width="102.0" height="13" fill="#dc2626" rx="2"/>
+<text x="1160.0" y="579" class="val" text-anchor="end" style="fill:#dc2626">-5.22</text>
+<rect x="1034" y="614" width="412" height="114" fill="#ffffff" stroke="#e2e8f0" rx="6"/>
+<text x="1046" y="632" class="axis-label">Pulmonary/Thyroid Safety &amp; M_ctx Interaction (Eq. M.2):</text>
+<text x="1046" y="650" class="note">• Screened 30 perts · Lung AT2 backfire: 3 · Shield hits: 5</text>
+<text x="1046" y="668" class="note">• Cell×Pert Interaction Share: 19.9k-gene=14.5% (r_eff=4.39), GPNMB=18.1%</text>
+<text x="1046" y="686" class="note">• GPNMB LOCO r: context-free=+0.79 vs bilinear M_ctx(L23)=+0.78 (11 flips)</text>
+<text x="1046" y="704" class="note">• Top Shielding Candidate: GS-9973+IFNG (AT2=-5.39, Tum=+0.77)</text>
+</svg>

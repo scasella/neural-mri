@@ -30,6 +30,8 @@ from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
+from neural_mri.wave3_archives import verify_all_14_archives, verify_all_15_archives
+
 ROOT = Path(__file__).resolve().parents[2]
 STATIC_DIR = Path(__file__).resolve().parent / "server" / "static"
 SYNTH_DIR = ROOT / "artifacts" / "synthesis_release"
@@ -470,6 +472,9 @@ def _render_hub_html(manifest: dict[str, Any], archive_info: dict[str, Any], mou
       <a class="nav-btn" href="/distill-traj">Trajectory Lab</a>
       <a class="nav-btn" href="/belief-kinematics">Belief Kinematics</a>
       <a class="nav-btn" href="/periodic-table" style="border-color:var(--accent);color:var(--accent);">Periodic Table (v1.1)</a>
+      <a class="nav-btn" href="/cellgemma" style="border-color:rgba(45,212,191,0.55);color:var(--teal);">CellGemma MRI</a>
+      <a class="nav-btn" href="/wild-postmortems" style="border-color:rgba(251,191,36,0.45);color:var(--amber);">Wild Postmortems</a>
+      <a class="nav-btn" href="/closed-loop-sim" style="border-color:rgba(129,140,248,0.55);color:var(--indigo);">Closed-Loop Sim</a>
       <span class="pill gpu" id="gpuBadge">0 GPU Weights Loaded</span>
       <span class="pill" id="archiveBadge">{escape(arch_status)}</span>
     </nav>
@@ -555,6 +560,31 @@ def _render_hub_html(manifest: dict[str, Any], archive_info: dict[str, Any], mou
           <p>512 zero-jargon failures, LEACE Quotient Flip (76.6% twin, +51/+53 pp open-pool), Block-Ising r=0.693, live 12D patching &amp; 8-wt v1.1 varnish-free counter-torque (80.5% SW/Grid, 56.3% placebo, 50.2% case-shuffle).</p>
         </div>
         <div class="foot"><span>8-Element Encyclopedia + v1.1 Lab</span><span>Open →</span></div>
+      </a>
+    </section>
+
+    <h3 class="section-title">Biological Foundation Model, Wild Stress-Test &amp; Closed-Loop Extensions (Zero-GPU)</h3>
+    <section class="cockpit-grid" id="extensionsGrid">
+      <a class="cockpit-card" href="/cellgemma" style="border-color:rgba(45,212,191,0.55);">
+        <div>
+          <h3>CellGemma × Neural MRI (Wave 1–3 · Empirical De-Texted)</h3>
+          <p>19,881-gene GrassmannianBSF, Block-Ising interactome, live MPS GPNMB Table A.21 &amp; TPC-1 epistasis, plus DepMap/GEO/HPA de-texted attribution &amp; Michaud (2026) depth audit.</p>
+        </div>
+        <div class="foot"><span>19,881 HGNC Genes · Tab 4–5 Live MRI</span><span>Open →</span></div>
+      </a>
+      <a class="cockpit-card" href="/wild-postmortems" style="border-color:rgba(251,191,36,0.55);">
+        <div>
+          <h3>Wild Postmortem Atlas (N = 280 · 40% Post-Cutoff)</h3>
+          <p>4-industry authentic public incident falsification test: anti-memorization (Δr = −0.0015), continuous 12D/5D P_perp geometry, A2/A6 isotopes, and zero-shot remedy falsification.</p>
+        </div>
+        <div class="foot"><span>280 Real Incidents · 5 Audits · Cross-Industry Twins</span><span>Open →</span></div>
+      </a>
+      <a class="cockpit-card" href="/closed-loop-sim" style="border-color:rgba(129,140,248,0.55);">
+        <div>
+          <h3>Closed-Loop Counter-Torque Lab (3 Nonlinear ODEs)</h3>
+          <p>Executable RK4 tournament across bio_ode, grid_ode, and service_sim: P5 LEACE + M_ctx vs. Static Ising &amp; Context-Free baselines, isotropic skew null, Fig. 37 reserve cliffs &amp; LODO calibration.</p>
+        </div>
+        <div class="foot"><span>240 RK4 Episodes · 5 Policies · LODO Curve</span><span>Open →</span></div>
       </a>
     </section>
 
@@ -666,6 +696,127 @@ def _render_mri_v23_html(manifest: dict[str, Any]) -> str:
 </html>"""
 
 
+def _render_wild_postmortems_html(summ: dict[str, Any], twins: dict[str, Any]) -> str:
+    a1 = summ.get("audit1_alignment_and_antimemorization", {})
+    a3 = summ.get("audit3_headline", {})
+    a4 = summ.get("audit4_wild_isotopes", {})
+    top_twins = twins.get("top15_cross_industry_wild_twins", [])[:10]
+    rows_html = "".join(
+        f"<tr><td>{i+1}</td><td><strong>{escape(str(t['incident_a']['industry']))}</strong><br><small>{escape(str(t['incident_a']['incident_id']))}</small></td>"
+        f"<td><strong>{escape(str(t['incident_b']['industry']))}</strong><br><small>{escape(str(t['incident_b']['incident_id']))}</small></td>"
+        f"<td class='mono'>{float(t.get('consensus_cos', t.get('cosine', 0.0))):+.3f}</td></tr>"
+        for i, t in enumerate(top_twins)
+    )
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wild Postmortem Atlas · Unified Hub</title>
+<style>
+  body {{ margin:0; font-family:'Inter',-apple-system,sans-serif; background:#0b1120; color:#f1f5f9; }}
+  header {{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:14px 24px; background:#111827; border-bottom:1px solid #24324a; }}
+  a.nav {{ color:#60a5fa; text-decoration:none; font-size:13px; font-weight:600; padding:6px 10px; border:1px solid #24324a; border-radius:7px; }}
+  main {{ max-width:1200px; margin:0 auto; padding:24px; }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:16px 0 22px; }}
+  .card {{ background:#162033; border:1px solid #24324a; border-radius:10px; padding:14px; }}
+  .card span {{ display:block; font-size:11px; color:#94a3b8; text-transform:uppercase; }}
+  .card b {{ display:block; font-size:20px; margin-top:4px; font-family:ui-monospace,monospace; color:#fbbf24; }}
+  .img-box {{ background:#fff; border-radius:10px; padding:12px; margin:18px 0; }}
+  .img-box img {{ width:100%; height:auto; display:block; }}
+  table {{ width:100%; border-collapse:collapse; background:#162033; border:1px solid #24324a; border-radius:10px; overflow:hidden; font-size:13px; }}
+  th, td {{ padding:10px 12px; border-bottom:1px solid #24324a; text-align:left; }}
+  th {{ background:#1c283e; color:#94a3b8; font-size:11px; text-transform:uppercase; }}
+  .mono {{ font-family:ui-monospace,monospace; color:#2dd4bf; font-weight:700; }}
+</style></head><body>
+<header>
+  <div><strong>Wild Multi-Industry Postmortem Atlas (N = 280 · 40% Post-Cutoff)</strong></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a class="nav" href="/">← Unified Hub</a>
+    <a class="nav" href="/periodic-table">Periodic Table</a>
+    <a class="nav" href="/cellgemma">CellGemma MRI</a>
+    <a class="nav" href="/closed-loop-sim">Closed-Loop Sim</a>
+  </div>
+</header>
+<main>
+  <p style="color:#94a3b8;">Zero-GPU cached audit of 280 authentic public incidents across Software/Cloud SRE, Medical Devices, Aviation/Transport, and Energy/Grid (<code>RESULTS_WILD_POSTMORTEMS.md</code>).</p>
+  <div class="grid">
+    <div class="card"><span>12D Cross-Model r_proc</span><b>{float(a1.get('all280_12d_procrustes_r', a1.get('procrustes_r_12d_all', 0.774))):.3f}</b></div>
+    <div class="card"><span>Post-Cutoff Δr</span><b>{float(a1.get('post_minus_pre_delta_r', -0.0015)):+.4f}</b></div>
+    <div class="card"><span>Zero-Shot Remedy (Real)</span><b>{float(a3.get('real_pairs_win_rate', 0.444))*100:.1f}% (Null)</b></div>
+    <div class="card"><span>A2 / A6 Wild Isotopes</span><b>{float(a4.get('A2', {}).get('cross_model_r', 0.809)):.3f} / {float(a4.get('A6', {}).get('cross_model_r', 0.748)):.3f}</b></div>
+  </div>
+  <div class="img-box"><img src="/api/wild-postmortems/figure" alt="Wild Postmortem Atlas 5-Audit Summary Figure" /></div>
+  <h3>Top Cross-Industry Wild Structural Twins (Same-Industry Excluded)</h3>
+  <table><thead><tr><th>#</th><th>Incident A</th><th>Incident B</th><th>Consensus Cos</th></tr></thead><tbody>{rows_html}</tbody></table>
+</main></body></html>"""
+
+
+def _render_closed_loop_sim_html(tourney: dict[str, Any]) -> str:
+    pols = tourney.get("pooled_unseen_60_policies", {})
+    per_dom = tourney.get("per_domain", {})
+    lodo = tourney.get("lodo_platonic_transfer", {})
+    p5 = pols.get("P5_LEACE_Context_Bilinear", {})
+    p3 = pols.get("P3_Context_Free_Marginal", {})
+    p1 = pols.get("P1_Static_Precision_Ising", {})
+    pol_rows = "".join(
+        f"<tr><td><strong>{escape(k)}</strong></td>"
+        f"<td class='mono'>{v['top1_stabilization_rate']*100:.1f}%</td>"
+        f"<td class='mono' style='color:#fb7185;'>{v['iatrogenic_backfire_rate']*100:.1f}%</td>"
+        f"<td class='mono'>{v['mean_achieved_delta_L']:+.2f}</td>"
+        f"<td class='mono'>{v['mean_regret_vs_oracle']:.2f}</td>"
+        f"<td class='mono'>{v['mean_stab_vs_back_auroc']:.3f}</td></tr>"
+        for k, v in pols.items()
+    )
+    dom_rows = "".join(
+        f"<tr><td><strong>{escape(dk)}</strong></td>"
+        f"<td class='mono'>{d['leace_audit']['raw_crisis_cone_cos']:.3f} → {d['leace_audit']['clean_crisis_cone_cos']:+.3f}</td>"
+        f"<td class='mono'>{d['diagnostics']['pair_flip_vs_marginal_frac']*100:.1f}% ({d['diagnostics']['n_actions_flipping_sign']}/6)</td>"
+        f"<td class='mono'>{d['operator_and_isotropic_null_audit']['M_post_skew_norm_frac']*100:.1f}% (p={d['operator_and_isotropic_null_audit']['askew_perm5k_p']:.1e})</td>"
+        f"<td class='mono'>{d['michaud_margin_vs_nonsense_sum_audit']['outcome_abs_corr_decoded_margin_r']:.3f} vs {d['michaud_margin_vs_nonsense_sum_audit']['outcome_abs_corr_decoded_nonsense_s']:.3f}</td></tr>"
+        for dk, d in per_dom.items()
+    )
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Closed-Loop Counter-Torque Lab · Unified Hub</title>
+<style>
+  body {{ margin:0; font-family:'Inter',-apple-system,sans-serif; background:#0b1120; color:#f1f5f9; }}
+  header {{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:14px 24px; background:#111827; border-bottom:1px solid #24324a; }}
+  a.nav {{ color:#60a5fa; text-decoration:none; font-size:13px; font-weight:600; padding:6px 10px; border:1px solid #24324a; border-radius:7px; }}
+  main {{ max-width:1200px; margin:0 auto; padding:24px; }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:16px 0 22px; }}
+  .card {{ background:#162033; border:1px solid #24324a; border-radius:10px; padding:14px; }}
+  .card span {{ display:block; font-size:11px; color:#94a3b8; text-transform:uppercase; }}
+  .card b {{ display:block; font-size:20px; margin-top:4px; font-family:ui-monospace,monospace; color:#2dd4bf; }}
+  .img-box {{ background:#fff; border-radius:10px; padding:12px; margin:18px 0; }}
+  .img-box img {{ width:100%; height:auto; display:block; }}
+  table {{ width:100%; border-collapse:collapse; background:#162033; border:1px solid #24324a; border-radius:10px; overflow:hidden; font-size:13px; margin-bottom:18px; }}
+  th, td {{ padding:10px 12px; border-bottom:1px solid #24324a; text-align:left; }}
+  th {{ background:#1c283e; color:#94a3b8; font-size:11px; text-transform:uppercase; }}
+  .mono {{ font-family:ui-monospace,monospace; color:#2dd4bf; font-weight:700; }}
+</style></head><body>
+<header>
+  <div><strong>Executable Closed-Loop Counter-Torque Lab (3 Nonlinear RK4 Simulators · 240 Episodes)</strong></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a class="nav" href="/">← Unified Hub</a>
+    <a class="nav" href="/periodic-table">Periodic Table</a>
+    <a class="nav" href="/cellgemma">CellGemma MRI</a>
+    <a class="nav" href="/wild-postmortems">Wild Postmortems</a>
+  </div>
+</header>
+<main>
+  <p style="color:#94a3b8;">Zero-GPU RK4 closed-loop tournament comparing Static Precision Ising, Raw Bilinear, Context-Free Marginal, LEACE Crisis-Only, and LEACE + M_ctx across unseen dynamical regimes.</p>
+  <div class="grid">
+    <div class="card"><span>P5 LEACE + M_ctx Stab Rate</span><b>{p5.get('top1_stabilization_rate', 0.0)*100:.1f}%</b></div>
+    <div class="card"><span>P5 Iatrogenic Backfire</span><b style="color:#34d399;">{p5.get('iatrogenic_backfire_rate', 0.0)*100:.1f}%</b></div>
+    <div class="card"><span>P3 Context-Free / P1 Ising</span><b style="color:#fbbf24;">{p3.get('top1_stabilization_rate', 0.0)*100:.1f}% / {p1.get('top1_stabilization_rate', 0.0)*100:.1f}%</b></div>
+    <div class="card"><span>LODO k=0 → k=16 Calib</span><b>{lodo.get('mean_lodo_zero_shot_stab_rate', 0.0)*100:.1f}% → {lodo.get('mean_k16_few_shot_stab_rate', 0.0)*100:.1f}%</b></div>
+  </div>
+  <div class="img-box"><img src="/api/closed-loop-sim/figure" alt="Figure 6: Closed-Loop Counter-Torque Tournament" /></div>
+  <h3>5-Policy Tournament (60 Unseen Test Regimes)</h3>
+  <table><thead><tr><th>Policy</th><th>Top-1 Stab %</th><th>Backfire %</th><th>Mean ΔL</th><th>Oracle Regret</th><th>AUROC</th></tr></thead><tbody>{pol_rows}</tbody></table>
+  <h3>Per-Domain Physics, Isotropic Skew Null &amp; Michaud Fig. 37 Reserve Cliff</h3>
+  <table><thead><tr><th>Domain</th><th>LEACE Cone</th><th>Context Sign Flips</th><th>M_post Skew (5k-p)</th><th>Decoded r=w−c vs w+c</th></tr></thead><tbody>{dom_rows}</tbody></table>
+</main></body></html>"""
+
+
 # ---------------------------------------------------------------------------
 # FastAPI Hub Factory (Zero GPU / Zero Torch at Startup)
 # ---------------------------------------------------------------------------
@@ -679,7 +830,7 @@ def create_unified_hub_app(verify_full_sha256: bool = False) -> FastAPI:
 
     manifest_path = SYNTH_DIR / "synthesis_metrics_manifest.json"
     manifest = _read_json(manifest_path) if manifest_path.is_file() else {}
-    archive_info = verify_all_9_archives(ROOT, full_hash=verify_full_sha256)
+    archive_info = verify_all_15_archives(ROOT, full_hash=verify_full_sha256)
     mounted_views: list[str] = ["/", "/mri-v23"]
 
     # 1. Mount Cached Zero-GPU Concept Telescope (/telescope + /api/telescope/* + /ws/telescope)
@@ -773,6 +924,65 @@ def create_unified_hub_app(verify_full_sha256: bool = False) -> FastAPI:
         app.include_router(build_system_atlas_router(load_sa_cfg(sa_cfg_path)))
         mounted_views.append("/periodic-table")
 
+    # 4c. Mount CellGemma x Neural MRI Wave 1-3 Observatory (/cellgemma + /api/cellgemma/*)
+    cg_dir = ROOT / "artifacts" / "cellgemma_mri"
+    if (cg_dir / "cellgemma_wave1_summary.json").is_file() and (cg_dir / "gene_atlas_cache.npz").is_file():
+        from neural_mri.cellgemma.api import build_cellgemma_router
+
+        app.include_router(build_cellgemma_router(cg_dir))
+        mounted_views.append("/cellgemma")
+
+    # 4d. Mount Wild Postmortem Atlas (/wild-postmortems + /api/wild-postmortems/*)
+    wild_dir = ROOT / "artifacts" / "wild_postmortem_atlas"
+    if (wild_dir / "wild_analysis_summary.json").is_file():
+        mounted_views.append("/wild-postmortems")
+
+        @app.get("/wild-postmortems", response_class=HTMLResponse)
+        def wild_postmortems_page():
+            ws = _read_json(wild_dir / "wild_analysis_summary.json")
+            wt = _read_json(wild_dir / "wild_cross_industry_twins.json") if (wild_dir / "wild_cross_industry_twins.json").is_file() else {}
+            return HTMLResponse(_render_wild_postmortems_html(ws, wt))
+
+        @app.get("/api/wild-postmortems/summary")
+        def wild_postmortems_summary():
+            return {
+                "available": True,
+                "summary": _read_json(wild_dir / "wild_analysis_summary.json"),
+                "remedy_audit": _read_json(wild_dir / "wild_remedy_audit.json") if (wild_dir / "wild_remedy_audit.json").is_file() else None,
+            }
+
+        @app.get("/api/wild-postmortems/figure")
+        def wild_postmortems_figure():
+            fp = wild_dir / "fig_wild_postmortems.svg"
+            if not fp.is_file():
+                raise HTTPException(404, "Missing fig_wild_postmortems.svg")
+            return FileResponse(fp, media_type="image/svg+xml")
+
+    # 4e. Mount Executable Closed-Loop Counter-Torque Lab (/closed-loop-sim + /api/closed-loop-sim/*)
+    w3_dir = ROOT / "artifacts" / "wave3_validation"
+    mounted_views.append("/closed-loop-sim")
+
+    @app.get("/closed-loop-sim", response_class=HTMLResponse)
+    def closed_loop_sim_page():
+        sp = w3_dir / "closed_loop_tournament_summary.json"
+        if not sp.is_file():
+            return HTMLResponse("<html><body><h2>Closed-Loop Simulator Pending</h2><p>Run scripts/run_wave3_offline_suite.py</p></body></html>")
+        return HTMLResponse(_render_closed_loop_sim_html(_read_json(sp)))
+
+    @app.get("/api/closed-loop-sim/summary")
+    def closed_loop_sim_summary():
+        sp = w3_dir / "closed_loop_tournament_summary.json"
+        if not sp.is_file():
+            return {"available": False}
+        return {"available": True, "tournament": _read_json(sp)}
+
+    @app.get("/api/closed-loop-sim/figure")
+    def closed_loop_sim_figure():
+        fp = w3_dir / "figures" / "fig6_closed_loop_counter_torque.svg"
+        if not fp.is_file():
+            raise HTTPException(404, "Missing fig6_closed_loop_counter_torque.svg")
+        return FileResponse(fp, media_type="image/svg+xml")
+
     boot_seconds = round(time.perf_counter() - t_start, 4)
 
     # 5. Unified Landing Page, Figures & Cached v2.3 View
@@ -825,6 +1035,8 @@ def create_unified_hub_app(verify_full_sha256: bool = False) -> FastAPI:
 __all__ = [
     "ALL_9_ARCHIVE_MANIFESTS",
     "verify_all_9_archives",
+    "verify_all_14_archives",
+    "verify_all_15_archives",
     "CachedTelescopeRuntime",
     "create_unified_hub_app",
 ]

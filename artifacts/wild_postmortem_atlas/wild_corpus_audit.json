@@ -1,0 +1,291 @@
+{
+  "n_total": 280,
+  "n_industries": 4,
+  "cutoff_date": "2025-08-01",
+  "n_post_cutoff": 112,
+  "n_pre_cutoff": 168,
+  "post_cutoff_frac": 0.4,
+  "zero_synthetic_incidents": true,
+  "all_have_source_url": true,
+  "all_have_raw_sha256": true,
+  "counts_by_industry": {
+    "Software_Cloud_SRE": 70,
+    "Medical_Device_Healthcare": 70,
+    "Aviation_Transport": 70,
+    "Energy_Industrial_Grid": 70
+  },
+  "counts_by_source_dataset": {
+    "wikitech_incident_docs": 36,
+    "gitlab_infra_production": 29,
+    "gcp_status_incidents": 5,
+    "openfda_device_recall": 56,
+    "openfda_device_event": 14,
+    "govuk_aaib_report": 31,
+    "govuk_maib_report": 22,
+    "govuk_raib_report": 17,
+    "nrc_event_notifications": 70
+  },
+  "per_industry_breakdown": {
+    "Software_Cloud_SRE": {
+      "total": 70,
+      "post_cutoff": 30,
+      "pre_cutoff": 40,
+      "post_cutoff_frac": 0.4286,
+      "explicit_baseline_count": 3,
+      "with_real_remedies": 70,
+      "real_action_pairs": 7,
+      "real_action_pairs_within_30pct": 5,
+      "synthetic_placebo_pairs": 45,
+      "min_date": "2022-02-22",
+      "max_date": "2026-11-19",
+      "sources": {
+        "wikitech_incident_docs": 36,
+        "gitlab_infra_production": 29,
+        "gcp_status_incidents": 5
+      }
+    },
+    "Medical_Device_Healthcare": {
+      "total": 70,
+      "post_cutoff": 30,
+      "pre_cutoff": 40,
+      "post_cutoff_frac": 0.4286,
+      "explicit_baseline_count": 3,
+      "with_real_remedies": 69,
+      "real_action_pairs": 27,
+      "real_action_pairs_within_30pct": 18,
+      "synthetic_placebo_pairs": 37,
+      "min_date": "2023-05-22",
+      "max_date": "2026-10-05",
+      "sources": {
+        "openfda_device_recall": 56,
+        "openfda_device_event": 14
+      }
+    },
+    "Aviation_Transport": {
+      "total": 70,
+      "post_cutoff": 22,
+      "pre_cutoff": 48,
+      "post_cutoff_frac": 0.3143,
+      "explicit_baseline_count": 8,
+      "with_real_remedies": 43,
+      "real_action_pairs": 2,
+      "real_action_pairs_within_30pct": 1,
+      "synthetic_placebo_pairs": 4,
+      "min_date": "2022-08-27",
+      "max_date": "2026-06-04",
+      "sources": {
+        "govuk_aaib_report": 31,
+        "govuk_maib_report": 22,
+        "govuk_raib_report": 17
+      }
+    },
+    "Energy_Industrial_Grid": {
+      "total": 70,
+      "post_cutoff": 30,
+      "pre_cutoff": 40,
+      "post_cutoff_frac": 0.4286,
+      "explicit_baseline_count": 4,
+      "with_real_remedies": 32,
+      "real_action_pairs": 0,
+      "real_action_pairs_within_30pct": 0,
+      "synthetic_placebo_pairs": 7,
+      "min_date": "2024-12-16",
+      "max_date": "2026-11-27",
+      "sources": {
+        "nrc_event_notifications": 70
+      }
+    }
+  },
+  "word_length_stats": {
+    "raw_min": 120,
+    "raw_median": 181,
+    "raw_max": 380,
+    "masked_min": 106,
+    "masked_median": 178,
+    "masked_max": 381,
+    "masked_histogram": {
+      "100-150": 103,
+      "150-200": 54,
+      "200-250": 35,
+      "250-300": 27,
+      "300-350": 30,
+      "350-425": 31
+    }
+  },
+  "masking_audit": {
+    "mean_placeholders_per_incident": 6.06,
+    "median_placeholders_per_incident": 4.0,
+    "frac_incidents_masked": 0.85
+  },
+  "lexical_tfidf_4industry_5fold_acc": {
+    "raw_text": 0.9964,
+    "entity_masked_text": 0.9964,
+    "drop_from_masking_pp": 0.0
+  },
+  "remedy_extraction_audit": {
+    "incidents_with_real_remedies": 214,
+    "total_real_remedy_items": 923,
+    "remedy_tag_counts": {
+      "unclassified": 584,
+      "structural_mechanism": 176,
+      "governance_varnish": 163
+    },
+    "real_action_pairs_total": 36,
+    "real_action_pairs_within_30pct": 24,
+    "synthetic_placebo_pairs_total": 93,
+    "structural_rule_names": [
+      "hardware_mechanical_physical",
+      "rate_limit_throttle_isolation",
+      "software_firmware_config_engineering",
+      "timeout_retry_failover_locks"
+    ],
+    "governance_varnish_rule_names": [
+      "committee_audit_policy_form",
+      "dashboard_slo_report_alert_routing",
+      "runbook_sop_docs_labeling",
+      "training_notice_reminder_letter"
+    ]
+  },
+  "archives_12": {
+    "manifests_verified": 12,
+    "total_files_verified": 996,
+    "all_intact": true
+  },
+  "source_notes": {
+    "Aviation_Transport": "Fetched from official UK GOV.UK Transport Accident Investigation JSON Content APIs (AAIB Aviation, RAIB Rail, MAIB Marine) because NTSB CAROL FileExport returned HTTP 500 and bulk avdata ships Microsoft Access .mdb files without local mdb-export; GOV.UK provides 100% authentic structured official aviation/rail/marine incident briefs and safety recommendations with verified date_of_occurrence through mid-2026.",
+    "Software_Cloud_SRE": "Fetched from Wikimedia Wikitech Incident Documentation MediaWiki API (pre- & post-cutoff), Google Cloud Status public post-incident reports JSON (2026), and GitLab public gl-infra/production resolved incidents API (pre- & post-cutoff) so both pre- and post-cutoff cohorts span multiple SRE platforms.",
+    "Medical_Device_Healthcare": "Fetched from official U.S. openFDA REST API (device/recall.json and device/event.json) across both pre-cutoff (2023-2025-07) and strict post-cutoff (2025-08-2026-12), strictly deduplicated by recall event number and narrative prefix.",
+    "Energy_Industrial_Grid": "Fetched from official U.S. NRC daily Event Notification Reports (nrc.gov, 2024-2026) filtered strictly to non-retracted Power Reactor, Fuel Cycle, and Industrial engineering events (explicitly excluding medical isotope events to keep industries 100% disjoint)."
+  },
+  "fetch_log": {
+    "errors": [],
+    "wikitech_candidates": {
+      "post": 9,
+      "pre": 155
+    },
+    "gcp_candidates": 8,
+    "gitlab_post_fetched": 30,
+    "gitlab_pre_fetched": 16,
+    "openfda_recall_post": 26,
+    "openfda_recall_pre": 30,
+    "openfda_event_post": 14,
+    "openfda_event_pre": 22,
+    "govuk_aaib_report": {
+      "post": 11,
+      "pre": 22
+    },
+    "govuk_raib_report": {
+      "post": 2,
+      "pre": 15
+    },
+    "govuk_maib_report": {
+      "post": 9,
+      "pre": 13
+    },
+    "nrc_daily_pages": {
+      "post": 328,
+      "pre": 396
+    },
+    "nrc_post_fetched": 36,
+    "nrc_pre_fetched": 48,
+    "elapsed_seconds": 90.7
+  },
+  "sample_provenance_audit": [
+    {
+      "incident_id": "sre_041",
+      "industry": "Software_Cloud_SRE",
+      "source_dataset": "wikitech_incident_docs",
+      "incident_date": "2025-11-05",
+      "is_post_cutoff": true,
+      "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2025-11-05_WMCS_toolsdb_primary_out_of_space",
+      "raw_text_sha256": "91cf7862333f21248750db6a9ba3ca42de9557f34ff2de09ac0471cdbb66041b",
+      "word_count_masked": 106,
+      "has_real_action_pair": true,
+      "excerpt_masked": "All times in UTC. [TIME] tools-db-4 runs out of space. [TIME] one of the tasks about this issue is opened [URL] [TIME] Filippo starts investigating. [TIME] Filippo pages David. [TIME] Incident opened. [TIME] David starts"
+    },
+    {
+      "incident_id": "sre_001",
+      "industry": "Software_Cloud_SRE",
+      "source_dataset": "wikitech_incident_docs",
+      "incident_date": "2022-02-22",
+      "is_post_cutoff": false,
+      "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2022-02-22_wdqs_updater_codfw",
+      "raw_text_sha256": "240971c4993c221e15857a311902701ada610af3088b1fbd5efddbb60b0ca39d",
+      "word_count_masked": 334,
+      "has_real_action_pair": false,
+      "excerpt_masked": "[HOST_1] updaters stopped processing updates in [HOST_2] due to a failure with Flink in [HOST_2]. The API maxlag feature, is configured on [ORG_1].org to incorporate [HOST_1] lag. The updateQueryServiceLag service exists"
+    },
+    {
+      "incident_id": "med_041",
+      "industry": "Medical_Device_Healthcare",
+      "source_dataset": "openfda_device_recall",
+      "incident_date": "2025-08-28",
+      "is_post_cutoff": true,
+      "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:216085",
+      "raw_text_sha256": "16e17af405aee5bfaad9af8bb216203406a46bd530e9b74739b216fa743b40b5",
+      "word_count_masked": 133,
+      "has_real_action_pair": false,
+      "excerpt_masked": "Medical device operational context: Brand Name: [ORG_1] G6 Continuous Glucose Monitoring System Product Name: [ORG_1] G6 and G6 Pro Android US CGM App Model/Catalog Number: SW11678 Software Version: version 1.15.0 Produc"
+    },
+    {
+      "incident_id": "med_001",
+      "industry": "Medical_Device_Healthcare",
+      "source_dataset": "openfda_device_recall",
+      "incident_date": "2023-05-22",
+      "is_post_cutoff": false,
+      "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:201983",
+      "raw_text_sha256": "e0b204dd2d4fbaba3a4fa29ed73b6cf37152a236c2325c14d7058040219d69ee",
+      "word_count_masked": 180,
+      "has_real_action_pair": false,
+      "excerpt_masked": "Medical device operational context: One Step Pregnancy Test REF 100-01. Failure mechanism and clinical hazard: [ORG_1]. was violatively distributing PrestiBio\" Breastmilk Alcohol Test Strip, DiagnosUS SARS-CoV-2 Antibody"
+    },
+    {
+      "incident_id": "avi_049",
+      "industry": "Aviation_Transport",
+      "source_dataset": "govuk_maib_report",
+      "incident_date": "2025-08-05",
+      "is_post_cutoff": true,
+      "source_url": "https://www.gov.uk/maib-reports/fatal-accident-on-board-the-recreational-sailing-vessel-mollie",
+      "raw_text_sha256": "43525554cfd1299773b94b5eee751c5c2d51b9870742943c8607d1f3bee6ed37",
+      "word_count_masked": 369,
+      "has_real_action_pair": false,
+      "excerpt_masked": "Completed preliminary assessment (PA) summary 4/25: Mollie. Shortly before 1218 [footnote 1] on [DATE], the skipper of the New Zealand registered recreational sailing vessel Mollie (Figure 1) died on board after becoming"
+    },
+    {
+      "incident_id": "avi_001",
+      "industry": "Aviation_Transport",
+      "source_dataset": "govuk_aaib_report",
+      "incident_date": "2022-08-27",
+      "is_post_cutoff": false,
+      "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-atr-42-500-g-lmrc",
+      "raw_text_sha256": "fd35352cd7bdf09e1cc5bb79ab70498e899535d2ced19bebd493d5445ef8d134",
+      "word_count_masked": 206,
+      "has_real_action_pair": false,
+      "excerpt_masked": "The ATR 42-500 aircraft ([ID_1]) experienced a loss of multiple flight deck displays during climb from [ORG_1] Airport. At FL100 when the co-pilot turned off the landing lights as per normal procedure, both the commander"
+    },
+    {
+      "incident_id": "eng_041",
+      "industry": "Energy_Industrial_Grid",
+      "source_dataset": "nrc_event_notifications",
+      "incident_date": "2026-04-28",
+      "is_post_cutoff": true,
+      "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2026/20261021en#en58330",
+      "raw_text_sha256": "7c834a3ae17dea252ddc84a6744423b9145b190a73d0a6ca617232c32d9f0601",
+      "word_count_masked": 373,
+      "has_real_action_pair": false,
+      "excerpt_masked": "The following is a summary of information provided by ABB Motors and Mechanical (ABB) via phone and email:. Potential defects were identified in safety-related motors supplied via Flowserve. Flowserve and ABB were inform"
+    },
+    {
+      "incident_id": "eng_001",
+      "industry": "Energy_Industrial_Grid",
+      "source_dataset": "nrc_event_notifications",
+      "incident_date": "2024-12-16",
+      "is_post_cutoff": false,
+      "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2024/20241216en#en57474",
+      "raw_text_sha256": "4d25df662d3f0a63659ffc41474897fb884881ed3d854f989f1f32dfea151d7e",
+      "word_count_masked": 133,
+      "has_real_action_pair": false,
+      "excerpt_masked": "\"Global Nuclear Fuel - Americas (GNF-A) is making a concurrent report to the [ORG_1] for an [ORG_2] (Occupational Safety and Health Administration) reportable event under 29 CFR 1904.39. \"At approximately [TIME], on [DAT"
+    }
+  ]
+}

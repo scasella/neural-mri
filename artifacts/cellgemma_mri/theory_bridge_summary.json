@@ -1,0 +1,2430 @@
+{
+  "module": "theory_bridge_move4",
+  "seed": 42,
+  "elapsed_seconds": 7.49,
+  "shai_2026_factored_representations": {
+    "citation_key": "shai2026factored",
+    "equations": [
+      "Eq. 34 CEV(k)",
+      "Eq. 35 k*_{0.95}",
+      "Eq. 42 Delta k*_{0.95}",
+      "Eq. 43 overlap(A,B)"
+    ],
+    "system_atlas": {
+      "qwen": {
+        "raw_entangled": {
+          "domain_var_frac": 0.08491,
+          "archetype_var_frac": 0.12127,
+          "archetype_to_domain_snr": 1.428,
+          "k_star_95_joint_states": 305,
+          "overlap_domain_archetype": 0.09594,
+          "overlap_domain_remedy_mean": 0.00651,
+          "overlap_archetype_remedy_mean": 0.01381,
+          "overlap_domain_remedy_within": 0.3677,
+          "mean_3factor_overlap": 0.03875,
+          "factor_additivity": {
+            "threshold": 0.95,
+            "k_star_all": 13,
+            "per_factor_k_star": {
+              "Domain": 6,
+              "Archetype": 6,
+              "Remedy": 2
+            },
+            "sum_factor_k_star": 14,
+            "delta_k_star": 1,
+            "additivity_ratio": 0.9286,
+            "mean_offdiag_overlap": 0.03875,
+            "max_offdiag_overlap": 0.09594,
+            "factor_names": [
+              "Domain",
+              "Archetype",
+              "Remedy"
+            ],
+            "overlap_matrix": [
+              [
+                1.0,
+                0.0959,
+                0.0065
+              ],
+              [
+                0.0959,
+                1.0,
+                0.0138
+              ],
+              [
+                0.0065,
+                0.0138,
+                1.0
+              ]
+            ]
+          }
+        },
+        "leace_cleaned_full": {
+          "domain_var_frac": 0.02588,
+          "archetype_var_frac": 0.10355,
+          "archetype_to_domain_snr": 4.001,
+          "k_star_95_joint_states": 337,
+          "overlap_domain_archetype": 0.07042,
+          "overlap_domain_remedy_mean": 0.00559,
+          "overlap_archetype_remedy_mean": 0.06219,
+          "overlap_domain_remedy_within": 0.3582,
+          "mean_3factor_overlap": 0.04607,
+          "factor_additivity": {
+            "threshold": 0.95,
+            "k_star_all": 10,
+            "per_factor_k_star": {
+              "Domain": 4,
+              "Archetype": 7,
+              "Remedy": 2
+            },
+            "sum_factor_k_star": 13,
+            "delta_k_star": 3,
+            "additivity_ratio": 0.7692,
+            "mean_offdiag_overlap": 0.04607,
+            "max_offdiag_overlap": 0.07042,
+            "factor_names": [
+              "Domain",
+              "Archetype",
+              "Remedy"
+            ],
+            "overlap_matrix": [
+              [
+                1.0,
+                0.0704,
+                0.0056
+              ],
+              [
+                0.0704,
+                1.0,
+                0.0622
+              ],
+              [
+                0.0056,
+                0.0622,
+                1.0
+              ]
+            ]
+          }
+        },
+        "quotient_12d": {
+          "domain_var_frac": 0.02024,
+          "archetype_var_frac": 0.29484,
+          "archetype_to_domain_snr": 14.57,
+          "k_star_95_joint_states": 10,
+          "overlap_domain_archetype": 0.42894,
+          "overlap_domain_remedy_mean": 0.21626,
+          "overlap_archetype_remedy_mean": 0.57799,
+          "overlap_domain_remedy_within": 0.8719,
+          "mean_3factor_overlap": 0.40773,
+          "factor_additivity": {
+            "threshold": 0.95,
+            "k_star_all": 7,
+            "per_factor_k_star": {
+              "Domain": 2,
+              "Archetype": 6,
+              "Remedy": 2
+            },
+            "sum_factor_k_star": 10,
+            "delta_k_star": 3,
+            "additivity_ratio": 0.7,
+            "mean_offdiag_overlap": 0.40773,
+            "max_offdiag_overlap": 0.57799,
+            "factor_names": [
+              "Domain",
+              "Archetype",
+              "Remedy"
+            ],
+            "overlap_matrix": [
+              [
+                1.0,
+                0.4289,
+                0.2163
+              ],
+              [
+                0.4289,
+                1.0,
+                0.578
+              ],
+              [
+                0.2163,
+                0.578,
+                1.0
+              ]
+            ]
+          }
+        },
+        "domain_var_reduction_x": 3.28,
+        "snr_gain_x": 10.2
+      },
+      "granite": {
+        "raw_entangled": {
+          "domain_var_frac": 0.13023,
+          "archetype_var_frac": 0.12158,
+          "archetype_to_domain_snr": 0.934,
+          "k_star_95_joint_states": 217,
+          "overlap_domain_archetype": 0.10206,
+          "overlap_domain_remedy_mean": 0.00484,
+          "overlap_archetype_remedy_mean": 0.00745,
+          "overlap_domain_remedy_within": 0.39379,
+          "mean_3factor_overlap": 0.03812,
+          "factor_additivity": {
+            "threshold": 0.95,
+            "k_star_all": 12,
+            "per_factor_k_star": {
+              "Domain": 6,
+              "Archetype": 6,
+              "Remedy": 2
+            },
+            "sum_factor_k_star": 14,
+            "delta_k_star": 2,
+            "additivity_ratio": 0.8571,
+            "mean_offdiag_overlap": 0.03812,
+            "max_offdiag_overlap": 0.10206,
+            "factor_names": [
+              "Domain",
+              "Archetype",
+              "Remedy"
+            ],
+            "overlap_matrix": [
+              [
+                1.0,
+                0.1021,
+                0.0048
+              ],
+              [
+                0.1021,
+                1.0,
+                0.0075
+              ],
+              [
+                0.0048,
+                0.0075,
+                1.0
+              ]
+            ]
+          }
+        },
+        "leace_cleaned_full": {
+          "domain_var_frac": 0.03373,
+          "archetype_var_frac": 0.10636,
+          "archetype_to_domain_snr": 3.154,
+          "k_star_95_joint_states": 307,
+          "overlap_domain_archetype": 0.08263,
+          "overlap_domain_remedy_mean": 0.00656,
+          "overlap_archetype_remedy_mean": 0.0603,
+          "overlap_domain_remedy_within": 0.34578,
+          "mean_3factor_overlap": 0.04983,
+          "factor_additivity": {
+            "threshold": 0.95,
+            "k_star_all": 10,
+            "per_factor_k_star": {
+              "Domain": 3,
+              "Archetype": 6,
+              "Remedy": 2
+            },
+            "sum_factor_k_star": 11,
+            "delta_k_star": 1,
+            "additivity_ratio": 0.9091,
+            "mean_offdiag_overlap": 0.04983,
+            "max_offdiag_overlap": 0.08263,
+            "factor_names": [
+              "Domain",
+              "Archetype",
+              "Remedy"
+            ],
+            "overlap_matrix": [
+              [
+                1.0,
+                0.0826,
+                0.0066
+              ],
+              [
+                0.0826,
+                1.0,
+                0.0603
+              ],
+              [
+                0.0066,
+                0.0603,
+                1.0
+              ]
+            ]
+          }
+        },
+        "quotient_12d": {
+          "domain_var_frac": 0.01748,
+          "archetype_var_frac": 0.3092,
+          "archetype_to_domain_snr": 17.69,
+          "k_star_95_joint_states": 10,
+          "overlap_domain_archetype": 0.54083,
+          "overlap_domain_remedy_mean": 0.20118,
+          "overlap_archetype_remedy_mean": 0.514,
+          "overlap_domain_remedy_within": 0.69525,
+          "mean_3factor_overlap": 0.41867,
+          "factor_additivity": {
+            "threshold": 0.95,
+            "k_star_all": 6,
+            "per_factor_k_star": {
+              "Domain": 3,
+              "Archetype": 6,
+              "Remedy": 2
+            },
+            "sum_factor_k_star": 11,
+            "delta_k_star": 5,
+            "additivity_ratio": 0.5455,
+            "mean_offdiag_overlap": 0.41867,
+            "max_offdiag_overlap": 0.54083,
+            "factor_names": [
+              "Domain",
+              "Archetype",
+              "Remedy"
+            ],
+            "overlap_matrix": [
+              [
+                1.0,
+                0.5408,
+                0.2012
+              ],
+              [
+                0.5408,
+                1.0,
+                0.514
+              ],
+              [
+                0.2012,
+                0.514,
+                1.0
+              ]
+            ]
+          }
+        },
+        "domain_var_reduction_x": 3.86,
+        "snr_gain_x": 18.94
+      }
+    },
+    "telescope_4b": {
+      "n_val_tokens_sampled": 2048,
+      "n_user_tokens": 1029,
+      "n_assistant_tokens": 1019,
+      "k_star_95_all": 759,
+      "k_star_95_user": 495,
+      "k_star_95_assistant": 511,
+      "user_vs_assistant_overlap_95": 0.44116,
+      "user_vs_assistant_overlap_top16": 0.34924,
+      "verified_16_4d_clouds_median_k95": 4.0,
+      "verified_16_4d_clouds_median_srank": 1.895
+    },
+    "cellgemma_13_pathways": {
+      "n_pathways": 13,
+      "raw_128d": {
+        "additivity_95": {
+          "threshold": 0.95,
+          "k_star_all": 103,
+          "per_factor_k_star": {
+            "Ribosome": 41,
+            "OXPHOS": 57,
+            "Proteasome": 34,
+            "Interferon_ISG": 42,
+            "Cell_Cycle_Mitosis": 48,
+            "Apoptosis": 26,
+            "MAPK_RTK": 28,
+            "BMP_SMAD": 25,
+            "Chaperone_UPR": 60,
+            "MMP_ADAM_ECM": 49,
+            "Antigen_Presentation": 25,
+            "Ferroptosis_Redox": 24,
+            "Lysosome_Melanocyte_GPNMB": 32
+          },
+          "sum_factor_k_star": 491,
+          "delta_k_star": 388,
+          "additivity_ratio": 0.2098,
+          "mean_offdiag_overlap": 0.40734,
+          "max_offdiag_overlap": 0.55433,
+          "factor_names": [
+            "Ribosome",
+            "OXPHOS",
+            "Proteasome",
+            "Interferon_ISG",
+            "Cell_Cycle_Mitosis",
+            "Apoptosis",
+            "MAPK_RTK",
+            "BMP_SMAD",
+            "Chaperone_UPR",
+            "MMP_ADAM_ECM",
+            "Antigen_Presentation",
+            "Ferroptosis_Redox",
+            "Lysosome_Melanocyte_GPNMB"
+          ],
+          "overlap_matrix": [
+            [
+              1.0,
+              0.5477,
+              0.4094,
+              0.3791,
+              0.4171,
+              0.3844,
+              0.38,
+              0.3643,
+              0.5395,
+              0.4068,
+              0.4247,
+              0.406,
+              0.3754
+            ],
+            [
+              0.5477,
+              1.0,
+              0.5466,
+              0.4871,
+              0.4867,
+              0.5023,
+              0.4917,
+              0.4869,
+              0.5118,
+              0.4686,
+              0.4971,
+              0.5251,
+              0.5006
+            ],
+            [
+              0.4094,
+              0.5466,
+              1.0,
+              0.37,
+              0.4139,
+              0.3166,
+              0.3121,
+              0.2991,
+              0.5299,
+              0.4148,
+              0.3687,
+              0.3325,
+              0.3183
+            ],
+            [
+              0.3791,
+              0.4871,
+              0.37,
+              1.0,
+              0.4076,
+              0.3942,
+              0.3658,
+              0.3796,
+              0.5177,
+              0.4227,
+              0.3832,
+              0.4017,
+              0.3961
+            ],
+            [
+              0.4171,
+              0.4867,
+              0.4139,
+              0.4076,
+              1.0,
+              0.4049,
+              0.403,
+              0.4059,
+              0.4984,
+              0.4045,
+              0.4326,
+              0.4116,
+              0.4153
+            ],
+            [
+              0.3844,
+              0.5023,
+              0.3166,
+              0.3942,
+              0.4049,
+              1.0,
+              0.2669,
+              0.2601,
+              0.5543,
+              0.4275,
+              0.2589,
+              0.2716,
+              0.2968
+            ],
+            [
+              0.38,
+              0.4917,
+              0.3121,
+              0.3658,
+              0.403,
+              0.2669,
+              1.0,
+              0.2752,
+              0.5157,
+              0.4503,
+              0.2659,
+              0.2729,
+              0.308
+            ],
+            [
+              0.3643,
+              0.4869,
+              0.2991,
+              0.3796,
+              0.4059,
+              0.2601,
+              0.2752,
+              1.0,
+              0.5271,
+              0.4502,
+              0.2282,
+              0.2486,
+              0.3034
+            ],
+            [
+              0.5395,
+              0.5118,
+              0.5299,
+              0.5177,
+              0.4984,
+              0.5543,
+              0.5157,
+              0.5271,
+              1.0,
+              0.5111,
+              0.5394,
+              0.5473,
+              0.5146
+            ],
+            [
+              0.4068,
+              0.4686,
+              0.4148,
+              0.4227,
+              0.4045,
+              0.4275,
+              0.4503,
+              0.4502,
+              0.5111,
+              1.0,
+              0.4376,
+              0.4418,
+              0.4498
+            ],
+            [
+              0.4247,
+              0.4971,
+              0.3687,
+              0.3832,
+              0.4326,
+              0.2589,
+              0.2659,
+              0.2282,
+              0.5394,
+              0.4376,
+              1.0,
+              0.2546,
+              0.3184
+            ],
+            [
+              0.406,
+              0.5251,
+              0.3325,
+              0.4017,
+              0.4116,
+              0.2716,
+              0.2729,
+              0.2486,
+              0.5473,
+              0.4418,
+              0.2546,
+              1.0,
+              0.3168
+            ],
+            [
+              0.3754,
+              0.5006,
+              0.3183,
+              0.3961,
+              0.4153,
+              0.2968,
+              0.308,
+              0.3034,
+              0.5146,
+              0.4498,
+              0.3184,
+              0.3168,
+              1.0
+            ]
+          ]
+        },
+        "top4d_mean_offdiag_overlap": 0.14974,
+        "top4d_median_offdiag_overlap": 0.14596,
+        "top4d_max_offdiag_overlap": 0.32464,
+        "top4d_random_isotropic_baseline": 0.03125,
+        "top4d_overlap_matrix": [
+          [
+            1.0,
+            0.3246,
+            0.1531,
+            0.1682,
+            0.2549,
+            0.1116,
+            0.1268,
+            0.0829,
+            0.1878,
+            0.0904,
+            0.3101,
+            0.1574,
+            0.1471
+          ],
+          [
+            0.3246,
+            1.0,
+            0.2618,
+            0.207,
+            0.1558,
+            0.1907,
+            0.1644,
+            0.1797,
+            0.2572,
+            0.1623,
+            0.1829,
+            0.201,
+            0.2534
+          ],
+          [
+            0.1531,
+            0.2618,
+            1.0,
+            0.1987,
+            0.0731,
+            0.132,
+            0.1093,
+            0.125,
+            0.1443,
+            0.0733,
+            0.1757,
+            0.1088,
+            0.1659
+          ],
+          [
+            0.1682,
+            0.207,
+            0.1987,
+            1.0,
+            0.058,
+            0.1466,
+            0.1093,
+            0.1494,
+            0.1772,
+            0.1654,
+            0.1771,
+            0.1422,
+            0.1732
+          ],
+          [
+            0.2549,
+            0.1558,
+            0.0731,
+            0.058,
+            1.0,
+            0.1025,
+            0.0615,
+            0.1113,
+            0.1403,
+            0.1001,
+            0.2885,
+            0.063,
+            0.0631
+          ],
+          [
+            0.1116,
+            0.1907,
+            0.132,
+            0.1466,
+            0.1025,
+            1.0,
+            0.1453,
+            0.1016,
+            0.1384,
+            0.1056,
+            0.1385,
+            0.1037,
+            0.0945
+          ],
+          [
+            0.1268,
+            0.1644,
+            0.1093,
+            0.1093,
+            0.0615,
+            0.1453,
+            1.0,
+            0.1083,
+            0.1484,
+            0.1437,
+            0.1105,
+            0.1363,
+            0.139
+          ],
+          [
+            0.0829,
+            0.1797,
+            0.125,
+            0.1494,
+            0.1113,
+            0.1016,
+            0.1083,
+            1.0,
+            0.1644,
+            0.1566,
+            0.1294,
+            0.0864,
+            0.1169
+          ],
+          [
+            0.1878,
+            0.2572,
+            0.1443,
+            0.1772,
+            0.1403,
+            0.1384,
+            0.1484,
+            0.1644,
+            1.0,
+            0.1876,
+            0.1595,
+            0.1637,
+            0.1914
+          ],
+          [
+            0.0904,
+            0.1623,
+            0.0733,
+            0.1654,
+            0.1001,
+            0.1056,
+            0.1437,
+            0.1566,
+            0.1876,
+            1.0,
+            0.1529,
+            0.1077,
+            0.1833
+          ],
+          [
+            0.3101,
+            0.1829,
+            0.1757,
+            0.1771,
+            0.2885,
+            0.1385,
+            0.1105,
+            0.1294,
+            0.1595,
+            0.1529,
+            1.0,
+            0.1035,
+            0.1714
+          ],
+          [
+            0.1574,
+            0.201,
+            0.1088,
+            0.1422,
+            0.063,
+            0.1037,
+            0.1363,
+            0.0864,
+            0.1637,
+            0.1077,
+            0.1035,
+            1.0,
+            0.125
+          ],
+          [
+            0.1471,
+            0.2534,
+            0.1659,
+            0.1732,
+            0.0631,
+            0.0945,
+            0.139,
+            0.1169,
+            0.1914,
+            0.1833,
+            0.1714,
+            0.125,
+            1.0
+          ]
+        ],
+        "pathway_names": [
+          "Ribosome",
+          "OXPHOS",
+          "Proteasome",
+          "Interferon_ISG",
+          "Cell_Cycle_Mitosis",
+          "Apoptosis",
+          "MAPK_RTK",
+          "BMP_SMAD",
+          "Chaperone_UPR",
+          "MMP_ADAM_ECM",
+          "Antigen_Presentation",
+          "Ferroptosis_Redox",
+          "Lysosome_Melanocyte_GPNMB"
+        ]
+      },
+      "leace_128d": {
+        "additivity_95": {
+          "threshold": 0.95,
+          "k_star_all": 106,
+          "per_factor_k_star": {
+            "Ribosome": 46,
+            "OXPHOS": 59,
+            "Proteasome": 35,
+            "Interferon_ISG": 42,
+            "Cell_Cycle_Mitosis": 49,
+            "Apoptosis": 26,
+            "MAPK_RTK": 28,
+            "BMP_SMAD": 25,
+            "Chaperone_UPR": 61,
+            "MMP_ADAM_ECM": 50,
+            "Antigen_Presentation": 28,
+            "Ferroptosis_Redox": 25,
+            "Lysosome_Melanocyte_GPNMB": 32
+          },
+          "sum_factor_k_star": 506,
+          "delta_k_star": 400,
+          "additivity_ratio": 0.2095,
+          "mean_offdiag_overlap": 0.40959,
+          "max_offdiag_overlap": 0.55082,
+          "factor_names": [
+            "Ribosome",
+            "OXPHOS",
+            "Proteasome",
+            "Interferon_ISG",
+            "Cell_Cycle_Mitosis",
+            "Apoptosis",
+            "MAPK_RTK",
+            "BMP_SMAD",
+            "Chaperone_UPR",
+            "MMP_ADAM_ECM",
+            "Antigen_Presentation",
+            "Ferroptosis_Redox",
+            "Lysosome_Melanocyte_GPNMB"
+          ],
+          "overlap_matrix": [
+            [
+              1.0,
+              0.5421,
+              0.4325,
+              0.4139,
+              0.4171,
+              0.42,
+              0.411,
+              0.4001,
+              0.536,
+              0.41,
+              0.4379,
+              0.4261,
+              0.4178
+            ],
+            [
+              0.5421,
+              1.0,
+              0.5439,
+              0.4948,
+              0.4944,
+              0.5141,
+              0.5002,
+              0.4926,
+              0.5096,
+              0.4757,
+              0.4975,
+              0.5327,
+              0.5113
+            ],
+            [
+              0.4325,
+              0.5439,
+              1.0,
+              0.3599,
+              0.4112,
+              0.3191,
+              0.3176,
+              0.3004,
+              0.5318,
+              0.4064,
+              0.3502,
+              0.3344,
+              0.3121
+            ],
+            [
+              0.4139,
+              0.4948,
+              0.3599,
+              1.0,
+              0.4153,
+              0.3826,
+              0.3582,
+              0.3665,
+              0.5193,
+              0.4266,
+              0.3791,
+              0.3974,
+              0.3917
+            ],
+            [
+              0.4171,
+              0.4944,
+              0.4112,
+              0.4153,
+              1.0,
+              0.4025,
+              0.4061,
+              0.4121,
+              0.5067,
+              0.4015,
+              0.4281,
+              0.4177,
+              0.4112
+            ],
+            [
+              0.42,
+              0.5141,
+              0.3191,
+              0.3826,
+              0.4025,
+              1.0,
+              0.2601,
+              0.2548,
+              0.5508,
+              0.4268,
+              0.2583,
+              0.2667,
+              0.2936
+            ],
+            [
+              0.411,
+              0.5002,
+              0.3176,
+              0.3582,
+              0.4061,
+              0.2601,
+              1.0,
+              0.2633,
+              0.5185,
+              0.46,
+              0.2568,
+              0.2651,
+              0.3022
+            ],
+            [
+              0.4001,
+              0.4926,
+              0.3004,
+              0.3665,
+              0.4121,
+              0.2548,
+              0.2633,
+              1.0,
+              0.5301,
+              0.4498,
+              0.2467,
+              0.2373,
+              0.2988
+            ],
+            [
+              0.536,
+              0.5096,
+              0.5318,
+              0.5193,
+              0.5067,
+              0.5508,
+              0.5185,
+              0.5301,
+              1.0,
+              0.507,
+              0.544,
+              0.5495,
+              0.5173
+            ],
+            [
+              0.41,
+              0.4757,
+              0.4064,
+              0.4266,
+              0.4015,
+              0.4268,
+              0.46,
+              0.4498,
+              0.507,
+              1.0,
+              0.4236,
+              0.4456,
+              0.4563
+            ],
+            [
+              0.4379,
+              0.4975,
+              0.3502,
+              0.3791,
+              0.4281,
+              0.2583,
+              0.2568,
+              0.2467,
+              0.544,
+              0.4236,
+              1.0,
+              0.2612,
+              0.3031
+            ],
+            [
+              0.4261,
+              0.5327,
+              0.3344,
+              0.3974,
+              0.4177,
+              0.2667,
+              0.2651,
+              0.2373,
+              0.5495,
+              0.4456,
+              0.2612,
+              1.0,
+              0.3045
+            ],
+            [
+              0.4178,
+              0.5113,
+              0.3121,
+              0.3917,
+              0.4112,
+              0.2936,
+              0.3022,
+              0.2988,
+              0.5173,
+              0.4563,
+              0.3031,
+              0.3045,
+              1.0
+            ]
+          ]
+        },
+        "top4d_mean_offdiag_overlap": 0.09239,
+        "top4d_median_offdiag_overlap": 0.08094,
+        "top4d_max_offdiag_overlap": 0.25046,
+        "top4d_random_isotropic_baseline": 0.03125,
+        "top4d_overlap_matrix": [
+          [
+            1.0,
+            0.2505,
+            0.1363,
+            0.1375,
+            0.2328,
+            0.0737,
+            0.0775,
+            0.0602,
+            0.1387,
+            0.0624,
+            0.2327,
+            0.0855,
+            0.0842
+          ],
+          [
+            0.2505,
+            1.0,
+            0.1863,
+            0.1184,
+            0.0918,
+            0.0931,
+            0.048,
+            0.0791,
+            0.1675,
+            0.0377,
+            0.0503,
+            0.1161,
+            0.1442
+          ],
+          [
+            0.1363,
+            0.1863,
+            1.0,
+            0.1635,
+            0.0919,
+            0.1153,
+            0.0896,
+            0.0761,
+            0.0557,
+            0.0288,
+            0.125,
+            0.0938,
+            0.1138
+          ],
+          [
+            0.1375,
+            0.1184,
+            0.1635,
+            1.0,
+            0.0854,
+            0.1126,
+            0.0491,
+            0.0829,
+            0.0408,
+            0.0908,
+            0.106,
+            0.0781,
+            0.0811
+          ],
+          [
+            0.2328,
+            0.0918,
+            0.0919,
+            0.0854,
+            1.0,
+            0.1012,
+            0.0482,
+            0.0893,
+            0.071,
+            0.0618,
+            0.1893,
+            0.0674,
+            0.0603
+          ],
+          [
+            0.0737,
+            0.0931,
+            0.1153,
+            0.1126,
+            0.1012,
+            1.0,
+            0.0975,
+            0.0468,
+            0.0791,
+            0.0693,
+            0.059,
+            0.0657,
+            0.0652
+          ],
+          [
+            0.0775,
+            0.048,
+            0.0896,
+            0.0491,
+            0.0482,
+            0.0975,
+            1.0,
+            0.0531,
+            0.0703,
+            0.0839,
+            0.0637,
+            0.0759,
+            0.0772
+          ],
+          [
+            0.0602,
+            0.0791,
+            0.0761,
+            0.0829,
+            0.0893,
+            0.0468,
+            0.0531,
+            1.0,
+            0.1058,
+            0.1035,
+            0.0808,
+            0.0557,
+            0.0774
+          ],
+          [
+            0.1387,
+            0.1675,
+            0.0557,
+            0.0408,
+            0.071,
+            0.0791,
+            0.0703,
+            0.1058,
+            1.0,
+            0.1216,
+            0.0581,
+            0.057,
+            0.1043
+          ],
+          [
+            0.0624,
+            0.0377,
+            0.0288,
+            0.0908,
+            0.0618,
+            0.0693,
+            0.0839,
+            0.1035,
+            0.1216,
+            1.0,
+            0.0686,
+            0.0561,
+            0.1235
+          ],
+          [
+            0.2327,
+            0.0503,
+            0.125,
+            0.106,
+            0.1893,
+            0.059,
+            0.0637,
+            0.0808,
+            0.0581,
+            0.0686,
+            1.0,
+            0.037,
+            0.1001
+          ],
+          [
+            0.0855,
+            0.1161,
+            0.0938,
+            0.0781,
+            0.0674,
+            0.0657,
+            0.0759,
+            0.0557,
+            0.057,
+            0.0561,
+            0.037,
+            1.0,
+            0.0771
+          ],
+          [
+            0.0842,
+            0.1442,
+            0.1138,
+            0.0811,
+            0.0603,
+            0.0652,
+            0.0772,
+            0.0774,
+            0.1043,
+            0.1235,
+            0.1001,
+            0.0771,
+            1.0
+          ]
+        ],
+        "pathway_names": [
+          "Ribosome",
+          "OXPHOS",
+          "Proteasome",
+          "Interferon_ISG",
+          "Cell_Cycle_Mitosis",
+          "Apoptosis",
+          "MAPK_RTK",
+          "BMP_SMAD",
+          "Chaperone_UPR",
+          "MMP_ADAM_ECM",
+          "Antigen_Presentation",
+          "Ferroptosis_Redox",
+          "Lysosome_Melanocyte_GPNMB"
+        ]
+      },
+      "self_overlap_identity_check": 1.0
+    }
+  },
+  "otsuka_2026_merged_attention_operators": {
+    "citation_key": "otsuka2026slth",
+    "equations": [
+      "Eq. 5 W_QK^(j) & W_VO^(j)",
+      "Thm. 3 / Thm. 6 SLTH capacity"
+    ],
+    "layers": {
+      "local_L22": {
+        "layer": 22,
+        "depth_frac": 0.5476,
+        "attention_type": "sliding_attention",
+        "n_q_heads": 8,
+        "n_kv_heads": 2,
+        "head_dim": 256,
+        "mean_qk_stable_rank": 6.33,
+        "mean_qk_k_star_95": 71.8,
+        "sum_qk_stable_rank_across_heads": 50.6,
+        "mean_vo_stable_rank": 6.75,
+        "mean_vo_k_star_95": 174.2,
+        "mean_qk_gene_block_top1_z": 3.27,
+        "mean_head_routing_corr": 0.1973,
+        "rank1_steering_energy_ceiling": {
+          "optimal_adversarial_rank1_frac": 0.10573,
+          "max_gene_block_axis_frac": 0.00081,
+          "median_gene_block_axis_frac": 0.00038,
+          "isotropic_random_rank1_frac": 0.00039,
+          "effective_multihead_routing_dim": 9.5,
+          "empirical_takeaway": "Even the single optimal unit vector in R^2560 couples to at most 10.57% of layer 22's total 8-head W_QK routing energy (median biological gene axis: 0.038%), matching neural-mri's finding that <0.6% rank-1 residual steering cannot override multi-head W_QK circuits."
+        },
+        "heads": [
+          {
+            "head": 0,
+            "kv_group": 0,
+            "qk_stable_rank": 5.41,
+            "qk_k_star_95": 66,
+            "qk_top1_sv": 5.0612,
+            "qk_frob_norm": 11.7688,
+            "vo_stable_rank": 8.99,
+            "vo_k_star_95": 186,
+            "vo_top1_sv": 260.5885,
+            "vo_frob_norm": 781.1535,
+            "qk_gene_block_top1_z": 2.93,
+            "qk_gene_block_cv": 0.221,
+            "vo_gene_block_top1_z": 3.05,
+            "top_routed_blocks": [
+              {
+                "block": 10,
+                "qk_gain": 0.0288,
+                "pathways": [],
+                "top_genes": [
+                  "ADAMTS10",
+                  "SCARF1",
+                  "ICAM4",
+                  "NAPSA"
+                ]
+              },
+              {
+                "block": 69,
+                "qk_gain": 0.0267,
+                "pathways": [],
+                "top_genes": [
+                  "IMMP1L",
+                  "INTS4",
+                  "ZNF710",
+                  "C17ORF75"
+                ]
+              },
+              {
+                "block": 107,
+                "qk_gain": 0.0264,
+                "pathways": [],
+                "top_genes": [
+                  "CREB3",
+                  "RHBDD2",
+                  "MIIP",
+                  "LMBR1L"
+                ]
+              }
+            ]
+          },
+          {
+            "head": 1,
+            "kv_group": 0,
+            "qk_stable_rank": 4.93,
+            "qk_k_star_95": 64,
+            "qk_top1_sv": 5.5351,
+            "qk_frob_norm": 12.2907,
+            "vo_stable_rank": 9.24,
+            "vo_k_star_95": 190,
+            "vo_top1_sv": 261.2327,
+            "vo_frob_norm": 793.8879,
+            "qk_gene_block_top1_z": 3.64,
+            "qk_gene_block_cv": 0.242,
+            "vo_gene_block_top1_z": 3.09,
+            "top_routed_blocks": [
+              {
+                "block": 2,
+                "qk_gain": 0.0377,
+                "pathways": [],
+                "top_genes": [
+                  "NELFB",
+                  "KATNA1",
+                  "SLC22A15",
+                  "KCNMB3"
+                ]
+              },
+              {
+                "block": 62,
+                "qk_gain": 0.0373,
+                "pathways": [],
+                "top_genes": [
+                  "STK32C",
+                  "RHOU",
+                  "NSUN4",
+                  "UNC50"
+                ]
+              },
+              {
+                "block": 53,
+                "qk_gain": 0.0324,
+                "pathways": [],
+                "top_genes": [
+                  "DNAJC17",
+                  "POLL",
+                  "KCTD15",
+                  "TMEM161A"
+                ]
+              }
+            ]
+          },
+          {
+            "head": 2,
+            "kv_group": 0,
+            "qk_stable_rank": 6.43,
+            "qk_k_star_95": 80,
+            "qk_top1_sv": 3.7863,
+            "qk_frob_norm": 9.6046,
+            "vo_stable_rank": 5.0,
+            "vo_k_star_95": 178,
+            "vo_top1_sv": 337.2605,
+            "vo_frob_norm": 754.5079,
+            "qk_gene_block_top1_z": 2.51,
+            "qk_gene_block_cv": 0.204,
+            "vo_gene_block_top1_z": 3.22,
+            "top_routed_blocks": [
+              {
+                "block": 69,
+                "qk_gain": 0.0212,
+                "pathways": [],
+                "top_genes": [
+                  "IMMP1L",
+                  "INTS4",
+                  "ZNF710",
+                  "C17ORF75"
+                ]
+              },
+              {
+                "block": 107,
+                "qk_gain": 0.0198,
+                "pathways": [],
+                "top_genes": [
+                  "CREB3",
+                  "RHBDD2",
+                  "MIIP",
+                  "LMBR1L"
+                ]
+              },
+              {
+                "block": 39,
+                "qk_gain": 0.0196,
+                "pathways": [],
+                "top_genes": [
+                  "MMRN2",
+                  "TSC22D4",
+                  "RAB11FIP5",
+                  "SNAI3"
+                ]
+              }
+            ]
+          },
+          {
+            "head": 3,
+            "kv_group": 0,
+            "qk_stable_rank": 6.78,
+            "qk_k_star_95": 73,
+            "qk_top1_sv": 3.8397,
+            "qk_frob_norm": 9.9989,
+            "vo_stable_rank": 4.5,
+            "vo_k_star_95": 176,
+            "vo_top1_sv": 355.4182,
+            "vo_frob_norm": 753.7355,
+            "qk_gene_block_top1_z": 3.2,
+            "qk_gene_block_cv": 0.202,
+            "vo_gene_block_top1_z": 3.8,
+            "top_routed_blocks": [
+              {
+                "block": 58,
+                "qk_gain": 0.0245,
+                "pathways": [],
+                "top_genes": [
+                  "OSGIN1",
+                  "TGIF2",
+                  "KIAA0319",
+                  "EIF5A2"
+                ]
+              },
+              {
+                "block": 39,
+                "qk_gain": 0.0213,
+                "pathways": [],
+                "top_genes": [
+                  "MMRN2",
+                  "TSC22D4",
+                  "RAB11FIP5",
+                  "SNAI3"
+                ]
+              },
+              {
+                "block": 57,
+                "qk_gain": 0.0212,
+                "pathways": [],
+                "top_genes": [
+                  "CLSTN3",
+                  "PMFBP1",
+                  "CATSPERG",
+                  "SGSM2"
+                ]
+              }
+            ]
+          },
+          {
+            "head": 4,
+            "kv_group": 1,
+            "qk_stable_rank": 6.96,
+            "qk_k_star_95": 73,
+            "qk_top1_sv": 3.7598,
+            "qk_frob_norm": 9.9194,
+            "vo_stable_rank": 8.93,
+            "vo_k_star_95": 167,
+            "vo_top1_sv": 408.5672,
+            "vo_frob_norm": 1220.7913,
+            "qk_gene_block_top1_z": 3.83,
+            "qk_gene_block_cv": 0.222,
+            "vo_gene_block_top1_z": 2.85,
+            "top_routed_blocks": [
+              {
+                "block": 40,
+                "qk_gain": 0.0295,
+                "pathways": [
+                  "Interferon_ISG"
+                ],
+                "top_genes": [
+                  "HERC6",
+                  "USP18",
+                  "OAS2",
+                  "OAS3"
+                ]
+              },
+              {
+                "block": 62,
+                "qk_gain": 0.027,
+                "pathways": [],
+                "top_genes": [
+                  "STK32C",
+                  "RHOU",
+                  "NSUN4",
+                  "UNC50"
+                ]
+              },
+              {
+                "block": 9,
+                "qk_gain": 0.0259,
+                "pathways": [],
+                "top_genes": [
+                  "NGFR",
+                  "MYO1A",
+                  "CCDC40",
+                  "CC2D1A"
+                ]
+              }
+            ]
+          },
+          {
+            "head": 5,
+            "kv_group": 1,
+            "qk_stable_rank": 8.94,
+            "qk_k_star_95": 82,
+            "qk_top1_sv": 2.8197,
+            "qk_frob_norm": 8.4316,
+            "vo_stable_rank": 4.22,
+            "vo_k_star_95": 163,
+            "vo_top1_sv": 548.4385,
+            "vo_frob_norm": 1126.8716,
+            "qk_gene_block_top1_z": 2.72,
+            "qk_gene_block_cv": 0.21,
+            "vo_gene_block_top1_z": 3.01,
+            "top_routed_blocks": [
+              {
+                "block": 111,
+                "qk_gain": 0.0201,
+                "pathways": [],
+                "top_genes": [
+                  "PPP1CA",
+                  "FBXO41",
+                  "ALG10B",
+                  "NINJ2"
+                ]
+              },
+              {
+                "block": 123,
+                "qk_gain": 0.0198,
+                "pathways": [],
+                "top_genes": [
+                  "TSPAN31",
+                  "TOP3B",
+                  "HEMK1",
+                  "ZNF7"
+                ]
+              },
+              {
+                "block": 94,
+                "qk_gain": 0.0191,
+                "pathways": [],
+                "top_genes": [
+                  "NPRL3",
+                  "C1ORF131",
+                  "EMC7",
+                  "CLUAP1"
+                ]
+              }
+            ]
+          },
+          {
+            "head": 6,
+            "kv_group": 1,
+            "qk_stable_rank": 5.07,
+            "qk_k_star_95": 66,
+            "qk_top1_sv": 4.1276,
+            "qk_frob_norm": 9.2916,
+            "vo_stable_rank": 4.56,
+            "vo_k_star_95": 154,
+            "vo_top1_sv": 482.8262,
+            "vo_frob_norm": 1031.4569,
+            "qk_gene_block_top1_z": 3.34,
+            "qk_gene_block_cv": 0.219,
+            "vo_gene_block_top1_z": 4.09,
+            "top_routed_blocks": [
+              {
+                "block": 116,
+                "qk_gain": 0.0249,
+                "pathways": [
+                  "Cell_Cycle_Mitosis"
+                ],
+                "top_genes": [
+                  "KIFC1",
+                  "PLK4",
+                  "CKAP2L",
+                  "KIF18B"
+                ]
+              },
+              {
+                "block": 8,
+                "qk_gain": 0.0234,
+                "pathways": [],
+                "top_genes": [
+                  "ENTPD5",
+                  "GJB3",
+                  "GOLGA8M",
+                  "ZP3"
+                ]
+              },
+              {
+                "block": 117,
+                "qk_gain": 0.0228,
+                "pathways": [],
+                "top_genes": [
+                  "IDH3B",
+                  "CDKN2AIP",
+                  "RAE1",
+                  "FAM83D"
+                ]
+              }
+            ]
+          },
+          {
+            "head": 7,
+            "kv_group": 1,
+            "qk_stable_rank": 6.13,
+            "qk_k_star_95": 70,
+            "qk_top1_sv": 4.0908,
+            "qk_frob_norm": 10.1304,
+            "vo_stable_rank": 8.57,
+            "vo_k_star_95": 180,
+            "vo_top1_sv": 372.5955,
+            "vo_frob_norm": 1090.75,
+            "qk_gene_block_top1_z": 4.02,
+            "qk_gene_block_cv": 0.246,
+            "vo_gene_block_top1_z": 2.66,
+            "top_routed_blocks": [
+              {
+                "block": 116,
+                "qk_gain": 0.0306,
+                "pathways": [
+                  "Cell_Cycle_Mitosis"
+                ],
+                "top_genes": [
+                  "KIFC1",
+                  "PLK4",
+                  "CKAP2L",
+                  "KIF18B"
+                ]
+              },
+              {
+                "block": 71,
+                "qk_gain": 0.0299,
+                "pathways": [],
+                "top_genes": [
+                  "N4BP3",
+                  "MTHFR",
+                  "DGKA",
+                  "SLC43A2"
+                ]
+              },
+              {
+                "block": 117,
+                "qk_gain": 0.024,
+                "pathways": [],
+                "top_genes": [
+                  "IDH3B",
+                  "CDKN2AIP",
+                  "RAE1",
+                  "FAM83D"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "global_L23": {
+        "layer": 23,
+        "depth_frac": 0.5714,
+        "attention_type": "full_attention",
+        "n_q_heads": 8,
+        "n_kv_heads": 2,
+        "head_dim": 512,
+        "mean_qk_stable_rank": 3.84,
+        "mean_qk_k_star_95": 41.6,
+        "sum_qk_stable_rank_across_heads": 30.7,
+        "mean_vo_stable_rank": 21.01,
+        "mean_vo_k_star_95": 234.9,
+        "mean_qk_gene_block_top1_z": 3.52,
+        "mean_head_routing_corr": 0.2103,
+        "rank1_steering_energy_ceiling": {
+          "optimal_adversarial_rank1_frac": 0.19932,
+          "max_gene_block_axis_frac": 0.00131,
+          "median_gene_block_axis_frac": 0.00036,
+          "isotropic_random_rank1_frac": 0.00039,
+          "effective_multihead_routing_dim": 5.0,
+          "empirical_takeaway": "Even the single optimal unit vector in R^2560 couples to at most 19.93% of layer 23's total 8-head W_QK routing energy (median biological gene axis: 0.036%), matching neural-mri's finding that <0.6% rank-1 residual steering cannot override multi-head W_QK circuits."
+        },
+        "heads": [
+          {
+            "head": 0,
+            "kv_group": 0,
+            "qk_stable_rank": 2.89,
+            "qk_k_star_95": 53,
+            "qk_top1_sv": 3.0668,
+            "qk_frob_norm": 5.21,
+            "vo_stable_rank": 27.34,
+            "vo_k_star_95": 287,
+            "vo_top1_sv": 277.0348,
+            "vo_frob_norm": 1448.6503,
+            "qk_gene_block_top1_z": 3.21,
+            "qk_gene_block_cv": 0.244,
+            "vo_gene_block_top1_z": 3.88,
+            "top_routed_blocks": [
+              {
+                "block": 113,
+                "qk_gain": 0.0138,
+                "pathways": [],
+                "top_genes": [
+                  "METTL23",
+                  "ZFAND2B",
+                  "ZSWIM9",
+                  "TACC3"
+                ]
+              },
+              {
+                "block": 116,
+                "qk_gain": 0.0132,
+                "pathways": [
+                  "Cell_Cycle_Mitosis"
+                ],
+                "top_genes": [
+                  "KIFC1",
+                  "PLK4",
+                  "CKAP2L",
+                  "KIF18B"
+                ]
+              },
+              {
+                "block": 38,
+                "qk_gain": 0.0129,
+                "pathways": [],
+                "top_genes": [
+                  "SLC1A6",
+                  "ADGRA2",
+                  "LIN7B",
+                  "HSD3B7"
+                ]
+              }
+            ]
+          },
+          {
+            "head": 1,
+            "kv_group": 0,
+            "qk_stable_rank": 1.64,
+            "qk_k_star_95": 39,
+            "qk_top1_sv": 4.6635,
+            "qk_frob_norm": 5.9688,
+            "vo_stable_rank": 7.98,
+            "vo_k_star_95": 244,
+            "vo_top1_sv": 492.4744,
+            "vo_frob_norm": 1391.5358,
+            "qk_gene_block_top1_z": 4.83,
+            "qk_gene_block_cv": 0.364,
+            "vo_gene_block_top1_z": 2.79,
+            "top_routed_blocks": [
+              {
+                "block": 25,
+                "qk_gain": 0.0273,
+                "pathways": [],
+                "top_genes": [
+                  "TBX2",
+                  "FAM117A",
+                  "MED29",
+                  "SMPDL3A"
+                ]
+              },
+              {
+                "block": 26,
+                "qk_gain": 0.0202,
+                "pathways": [],
+                "top_genes": [
+                  "LYL1",
+                  "PLEKHG5",
+                  "GATA1",
+                  "HOXB9"
+                ]
+              },
+              {
+                "block": 84,
+                "qk_gain": 0.0186,
+                "pathways": [],
+                "top_genes": [
+                  "TCF12",
+                  "CUX1",
+                  "ATE1",
+                  "ZNF33B"
+                ]
+              }
+            ]
+          },
+          {
+            "head": 2,
+            "kv_group": 0,
+            "qk_stable_rank": 4.37,
+            "qk_k_star_95": 50,
+            "qk_top1_sv": 2.8184,
+            "qk_frob_norm": 5.8938,
+            "vo_stable_rank": 15.78,
+            "vo_k_star_95": 300,
+            "vo_top1_sv": 416.2188,
+            "vo_frob_norm": 1653.5268,
+            "qk_gene_block_top1_z": 2.4,
+            "qk_gene_block_cv": 0.206,
+            "vo_gene_block_top1_z": 3.05,
+            "top_routed_blocks": [
+              {
+                "block": 84,
+                "qk_gain": 0.0141,
+                "pathways": [],
+                "top_genes": [
+                  "TCF12",
+                  "CUX1",
+                  "ATE1",
+                  "ZNF33B"
+                ]
+              },
+              {
+                "block": 102,
+                "qk_gain": 0.0139,
+                "pathways": [],
+                "top_genes": [
+                  "E2F5",
+                  "B4GALNT1",
+                  "MAPK12",
+                  "DVL1"
+                ]
+              },
+              {
+                "block": 3,
+                "qk_gain": 0.0139,
+                "pathways": [],
+                "top_genes": [
+                  "UAP1L1",
+                  "MYCBP",
+                  "PGGHG",
+                  "PSENEN"
+                ]
+              }
+            ]
+          },
+          {
+            "head": 3,
+            "kv_group": 0,
+            "qk_stable_rank": 2.97,
+            "qk_k_star_95": 55,
+            "qk_top1_sv": 3.4515,
+            "qk_frob_norm": 5.9519,
+            "vo_stable_rank": 27.31,
+            "vo_k_star_95": 296,
+            "vo_top1_sv": 278.8503,
+            "vo_frob_norm": 1457.188,
+            "qk_gene_block_top1_z": 3.32,
+            "qk_gene_block_cv": 0.252,
+            "vo_gene_block_top1_z": 2.95,
+            "top_routed_blocks": [
+              {
+                "block": 39,
+                "qk_gain": 0.0188,
+                "pathways": [],
+                "top_genes": [
+                  "MMRN2",
+                  "TSC22D4",
+                  "RAB11FIP5",
+                  "SNAI3"
+                ]
+              },
+              {
+                "block": 84,
+                "qk_gain": 0.0183,
+                "pathways": [],
+                "top_genes": [
+                  "TCF12",
+                  "CUX1",
+                  "ATE1",
+                  "ZNF33B"
+                ]
+              },
+              {
+                "block": 56,
+                "qk_gain": 0.0162,
+                "pathways": [],
+                "top_genes": [
+                  "ABLIM2",
+                  "ATP2A3",
+                  "RAI1",
+                  "RASSF3"
+                ]
+              }
+            ]
+          },
+          {
+            "head": 4,
+            "kv_group": 1,
+            "qk_stable_rank": 5.75,
+            "qk_k_star_95": 31,
+            "qk_top1_sv": 2.1282,
+            "qk_frob_norm": 5.1041,
+            "vo_stable_rank": 26.54,
+            "vo_k_star_95": 200,
+            "vo_top1_sv": 339.0983,
+            "vo_frob_norm": 1746.8095,
+            "qk_gene_block_top1_z": 2.43,
+            "qk_gene_block_cv": 0.244,
+            "vo_gene_block_top1_z": 3.26,
+            "top_routed_blocks": [
+              {
+                "block": 33,
+                "qk_gain": 0.012,
+                "pathways": [],
+                "top_genes": [
+                  "MAP6",
+                  "LSMEM1",
+                  "H4C16",
+                  "IL34"
+                ]
+              },
+              {
+                "block": 25,
+                "qk_gain": 0.0117,
+                "pathways": [],
+                "top_genes": [
+                  "TBX2",
+                  "FAM117A",
+                  "MED29",
+                  "SMPDL3A"
+                ]
+              },
+              {
+                "block": 103,
+                "qk_gain": 0.0114,
+                "pathways": [],
+                "top_genes": [
+                  "INAFM1",
+                  "PHKG1",
+                  "ZCCHC3",
+                  "SAT2"
+                ]
+              }
+            ]
+          },
+          {
+            "head": 5,
+            "kv_group": 1,
+            "qk_stable_rank": 4.28,
+            "qk_k_star_95": 35,
+            "qk_top1_sv": 2.107,
+            "qk_frob_norm": 4.359,
+            "vo_stable_rank": 16.27,
+            "vo_k_star_95": 166,
+            "vo_top1_sv": 469.433,
+            "vo_frob_norm": 1893.3118,
+            "qk_gene_block_top1_z": 3.7,
+            "qk_gene_block_cv": 0.218,
+            "vo_gene_block_top1_z": 3.88,
+            "top_routed_blocks": [
+              {
+                "block": 57,
+                "qk_gain": 0.0115,
+                "pathways": [],
+                "top_genes": [
+                  "CLSTN3",
+                  "PMFBP1",
+                  "CATSPERG",
+                  "SGSM2"
+                ]
+              },
+              {
+                "block": 26,
+                "qk_gain": 0.0107,
+                "pathways": [],
+                "top_genes": [
+                  "LYL1",
+                  "PLEKHG5",
+                  "GATA1",
+                  "HOXB9"
+                ]
+              },
+              {
+                "block": 25,
+                "qk_gain": 0.0098,
+                "pathways": [],
+                "top_genes": [
+                  "TBX2",
+                  "FAM117A",
+                  "MED29",
+                  "SMPDL3A"
+                ]
+              }
+            ]
+          },
+          {
+            "head": 6,
+            "kv_group": 1,
+            "qk_stable_rank": 3.71,
+            "qk_k_star_95": 34,
+            "qk_top1_sv": 2.5422,
+            "qk_frob_norm": 4.8951,
+            "vo_stable_rank": 26.48,
+            "vo_k_star_95": 222,
+            "vo_top1_sv": 325.5421,
+            "vo_frob_norm": 1675.3283,
+            "qk_gene_block_top1_z": 2.8,
+            "qk_gene_block_cv": 0.245,
+            "vo_gene_block_top1_z": 3.46,
+            "top_routed_blocks": [
+              {
+                "block": 127,
+                "qk_gain": 0.0124,
+                "pathways": [],
+                "top_genes": [
+                  "MAP3K6",
+                  "PLEKHH1",
+                  "ADRA1B",
+                  "ATP8B2"
+                ]
+              },
+              {
+                "block": 33,
+                "qk_gain": 0.0119,
+                "pathways": [],
+                "top_genes": [
+                  "MAP6",
+                  "LSMEM1",
+                  "H4C16",
+                  "IL34"
+                ]
+              },
+              {
+                "block": 66,
+                "qk_gain": 0.0114,
+                "pathways": [],
+                "top_genes": [
+                  "ATP6V0E2",
+                  "SYDE2",
+                  "EHMT2",
+                  "MAP4K2"
+                ]
+              }
+            ]
+          },
+          {
+            "head": 7,
+            "kv_group": 1,
+            "qk_stable_rank": 5.09,
+            "qk_k_star_95": 36,
+            "qk_top1_sv": 1.9097,
+            "qk_frob_norm": 4.3077,
+            "vo_stable_rank": 20.36,
+            "vo_k_star_95": 164,
+            "vo_top1_sv": 400.2806,
+            "vo_frob_norm": 1806.1694,
+            "qk_gene_block_top1_z": 5.47,
+            "qk_gene_block_cv": 0.267,
+            "vo_gene_block_top1_z": 3.03,
+            "top_routed_blocks": [
+              {
+                "block": 69,
+                "qk_gain": 0.0158,
+                "pathways": [],
+                "top_genes": [
+                  "IMMP1L",
+                  "INTS4",
+                  "ZNF710",
+                  "C17ORF75"
+                ]
+              },
+              {
+                "block": 102,
+                "qk_gain": 0.0106,
+                "pathways": [],
+                "top_genes": [
+                  "E2F5",
+                  "B4GALNT1",
+                  "MAPK12",
+                  "DVL1"
+                ]
+              },
+              {
+                "block": 25,
+                "qk_gain": 0.0105,
+                "pathways": [],
+                "top_genes": [
+                  "TBX2",
+                  "FAM117A",
+                  "MED29",
+                  "SMPDL3A"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "tuci_2026_edge_of_stability_and_breadth": {
+    "citation_key": "tuci2026edge",
+    "equations": [
+      "Def. 4.2 Sharpness Dimension dim_S(A)",
+      "Thm. 4.5 PAC-Bayes sharpness-dimension bound"
+    ],
+    "system_atlas_jacobians": {
+      "qwen": {
+        "Dphi_s2_to_s3": {
+          "singular_values": [
+            1.3567,
+            0.8602,
+            0.7237,
+            0.5638,
+            0.4779,
+            0.4294,
+            0.3133,
+            0.2556,
+            0.21,
+            0.1421,
+            0.0807,
+            0.0097
+          ],
+          "sigma_max": 1.3567,
+          "sigma_min": 0.0097,
+          "n_expanding_gt_1": 1,
+          "n_edge_gt_085": 2,
+          "n_contracting_lt_085": 10,
+          "sharpness_dim_pr": 7.227,
+          "max_lyapunov_log_sv1": 0.3051,
+          "mean_lyapunov": -1.2929,
+          "val_r2": 0.071,
+          "optima_r2": 0.022
+        },
+        "Dphi_s3_to_s4": {
+          "singular_values": [
+            0.7286,
+            0.6796,
+            0.6477,
+            0.6096,
+            0.4867,
+            0.4306,
+            0.4003,
+            0.355,
+            0.296,
+            0.2092,
+            0.1258,
+            0.1111
+          ],
+          "sigma_max": 0.7286,
+          "sigma_min": 0.1111,
+          "n_expanding_gt_1": 0,
+          "n_edge_gt_085": 0,
+          "n_contracting_lt_085": 12,
+          "sharpness_dim_pr": 9.732,
+          "max_lyapunov_log_sv1": -0.3166,
+          "mean_lyapunov": -1.0166,
+          "val_r2": 0.0189,
+          "optima_r2": -0.1013
+        },
+        "Dphi_crisis_to_stabilize": {
+          "singular_values": [
+            0.1842,
+            0.1327,
+            0.1076,
+            0.0958,
+            0.0655,
+            0.0608,
+            0.0517,
+            0.0462,
+            0.0408,
+            0.031,
+            0.0179,
+            0.0037
+          ],
+          "sigma_max": 0.1842,
+          "sigma_min": 0.0037,
+          "n_expanding_gt_1": 0,
+          "n_edge_gt_085": 0,
+          "n_contracting_lt_085": 12,
+          "sharpness_dim_pr": 7.973,
+          "max_lyapunov_log_sv1": -1.6916,
+          "mean_lyapunov": -3.0125,
+          "val_r2": -16.8867,
+          "optima_r2": -14.2555
+        },
+        "Dphi_crisis_to_backfire": {
+          "singular_values": [
+            0.2545,
+            0.1319,
+            0.1169,
+            0.1118,
+            0.0793,
+            0.0662,
+            0.0561,
+            0.0504,
+            0.0333,
+            0.0266,
+            0.0128,
+            0.0053
+          ],
+          "sigma_max": 0.2545,
+          "sigma_min": 0.0053,
+          "n_expanding_gt_1": 0,
+          "n_edge_gt_085": 0,
+          "n_contracting_lt_085": 12,
+          "sharpness_dim_pr": 7.049,
+          "max_lyapunov_log_sv1": -1.3683,
+          "mean_lyapunov": -2.9565,
+          "val_r2": -14.8058,
+          "optima_r2": -11.4812
+        },
+        "M_post_counter_torque": {
+          "singular_values": [
+            0.11879,
+            0.07025,
+            0.05213,
+            0.03902,
+            0.03078,
+            0.02724,
+            0.02407,
+            0.0192,
+            0.01641,
+            0.00693,
+            0.00332,
+            0.00226
+          ],
+          "sharpness_dim_pr": 6.414,
+          "skew_energy_fraction": 0.5487
+        }
+      },
+      "granite": {
+        "Dphi_s2_to_s3": {
+          "singular_values": [
+            1.1993,
+            0.955,
+            0.8034,
+            0.7071,
+            0.6531,
+            0.6026,
+            0.4343,
+            0.3901,
+            0.3482,
+            0.2536,
+            0.1433,
+            0.0305
+          ],
+          "sigma_max": 1.1993,
+          "sigma_min": 0.0305,
+          "n_expanding_gt_1": 1,
+          "n_edge_gt_085": 2,
+          "n_contracting_lt_085": 10,
+          "sharpness_dim_pr": 8.797,
+          "max_lyapunov_log_sv1": 0.1817,
+          "mean_lyapunov": -0.9165,
+          "val_r2": 0.1183,
+          "optima_r2": -0.0001
+        },
+        "Dphi_s3_to_s4": {
+          "singular_values": [
+            0.8966,
+            0.7048,
+            0.6691,
+            0.5335,
+            0.5153,
+            0.4833,
+            0.4099,
+            0.3621,
+            0.3202,
+            0.2539,
+            0.1287,
+            0.1283
+          ],
+          "sigma_max": 0.8966,
+          "sigma_min": 0.1283,
+          "n_expanding_gt_1": 0,
+          "n_edge_gt_085": 1,
+          "n_contracting_lt_085": 11,
+          "sharpness_dim_pr": 9.64,
+          "max_lyapunov_log_sv1": -0.1091,
+          "mean_lyapunov": -0.95,
+          "val_r2": 0.0452,
+          "optima_r2": 0.0372
+        },
+        "Dphi_crisis_to_stabilize": {
+          "singular_values": [
+            0.2411,
+            0.1546,
+            0.1301,
+            0.1101,
+            0.0917,
+            0.0908,
+            0.0653,
+            0.0451,
+            0.0404,
+            0.01,
+            0.0052,
+            0.004
+          ],
+          "sigma_max": 0.2411,
+          "sigma_min": 0.004,
+          "n_expanding_gt_1": 0,
+          "n_edge_gt_085": 0,
+          "n_contracting_lt_085": 12,
+          "sharpness_dim_pr": 7.193,
+          "max_lyapunov_log_sv1": -1.4223,
+          "mean_lyapunov": -3.062,
+          "val_r2": -15.2546,
+          "optima_r2": -15.3235
+        },
+        "Dphi_crisis_to_backfire": {
+          "singular_values": [
+            0.2529,
+            0.186,
+            0.1374,
+            0.1257,
+            0.1134,
+            0.0716,
+            0.0575,
+            0.0531,
+            0.0462,
+            0.0274,
+            0.013,
+            0.0058
+          ],
+          "sigma_max": 0.2529,
+          "sigma_min": 0.0058,
+          "n_expanding_gt_1": 0,
+          "n_edge_gt_085": 0,
+          "n_contracting_lt_085": 12,
+          "sharpness_dim_pr": 7.406,
+          "max_lyapunov_log_sv1": -1.3747,
+          "mean_lyapunov": -2.8238,
+          "val_r2": -14.3086,
+          "optima_r2": -15.0912
+        },
+        "M_post_counter_torque": {
+          "singular_values": [
+            0.14098,
+            0.08952,
+            0.07316,
+            0.04969,
+            0.04395,
+            0.03383,
+            0.02828,
+            0.01615,
+            0.01336,
+            0.00674,
+            0.00589,
+            0.00249
+          ],
+          "sharpness_dim_pr": 6.334,
+          "skew_energy_fraction": 0.3642
+        }
+      }
+    },
+    "neural_mri_kappa_stretch_anchors": {
+      "study3_distill_ast_peak_stretch_kappa": 2.081,
+      "study3_distill_ast_kink_x_star": 0.8907,
+      "study4_traj_distill_peak_stretch_kappa": 3.9,
+      "study4_traj_distill_kink_x_star": 0.9206
+    },
+    "cellgemma_breadth_vs_depth": {
+      "fractions": [
+        0.05,
+        0.1,
+        0.25,
+        1.0
+      ],
+      "all_32_settings": {
+        "random_depth_norm_recovery": [
+          0.453,
+          0.46,
+          0.47,
+          0.489
+        ],
+        "perturbation_breadth_norm_recovery": [
+          0.416,
+          0.43,
+          0.45,
+          0.489
+        ],
+        "cell_line_breadth_norm_recovery": [
+          0.448,
+          0.46,
+          0.46,
+          0.489
+        ],
+        "perturbation_gap_26_settings": [
+          0.051,
+          0.038,
+          0.02,
+          0.0
+        ]
+      },
+      "cell_line_withholdable_18_settings": {
+        "fractions": [
+          0.05,
+          0.1,
+          0.25
+        ],
+        "random_depth_norm_recovery": [
+          0.435,
+          0.441,
+          0.443
+        ],
+        "cell_line_breadth_norm_recovery": [
+          0.407,
+          0.418,
+          0.424
+        ]
+      },
+      "genetic_5pct_breakdown": {
+        "random_depth": 0.519,
+        "mean_shift_baseline": 0.457,
+        "perturbation_breadth": 0.441
+      },
+      "parse_cytokine_5pct_breakdown": {
+        "full_100pct": 0.29,
+        "random_depth_5pct": 0.266,
+        "perturbation_breadth_5pct": 0.24,
+        "cell_line_breadth_5pct": 0.218
+      },
+      "slope_per_log10_decade_random_depth": 0.0277,
+      "slope_per_log10_decade_perturbation_breadth": 0.0563,
+      "slope_per_log10_decade_cell_line_breadth": 0.0295,
+      "perturbation_vs_depth_slope_ratio": 2.03,
+      "cell_line_18_slope_random_depth": 0.0111,
+      "cell_line_18_slope_cell_breadth": 0.0238,
+      "cell_line_18_breadth_vs_depth_ratio": 2.15,
+      "theoretical_synthesis": "Perturbation breadth yields 2.03x steeper Normalized Recovery gain per log10 decade of data (+0.0563 vs +0.0277 for random cell-count depth; and on 18 cell-line-withholdable settings, cell-line breadth is 2.15x steeper). By Tuci et al. (2026, Def. 4.2 & Thm. 4.5), generalization error scales with the Sharpness Dimension of the parameter-space attractor visited at the Edge of Stability: sampling more distinct perturbations and cell lines directly pins down off-attractor unstable directions (analogous to Study 3/4's kappa(x) stretch peak and Study 5's expanding/edge Jacobian singular modes), whereas repeating identical cells only lowers in-attractor sampling noise."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "n_canonical_genes": 19881,
+  "single_token_rate": 1.0,
+  "id_mismatches": 0,
+  "dominant_plus_id": 236862,
+  "dominant_minus_id": 236772,
+  "first_generated_token_id": 236862,
+  "first_generated_token_str": "+",
+  "sanity_generation_preview": "+TNFRSF10D -KRT18 +FA2H -DUSP4 +GPI -DUSP6 +PABPC1 -ACTG1 +CERT1 -ITGA2 +KMT2E -TM4SF1 +ECPAS -OSMR +OGA -ANXA2 +MSI2 -ZFP36L1 +ZFC3H1 -RHCG +TRA2A -IRAK2 +MATR3 -S100A11",
+  "n_valid_signed_genes_in_48toks": 24,
+  "valid_deg_generation": true,
+  "kv_cache_parity_plus_corr": 0.999941,
+  "kv_cache_parity_minus_corr": 0.999923,
+  "kv_cache_parity_plus_max_diff": 0.32306,
+  "kv_cache_parity_minus_max_diff": 0.44426,
+  "forward_extract_seconds": 6.831,
+  "generate_48tok_seconds": 12.426,
+  "mps_alloc_gb": 9.3925,
+  "mps_driver_gb": 16.1624
+}

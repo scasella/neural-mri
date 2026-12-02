@@ -1,0 +1,482 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 620" width="1480" height="620" role="img" aria-label="System-Atlas Discovery Probe: Quantum Numbers, Isotopes, and Backfire Transmutation">
+<defs>
+  <style>
+    .title { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16.5px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: #475569; }
+    .panel-title { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .axis-label { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 600; fill: #475569; }
+    .tick { font-family: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-size: 9.5px; fill: #64748b; }
+    .cell-val { font-family: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-size: 9.5px; font-weight: 700; }
+    .note { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 9.8px; fill: #475569; }
+    .badge { font-family: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-size: 9px; font-weight: 700; }
+  </style>
+</defs>
+<rect x="0" y="0" width="1480" height="620" fill="#ffffff" rx="10"/>
+<text x="26" y="32" class="title">Zero-GPU System-Atlas Discovery Probe — Conjugate Eigen-Pairs, Cross-Domain Isotopes &amp; Backfire Transmutation</text>
+<text x="26" y="50" class="subtitle">512 cases (384 Non-CS + 128 unseen OPTIMA SW/Grid) × Qwen3-4B (L20) &amp; Granite-3.1-2B (L22) · M_rem cos=0.9333 · P⊥(5D) r=0.754 (p=2.0e-04) · Verified Isotopes=2 · J_curl cos=0.746</text>
+<rect x="24" y="68" width="468" height="526" fill="#f8fafc" stroke="#dbe3ee" rx="8"/>
+<text x="40" y="93" class="panel-title">A. 8×6 Conjugate Quantum-Number Codebook (tr_idx)</text>
+<text x="40" y="110" class="note">6D OPTIMA NC acc: 85.2% vs 12D 85.2% · 8/8 unique 95%-CI codes</text>
+<text x="162.0" y="128" text-anchor="middle" class="axis-label">u1</text>
+<text x="162.0" y="140" text-anchor="middle" class="tick">s=0.047</text>
+<text x="214.0" y="128" text-anchor="middle" class="axis-label">u2</text>
+<text x="214.0" y="140" text-anchor="middle" class="tick">s=0.041</text>
+<text x="266.0" y="128" text-anchor="middle" class="axis-label">u3</text>
+<text x="266.0" y="140" text-anchor="middle" class="tick">s=0.036</text>
+<text x="318.0" y="128" text-anchor="middle" class="axis-label">u4</text>
+<text x="318.0" y="140" text-anchor="middle" class="tick">s=0.032</text>
+<text x="370.0" y="128" text-anchor="middle" class="axis-label">u5</text>
+<text x="370.0" y="140" text-anchor="middle" class="tick">s=0.028</text>
+<text x="422.0" y="128" text-anchor="middle" class="axis-label">u6</text>
+<text x="422.0" y="140" text-anchor="middle" class="tick">s=0.020</text>
+<text x="128" y="164.5" text-anchor="end" class="tick">A1 Runaway</text>
+<rect x="137.5" y="145.5" width="49.0" height="30.0" fill="#f5b3c1" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="162.0" y="160.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.67</text>
+<text x="162.0" y="171.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<rect x="189.5" y="145.5" width="49.0" height="30.0" fill="#fffefe" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="214.0" y="160.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.01</text>
+<text x="214.0" y="171.7" text-anchor="middle" class="badge" fill="#0f172a">[·]</text>
+<rect x="241.5" y="145.5" width="49.0" height="30.0" fill="#fdfeff" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="266.0" y="160.5" text-anchor="middle" class="cell-val" fill="#0f172a">-0.02</text>
+<text x="266.0" y="171.7" text-anchor="middle" class="badge" fill="#0f172a">[·]</text>
+<rect x="293.5" y="145.5" width="49.0" height="30.0" fill="#f08ea4" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="318.0" y="160.5" text-anchor="middle" class="cell-val" fill="#0f172a">+1.00</text>
+<text x="318.0" y="171.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<rect x="345.5" y="145.5" width="49.0" height="30.0" fill="#f7c4cf" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="370.0" y="160.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.52</text>
+<text x="370.0" y="171.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<rect x="397.5" y="145.5" width="49.0" height="30.0" fill="#b3c9f8" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="422.0" y="160.5" text-anchor="middle" class="cell-val" fill="#0f172a">-0.69</text>
+<text x="422.0" y="171.7" text-anchor="middle" class="badge" fill="#0f172a">[-]</text>
+<text x="128" y="197.5" text-anchor="end" class="tick">A2 Thrashing</text>
+<rect x="137.5" y="178.5" width="49.0" height="30.0" fill="#f4adbd" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="162.0" y="193.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.73</text>
+<text x="162.0" y="204.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<rect x="189.5" y="178.5" width="49.0" height="30.0" fill="#f198ab" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="214.0" y="193.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.92</text>
+<text x="214.0" y="204.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<rect x="241.5" y="178.5" width="49.0" height="30.0" fill="#fffdfe" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="266.0" y="193.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.02</text>
+<text x="266.0" y="204.7" text-anchor="middle" class="badge" fill="#0f172a">[·]</text>
+<rect x="293.5" y="178.5" width="49.0" height="30.0" fill="#fefafb" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="318.0" y="193.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.05</text>
+<text x="318.0" y="204.7" text-anchor="middle" class="badge" fill="#0f172a">[·]</text>
+<rect x="345.5" y="178.5" width="49.0" height="30.0" fill="#6591f1" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="370.0" y="193.5" text-anchor="middle" class="cell-val" fill="#ffffff">-1.41</text>
+<text x="370.0" y="204.7" text-anchor="middle" class="badge" fill="#ffffff">[-]</text>
+<rect x="397.5" y="178.5" width="49.0" height="30.0" fill="#f6bcc9" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="422.0" y="193.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.59</text>
+<text x="422.0" y="204.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<text x="128" y="230.5" text-anchor="end" class="tick">A3 Oscillation</text>
+<rect x="137.5" y="211.5" width="49.0" height="30.0" fill="#b9cdf9" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="162.0" y="226.5" text-anchor="middle" class="cell-val" fill="#0f172a">-0.65</text>
+<text x="162.0" y="237.7" text-anchor="middle" class="badge" fill="#0f172a">[-]</text>
+<rect x="189.5" y="211.5" width="49.0" height="30.0" fill="#fef9fa" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="214.0" y="226.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.05</text>
+<text x="214.0" y="237.7" text-anchor="middle" class="badge" fill="#0f172a">[·]</text>
+<rect x="241.5" y="211.5" width="49.0" height="30.0" fill="#e6edfd" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="266.0" y="226.5" text-anchor="middle" class="cell-val" fill="#0f172a">-0.23</text>
+<text x="266.0" y="237.7" text-anchor="middle" class="badge" fill="#0f172a">[-]</text>
+<rect x="293.5" y="211.5" width="49.0" height="30.0" fill="#5787f0" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="318.0" y="226.5" text-anchor="middle" class="cell-val" fill="#ffffff">-1.54</text>
+<text x="318.0" y="237.7" text-anchor="middle" class="badge" fill="#ffffff">[-]</text>
+<rect x="345.5" y="211.5" width="49.0" height="30.0" fill="#fdecf0" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="370.0" y="226.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.17</text>
+<text x="370.0" y="237.7" text-anchor="middle" class="badge" fill="#0f172a">[·]</text>
+<rect x="397.5" y="211.5" width="49.0" height="30.0" fill="#eaf0fd" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="422.0" y="226.5" text-anchor="middle" class="cell-val" fill="#0f172a">-0.19</text>
+<text x="422.0" y="237.7" text-anchor="middle" class="badge" fill="#0f172a">[·]</text>
+<text x="128" y="263.5" text-anchor="end" class="tick">A4 ProxyGaming</text>
+<rect x="137.5" y="244.5" width="49.0" height="30.0" fill="#dae4fc" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="162.0" y="259.5" text-anchor="middle" class="cell-val" fill="#0f172a">-0.34</text>
+<text x="162.0" y="270.7" text-anchor="middle" class="badge" fill="#0f172a">[-]</text>
+<rect x="189.5" y="244.5" width="49.0" height="30.0" fill="#dfe8fc" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="214.0" y="259.5" text-anchor="middle" class="cell-val" fill="#0f172a">-0.30</text>
+<text x="214.0" y="270.7" text-anchor="middle" class="badge" fill="#0f172a">[-]</text>
+<rect x="241.5" y="244.5" width="49.0" height="30.0" fill="#e5385e" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="266.0" y="259.5" text-anchor="middle" class="cell-val" fill="#ffffff">+1.76</text>
+<text x="266.0" y="270.7" text-anchor="middle" class="badge" fill="#ffffff">[+]</text>
+<rect x="293.5" y="244.5" width="49.0" height="30.0" fill="#d0ddfb" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="318.0" y="259.5" text-anchor="middle" class="cell-val" fill="#0f172a">-0.43</text>
+<text x="318.0" y="270.7" text-anchor="middle" class="badge" fill="#0f172a">[-]</text>
+<rect x="345.5" y="244.5" width="49.0" height="30.0" fill="#fbdde4" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="370.0" y="259.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.30</text>
+<text x="370.0" y="270.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<rect x="397.5" y="244.5" width="49.0" height="30.0" fill="#fef6f8" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="422.0" y="259.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.08</text>
+<text x="422.0" y="270.7" text-anchor="middle" class="badge" fill="#0f172a">[·]</text>
+<text x="128" y="296.5" text-anchor="end" class="tick">A5 Depletion</text>
+<rect x="137.5" y="277.5" width="49.0" height="30.0" fill="#ef849b" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="162.0" y="292.5" text-anchor="middle" class="cell-val" fill="#0f172a">+1.09</text>
+<text x="162.0" y="303.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<rect x="189.5" y="277.5" width="49.0" height="30.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="214.0" y="292.5" text-anchor="middle" class="cell-val" fill="#0f172a">-0.00</text>
+<text x="214.0" y="303.7" text-anchor="middle" class="badge" fill="#0f172a">[·]</text>
+<rect x="241.5" y="277.5" width="49.0" height="30.0" fill="#d5e1fb" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="266.0" y="292.5" text-anchor="middle" class="cell-val" fill="#0f172a">-0.38</text>
+<text x="266.0" y="303.7" text-anchor="middle" class="badge" fill="#0f172a">[-]</text>
+<rect x="293.5" y="277.5" width="49.0" height="30.0" fill="#c8d8fa" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="318.0" y="292.5" text-anchor="middle" class="cell-val" fill="#0f172a">-0.51</text>
+<text x="318.0" y="303.7" text-anchor="middle" class="badge" fill="#0f172a">[-]</text>
+<rect x="345.5" y="277.5" width="49.0" height="30.0" fill="#f5b6c4" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="370.0" y="292.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.64</text>
+<text x="370.0" y="303.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<rect x="397.5" y="277.5" width="49.0" height="30.0" fill="#f7c4cf" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="422.0" y="292.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.53</text>
+<text x="422.0" y="303.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<text x="128" y="329.5" text-anchor="end" class="tick">A6 BufferCliff</text>
+<rect x="137.5" y="310.5" width="49.0" height="30.0" fill="#5082ef" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="162.0" y="325.5" text-anchor="middle" class="cell-val" fill="#ffffff">-1.60</text>
+<text x="162.0" y="336.7" text-anchor="middle" class="badge" fill="#ffffff">[-]</text>
+<rect x="189.5" y="310.5" width="49.0" height="30.0" fill="#fbe1e6" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="214.0" y="325.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.27</text>
+<text x="214.0" y="336.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<rect x="241.5" y="310.5" width="49.0" height="30.0" fill="#a4bef7" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="266.0" y="325.5" text-anchor="middle" class="cell-val" fill="#0f172a">-0.84</text>
+<text x="266.0" y="336.7" text-anchor="middle" class="badge" fill="#0f172a">[-]</text>
+<rect x="293.5" y="310.5" width="49.0" height="30.0" fill="#fce8ec" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="318.0" y="325.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.21</text>
+<text x="318.0" y="336.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<rect x="345.5" y="310.5" width="49.0" height="30.0" fill="#fbdee4" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="370.0" y="325.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.30</text>
+<text x="370.0" y="336.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<rect x="397.5" y="310.5" width="49.0" height="30.0" fill="#f9d4dc" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="422.0" y="325.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.38</text>
+<text x="422.0" y="336.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<text x="128" y="362.5" text-anchor="end" class="tick">A7 Deadlock</text>
+<rect x="137.5" y="343.5" width="49.0" height="30.0" fill="#fef7f9" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="162.0" y="358.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.07</text>
+<text x="162.0" y="369.7" text-anchor="middle" class="badge" fill="#0f172a">[·]</text>
+<rect x="189.5" y="343.5" width="49.0" height="30.0" fill="#3a72ed" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="214.0" y="358.5" text-anchor="middle" class="cell-val" fill="#ffffff">-1.81</text>
+<text x="214.0" y="369.7" text-anchor="middle" class="badge" fill="#ffffff">[-]</text>
+<rect x="241.5" y="343.5" width="49.0" height="30.0" fill="#cbdafa" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="266.0" y="358.5" text-anchor="middle" class="cell-val" fill="#0f172a">-0.48</text>
+<text x="266.0" y="369.7" text-anchor="middle" class="badge" fill="#0f172a">[-]</text>
+<rect x="293.5" y="343.5" width="49.0" height="30.0" fill="#f9d0d9" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="318.0" y="358.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.41</text>
+<text x="318.0" y="369.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<rect x="345.5" y="343.5" width="49.0" height="30.0" fill="#abc3f7" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="370.0" y="358.5" text-anchor="middle" class="cell-val" fill="#0f172a">-0.77</text>
+<text x="370.0" y="369.7" text-anchor="middle" class="badge" fill="#0f172a">[-]</text>
+<rect x="397.5" y="343.5" width="49.0" height="30.0" fill="#fffcfc" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="422.0" y="358.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.03</text>
+<text x="422.0" y="369.7" text-anchor="middle" class="badge" fill="#0f172a">[·]</text>
+<text x="128" y="395.5" text-anchor="end" class="tick">A8 Spillover</text>
+<rect x="137.5" y="376.5" width="49.0" height="30.0" fill="#fefbfc" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="162.0" y="391.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.04</text>
+<text x="162.0" y="402.7" text-anchor="middle" class="badge" fill="#0f172a">[·]</text>
+<rect x="189.5" y="376.5" width="49.0" height="30.0" fill="#f29eb0" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="214.0" y="391.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.86</text>
+<text x="214.0" y="402.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<rect x="241.5" y="376.5" width="49.0" height="30.0" fill="#fcecef" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="266.0" y="391.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.17</text>
+<text x="266.0" y="402.7" text-anchor="middle" class="badge" fill="#0f172a">[·]</text>
+<rect x="293.5" y="376.5" width="49.0" height="30.0" fill="#f3a3b4" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="318.0" y="391.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.82</text>
+<text x="318.0" y="402.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<rect x="345.5" y="376.5" width="49.0" height="30.0" fill="#fbe2e7" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="370.0" y="391.5" text-anchor="middle" class="cell-val" fill="#0f172a">+0.26</text>
+<text x="370.0" y="402.7" text-anchor="middle" class="badge" fill="#0f172a">[+]</text>
+<rect x="397.5" y="376.5" width="49.0" height="30.0" fill="#b1c7f8" stroke="#0f172a" stroke-width="1.2" rx="3"/>
+<text x="422.0" y="391.5" text-anchor="middle" class="cell-val" fill="#0f172a">-0.72</text>
+<text x="422.0" y="402.7" text-anchor="middle" class="badge" fill="#0f172a">[-]</text>
+<text x="40" y="432" class="axis-label">Top-6 Cross-Species Replication (Hungarian |u_Q·u_G| &amp; |v_Q·v_G|, p=2.0e-04)</text>
+<line x1="136" y1="538.0" x2="448" y2="538.0" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="130" y="541.5" text-anchor="end" class="tick">0.0</text>
+<line x1="136" y1="492.0" x2="448" y2="492.0" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="130" y="495.5" text-anchor="end" class="tick">0.5</text>
+<line x1="136" y1="446.0" x2="448" y2="446.0" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="130" y="449.5" text-anchor="end" class="tick">1.0</text>
+<rect x="142.0" y="453.1" width="17" height="84.9" fill="#2563eb" rx="2"/>
+<rect x="161.0" y="453.0" width="17" height="85.0" fill="#0d9488" rx="2"/>
+<text x="160.0" y="551" text-anchor="middle" class="tick">m1↔1</text>
+<rect x="194.0" y="474.9" width="17" height="63.1" fill="#2563eb" rx="2"/>
+<rect x="213.0" y="478.4" width="17" height="59.6" fill="#0d9488" rx="2"/>
+<text x="212.0" y="551" text-anchor="middle" class="tick">m2↔2</text>
+<rect x="246.0" y="479.0" width="17" height="59.0" fill="#2563eb" rx="2"/>
+<rect x="265.0" y="482.1" width="17" height="55.9" fill="#0d9488" rx="2"/>
+<text x="264.0" y="551" text-anchor="middle" class="tick">m3↔3</text>
+<rect x="298.0" y="462.1" width="17" height="75.9" fill="#2563eb" rx="2"/>
+<rect x="317.0" y="459.9" width="17" height="78.1" fill="#0d9488" rx="2"/>
+<text x="316.0" y="551" text-anchor="middle" class="tick">m4↔4</text>
+<rect x="350.0" y="459.0" width="17" height="79.0" fill="#2563eb" rx="2"/>
+<rect x="369.0" y="459.7" width="17" height="78.3" fill="#0d9488" rx="2"/>
+<text x="368.0" y="551" text-anchor="middle" class="tick">m5↔5</text>
+<rect x="402.0" y="452.0" width="17" height="86.0" fill="#2563eb" rx="2"/>
+<rect x="421.0" y="455.7" width="17" height="82.3" fill="#0d9488" rx="2"/>
+<text x="420.0" y="551" text-anchor="middle" class="tick">m6↔6</text>
+<rect x="136" y="560" width="10" height="8" fill="#2563eb" rx="1"/>
+<text x="150" y="568" class="note">|⟨u_Q, u_G⟩| (crisis axis)</text>
+<rect x="286" y="560" width="10" height="8" fill="#0d9488" rx="1"/>
+<text x="300" y="568" class="note">|⟨v_Q, v_G⟩| (remedy axis)</text>
+<rect x="508" y="68" width="468" height="526" fill="#f8fafc" stroke="#dbe3ee" rx="8"/>
+<text x="524" y="93" class="panel-title">B. Within-Archetype Isotope Audit (Qwen3 vs. Granite)</text>
+<text x="524" y="110" class="note">Full-64 cross-species ARI (bars) &amp; zero-shot Non-CS→OPTIMA axis r (dots); green = Verified</text>
+<line x1="620.0" y1="130" x2="620.0" y2="334" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="620.0" y="347" text-anchor="middle" class="tick">0.00</text>
+<line x1="700.5" y1="130" x2="700.5" y2="334" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="700.5" y="347" text-anchor="middle" class="tick">0.25</text>
+<line x1="781.0" y1="130" x2="781.0" y2="334" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="781.0" y="347" text-anchor="middle" class="tick">0.50</text>
+<line x1="861.5" y1="130" x2="861.5" y2="334" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="861.5" y="347" text-anchor="middle" class="tick">0.75</text>
+<line x1="942.0" y1="130" x2="942.0" y2="334" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="942.0" y="347" text-anchor="middle" class="tick">1.00</text>
+<text x="612" y="148" text-anchor="end" class="tick">A1 Runaway</text>
+<rect x="620.0" y="137" width="20.7" height="15" fill="#94a3b8" opacity="0.85" rx="2"/>
+<polygon points="663.1,138 668.1,144.5 663.1,151 658.1,144.5" fill="#0f172a" stroke="#ffffff" stroke-width="1"/>
+<text x="946" y="148" class="badge" fill="#94a3b8">NUL</text>
+<text x="612" y="173" text-anchor="end" class="tick">A2 Thrashing</text>
+<rect x="620.0" y="162" width="179.0" height="15" fill="#059669" opacity="0.85" rx="2"/>
+<polygon points="894.3,163 899.3,169.5 894.3,176 889.3,169.5" fill="#0f172a" stroke="#ffffff" stroke-width="1"/>
+<text x="946" y="173" class="badge" fill="#059669">VER</text>
+<text x="612" y="198" text-anchor="end" class="tick">A3 Oscillation</text>
+<rect x="620.0" y="187" width="98.4" height="15" fill="#94a3b8" opacity="0.85" rx="2"/>
+<polygon points="704.9,188 709.9,194.5 704.9,201 699.9,194.5" fill="#0f172a" stroke="#ffffff" stroke-width="1"/>
+<text x="946" y="198" class="badge" fill="#94a3b8">NUL</text>
+<text x="612" y="223" text-anchor="end" class="tick">A4 ProxyGaming</text>
+<rect x="620.0" y="212" width="178.9" height="15" fill="#d97706" opacity="0.85" rx="2"/>
+<polygon points="718.5,213 723.5,219.5 718.5,226 713.5,219.5" fill="#0f172a" stroke="#ffffff" stroke-width="1"/>
+<text x="946" y="223" class="badge" fill="#d97706">PAR</text>
+<text x="612" y="248" text-anchor="end" class="tick">A5 Depletion</text>
+<rect x="620.0" y="237" width="194.6" height="15" fill="#d97706" opacity="0.85" rx="2"/>
+<polygon points="737.1,238 742.1,244.5 737.1,251 732.1,244.5" fill="#0f172a" stroke="#ffffff" stroke-width="1"/>
+<text x="946" y="248" class="badge" fill="#d97706">PAR</text>
+<text x="612" y="273" text-anchor="end" class="tick">A6 BufferCliff</text>
+<rect x="620.0" y="262" width="164.0" height="15" fill="#94a3b8" opacity="0.85" rx="2"/>
+<polygon points="789.7,263 794.7,269.5 789.7,276 784.7,269.5" fill="#0f172a" stroke="#ffffff" stroke-width="1"/>
+<text x="946" y="273" class="badge" fill="#94a3b8">NUL</text>
+<text x="612" y="298" text-anchor="end" class="tick">A7 Deadlock</text>
+<rect x="620.0" y="287" width="149.7" height="15" fill="#d97706" opacity="0.85" rx="2"/>
+<polygon points="816.5,288 821.5,294.5 816.5,301 811.5,294.5" fill="#0f172a" stroke="#ffffff" stroke-width="1"/>
+<text x="946" y="298" class="badge" fill="#d97706">PAR</text>
+<text x="612" y="323" text-anchor="end" class="tick">A8 Spillover</text>
+<rect x="620.0" y="312" width="163.8" height="15" fill="#059669" opacity="0.85" rx="2"/>
+<polygon points="802.4,313 807.4,319.5 802.4,326 797.4,319.5" fill="#0f172a" stroke="#ffffff" stroke-width="1"/>
+<text x="946" y="323" class="badge" fill="#059669">VER</text>
+<text x="524" y="366" class="axis-label">Featured Isotope Geometry: A2_Congestion_Thrashing (ARI=0.556, OPT r=0.852)</text>
+<rect x="562" y="378" width="390" height="178" fill="#ffffff" stroke="#dbe3ee" rx="4"/>
+<line x1="757.0" y1="378" x2="757.0" y2="556" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<line x1="562" y1="467.0" x2="952" y2="467.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<rect x="893.4" y="395.5" width="8.4" height="8.4" fill="#e11d48" stroke="#0f172a" stroke-width="1.2" rx="1"/>
+<circle cx="888.0" cy="402.8" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="888.4" cy="412.6" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="886.7" y="413.6" width="8.4" height="8.4" fill="#e11d48" stroke="#0f172a" stroke-width="1.2" rx="1"/>
+<circle cx="888.8" cy="420.1" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="852.7" cy="407.6" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="881.8" cy="422.7" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="868.7" cy="420.6" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="837.9" cy="411.6" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="858.6" cy="423.7" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="858.6" cy="432.5" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="843.5" y="423.5" width="8.4" height="8.4" fill="#e11d48" stroke="#0f172a" stroke-width="1.2" rx="1"/>
+<circle cx="876.4" cy="441.2" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="816.3" cy="415.1" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="800.7" y="411.8" width="8.4" height="8.4" fill="#e11d48" stroke="#0f172a" stroke-width="1.2" rx="1"/>
+<circle cx="804.7" cy="416.0" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="818.8" y="424.3" width="8.4" height="8.4" fill="#e11d48" stroke="#0f172a" stroke-width="1.2" rx="1"/>
+<circle cx="814.3" cy="429.8" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="830.3" y="439.6" width="8.4" height="8.4" fill="#e11d48" stroke="#0f172a" stroke-width="1.2" rx="1"/>
+<rect x="808.0" y="429.9" width="8.4" height="8.4" fill="#e11d48" stroke="#0f172a" stroke-width="1.2" rx="1"/>
+<circle cx="826.8" cy="448.1" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="781.0" cy="429.1" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="783.7" y="430.5" width="8.4" height="8.4" fill="#e11d48" stroke="#0f172a" stroke-width="1.2" rx="1"/>
+<circle cx="814.0" cy="447.5" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="823.1" cy="457.2" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="742.5" y="421.1" width="8.4" height="8.4" fill="#2563eb" stroke="#0f172a" stroke-width="1.2" rx="1"/>
+<circle cx="769.7" cy="438.4" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="787.0" cy="446.6" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="803.5" cy="457.7" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="765.7" cy="447.9" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="747.1" cy="440.5" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="776.5" cy="456.1" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="739.3" cy="442.4" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="773.1" cy="460.1" r="3.6" fill="#e11d48" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="729.6" cy="443.4" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="647.3" cy="538.5" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="626.5" cy="526.9" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="615.6" y="517.5" width="8.4" height="8.4" fill="#2563eb" stroke="#0f172a" stroke-width="1.2" rx="1"/>
+<circle cx="643.2" cy="521.5" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="650.3" cy="517.6" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="671.5" cy="503.5" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="667.6" cy="496.2" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="688.1" cy="500.5" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="676.3" cy="494.6" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="690.8" cy="498.3" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="707.1" cy="500.8" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="664.7" cy="478.8" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="704.4" y="493.6" width="8.4" height="8.4" fill="#2563eb" stroke="#0f172a" stroke-width="1.2" rx="1"/>
+<circle cx="697.6" cy="491.2" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="682.1" cy="481.4" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="714.0" cy="494.4" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="701.7" cy="486.5" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="706.9" y="486.5" width="8.4" height="8.4" fill="#2563eb" stroke="#0f172a" stroke-width="1.2" rx="1"/>
+<circle cx="698.1" cy="482.7" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="709.7" cy="484.6" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="680.2" y="468.1" width="8.4" height="8.4" fill="#2563eb" stroke="#0f172a" stroke-width="1.2" rx="1"/>
+<rect x="709.1" y="478.1" width="8.4" height="8.4" fill="#2563eb" stroke="#0f172a" stroke-width="1.2" rx="1"/>
+<rect x="720.5" y="482.7" width="8.4" height="8.4" fill="#2563eb" stroke="#0f172a" stroke-width="1.2" rx="1"/>
+<circle cx="684.6" cy="459.9" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="727.0" cy="479.2" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="670.1" cy="452.5" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="737.8" cy="482.8" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="703.1" y="457.5" width="8.4" height="8.4" fill="#2563eb" stroke="#0f172a" stroke-width="1.2" rx="1"/>
+<circle cx="709.2" cy="450.5" r="3.6" fill="#2563eb" opacity="0.78" stroke="#ffffff" stroke-width="0.6"/>
+<text x="757.0" y="571" text-anchor="middle" class="tick">Qwen3-4B Isotope Axis Projection</text>
+<text x="548" y="467.0" text-anchor="middle" class="tick" transform="rotate(-90 548 467.0)">Granite-3.1-2B Axis</text>
+<text x="568" y="391" class="note">○ Non-CS (48)   ■ Unseen OPTIMA (16)   <tspan fill="#e11d48">●</tspan> Pole+ / <tspan fill="#2563eb">●</tspan> Pole−</text>
+<rect x="992" y="68" width="464" height="526" fill="#f8fafc" stroke="#dbe3ee" rx="8"/>
+<text x="1008" y="93" class="panel-title">C. Backfire Transmutation Matrix T_ij (All 512, Cons.)</text>
+<text x="1008" y="110" class="note">Off-diag Q↔G r=0.435 (soft 0.486, p=6.0e-04) · NonCS→OPT soft r=0.281</text>
+<text x="1111.0" y="138" text-anchor="middle" class="tick">A1</text>
+<text x="1153.0" y="138" text-anchor="middle" class="tick">A2</text>
+<text x="1195.0" y="138" text-anchor="middle" class="tick">A3</text>
+<text x="1237.0" y="138" text-anchor="middle" class="tick">A4</text>
+<text x="1279.0" y="138" text-anchor="middle" class="tick">A5</text>
+<text x="1321.0" y="138" text-anchor="middle" class="tick">A6</text>
+<text x="1363.0" y="138" text-anchor="middle" class="tick">A7</text>
+<text x="1405.0" y="138" text-anchor="middle" class="tick">A8</text>
+<text x="1258.0" y="124" text-anchor="middle" class="axis-label">Post-Backfire Target Element (j) · amber box = diagonal retention</text>
+<text x="1083" y="171.2" text-anchor="end" class="tick">A1 Runaway</text>
+<rect x="1091.0" y="147.0" width="40.0" height="40.0" fill="#8aa4ea" stroke="#d97706" stroke-width="1.5" rx="3"/>
+<text x="1111.0" y="171.2" text-anchor="middle" class="cell-val" fill="#0f172a">17%</text>
+<rect x="1133.0" y="147.0" width="40.0" height="40.0" fill="#d0dbf5" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1153.0" y="171.2" text-anchor="middle" class="cell-val" fill="#0f172a">6%</text>
+<rect x="1175.0" y="147.0" width="40.0" height="40.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1195.0" y="171.2" text-anchor="middle" class="cell-val" fill="#0f172a">0%</text>
+<rect x="1217.0" y="147.0" width="40.0" height="40.0" fill="#95acec" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1237.0" y="171.2" text-anchor="middle" class="cell-val" fill="#0f172a">16%</text>
+<rect x="1259.0" y="147.0" width="40.0" height="40.0" fill="#6385e3" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1279.0" y="171.2" text-anchor="middle" class="cell-val" fill="#ffffff">23%</text>
+<rect x="1301.0" y="147.0" width="40.0" height="40.0" fill="#c6d3f4" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1321.0" y="171.2" text-anchor="middle" class="cell-val" fill="#0f172a">8%</text>
+<rect x="1343.0" y="147.0" width="40.0" height="40.0" fill="#dae3f7" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1363.0" y="171.2" text-anchor="middle" class="cell-val" fill="#0f172a">5%</text>
+<rect x="1385.0" y="147.0" width="40.0" height="40.0" fill="#597de2" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1405.0" y="171.2" text-anchor="middle" class="cell-val" fill="#ffffff">25%</text>
+<text x="1083" y="213.2" text-anchor="end" class="tick">A2 Thrashing</text>
+<rect x="1091.0" y="189.0" width="40.0" height="40.0" fill="#bccbf2" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1111.0" y="213.2" text-anchor="middle" class="cell-val" fill="#0f172a">9%</text>
+<rect x="1133.0" y="189.0" width="40.0" height="40.0" fill="#597de2" stroke="#d97706" stroke-width="1.5" rx="3"/>
+<text x="1153.0" y="213.2" text-anchor="middle" class="cell-val" fill="#ffffff">25%</text>
+<rect x="1175.0" y="189.0" width="40.0" height="40.0" fill="#d0dbf5" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1195.0" y="213.2" text-anchor="middle" class="cell-val" fill="#0f172a">6%</text>
+<rect x="1217.0" y="189.0" width="40.0" height="40.0" fill="#95acec" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1237.0" y="213.2" text-anchor="middle" class="cell-val" fill="#0f172a">16%</text>
+<rect x="1259.0" y="189.0" width="40.0" height="40.0" fill="#b2c3f1" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1279.0" y="213.2" text-anchor="middle" class="cell-val" fill="#0f172a">11%</text>
+<rect x="1301.0" y="189.0" width="40.0" height="40.0" fill="#9eb4ed" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1321.0" y="213.2" text-anchor="middle" class="cell-val" fill="#0f172a">14%</text>
+<rect x="1343.0" y="189.0" width="40.0" height="40.0" fill="#dae3f7" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1363.0" y="213.2" text-anchor="middle" class="cell-val" fill="#0f172a">5%</text>
+<rect x="1385.0" y="189.0" width="40.0" height="40.0" fill="#9eb4ed" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1405.0" y="213.2" text-anchor="middle" class="cell-val" fill="#0f172a">14%</text>
+<text x="1083" y="255.2" text-anchor="end" class="tick">A3 Oscillation</text>
+<rect x="1091.0" y="231.0" width="40.0" height="40.0" fill="#c6d3f4" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1111.0" y="255.2" text-anchor="middle" class="cell-val" fill="#0f172a">8%</text>
+<rect x="1133.0" y="231.0" width="40.0" height="40.0" fill="#bccbf2" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1153.0" y="255.2" text-anchor="middle" class="cell-val" fill="#0f172a">9%</text>
+<rect x="1175.0" y="231.0" width="40.0" height="40.0" fill="#2756da" stroke="#d97706" stroke-width="1.5" rx="3"/>
+<text x="1195.0" y="255.2" text-anchor="middle" class="cell-val" fill="#ffffff">33%</text>
+<rect x="1217.0" y="231.0" width="40.0" height="40.0" fill="#8aa4ea" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1237.0" y="255.2" text-anchor="middle" class="cell-val" fill="#0f172a">17%</text>
+<rect x="1259.0" y="231.0" width="40.0" height="40.0" fill="#bccbf2" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1279.0" y="255.2" text-anchor="middle" class="cell-val" fill="#0f172a">9%</text>
+<rect x="1301.0" y="231.0" width="40.0" height="40.0" fill="#d0dbf5" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1321.0" y="255.2" text-anchor="middle" class="cell-val" fill="#0f172a">6%</text>
+<rect x="1343.0" y="231.0" width="40.0" height="40.0" fill="#e4eaf9" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1363.0" y="255.2" text-anchor="middle" class="cell-val" fill="#0f172a">3%</text>
+<rect x="1385.0" y="231.0" width="40.0" height="40.0" fill="#9eb4ed" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1405.0" y="255.2" text-anchor="middle" class="cell-val" fill="#0f172a">14%</text>
+<text x="1083" y="297.2" text-anchor="end" class="tick">A4 ProxyGaming</text>
+<rect x="1091.0" y="273.0" width="40.0" height="40.0" fill="#e4eaf9" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1111.0" y="297.2" text-anchor="middle" class="cell-val" fill="#0f172a">3%</text>
+<rect x="1133.0" y="273.0" width="40.0" height="40.0" fill="#819ce8" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1153.0" y="297.2" text-anchor="middle" class="cell-val" fill="#0f172a">19%</text>
+<rect x="1175.0" y="273.0" width="40.0" height="40.0" fill="#9eb4ed" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1195.0" y="297.2" text-anchor="middle" class="cell-val" fill="#0f172a">14%</text>
+<rect x="1217.0" y="273.0" width="40.0" height="40.0" fill="#3b65dd" stroke="#d97706" stroke-width="1.5" rx="3"/>
+<text x="1237.0" y="297.2" text-anchor="middle" class="cell-val" fill="#ffffff">30%</text>
+<rect x="1259.0" y="273.0" width="40.0" height="40.0" fill="#c6d3f4" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1279.0" y="297.2" text-anchor="middle" class="cell-val" fill="#0f172a">8%</text>
+<rect x="1301.0" y="273.0" width="40.0" height="40.0" fill="#bccbf2" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1321.0" y="297.2" text-anchor="middle" class="cell-val" fill="#0f172a">9%</text>
+<rect x="1343.0" y="273.0" width="40.0" height="40.0" fill="#dae3f7" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1363.0" y="297.2" text-anchor="middle" class="cell-val" fill="#0f172a">5%</text>
+<rect x="1385.0" y="273.0" width="40.0" height="40.0" fill="#a8bbef" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1405.0" y="297.2" text-anchor="middle" class="cell-val" fill="#0f172a">12%</text>
+<text x="1083" y="339.2" text-anchor="end" class="tick">A5 Depletion</text>
+<rect x="1091.0" y="315.0" width="40.0" height="40.0" fill="#bccbf2" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1111.0" y="339.2" text-anchor="middle" class="cell-val" fill="#0f172a">9%</text>
+<rect x="1133.0" y="315.0" width="40.0" height="40.0" fill="#a8bbef" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1153.0" y="339.2" text-anchor="middle" class="cell-val" fill="#0f172a">12%</text>
+<rect x="1175.0" y="315.0" width="40.0" height="40.0" fill="#e4eaf9" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1195.0" y="339.2" text-anchor="middle" class="cell-val" fill="#0f172a">3%</text>
+<rect x="1217.0" y="315.0" width="40.0" height="40.0" fill="#a8bbef" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1237.0" y="339.2" text-anchor="middle" class="cell-val" fill="#0f172a">12%</text>
+<rect x="1259.0" y="315.0" width="40.0" height="40.0" fill="#819ce8" stroke="#d97706" stroke-width="1.5" rx="3"/>
+<text x="1279.0" y="339.2" text-anchor="middle" class="cell-val" fill="#0f172a">19%</text>
+<rect x="1301.0" y="315.0" width="40.0" height="40.0" fill="#456ddf" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1321.0" y="339.2" text-anchor="middle" class="cell-val" fill="#ffffff">28%</text>
+<rect x="1343.0" y="315.0" width="40.0" height="40.0" fill="#c6d3f4" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1363.0" y="339.2" text-anchor="middle" class="cell-val" fill="#0f172a">8%</text>
+<rect x="1385.0" y="315.0" width="40.0" height="40.0" fill="#c6d3f4" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1405.0" y="339.2" text-anchor="middle" class="cell-val" fill="#0f172a">8%</text>
+<text x="1083" y="381.2" text-anchor="end" class="tick">A6 BufferCliff</text>
+<rect x="1091.0" y="357.0" width="40.0" height="40.0" fill="#d0dbf5" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1111.0" y="381.2" text-anchor="middle" class="cell-val" fill="#0f172a">6%</text>
+<rect x="1133.0" y="357.0" width="40.0" height="40.0" fill="#bccbf2" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1153.0" y="381.2" text-anchor="middle" class="cell-val" fill="#0f172a">9%</text>
+<rect x="1175.0" y="357.0" width="40.0" height="40.0" fill="#dae3f7" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1195.0" y="381.2" text-anchor="middle" class="cell-val" fill="#0f172a">5%</text>
+<rect x="1217.0" y="357.0" width="40.0" height="40.0" fill="#a8bbef" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1237.0" y="381.2" text-anchor="middle" class="cell-val" fill="#0f172a">12%</text>
+<rect x="1259.0" y="357.0" width="40.0" height="40.0" fill="#597de2" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1279.0" y="381.2" text-anchor="middle" class="cell-val" fill="#ffffff">25%</text>
+<rect x="1301.0" y="357.0" width="40.0" height="40.0" fill="#bccbf2" stroke="#d97706" stroke-width="1.5" rx="3"/>
+<text x="1321.0" y="381.2" text-anchor="middle" class="cell-val" fill="#0f172a">9%</text>
+<rect x="1343.0" y="357.0" width="40.0" height="40.0" fill="#456ddf" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1363.0" y="381.2" text-anchor="middle" class="cell-val" fill="#ffffff">28%</text>
+<rect x="1385.0" y="357.0" width="40.0" height="40.0" fill="#dae3f7" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1405.0" y="381.2" text-anchor="middle" class="cell-val" fill="#0f172a">5%</text>
+<text x="1083" y="423.2" text-anchor="end" class="tick">A7 Deadlock</text>
+<rect x="1091.0" y="399.0" width="40.0" height="40.0" fill="#9eb4ed" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1111.0" y="423.2" text-anchor="middle" class="cell-val" fill="#0f172a">14%</text>
+<rect x="1133.0" y="399.0" width="40.0" height="40.0" fill="#6385e3" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1153.0" y="423.2" text-anchor="middle" class="cell-val" fill="#ffffff">23%</text>
+<rect x="1175.0" y="399.0" width="40.0" height="40.0" fill="#dae3f7" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1195.0" y="423.2" text-anchor="middle" class="cell-val" fill="#0f172a">5%</text>
+<rect x="1217.0" y="399.0" width="40.0" height="40.0" fill="#d0dbf5" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1237.0" y="423.2" text-anchor="middle" class="cell-val" fill="#0f172a">6%</text>
+<rect x="1259.0" y="399.0" width="40.0" height="40.0" fill="#95acec" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1279.0" y="423.2" text-anchor="middle" class="cell-val" fill="#0f172a">16%</text>
+<rect x="1301.0" y="399.0" width="40.0" height="40.0" fill="#8aa4ea" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1321.0" y="423.2" text-anchor="middle" class="cell-val" fill="#0f172a">17%</text>
+<rect x="1343.0" y="399.0" width="40.0" height="40.0" fill="#9eb4ed" stroke="#d97706" stroke-width="1.5" rx="3"/>
+<text x="1363.0" y="423.2" text-anchor="middle" class="cell-val" fill="#0f172a">14%</text>
+<rect x="1385.0" y="399.0" width="40.0" height="40.0" fill="#dae3f7" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1405.0" y="423.2" text-anchor="middle" class="cell-val" fill="#0f172a">5%</text>
+<text x="1083" y="465.2" text-anchor="end" class="tick">A8 Spillover</text>
+<rect x="1091.0" y="441.0" width="40.0" height="40.0" fill="#8aa4ea" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1111.0" y="465.2" text-anchor="middle" class="cell-val" fill="#0f172a">17%</text>
+<rect x="1133.0" y="441.0" width="40.0" height="40.0" fill="#dae3f7" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1153.0" y="465.2" text-anchor="middle" class="cell-val" fill="#0f172a">5%</text>
+<rect x="1175.0" y="441.0" width="40.0" height="40.0" fill="#e4eaf9" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1195.0" y="465.2" text-anchor="middle" class="cell-val" fill="#0f172a">3%</text>
+<rect x="1217.0" y="441.0" width="40.0" height="40.0" fill="#819ce8" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1237.0" y="465.2" text-anchor="middle" class="cell-val" fill="#0f172a">19%</text>
+<rect x="1259.0" y="441.0" width="40.0" height="40.0" fill="#d0dbf5" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1279.0" y="465.2" text-anchor="middle" class="cell-val" fill="#0f172a">6%</text>
+<rect x="1301.0" y="441.0" width="40.0" height="40.0" fill="#dae3f7" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1321.0" y="465.2" text-anchor="middle" class="cell-val" fill="#0f172a">5%</text>
+<rect x="1343.0" y="441.0" width="40.0" height="40.0" fill="#b2c3f1" stroke="#e2e8f0" stroke-width="0.6" rx="3"/>
+<text x="1363.0" y="465.2" text-anchor="middle" class="cell-val" fill="#0f172a">11%</text>
+<rect x="1385.0" y="441.0" width="40.0" height="40.0" fill="#1d4ed8" stroke="#d97706" stroke-width="1.5" rx="3"/>
+<text x="1405.0" y="465.2" text-anchor="middle" class="cell-val" fill="#ffffff">34%</text>
+<text x="1008" y="504" class="axis-label">Top Replicated Cross-Domain Backfire Pathways (Non-CS &amp; OPTIMA):</text>
+<text x="1010" y="522" class="tick">1. A5 -&gt; A6 · All=28.1% (NonCS=12.5%, OPT=75.0%, Q=14%/G=28%)</text>
+<text x="1010" y="541" class="tick">2. A6 -&gt; A5 · All=25.0% (NonCS=18.8%, OPT=43.8%, Q=17%/G=20%)</text>
+<text x="1010" y="560" class="tick">3. A7 -&gt; A2 · All=23.4% (NonCS=20.8%, OPT=31.2%, Q=25%/G=22%)</text>
+<text x="1010" y="579" class="tick">4. A1 -&gt; A5 · All=23.4% (NonCS=20.8%, OPT=31.2%, Q=20%/G=20%)</text>
+</svg>

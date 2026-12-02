@@ -1,0 +1,345 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 760" width="1480" height="760" role="img" aria-label="Empirical DepMap, GEO &amp; HPA De-Texted CellGemma-E4B Ablation: Rank Fidelity, 2x2 Attribution, and TPC-1/AT2 Window">
+<defs>
+  <style>
+    .title { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 10.6px; font-weight: 400; fill: #475569; }
+    .panel-title { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .panel-sub { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 9.6px; font-weight: 500; fill: #475569; }
+    .axis-label { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 9.7px; font-weight: 600; fill: #334155; }
+    .tick { font-family: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-size: 8.5px; fill: #64748b; }
+    .val { font-family: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-size: 8.7px; font-weight: 700; fill: #0f172a; }
+    .note { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 9.1px; fill: #475569; }
+    .badge { font-family: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-size: 8.0px; font-weight: 700; }
+  </style>
+</defs>
+<rect x="0" y="0" width="1480" height="760" fill="#ffffff" rx="10"/>
+
+<text x="24" y="30" class="title">Track 2: Empirical DepMap / GEO / HPA De-Texted CellGemma-E4B Ablation (168 Live MPS Passes · Zero Text Hints)</text>
+<text x="24" y="48" class="subtitle">100% authentic human transcriptomes (≥18,891 HGNC genes, ρ=1.0000 quantile map, 0 overrides) · De-texted Source: retains r=+0.878 (19.9k-gene M_ctx) · Move 3 L23 8×8 strata-null p=1.78e-02</text>
+<rect x="22" y="64" width="472" height="674" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="36" y="88" class="panel-title">A. Authentic DepMap / GEO / HPA Rank Fidelity</text>
+<text x="36" y="104" class="panel-sub">Zero Marker Boosts · Zero GPNMB Overrides · Exact ρ=1.0000 Tahoe Quantile Map</text>
+<rect x="34" y="120" width="448" height="252" fill="#ffffff" stroke="#cbd5e1" rx="5"/>
+<text x="46" y="138" class="axis-label">Endogenous Empirical GPNMB Expression Percentile &amp; TPM/nCPM</text>
+<line x1="166.0" y1="146" x2="166.0" y2="346" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="166.0" y="360" class="tick" text-anchor="middle">0%</text>
+<line x1="224.0" y1="146" x2="224.0" y2="346" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="224.0" y="360" class="tick" text-anchor="middle">25%</text>
+<line x1="282.0" y1="146" x2="282.0" y2="346" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="282.0" y="360" class="tick" text-anchor="middle">50%</text>
+<line x1="340.0" y1="146" x2="340.0" y2="346" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="340.0" y="360" class="tick" text-anchor="middle">75%</text>
+<line x1="398.0" y1="146" x2="398.0" y2="346" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="398.0" y="360" class="tick" text-anchor="middle">100%</text>
+<text x="160" y="165" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">FTC-133</text>
+<text x="160" y="176" class="tick" text-anchor="end">DepMap 24Q4 · NLL=21.2</text>
+<rect x="166" y="158" width="227.8" height="15" fill="#059669" rx="3"/>
+<text x="398.8" y="169" class="val" style="fill:#059669">98.2% (426.7)</text>
+<text x="160" y="196" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">Healthy_Thyrocyte</text>
+<text x="160" y="207" class="tick" text-anchor="end">HPA GTEx · NLL=21.6</text>
+<rect x="166" y="189" width="211.6" height="15" fill="#0284c7" rx="3"/>
+<text x="382.6" y="200" class="val" style="fill:#0284c7">91.2% (52.2)</text>
+<text x="160" y="227" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">IHH-4</text>
+<text x="160" y="238" class="tick" text-anchor="end">DepMap 24Q4 · NLL=18.2</text>
+<rect x="166" y="220" width="115.0" height="15" fill="#2563eb" rx="3"/>
+<text x="286.0" y="231" class="val" style="fill:#2563eb">49.6% (8.0)</text>
+<text x="160" y="258" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">B-CPAP</text>
+<text x="160" y="269" class="tick" text-anchor="end">DepMap 24Q4 · NLL=17.3</text>
+<rect x="166" y="251" width="84.5" height="15" fill="#4f46e5" rx="3"/>
+<text x="255.5" y="262" class="val" style="fill:#4f46e5">36.4% (3.0)</text>
+<text x="160" y="289" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">Healthy_Lung_AT2</text>
+<text x="160" y="300" class="tick" text-anchor="end">HPA SC AT2 · NLL=20.3</text>
+<rect x="166" y="282" width="70.2" height="15" fill="#d97706" rx="3"/>
+<text x="241.2" y="293" class="val" style="fill:#d97706">30.3% (3.5)</text>
+<text x="160" y="320" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">TPC-1</text>
+<text x="160" y="331" class="tick" text-anchor="end">GEO GSE261830 · NLL=19.5</text>
+<rect x="166" y="313" width="38.1" height="15" fill="#7c3aed" rx="3"/>
+<text x="209.1" y="324" class="val" style="fill:#7c3aed">16.4% (0.2)</text>
+<rect x="34" y="384" width="448" height="232" fill="#ffffff" stroke="#cbd5e1" rx="5"/>
+<text x="46" y="402" class="axis-label">Authentic Lineage Markers (Raw TPM / nCPM · Zero Manual Injection)</text>
+<text x="154" y="420" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">GPNMB</text>
+<text x="202" y="420" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">PAX8</text>
+<text x="250" y="420" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">RET</text>
+<text x="298" y="420" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">SFTPC</text>
+<text x="346" y="420" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">TG</text>
+<text x="394" y="420" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">BCL2L1</text>
+<text x="442" y="420" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">EPHA2</text>
+<line x1="42" y1="426" x2="474" y2="426" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="126" y="446" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">B-CPAP</text>
+<rect x="132" y="434" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="154" y="447" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">3.0</text>
+<rect x="180" y="434" width="44" height="20" fill="#dcfce7" stroke="#e2e8f0" rx="3"/>
+<text x="202" y="447" class="tick" text-anchor="middle" style="fill:#15803d;font-weight:700">80</text>
+<rect x="228" y="434" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="250" y="447" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">0.0</text>
+<rect x="276" y="434" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="298" y="447" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">0.3</text>
+<rect x="324" y="434" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="346" y="447" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">0.1</text>
+<rect x="372" y="434" width="44" height="20" fill="#e0f2fe" stroke="#e2e8f0" rx="3"/>
+<text x="394" y="447" class="tick" text-anchor="middle" style="fill:#0369a1;font-weight:700">49</text>
+<rect x="420" y="434" width="44" height="20" fill="#dcfce7" stroke="#e2e8f0" rx="3"/>
+<text x="442" y="447" class="tick" text-anchor="middle" style="fill:#15803d;font-weight:700">89</text>
+<text x="126" y="473" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">IHH-4</text>
+<rect x="132" y="461" width="44" height="20" fill="#e0f2fe" stroke="#e2e8f0" rx="3"/>
+<text x="154" y="474" class="tick" text-anchor="middle" style="fill:#0369a1;font-weight:700">8.0</text>
+<rect x="180" y="461" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="202" y="474" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">2.1</text>
+<rect x="228" y="461" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="250" y="474" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">0.0</text>
+<rect x="276" y="461" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="298" y="474" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">0.0</text>
+<rect x="324" y="461" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="346" y="474" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">1.5</text>
+<rect x="372" y="461" width="44" height="20" fill="#e0f2fe" stroke="#e2e8f0" rx="3"/>
+<text x="394" y="474" class="tick" text-anchor="middle" style="fill:#0369a1;font-weight:700">46</text>
+<rect x="420" y="461" width="44" height="20" fill="#e0f2fe" stroke="#e2e8f0" rx="3"/>
+<text x="442" y="474" class="tick" text-anchor="middle" style="fill:#0369a1;font-weight:700">33</text>
+<text x="126" y="500" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">TPC-1</text>
+<rect x="132" y="488" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="154" y="501" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">0.2</text>
+<rect x="180" y="488" width="44" height="20" fill="#dcfce7" stroke="#e2e8f0" rx="3"/>
+<text x="202" y="501" class="tick" text-anchor="middle" style="fill:#15803d;font-weight:700">190</text>
+<rect x="228" y="488" width="44" height="20" fill="#e0f2fe" stroke="#e2e8f0" rx="3"/>
+<text x="250" y="501" class="tick" text-anchor="middle" style="fill:#0369a1;font-weight:700">7.0</text>
+<rect x="276" y="488" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="298" y="501" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">0.0</text>
+<rect x="324" y="488" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="346" y="501" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">0.8</text>
+<rect x="372" y="488" width="44" height="20" fill="#dcfce7" stroke="#e2e8f0" rx="3"/>
+<text x="394" y="501" class="tick" text-anchor="middle" style="fill:#15803d;font-weight:700">134</text>
+<rect x="420" y="488" width="44" height="20" fill="#dcfce7" stroke="#e2e8f0" rx="3"/>
+<text x="442" y="501" class="tick" text-anchor="middle" style="fill:#15803d;font-weight:700">59</text>
+<text x="126" y="527" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">FTC-133</text>
+<rect x="132" y="515" width="44" height="20" fill="#dcfce7" stroke="#e2e8f0" rx="3"/>
+<text x="154" y="528" class="tick" text-anchor="middle" style="fill:#15803d;font-weight:700">427</text>
+<rect x="180" y="515" width="44" height="20" fill="#e0f2fe" stroke="#e2e8f0" rx="3"/>
+<text x="202" y="528" class="tick" text-anchor="middle" style="fill:#0369a1;font-weight:700">42</text>
+<rect x="228" y="515" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="250" y="528" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">0.3</text>
+<rect x="276" y="515" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="298" y="528" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">0.0</text>
+<rect x="324" y="515" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="346" y="528" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">0.7</text>
+<rect x="372" y="515" width="44" height="20" fill="#dcfce7" stroke="#e2e8f0" rx="3"/>
+<text x="394" y="528" class="tick" text-anchor="middle" style="fill:#15803d;font-weight:700">88</text>
+<rect x="420" y="515" width="44" height="20" fill="#e0f2fe" stroke="#e2e8f0" rx="3"/>
+<text x="442" y="528" class="tick" text-anchor="middle" style="fill:#0369a1;font-weight:700">43</text>
+<text x="126" y="554" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">Healthy_Thyrocy</text>
+<rect x="132" y="542" width="44" height="20" fill="#dcfce7" stroke="#e2e8f0" rx="3"/>
+<text x="154" y="555" class="tick" text-anchor="middle" style="fill:#15803d;font-weight:700">52</text>
+<rect x="180" y="542" width="44" height="20" fill="#dcfce7" stroke="#e2e8f0" rx="3"/>
+<text x="202" y="555" class="tick" text-anchor="middle" style="fill:#15803d;font-weight:700">537</text>
+<rect x="228" y="542" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="250" y="555" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">0.3</text>
+<rect x="276" y="542" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="298" y="555" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">3.9</text>
+<rect x="324" y="542" width="44" height="20" fill="#dcfce7" stroke="#e2e8f0" rx="3"/>
+<text x="346" y="555" class="tick" text-anchor="middle" style="fill:#15803d;font-weight:700">8273</text>
+<rect x="372" y="542" width="44" height="20" fill="#e0f2fe" stroke="#e2e8f0" rx="3"/>
+<text x="394" y="555" class="tick" text-anchor="middle" style="fill:#0369a1;font-weight:700">43</text>
+<rect x="420" y="542" width="44" height="20" fill="#e0f2fe" stroke="#e2e8f0" rx="3"/>
+<text x="442" y="555" class="tick" text-anchor="middle" style="fill:#0369a1;font-weight:700">15</text>
+<text x="126" y="581" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">Healthy_Lung_AT</text>
+<rect x="132" y="569" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="154" y="582" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">3.5</text>
+<rect x="180" y="569" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="202" y="582" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">1.8</text>
+<rect x="228" y="569" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="250" y="582" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">0.0</text>
+<rect x="276" y="569" width="44" height="20" fill="#dcfce7" stroke="#e2e8f0" rx="3"/>
+<text x="298" y="582" class="tick" text-anchor="middle" style="fill:#15803d;font-weight:700">104426</text>
+<rect x="324" y="569" width="44" height="20" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<text x="346" y="582" class="tick" text-anchor="middle" style="fill:#64748b;font-weight:700">1.1</text>
+<rect x="372" y="569" width="44" height="20" fill="#dcfce7" stroke="#e2e8f0" rx="3"/>
+<text x="394" y="582" class="tick" text-anchor="middle" style="fill:#15803d;font-weight:700">211</text>
+<rect x="420" y="569" width="44" height="20" fill="#dcfce7" stroke="#e2e8f0" rx="3"/>
+<text x="442" y="582" class="tick" text-anchor="middle" style="fill:#15803d;font-weight:700">89</text>
+<rect x="34" y="628" width="448" height="98" fill="#ffffff" stroke="#e2e8f0" rx="6"/>
+<text x="46" y="646" class="axis-label">Empirical Provenance &amp; De-Texted Hygiene Invariants:</text>
+<text x="46" y="664" class="note">• DepMap 24Q4 (B-CPAP, IHH-4, FTC-133): 18,891 canonical HGNC genes streamed</text>
+<text x="46" y="682" class="note">• GEO GSE261830 (TPC-1 triplicates): 19,431 genes (GPNMB=0.18 TPM, true negative!)</text>
+<text x="46" y="700" class="note">• HPA AT2 top-4 genes naturally: SFTPC, SFTPA2, SFTPB, SFTPA1 (0 overrides!)</text>
+<text x="46" y="718" class="note">• 84/84 empirical_detexted prompts verified cell_name="" &amp; cell_description="".</text>
+<rect x="510" y="64" width="484" height="674" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="524" y="88" class="panel-title">B. 2×2 Attribution &amp; Coordinate→Forecast Depth</text>
+<text x="524" y="104" class="panel-sub">Template vs. Empirical × Text vs. De-Texted · Michaud et al. (2026) L17→L41</text>
+<rect x="524" y="120" width="456" height="236" fill="#ffffff" stroke="#cbd5e1" rx="5"/>
+<text x="536" y="138" class="axis-label">Table A.21 (3 Hits vs. 2 FPs) Trafficking/Safety AUROC Across Regimes</text>
+<line x1="538" y1="244.0" x2="968" y2="244.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="966" y="240.0" class="tick" text-anchor="end">chance 0.50</text>
+<rect x="548" y="194.7" width="19" height="123.3" fill="#64748b" rx="2"/>
+<text x="557.5" y="190.7" class="badge" text-anchor="middle" style="fill:#64748b;font-size:7.3px">0.83</text>
+<rect x="570" y="244.0" width="19" height="74.0" fill="#2563eb" rx="2"/>
+<text x="579.5" y="240.0" class="badge" text-anchor="middle" style="fill:#2563eb;font-size:7.3px">0.50</text>
+<rect x="592" y="244.0" width="19" height="74.0" fill="#0d9488" rx="2"/>
+<text x="601.5" y="240.0" class="badge" text-anchor="middle" style="fill:#0d9488;font-size:7.3px">0.50</text>
+<text x="579" y="332" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">−LysoTrap</text>
+<rect x="632" y="194.7" width="19" height="123.3" fill="#64748b" rx="2"/>
+<text x="641.5" y="190.7" class="badge" text-anchor="middle" style="fill:#64748b;font-size:7.3px">0.83</text>
+<rect x="654" y="268.7" width="19" height="49.3" fill="#2563eb" rx="2"/>
+<text x="663.5" y="264.7" class="badge" text-anchor="middle" style="fill:#2563eb;font-size:7.3px">0.33</text>
+<rect x="676" y="268.7" width="19" height="49.3" fill="#0d9488" rx="2"/>
+<text x="685.5" y="264.7" class="badge" text-anchor="middle" style="fill:#0d9488;font-size:7.3px">0.33</text>
+<text x="663" y="332" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">−MetabDrift</text>
+<rect x="716" y="219.3" width="19" height="98.7" fill="#64748b" rx="2"/>
+<text x="725.5" y="215.3" class="badge" text-anchor="middle" style="fill:#64748b;font-size:7.3px">0.67</text>
+<rect x="738" y="244.0" width="19" height="74.0" fill="#2563eb" rx="2"/>
+<text x="747.5" y="240.0" class="badge" text-anchor="middle" style="fill:#2563eb;font-size:7.3px">0.50</text>
+<rect x="760" y="219.3" width="19" height="98.7" fill="#0d9488" rx="2"/>
+<text x="769.5" y="215.3" class="badge" text-anchor="middle" style="fill:#0d9488;font-size:7.3px">0.67</text>
+<text x="747" y="332" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">Sheddase</text>
+<rect x="800" y="219.3" width="19" height="98.7" fill="#64748b" rx="2"/>
+<text x="809.5" y="215.3" class="badge" text-anchor="middle" style="fill:#64748b;font-size:7.3px">0.67</text>
+<rect x="822" y="219.3" width="19" height="98.7" fill="#2563eb" rx="2"/>
+<text x="831.5" y="215.3" class="badge" text-anchor="middle" style="fill:#2563eb;font-size:7.3px">0.67</text>
+<rect x="844" y="219.3" width="19" height="98.7" fill="#0d9488" rx="2"/>
+<text x="853.5" y="215.3" class="badge" text-anchor="middle" style="fill:#0d9488;font-size:7.3px">0.67</text>
+<text x="831" y="332" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">TWI_min</text>
+<rect x="884" y="194.7" width="19" height="123.3" fill="#64748b" rx="2"/>
+<text x="893.5" y="190.7" class="badge" text-anchor="middle" style="fill:#64748b;font-size:7.3px">0.83</text>
+<rect x="906" y="219.3" width="19" height="98.7" fill="#2563eb" rx="2"/>
+<text x="915.5" y="215.3" class="badge" text-anchor="middle" style="fill:#2563eb;font-size:7.3px">0.67</text>
+<rect x="928" y="219.3" width="19" height="98.7" fill="#0d9488" rx="2"/>
+<text x="937.5" y="215.3" class="badge" text-anchor="middle" style="fill:#0d9488;font-size:7.3px">0.67</text>
+<text x="915" y="332" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">TWI_cent</text>
+<rect x="548" y="340" width="10" height="8" fill="#64748b" rx="2"/>
+<text x="562" y="348" class="tick">Wave2 Templ+Txt</text>
+<rect x="690" y="340" width="10" height="8" fill="#2563eb" rx="2"/>
+<text x="704" y="348" class="tick">Emp+Txt</text>
+<rect x="832" y="340" width="10" height="8" fill="#0d9488" rx="2"/>
+<text x="846" y="348" class="tick">Emp De-Texted</text>
+<rect x="524" y="368" width="456" height="232" fill="#ffffff" stroke="#cbd5e1" rx="5"/>
+<text x="536" y="386" class="axis-label">Michaud et al. (2026) Coordinate → Forecast Depth Audit (De-Texted L17..L41)</text>
+<line x1="568" y1="544.0" x2="960" y2="544.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="562" y="547.0" class="tick" text-anchor="end">0.00</text>
+<line x1="568" y1="512.0" x2="960" y2="512.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="562" y="515.0" class="tick" text-anchor="end">0.25</text>
+<line x1="568" y1="480.0" x2="960" y2="480.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="562" y="483.0" class="tick" text-anchor="end">0.50</text>
+<line x1="568" y1="448.0" x2="960" y2="448.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="562" y="451.0" class="tick" text-anchor="end">0.75</text>
+<line x1="568" y1="416.0" x2="960" y2="416.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="562" y="419.0" class="tick" text-anchor="end">1.00</text>
+<line x1="675.0" y1="408" x2="675.0" y2="552" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="679.0" y="419" class="badge" style="fill:#b45309">L23 (54.8%)</text>
+<polyline points="586.0,424.3 660.2,416.9 675.0,416.8 764.0,417.2 853.0,417.7 942.0,421.7" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3,2"/>
+<polyline points="586.0,444.3 660.2,452.8 675.0,428.4 764.0,426.7 853.0,433.5 942.0,449.9" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+<polyline points="586.0,475.7 660.2,475.9 675.0,465.3 764.0,455.5 853.0,452.8 942.0,457.9" fill="none" stroke="#0d9488" stroke-width="2.4"/>
+<circle cx="586.0" cy="444.3" r="3.4" fill="#2563eb"/>
+<circle cx="586.0" cy="475.7" r="3.6" fill="#0d9488"/>
+<text x="586.0" y="568" class="tick" text-anchor="middle">L17</text>
+<circle cx="660.2" cy="452.8" r="3.4" fill="#2563eb"/>
+<circle cx="660.2" cy="475.9" r="3.6" fill="#0d9488"/>
+<text x="660.2" y="568" class="tick" text-anchor="middle">L22</text>
+<circle cx="675.0" cy="428.4" r="3.4" fill="#2563eb"/>
+<circle cx="675.0" cy="465.3" r="3.6" fill="#0d9488"/>
+<text x="675.0" y="568" class="tick" text-anchor="middle">L23</text>
+<circle cx="764.0" cy="426.7" r="3.4" fill="#2563eb"/>
+<circle cx="764.0" cy="455.5" r="3.6" fill="#0d9488"/>
+<text x="764.0" y="568" class="tick" text-anchor="middle">L29</text>
+<circle cx="853.0" cy="433.5" r="3.4" fill="#2563eb"/>
+<circle cx="853.0" cy="452.8" r="3.6" fill="#0d9488"/>
+<text x="853.0" y="568" class="tick" text-anchor="middle">L35</text>
+<circle cx="942.0" cy="449.9" r="3.4" fill="#2563eb"/>
+<circle cx="942.0" cy="457.9" r="3.6" fill="#0d9488"/>
+<text x="942.0" y="568" class="tick" text-anchor="middle">L41</text>
+<line x1="568" y1="586" x2="584" y2="586" stroke="#2563eb" stroke-width="2.2"/>
+<text x="588" y="590" class="tick">Input Coords (Cell+Pert) R²</text>
+<line x1="726" y1="586" x2="742" y2="586" stroke="#0d9488" stroke-width="2.4"/>
+<text x="746" y="590" class="tick">Forecast DEG16 R²</text>
+<line x1="850" y1="586" x2="866" y2="586" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3,2"/>
+<text x="870" y="590" class="tick">Cell ID R²</text>
+<rect x="524" y="612" width="456" height="114" fill="#ffffff" stroke="#e2e8f0" rx="6"/>
+<text x="536" y="630" class="axis-label">Eq. M.2 Attribution (Source: Ranks vs. English Text) &amp; Strata Null:</text>
+<text x="536" y="648" class="note">• 6×12 Interaction Share (19.9k DEG): Emp+Txt=33.3% vs De-Texted=31.2%</text>
+<text x="536" y="666" class="note">• Text-Stripping Fidelity (De-Texted ↔ Emp+Txt): DEG M_ctx r=+0.878 (R²=77.0%)</text>
+<text x="536" y="684" class="note">• GPNMB Context Flips (6×12): Emp+Txt=12/12 vs De-Texted=11/12 (r=+0.933)</text>
+<text x="536" y="702" class="note">• Move 3 L23 8×8 Centroid (diag=+0.256): Norm-Quartile Strata p=1.78e-02</text>
+<rect x="1010" y="64" width="448" height="674" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="1024" y="88" class="panel-title">C. De-Texted TPC-1 vs. Primary AT2 Safety Window</text>
+<text x="1024" y="104" class="panel-sub">Empirical GEO TPC-1 Sensitization &amp; HPA Alveolar Type 2 Shielding (0 Text)</text>
+<rect x="1022" y="120" width="424" height="318" fill="#ffffff" stroke="#cbd5e1" rx="5"/>
+<text x="1034" y="138" class="axis-label">Empirical De-Texted Δℓ_GPNMB: GEO TPC-1 (Teal) vs. HPA AT2 (Orange/Red)</text>
+<line x1="1286.0" y1="150" x2="1286.0" y2="416" stroke="#94a3b8" stroke-width="1"/>
+<text x="1286.0" y="428" class="tick" text-anchor="middle">Δℓ=0</text>
+<text x="1174.0" y="428" class="tick" text-anchor="start">−20.9</text>
+<text x="1398.0" y="428" class="tick" text-anchor="end">+20.9</text>
+<text x="1166" y="166" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">NVP-BHG712</text>
+<text x="1166" y="177" class="tick" text-anchor="end">Cyto=+3.8 TWI=-7.3</text>
+<rect x="1254.9" y="158" width="31.1" height="9" fill="#0d9488" opacity="0.55" rx="2"/>
+<rect x="1279.4" y="169" width="6.6" height="8" fill="#f59e0b" opacity="0.65" rx="2"/>
+<text x="1438" y="170" class="tick" text-anchor="end">-5.8/-1.2</text>
+<text x="1166" y="198" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">GS-9973</text>
+<text x="1166" y="209" class="tick" text-anchor="end">Cyto=+2.7 TWI=-27.5</text>
+<rect x="1241.0" y="190" width="45.0" height="9" fill="#0d9488" opacity="0.55" rx="2"/>
+<rect x="1286.0" y="201" width="71.6" height="8" fill="#dc2626" rx="2"/>
+<text x="1438" y="202" class="tick" text-anchor="end">-8.4/+13.4</text>
+<text x="1166" y="230" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">Navitoclax</text>
+<text x="1166" y="241" class="tick" text-anchor="end">Cyto=-1.6 TWI=-35.3</text>
+<rect x="1286.0" y="222" width="37.0" height="9" fill="#0d9488" rx="2"/>
+<rect x="1286.0" y="233" width="112.0" height="8" fill="#dc2626" rx="2"/>
+<text x="1438" y="234" class="tick" text-anchor="end">+6.9/+20.9</text>
+<text x="1166" y="262" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">Birinapant</text>
+<text x="1166" y="273" class="tick" text-anchor="end">Cyto=+0.3 TWI=-32.7</text>
+<rect x="1279.9" y="254" width="6.1" height="9" fill="#0d9488" opacity="0.55" rx="2"/>
+<rect x="1286.0" y="265" width="97.7" height="8" fill="#dc2626" rx="2"/>
+<text x="1438" y="266" class="tick" text-anchor="end">-1.1/+18.3</text>
+<text x="1166" y="294" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">IFNG</text>
+<text x="1166" y="305" class="tick" text-anchor="end">Cyto=-1.8 TWI=-31.7</text>
+<rect x="1286.0" y="286" width="20.9" height="9" fill="#0d9488" rx="2"/>
+<rect x="1286.0" y="297" width="30.9" height="8" fill="#dc2626" rx="2"/>
+<text x="1438" y="298" class="tick" text-anchor="end">+3.9/+5.8</text>
+<rect x="1028" y="313" width="412" height="28" fill="#f0fdfa" stroke="#99f6e4" rx="4"/>
+<text x="1166" y="326" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">NVP-BHG712+Navitoclax</text>
+<text x="1166" y="337" class="tick" text-anchor="end">Cyto=+0.4 TWI=-21.4</text>
+<rect x="1259.7" y="318" width="26.3" height="9" fill="#0d9488" opacity="0.55" rx="2"/>
+<rect x="1286.0" y="329" width="25.5" height="8" fill="#dc2626" rx="2"/>
+<text x="1438" y="330" class="tick" text-anchor="end">-4.9/+4.8</text>
+<rect x="1028" y="345" width="412" height="28" fill="#f0fdfa" stroke="#99f6e4" rx="4"/>
+<text x="1166" y="358" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">NVP-BHG712+Birinapant</text>
+<text x="1166" y="369" class="tick" text-anchor="end">Cyto=-0.8 TWI=-18.8</text>
+<rect x="1233.6" y="350" width="52.4" height="9" fill="#0d9488" opacity="0.55" rx="2"/>
+<rect x="1286.0" y="361" width="24.5" height="8" fill="#dc2626" rx="2"/>
+<text x="1438" y="362" class="tick" text-anchor="end">-9.8/+4.6</text>
+<rect x="1028" y="377" width="412" height="28" fill="#f0fdfa" stroke="#99f6e4" rx="4"/>
+<text x="1166" y="390" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">GS-9973+IFNG</text>
+<text x="1166" y="401" class="tick" text-anchor="end">Cyto=+1.2 TWI=-22.7</text>
+<rect x="1263.1" y="382" width="22.9" height="9" fill="#0d9488" opacity="0.55" rx="2"/>
+<rect x="1286.0" y="393" width="98.6" height="8" fill="#dc2626" rx="2"/>
+<text x="1438" y="394" class="tick" text-anchor="end">-4.3/+18.4</text>
+<rect x="1022" y="450" width="424" height="152" fill="#ffffff" stroke="#cbd5e1" rx="5"/>
+<text x="1034" y="468" class="axis-label">Flagship Combo Survival Across All 3 Prompt Regimes (TPC-1 GPN / AT2 / Epi)</text>
+<text x="1034" y="486" class="tick">Combo</text>
+<text x="1202" y="486" class="tick" text-anchor="middle">Wave2 Templ</text>
+<text x="1296" y="486" class="tick" text-anchor="middle">Emp + Text</text>
+<text x="1392" y="486" class="tick" text-anchor="middle">Emp De-Text</text>
+<line x1="1032" y1="492" x2="1438" y2="492" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1034" y="514" class="tick" style="fill:#0f172a;font-weight:700">NVP+Navitoclax</text>
+<text x="1202" y="512" class="val" text-anchor="middle">+6.8 / -1.5</text>
+<text x="1202" y="523" class="tick" text-anchor="middle">epi=+4.6 TWI=+1.4</text>
+<text x="1296" y="512" class="val" text-anchor="middle">+4.2 / +8.4</text>
+<text x="1296" y="523" class="tick" text-anchor="middle">epi=-11.9 TWI=-23.8</text>
+<text x="1392" y="512" class="val" text-anchor="middle">-4.9 / +4.8</text>
+<text x="1392" y="523" class="tick" text-anchor="middle">epi=-6.0 TWI=-21.4</text>
+<text x="1034" y="544" class="tick" style="fill:#0f172a;font-weight:700">NVP+Birinapant</text>
+<text x="1202" y="542" class="val" text-anchor="middle">+5.5 / -5.0</text>
+<text x="1202" y="553" class="tick" text-anchor="middle">epi=-3.1 TWI=+1.8</text>
+<text x="1296" y="542" class="val" text-anchor="middle">-1.5 / +8.4</text>
+<text x="1296" y="553" class="tick" text-anchor="middle">epi=-8.1 TWI=-22.5</text>
+<text x="1392" y="542" class="val" text-anchor="middle">-9.8 / +4.6</text>
+<text x="1392" y="553" class="tick" text-anchor="middle">epi=-2.8 TWI=-18.8</text>
+<text x="1034" y="574" class="tick" style="fill:#0f172a;font-weight:700">GS-9973+IFNG</text>
+<text x="1202" y="572" class="val" text-anchor="middle">+4.3 / -5.4</text>
+<text x="1202" y="583" class="tick" text-anchor="middle">epi=+7.6 TWI=+2.5</text>
+<text x="1296" y="572" class="val" text-anchor="middle">+1.4 / +18.1</text>
+<text x="1296" y="583" class="tick" text-anchor="middle">epi=-5.8 TWI=-19.3</text>
+<text x="1392" y="572" class="val" text-anchor="middle">-4.3 / +18.4</text>
+<text x="1392" y="583" class="tick" text-anchor="middle">epi=+0.2 TWI=-22.7</text>
+<rect x="1022" y="612" width="424" height="114" fill="#ffffff" stroke="#e2e8f0" rx="6"/>
+<text x="1034" y="630" class="axis-label">Candid Empirical De-Texted Translational Verdict:</text>
+<text x="1034" y="648" class="note">• NVP+Navitoclax: TPC-1=-4.91 (Cyto=+0.35), AT2=+4.76 (ΔAT2=-16.17)</text>
+<text x="1034" y="666" class="note">• NVP+Birinapant: TPC-1=-9.79 (Cyto=-0.82), AT2=+4.57 (ΔAT2=-13.70)</text>
+<text x="1034" y="684" class="note">• GS-9973+IFNG: TPC-1=-4.28, GPN epi=+0.23, AT2=+18.42, TWI=-22.70</text>
+<text x="1034" y="702" class="note">• De-Texted A.21 AUROCs: −Lyso=0.50, −Metab=0.33, Shed=0.67, TWI=0.67</text>
+</svg>

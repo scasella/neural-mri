@@ -1,0 +1,3145 @@
+{
+  "module": "gene_atlas_move1",
+  "seed": 42,
+  "elapsed_seconds": 22.44,
+  "vocab_audit": {
+    "canonical_hgnc_genes": 19881,
+    "dedicated_added_tokens": 19721,
+    "base_vocab_hgnc_tokens": 160,
+    "excluded_legacy_aliases": [
+      "ICK",
+      "LOR",
+      "SARS"
+    ],
+    "d_model": 2560,
+    "n_train_genes": 16899,
+    "n_val_genes": 2982,
+    "split_ratio": "85/15",
+    "sign_tokens": [
+      "+",
+      "-",
+      "\u2581+",
+      "\u2581-"
+    ],
+    "plus_minus_raw_cos": 0.19968
+  },
+  "cone_opening_audit": {
+    "base_gemma4_tokens_512": {
+      "mean_cos": 0.92527,
+      "median_cos": 0.98724,
+      "std_cos": 0.16472,
+      "q05_cos": 0.42064,
+      "q95_cos": 0.99737,
+      "mean_abs_cos": 0.92527,
+      "median_norm": 14.5719
+    },
+    "raw_19881_genes": {
+      "mean_cos": 0.02489,
+      "median_cos": 0.0204,
+      "std_cos": 0.03702,
+      "q05_cos": -0.02186,
+      "q95_cos": 0.08527,
+      "mean_abs_cos": 0.03128,
+      "median_norm": 10.6314
+    },
+    "centered_19881_genes": {
+      "mean_cos": -6e-05,
+      "median_cos": -0.00145,
+      "std_cos": 0.03268,
+      "q05_cos": -0.04538,
+      "q95_cos": 0.04873,
+      "mean_abs_cos": 0.02305,
+      "median_norm": 10.5527
+    },
+    "leace_cleaned_19881_genes": {
+      "mean_cos": -8e-05,
+      "median_cos": -0.00054,
+      "std_cos": 0.02705,
+      "q05_cos": -0.03898,
+      "q95_cos": 0.03981,
+      "mean_abs_cos": 0.01921,
+      "median_norm": 10.4503
+    },
+    "leace_confounds": [
+      "embed_norm",
+      "log_symbol_len",
+      "is_dedicated_token",
+      "is_mitochondrial_MT",
+      "is_ribosomal_RPL_RPS"
+    ],
+    "leace_rank": 5,
+    "leace_max_proj_residual": 3.009e-14,
+    "leace_max_cov_residual": 2.382e-16
+  },
+  "spectral_factoredness": {
+    "embed_tokens_raw_centered": {
+      "k_star_95": 2221,
+      "k_star_90": 1966,
+      "k_star_50": 690,
+      "effective_rank": 1957.96,
+      "participation_ratio": 815.12,
+      "stable_rank": 41.43,
+      "top_10_eigenvalues": [
+        2.629916,
+        1.045304,
+        0.501655,
+        0.386226,
+        0.368107,
+        0.329126,
+        0.297357,
+        0.277245,
+        0.258137,
+        0.239471
+      ],
+      "cev_grid": [
+        {
+          "k": 1,
+          "cev": 0.02414
+        },
+        {
+          "k": 2,
+          "cev": 0.03373
+        },
+        {
+          "k": 4,
+          "cev": 0.04188
+        },
+        {
+          "k": 8,
+          "cev": 0.05355
+        },
+        {
+          "k": 12,
+          "cev": 0.06227
+        },
+        {
+          "k": 16,
+          "cev": 0.06959
+        },
+        {
+          "k": 24,
+          "cev": 0.08221
+        },
+        {
+          "k": 32,
+          "cev": 0.09306
+        },
+        {
+          "k": 48,
+          "cev": 0.11169
+        },
+        {
+          "k": 64,
+          "cev": 0.12807
+        },
+        {
+          "k": 96,
+          "cev": 0.15687
+        },
+        {
+          "k": 128,
+          "cev": 0.18263
+        },
+        {
+          "k": 192,
+          "cev": 0.22906
+        },
+        {
+          "k": 256,
+          "cev": 0.2714
+        },
+        {
+          "k": 384,
+          "cev": 0.34793
+        },
+        {
+          "k": 512,
+          "cev": 0.41612
+        },
+        {
+          "k": 768,
+          "cev": 0.53395
+        },
+        {
+          "k": 1024,
+          "cev": 0.63376
+        },
+        {
+          "k": 1536,
+          "cev": 0.79536
+        },
+        {
+          "k": 2048,
+          "cev": 0.91715
+        },
+        {
+          "k": 2560,
+          "cev": 1.0
+        }
+      ]
+    },
+    "embed_tokens_leace_2560d": {
+      "k_star_95": 2224,
+      "k_star_90": 1975,
+      "k_star_50": 718,
+      "effective_rank": 2108.05,
+      "participation_ratio": 1512.49,
+      "stable_rank": 112.52,
+      "top_10_eigenvalues": [
+        0.940848,
+        0.602039,
+        0.355835,
+        0.335115,
+        0.308433,
+        0.286044,
+        0.257815,
+        0.24097,
+        0.232211,
+        0.218448
+      ],
+      "cev_grid": [
+        {
+          "k": 1,
+          "cev": 0.00889
+        },
+        {
+          "k": 2,
+          "cev": 0.01457
+        },
+        {
+          "k": 4,
+          "cev": 0.0211
+        },
+        {
+          "k": 8,
+          "cev": 0.03143
+        },
+        {
+          "k": 12,
+          "cev": 0.03958
+        },
+        {
+          "k": 16,
+          "cev": 0.04675
+        },
+        {
+          "k": 24,
+          "cev": 0.05927
+        },
+        {
+          "k": 32,
+          "cev": 0.07012
+        },
+        {
+          "k": 48,
+          "cev": 0.08887
+        },
+        {
+          "k": 64,
+          "cev": 0.10549
+        },
+        {
+          "k": 96,
+          "cev": 0.13487
+        },
+        {
+          "k": 128,
+          "cev": 0.16123
+        },
+        {
+          "k": 192,
+          "cev": 0.20884
+        },
+        {
+          "k": 256,
+          "cev": 0.25232
+        },
+        {
+          "k": 384,
+          "cev": 0.33091
+        },
+        {
+          "k": 512,
+          "cev": 0.40096
+        },
+        {
+          "k": 768,
+          "cev": 0.52202
+        },
+        {
+          "k": 1024,
+          "cev": 0.62456
+        },
+        {
+          "k": 1536,
+          "cev": 0.79061
+        },
+        {
+          "k": 2048,
+          "cev": 0.91569
+        },
+        {
+          "k": 2560,
+          "cev": 1.0
+        }
+      ]
+    },
+    "signal_subspace_128d": {
+      "k_star_95": 118,
+      "k_star_90": 109,
+      "k_star_50": 41,
+      "effective_rank": 109.86,
+      "participation_ratio": 83.46,
+      "stable_rank": 18.14,
+      "top_10_eigenvalues": [
+        0.940848,
+        0.602039,
+        0.355835,
+        0.335115,
+        0.308433,
+        0.286044,
+        0.257815,
+        0.24097,
+        0.232211,
+        0.218448
+      ],
+      "cev_grid": [
+        {
+          "k": 1,
+          "cev": 0.05512
+        },
+        {
+          "k": 2,
+          "cev": 0.09039
+        },
+        {
+          "k": 4,
+          "cev": 0.13087
+        },
+        {
+          "k": 8,
+          "cev": 0.19492
+        },
+        {
+          "k": 12,
+          "cev": 0.24551
+        },
+        {
+          "k": 16,
+          "cev": 0.28995
+        },
+        {
+          "k": 24,
+          "cev": 0.36764
+        },
+        {
+          "k": 32,
+          "cev": 0.43491
+        },
+        {
+          "k": 48,
+          "cev": 0.55122
+        },
+        {
+          "k": 64,
+          "cev": 0.65431
+        },
+        {
+          "k": 96,
+          "cev": 0.83652
+        },
+        {
+          "k": 128,
+          "cev": 1.0
+        }
+      ]
+    },
+    "marchenko_pastur_bulk_audit": {
+      "aspect_ratio_gamma": 0.15149,
+      "median_eigenvalue": 0.034223,
+      "mp_upper_edge": 0.066048,
+      "n_supercritical_spikes": 303,
+      "spike_variance_fraction": 0.2823,
+      "signal_128_variance_fraction": 0.1612,
+      "top1_over_median_ratio": 27.49,
+      "interpretation": "Because 19,721 gene tokens were randomly initialized and trained with zero weight decay, dims 304..2560 retain an isotropic random-initialization bulk beneath 303 supercritical Marchenko-Pastur biological signal spikes."
+    }
+  },
+  "ple_depth_emergence": {
+    "n_layers": 42,
+    "d_ple": 256,
+    "mid_network_transition_layer": 23,
+    "mid_network_transition_depth_frac": 0.5714,
+    "cone_before_mid_transition": 0.00129,
+    "cone_at_mid_transition": 0.25475,
+    "mid_transition_fold_jump": 197.5,
+    "final_jump_layer": 41,
+    "cone_final_layer": 0.58631,
+    "peak_pathway_coherence_layer": 35,
+    "peak_pathway_coherence_cos": 0.10009,
+    "layers": [
+      {
+        "layer": 0,
+        "depth_frac": 0.0238,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00371,
+        "median_norm": 2.7616,
+        "k_star_95": 218,
+        "top1_var_frac": 0.01611,
+        "mean_pathway_cos": 0.02479,
+        "pathway_cos": {
+          "Ribosome": 0.03834,
+          "OXPHOS": 0.02037,
+          "Interferon_ISG": 0.0215,
+          "Cell_Cycle_Mitosis": 0.01396,
+          "Lysosome_Melanocyte_GPNMB": 0.02977
+        }
+      },
+      {
+        "layer": 1,
+        "depth_frac": 0.0476,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00446,
+        "median_norm": 3.2144,
+        "k_star_95": 214,
+        "top1_var_frac": 0.01775,
+        "mean_pathway_cos": 0.01604,
+        "pathway_cos": {
+          "Ribosome": 0.03423,
+          "OXPHOS": 0.02064,
+          "Interferon_ISG": 0.00762,
+          "Cell_Cycle_Mitosis": 0.00746,
+          "Lysosome_Melanocyte_GPNMB": 0.01024
+        }
+      },
+      {
+        "layer": 2,
+        "depth_frac": 0.0714,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00476,
+        "median_norm": 3.4569,
+        "k_star_95": 218,
+        "top1_var_frac": 0.016,
+        "mean_pathway_cos": 0.02435,
+        "pathway_cos": {
+          "Ribosome": 0.04809,
+          "OXPHOS": 0.0249,
+          "Interferon_ISG": 0.02546,
+          "Cell_Cycle_Mitosis": 0.01416,
+          "Lysosome_Melanocyte_GPNMB": 0.00914
+        }
+      },
+      {
+        "layer": 3,
+        "depth_frac": 0.0952,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00371,
+        "median_norm": 3.5104,
+        "k_star_95": 224,
+        "top1_var_frac": 0.01646,
+        "mean_pathway_cos": 0.02831,
+        "pathway_cos": {
+          "Ribosome": 0.0553,
+          "OXPHOS": 0.02166,
+          "Interferon_ISG": 0.02805,
+          "Cell_Cycle_Mitosis": 0.01266,
+          "Lysosome_Melanocyte_GPNMB": 0.02389
+        }
+      },
+      {
+        "layer": 4,
+        "depth_frac": 0.119,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00716,
+        "median_norm": 3.3823,
+        "k_star_95": 215,
+        "top1_var_frac": 0.01756,
+        "mean_pathway_cos": 0.03251,
+        "pathway_cos": {
+          "Ribosome": 0.07182,
+          "OXPHOS": 0.02823,
+          "Interferon_ISG": 0.03449,
+          "Cell_Cycle_Mitosis": 0.01305,
+          "Lysosome_Melanocyte_GPNMB": 0.01494
+        }
+      },
+      {
+        "layer": 5,
+        "depth_frac": 0.1429,
+        "layer_type": "full_attention",
+        "raw_mean_cos": 0.00488,
+        "median_norm": 3.6967,
+        "k_star_95": 227,
+        "top1_var_frac": 0.01738,
+        "mean_pathway_cos": 0.03087,
+        "pathway_cos": {
+          "Ribosome": 0.04051,
+          "OXPHOS": 0.0242,
+          "Interferon_ISG": 0.05051,
+          "Cell_Cycle_Mitosis": 0.02189,
+          "Lysosome_Melanocyte_GPNMB": 0.01726
+        }
+      },
+      {
+        "layer": 6,
+        "depth_frac": 0.1667,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.01092,
+        "median_norm": 3.7509,
+        "k_star_95": 229,
+        "top1_var_frac": 0.0125,
+        "mean_pathway_cos": 0.0332,
+        "pathway_cos": {
+          "Ribosome": 0.04341,
+          "OXPHOS": 0.02752,
+          "Interferon_ISG": 0.05695,
+          "Cell_Cycle_Mitosis": 0.02446,
+          "Lysosome_Melanocyte_GPNMB": 0.01366
+        }
+      },
+      {
+        "layer": 7,
+        "depth_frac": 0.1905,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00993,
+        "median_norm": 3.7667,
+        "k_star_95": 229,
+        "top1_var_frac": 0.01241,
+        "mean_pathway_cos": 0.03594,
+        "pathway_cos": {
+          "Ribosome": 0.05713,
+          "OXPHOS": 0.0282,
+          "Interferon_ISG": 0.05122,
+          "Cell_Cycle_Mitosis": 0.02458,
+          "Lysosome_Melanocyte_GPNMB": 0.01859
+        }
+      },
+      {
+        "layer": 8,
+        "depth_frac": 0.2143,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.01107,
+        "median_norm": 3.719,
+        "k_star_95": 228,
+        "top1_var_frac": 0.01304,
+        "mean_pathway_cos": 0.03209,
+        "pathway_cos": {
+          "Ribosome": 0.05417,
+          "OXPHOS": 0.02584,
+          "Interferon_ISG": 0.04438,
+          "Cell_Cycle_Mitosis": 0.02404,
+          "Lysosome_Melanocyte_GPNMB": 0.012
+        }
+      },
+      {
+        "layer": 9,
+        "depth_frac": 0.2381,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00537,
+        "median_norm": 3.6686,
+        "k_star_95": 217,
+        "top1_var_frac": 0.01423,
+        "mean_pathway_cos": 0.04278,
+        "pathway_cos": {
+          "Ribosome": 0.03181,
+          "OXPHOS": 0.03428,
+          "Interferon_ISG": 0.06117,
+          "Cell_Cycle_Mitosis": 0.0295,
+          "Lysosome_Melanocyte_GPNMB": 0.05714
+        }
+      },
+      {
+        "layer": 10,
+        "depth_frac": 0.2619,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.01181,
+        "median_norm": 3.6871,
+        "k_star_95": 221,
+        "top1_var_frac": 0.01425,
+        "mean_pathway_cos": 0.03592,
+        "pathway_cos": {
+          "Ribosome": 0.04933,
+          "OXPHOS": 0.02742,
+          "Interferon_ISG": 0.04301,
+          "Cell_Cycle_Mitosis": 0.02119,
+          "Lysosome_Melanocyte_GPNMB": 0.03865
+        }
+      },
+      {
+        "layer": 11,
+        "depth_frac": 0.2857,
+        "layer_type": "full_attention",
+        "raw_mean_cos": 0.00132,
+        "median_norm": 3.6385,
+        "k_star_95": 203,
+        "top1_var_frac": 0.02023,
+        "mean_pathway_cos": 0.0042,
+        "pathway_cos": {
+          "Ribosome": 0.01378,
+          "OXPHOS": 0.00128,
+          "Interferon_ISG": 0.00365,
+          "Cell_Cycle_Mitosis": 0.00398,
+          "Lysosome_Melanocyte_GPNMB": -0.00168
+        }
+      },
+      {
+        "layer": 12,
+        "depth_frac": 0.3095,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00045,
+        "median_norm": 3.7476,
+        "k_star_95": 201,
+        "top1_var_frac": 0.016,
+        "mean_pathway_cos": 0.00188,
+        "pathway_cos": {
+          "Ribosome": 0.00136,
+          "OXPHOS": 0.00258,
+          "Interferon_ISG": -0.00163,
+          "Cell_Cycle_Mitosis": 0.00481,
+          "Lysosome_Melanocyte_GPNMB": 0.0023
+        }
+      },
+      {
+        "layer": 13,
+        "depth_frac": 0.3333,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00637,
+        "median_norm": 3.5607,
+        "k_star_95": 209,
+        "top1_var_frac": 0.02335,
+        "mean_pathway_cos": 0.02708,
+        "pathway_cos": {
+          "Ribosome": 0.08188,
+          "OXPHOS": 0.0193,
+          "Interferon_ISG": 0.01986,
+          "Cell_Cycle_Mitosis": 0.00909,
+          "Lysosome_Melanocyte_GPNMB": 0.00528
+        }
+      },
+      {
+        "layer": 14,
+        "depth_frac": 0.3571,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00619,
+        "median_norm": 3.6192,
+        "k_star_95": 215,
+        "top1_var_frac": 0.02404,
+        "mean_pathway_cos": 0.02555,
+        "pathway_cos": {
+          "Ribosome": 0.06759,
+          "OXPHOS": 0.0191,
+          "Interferon_ISG": 0.02293,
+          "Cell_Cycle_Mitosis": 0.00821,
+          "Lysosome_Melanocyte_GPNMB": 0.0099
+        }
+      },
+      {
+        "layer": 15,
+        "depth_frac": 0.381,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00083,
+        "median_norm": 3.5701,
+        "k_star_95": 187,
+        "top1_var_frac": 0.01601,
+        "mean_pathway_cos": 0.00511,
+        "pathway_cos": {
+          "Ribosome": 0.01142,
+          "OXPHOS": 0.00623,
+          "Interferon_ISG": 0.00249,
+          "Cell_Cycle_Mitosis": 0.00112,
+          "Lysosome_Melanocyte_GPNMB": 0.0043
+        }
+      },
+      {
+        "layer": 16,
+        "depth_frac": 0.4048,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00114,
+        "median_norm": 3.6729,
+        "k_star_95": 201,
+        "top1_var_frac": 0.01064,
+        "mean_pathway_cos": 0.00345,
+        "pathway_cos": {
+          "Ribosome": 0.0051,
+          "OXPHOS": 0.003,
+          "Interferon_ISG": 0.00256,
+          "Cell_Cycle_Mitosis": 0.00329,
+          "Lysosome_Melanocyte_GPNMB": 0.00329
+        }
+      },
+      {
+        "layer": 17,
+        "depth_frac": 0.4286,
+        "layer_type": "full_attention",
+        "raw_mean_cos": 0.01027,
+        "median_norm": 3.7945,
+        "k_star_95": 222,
+        "top1_var_frac": 0.02081,
+        "mean_pathway_cos": 0.05421,
+        "pathway_cos": {
+          "Ribosome": 0.12538,
+          "OXPHOS": 0.03304,
+          "Interferon_ISG": 0.07056,
+          "Cell_Cycle_Mitosis": 0.03532,
+          "Lysosome_Melanocyte_GPNMB": 0.00677
+        }
+      },
+      {
+        "layer": 18,
+        "depth_frac": 0.4524,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00243,
+        "median_norm": 3.7896,
+        "k_star_95": 215,
+        "top1_var_frac": 0.01514,
+        "mean_pathway_cos": 0.03494,
+        "pathway_cos": {
+          "Ribosome": 0.10524,
+          "OXPHOS": 0.01237,
+          "Interferon_ISG": 0.03018,
+          "Cell_Cycle_Mitosis": 0.01232,
+          "Lysosome_Melanocyte_GPNMB": 0.01459
+        }
+      },
+      {
+        "layer": 19,
+        "depth_frac": 0.4762,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00176,
+        "median_norm": 3.8637,
+        "k_star_95": 224,
+        "top1_var_frac": 0.00992,
+        "mean_pathway_cos": 0.02021,
+        "pathway_cos": {
+          "Ribosome": 0.0367,
+          "OXPHOS": 0.00935,
+          "Interferon_ISG": 0.02639,
+          "Cell_Cycle_Mitosis": 0.01431,
+          "Lysosome_Melanocyte_GPNMB": 0.01428
+        }
+      },
+      {
+        "layer": 20,
+        "depth_frac": 0.5,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00056,
+        "median_norm": 3.7999,
+        "k_star_95": 220,
+        "top1_var_frac": 0.00797,
+        "mean_pathway_cos": 0.00659,
+        "pathway_cos": {
+          "Ribosome": 0.01502,
+          "OXPHOS": 0.0037,
+          "Interferon_ISG": 0.00362,
+          "Cell_Cycle_Mitosis": 0.00449,
+          "Lysosome_Melanocyte_GPNMB": 0.00613
+        }
+      },
+      {
+        "layer": 21,
+        "depth_frac": 0.5238,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00114,
+        "median_norm": 3.7333,
+        "k_star_95": 231,
+        "top1_var_frac": 0.00895,
+        "mean_pathway_cos": 0.00152,
+        "pathway_cos": {
+          "Ribosome": -0.00147,
+          "OXPHOS": 0.0028,
+          "Interferon_ISG": 0.00305,
+          "Cell_Cycle_Mitosis": -0.00173,
+          "Lysosome_Melanocyte_GPNMB": 0.00496
+        }
+      },
+      {
+        "layer": 22,
+        "depth_frac": 0.5476,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.00129,
+        "median_norm": 3.6059,
+        "k_star_95": 231,
+        "top1_var_frac": 0.00963,
+        "mean_pathway_cos": 0.01365,
+        "pathway_cos": {
+          "Ribosome": 0.00697,
+          "OXPHOS": 0.01365,
+          "Interferon_ISG": 0.01144,
+          "Cell_Cycle_Mitosis": 0.00657,
+          "Lysosome_Melanocyte_GPNMB": 0.02963
+        }
+      },
+      {
+        "layer": 23,
+        "depth_frac": 0.5714,
+        "layer_type": "full_attention",
+        "raw_mean_cos": 0.25475,
+        "median_norm": 2.8981,
+        "k_star_95": 210,
+        "top1_var_frac": 0.06258,
+        "mean_pathway_cos": 0.06724,
+        "pathway_cos": {
+          "Ribosome": 0.14709,
+          "OXPHOS": 0.0463,
+          "Interferon_ISG": 0.05265,
+          "Cell_Cycle_Mitosis": 0.04042,
+          "Lysosome_Melanocyte_GPNMB": 0.04974
+        }
+      },
+      {
+        "layer": 24,
+        "depth_frac": 0.5952,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.32601,
+        "median_norm": 3.0711,
+        "k_star_95": 194,
+        "top1_var_frac": 0.06346,
+        "mean_pathway_cos": 0.08635,
+        "pathway_cos": {
+          "Ribosome": 0.20689,
+          "OXPHOS": 0.06358,
+          "Interferon_ISG": 0.07468,
+          "Cell_Cycle_Mitosis": 0.03233,
+          "Lysosome_Melanocyte_GPNMB": 0.05429
+        }
+      },
+      {
+        "layer": 25,
+        "depth_frac": 0.619,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.25483,
+        "median_norm": 2.9101,
+        "k_star_95": 218,
+        "top1_var_frac": 0.06445,
+        "mean_pathway_cos": 0.06453,
+        "pathway_cos": {
+          "Ribosome": 0.12427,
+          "OXPHOS": 0.05357,
+          "Interferon_ISG": 0.06275,
+          "Cell_Cycle_Mitosis": 0.04122,
+          "Lysosome_Melanocyte_GPNMB": 0.04082
+        }
+      },
+      {
+        "layer": 26,
+        "depth_frac": 0.6429,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.33509,
+        "median_norm": 3.3915,
+        "k_star_95": 211,
+        "top1_var_frac": 0.06952,
+        "mean_pathway_cos": 0.06741,
+        "pathway_cos": {
+          "Ribosome": 0.11869,
+          "OXPHOS": 0.05267,
+          "Interferon_ISG": 0.0727,
+          "Cell_Cycle_Mitosis": 0.04915,
+          "Lysosome_Melanocyte_GPNMB": 0.04384
+        }
+      },
+      {
+        "layer": 27,
+        "depth_frac": 0.6667,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.34326,
+        "median_norm": 3.3399,
+        "k_star_95": 213,
+        "top1_var_frac": 0.08483,
+        "mean_pathway_cos": 0.08179,
+        "pathway_cos": {
+          "Ribosome": 0.14489,
+          "OXPHOS": 0.06767,
+          "Interferon_ISG": 0.08378,
+          "Cell_Cycle_Mitosis": 0.06897,
+          "Lysosome_Melanocyte_GPNMB": 0.04364
+        }
+      },
+      {
+        "layer": 28,
+        "depth_frac": 0.6905,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.40815,
+        "median_norm": 3.3828,
+        "k_star_95": 212,
+        "top1_var_frac": 0.07076,
+        "mean_pathway_cos": 0.06457,
+        "pathway_cos": {
+          "Ribosome": 0.13638,
+          "OXPHOS": 0.04662,
+          "Interferon_ISG": 0.06195,
+          "Cell_Cycle_Mitosis": 0.03231,
+          "Lysosome_Melanocyte_GPNMB": 0.0456
+        }
+      },
+      {
+        "layer": 29,
+        "depth_frac": 0.7143,
+        "layer_type": "full_attention",
+        "raw_mean_cos": 0.21053,
+        "median_norm": 3.0072,
+        "k_star_95": 220,
+        "top1_var_frac": 0.04288,
+        "mean_pathway_cos": 0.04265,
+        "pathway_cos": {
+          "Ribosome": 0.09398,
+          "OXPHOS": 0.0291,
+          "Interferon_ISG": 0.04531,
+          "Cell_Cycle_Mitosis": 0.01504,
+          "Lysosome_Melanocyte_GPNMB": 0.02984
+        }
+      },
+      {
+        "layer": 30,
+        "depth_frac": 0.7381,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.17255,
+        "median_norm": 2.7229,
+        "k_star_95": 218,
+        "top1_var_frac": 0.03569,
+        "mean_pathway_cos": 0.04655,
+        "pathway_cos": {
+          "Ribosome": 0.09749,
+          "OXPHOS": 0.0346,
+          "Interferon_ISG": 0.05427,
+          "Cell_Cycle_Mitosis": 0.02205,
+          "Lysosome_Melanocyte_GPNMB": 0.02434
+        }
+      },
+      {
+        "layer": 31,
+        "depth_frac": 0.7619,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.21188,
+        "median_norm": 2.6622,
+        "k_star_95": 213,
+        "top1_var_frac": 0.0589,
+        "mean_pathway_cos": 0.06107,
+        "pathway_cos": {
+          "Ribosome": 0.12748,
+          "OXPHOS": 0.04208,
+          "Interferon_ISG": 0.05467,
+          "Cell_Cycle_Mitosis": 0.04408,
+          "Lysosome_Melanocyte_GPNMB": 0.03702
+        }
+      },
+      {
+        "layer": 32,
+        "depth_frac": 0.7857,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.25573,
+        "median_norm": 2.7088,
+        "k_star_95": 213,
+        "top1_var_frac": 0.05089,
+        "mean_pathway_cos": 0.07265,
+        "pathway_cos": {
+          "Ribosome": 0.18214,
+          "OXPHOS": 0.05347,
+          "Interferon_ISG": 0.05682,
+          "Cell_Cycle_Mitosis": 0.03223,
+          "Lysosome_Melanocyte_GPNMB": 0.03858
+        }
+      },
+      {
+        "layer": 33,
+        "depth_frac": 0.8095,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.24602,
+        "median_norm": 2.6619,
+        "k_star_95": 212,
+        "top1_var_frac": 0.05833,
+        "mean_pathway_cos": 0.06789,
+        "pathway_cos": {
+          "Ribosome": 0.15403,
+          "OXPHOS": 0.05347,
+          "Interferon_ISG": 0.06322,
+          "Cell_Cycle_Mitosis": 0.03193,
+          "Lysosome_Melanocyte_GPNMB": 0.03678
+        }
+      },
+      {
+        "layer": 34,
+        "depth_frac": 0.8333,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.22438,
+        "median_norm": 2.7018,
+        "k_star_95": 214,
+        "top1_var_frac": 0.07324,
+        "mean_pathway_cos": 0.07051,
+        "pathway_cos": {
+          "Ribosome": 0.11805,
+          "OXPHOS": 0.06044,
+          "Interferon_ISG": 0.05872,
+          "Cell_Cycle_Mitosis": 0.03861,
+          "Lysosome_Melanocyte_GPNMB": 0.07672
+        }
+      },
+      {
+        "layer": 35,
+        "depth_frac": 0.8571,
+        "layer_type": "full_attention",
+        "raw_mean_cos": 0.27656,
+        "median_norm": 3.4355,
+        "k_star_95": 209,
+        "top1_var_frac": 0.14929,
+        "mean_pathway_cos": 0.10009,
+        "pathway_cos": {
+          "Ribosome": 0.14967,
+          "OXPHOS": 0.09579,
+          "Interferon_ISG": 0.07203,
+          "Cell_Cycle_Mitosis": 0.07822,
+          "Lysosome_Melanocyte_GPNMB": 0.10473
+        }
+      },
+      {
+        "layer": 36,
+        "depth_frac": 0.881,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.28718,
+        "median_norm": 3.008,
+        "k_star_95": 213,
+        "top1_var_frac": 0.11803,
+        "mean_pathway_cos": 0.09302,
+        "pathway_cos": {
+          "Ribosome": 0.15689,
+          "OXPHOS": 0.08626,
+          "Interferon_ISG": 0.08258,
+          "Cell_Cycle_Mitosis": 0.04119,
+          "Lysosome_Melanocyte_GPNMB": 0.0982
+        }
+      },
+      {
+        "layer": 37,
+        "depth_frac": 0.9048,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.29911,
+        "median_norm": 3.2202,
+        "k_star_95": 210,
+        "top1_var_frac": 0.11298,
+        "mean_pathway_cos": 0.08667,
+        "pathway_cos": {
+          "Ribosome": 0.15542,
+          "OXPHOS": 0.07659,
+          "Interferon_ISG": 0.07404,
+          "Cell_Cycle_Mitosis": 0.05127,
+          "Lysosome_Melanocyte_GPNMB": 0.07601
+        }
+      },
+      {
+        "layer": 38,
+        "depth_frac": 0.9286,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.29827,
+        "median_norm": 3.1328,
+        "k_star_95": 213,
+        "top1_var_frac": 0.09908,
+        "mean_pathway_cos": 0.07724,
+        "pathway_cos": {
+          "Ribosome": 0.13945,
+          "OXPHOS": 0.06532,
+          "Interferon_ISG": 0.06853,
+          "Cell_Cycle_Mitosis": 0.04526,
+          "Lysosome_Melanocyte_GPNMB": 0.06764
+        }
+      },
+      {
+        "layer": 39,
+        "depth_frac": 0.9524,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.28242,
+        "median_norm": 3.0633,
+        "k_star_95": 211,
+        "top1_var_frac": 0.09833,
+        "mean_pathway_cos": 0.09149,
+        "pathway_cos": {
+          "Ribosome": 0.22677,
+          "OXPHOS": 0.06068,
+          "Interferon_ISG": 0.0583,
+          "Cell_Cycle_Mitosis": 0.04106,
+          "Lysosome_Melanocyte_GPNMB": 0.07065
+        }
+      },
+      {
+        "layer": 40,
+        "depth_frac": 0.9762,
+        "layer_type": "sliding_attention",
+        "raw_mean_cos": 0.24246,
+        "median_norm": 2.9434,
+        "k_star_95": 213,
+        "top1_var_frac": 0.09484,
+        "mean_pathway_cos": 0.0751,
+        "pathway_cos": {
+          "Ribosome": 0.14794,
+          "OXPHOS": 0.05862,
+          "Interferon_ISG": 0.04979,
+          "Cell_Cycle_Mitosis": 0.04141,
+          "Lysosome_Melanocyte_GPNMB": 0.07776
+        }
+      },
+      {
+        "layer": 41,
+        "depth_frac": 1.0,
+        "layer_type": "full_attention",
+        "raw_mean_cos": 0.58631,
+        "median_norm": 2.9417,
+        "k_star_95": 197,
+        "top1_var_frac": 0.10049,
+        "mean_pathway_cos": 0.09412,
+        "pathway_cos": {
+          "Ribosome": 0.18806,
+          "OXPHOS": 0.08058,
+          "Interferon_ISG": 0.08046,
+          "Cell_Cycle_Mitosis": 0.04285,
+          "Lysosome_Melanocyte_GPNMB": 0.07863
+        }
+      }
+    ]
+  },
+  "featurizer_benchmark": {
+    "signal_subspace_dim": 128,
+    "fit_strictly_on_train_split": true,
+    "bsf": {
+      "n_blocks": 128,
+      "block_dim": 4,
+      "k_blocks": 4,
+      "l0_scalars_nominal": 16,
+      "l0_scalars_val": 16.0,
+      "n_params": 131712,
+      "train_fve": 0.53413,
+      "val_fve": 0.47341,
+      "live_frac_val": 1.0,
+      "live_frac_all": 1.0,
+      "max_orth_error": 5.96e-07,
+      "elapsed_seconds": 5.53,
+      "lifted_2560d_max_orth_error": 2.9e-07
+    },
+    "sae": {
+      "n_atoms": 512,
+      "k_scalar": 16,
+      "l0_scalars_nominal": 16,
+      "l0_scalars_val": 16.0,
+      "n_params": 131712,
+      "train_fve": 0.6626,
+      "val_fve": 0.60087,
+      "live_frac_val": 1.0,
+      "live_frac_all": 1.0,
+      "max_unit_norm_error": 1.19e-07,
+      "elapsed_seconds": 4.19
+    },
+    "pathway_compactness": {
+      "n_pathways": 13,
+      "mean_bsf_n80": 26.69,
+      "mean_sae_n80": 122.46,
+      "mean_fragmentation_ratio": 4.733,
+      "median_fragmentation_ratio": 4.517,
+      "global_block_stable_rank_median": 3.239,
+      "global_block_stable_rank_mean": 3.116,
+      "global_block_stable_rank_q25": 2.953,
+      "global_block_stable_rank_q75": 3.425,
+      "n_multidim_blocks_srank_gt_2": 125,
+      "per_pathway": {
+        "Ribosome": {
+          "n_genes": 87,
+          "bsf_n80_blocks": 20,
+          "sae_n80_atoms": 97,
+          "fragmentation_ratio_sae_over_bsf": 4.85,
+          "bsf_top1_block_id": 80,
+          "bsf_top1_energy_frac": 0.2198,
+          "sae_top1_atom_id": 378,
+          "sae_top1_energy_frac": 0.0765,
+          "raw_centered_mean_cos": 0.10213,
+          "denoised_sig_mean_cos": 0.00081,
+          "coherence_gain_x": 0.01,
+          "n_genes_in_dom_block": 52,
+          "dom_block_pathway_stable_rank": 1.415,
+          "dom_block_o4_mean_angle_deg": 90.78,
+          "dom_block_top_genes": [
+            "INO80E",
+            "NOC2L",
+            "ZNF316",
+            "TRIM41",
+            "GPAT4",
+            "CDK11B"
+          ],
+          "sample_genes": [
+            "RPS13",
+            "RPLP2",
+            "RPL15",
+            "RPL19",
+            "RPL37A",
+            "RPS18",
+            "RPL36A",
+            "RPS3"
+          ]
+        },
+        "OXPHOS": {
+          "n_genes": 103,
+          "bsf_n80_blocks": 23,
+          "sae_n80_atoms": 122,
+          "fragmentation_ratio_sae_over_bsf": 5.304,
+          "bsf_top1_block_id": 60,
+          "bsf_top1_energy_frac": 0.3413,
+          "sae_top1_atom_id": 466,
+          "sae_top1_energy_frac": 0.2641,
+          "raw_centered_mean_cos": 0.03595,
+          "denoised_sig_mean_cos": 0.15056,
+          "coherence_gain_x": 4.19,
+          "n_genes_in_dom_block": 69,
+          "dom_block_pathway_stable_rank": 2.367,
+          "dom_block_o4_mean_angle_deg": 38.22,
+          "dom_block_top_genes": [
+            "UQCR11",
+            "COX8A",
+            "NDUFS8",
+            "UBL5",
+            "NDUFA3",
+            "MRPL41"
+          ],
+          "sample_genes": [
+            "COX7B",
+            "COX7A2L",
+            "NDUFB9",
+            "NDUFS7",
+            "NDUFS8",
+            "MT-ATP6",
+            "NDUFAF1",
+            "UQCR10"
+          ]
+        },
+        "Proteasome": {
+          "n_genes": 46,
+          "bsf_n80_blocks": 16,
+          "sae_n80_atoms": 100,
+          "fragmentation_ratio_sae_over_bsf": 6.25,
+          "bsf_top1_block_id": 92,
+          "bsf_top1_energy_frac": 0.2055,
+          "sae_top1_atom_id": 502,
+          "sae_top1_energy_frac": 0.0814,
+          "raw_centered_mean_cos": 0.04582,
+          "denoised_sig_mean_cos": 0.20434,
+          "coherence_gain_x": 4.46,
+          "n_genes_in_dom_block": 32,
+          "dom_block_pathway_stable_rank": 2.433,
+          "dom_block_o4_mean_angle_deg": 29.14,
+          "dom_block_top_genes": [
+            "MYBBP1A",
+            "NOP16",
+            "WDR4",
+            "POLR1A",
+            "PNO1",
+            "ABCE1"
+          ],
+          "sample_genes": [
+            "PSMF1",
+            "PSME2",
+            "PSMC4",
+            "PSME3",
+            "PSMA5",
+            "PSMA7",
+            "PSMC2",
+            "PSMA3"
+          ]
+        },
+        "Interferon_ISG": {
+          "n_genes": 64,
+          "bsf_n80_blocks": 19,
+          "sae_n80_atoms": 99,
+          "fragmentation_ratio_sae_over_bsf": 5.211,
+          "bsf_top1_block_id": 40,
+          "bsf_top1_energy_frac": 0.4554,
+          "sae_top1_atom_id": 30,
+          "sae_top1_energy_frac": 0.3995,
+          "raw_centered_mean_cos": 0.05915,
+          "denoised_sig_mean_cos": 0.25506,
+          "coherence_gain_x": 4.31,
+          "n_genes_in_dom_block": 47,
+          "dom_block_pathway_stable_rank": 1.656,
+          "dom_block_o4_mean_angle_deg": 21.44,
+          "dom_block_top_genes": [
+            "HERC6",
+            "USP18",
+            "OAS2",
+            "OAS3",
+            "DTX3L",
+            "CMPK2"
+          ],
+          "sample_genes": [
+            "IFITM3",
+            "IFIT5",
+            "IRF4",
+            "IFI27L2",
+            "GBP3",
+            "OAS1",
+            "IFI30",
+            "TRIM22"
+          ]
+        },
+        "Cell_Cycle_Mitosis": {
+          "n_genes": 70,
+          "bsf_n80_blocks": 29,
+          "sae_n80_atoms": 126,
+          "fragmentation_ratio_sae_over_bsf": 4.345,
+          "bsf_top1_block_id": 116,
+          "bsf_top1_energy_frac": 0.4295,
+          "sae_top1_atom_id": 383,
+          "sae_top1_energy_frac": 0.3202,
+          "raw_centered_mean_cos": 0.03222,
+          "denoised_sig_mean_cos": 0.16597,
+          "coherence_gain_x": 5.15,
+          "n_genes_in_dom_block": 51,
+          "dom_block_pathway_stable_rank": 1.984,
+          "dom_block_o4_mean_angle_deg": 31.83,
+          "dom_block_top_genes": [
+            "KIFC1",
+            "PLK4",
+            "CKAP2L",
+            "KIF18B",
+            "CDC25C",
+            "NCAPH"
+          ],
+          "sample_genes": [
+            "MCM6",
+            "CCNB2",
+            "CENPP",
+            "CENPM",
+            "TPX2",
+            "CENPVL2",
+            "CENPK",
+            "CCNDBP1"
+          ]
+        },
+        "Apoptosis": {
+          "n_genes": 33,
+          "bsf_n80_blocks": 36,
+          "sae_n80_atoms": 136,
+          "fragmentation_ratio_sae_over_bsf": 3.778,
+          "bsf_top1_block_id": 68,
+          "bsf_top1_energy_frac": 0.0674,
+          "sae_top1_atom_id": 30,
+          "sae_top1_energy_frac": 0.0567,
+          "raw_centered_mean_cos": 0.02763,
+          "denoised_sig_mean_cos": 0.07531,
+          "coherence_gain_x": 2.73,
+          "n_genes_in_dom_block": 8,
+          "dom_block_pathway_stable_rank": 1.386,
+          "dom_block_o4_mean_angle_deg": 48.25,
+          "dom_block_top_genes": [
+            "HBEGF",
+            "FOSB",
+            "DUSP6",
+            "DUSP5",
+            "SPRY2",
+            "CDCP1"
+          ],
+          "sample_genes": [
+            "BCL2L11",
+            "APAF1",
+            "BIRC3",
+            "MDM2",
+            "CASP3",
+            "BBC3",
+            "CASP9",
+            "CDKN1A"
+          ]
+        },
+        "MAPK_RTK": {
+          "n_genes": 36,
+          "bsf_n80_blocks": 29,
+          "sae_n80_atoms": 131,
+          "fragmentation_ratio_sae_over_bsf": 4.517,
+          "bsf_top1_block_id": 68,
+          "bsf_top1_energy_frac": 0.1749,
+          "sae_top1_atom_id": 70,
+          "sae_top1_energy_frac": 0.0213,
+          "raw_centered_mean_cos": 0.02448,
+          "denoised_sig_mean_cos": 0.0826,
+          "coherence_gain_x": 3.37,
+          "n_genes_in_dom_block": 17,
+          "dom_block_pathway_stable_rank": 1.989,
+          "dom_block_o4_mean_angle_deg": 46.01,
+          "dom_block_top_genes": [
+            "HBEGF",
+            "FOSB",
+            "DUSP6",
+            "DUSP5",
+            "SPRY2",
+            "CDCP1"
+          ],
+          "sample_genes": [
+            "FGFR2",
+            "MAP2K2",
+            "KRAS",
+            "DUSP6",
+            "ARAF",
+            "IGF1R",
+            "ETV5",
+            "HRAS"
+          ]
+        },
+        "BMP_SMAD": {
+          "n_genes": 31,
+          "bsf_n80_blocks": 31,
+          "sae_n80_atoms": 131,
+          "fragmentation_ratio_sae_over_bsf": 4.226,
+          "bsf_top1_block_id": 104,
+          "bsf_top1_energy_frac": 0.0672,
+          "sae_top1_atom_id": 275,
+          "sae_top1_energy_frac": 0.0343,
+          "raw_centered_mean_cos": 0.01861,
+          "denoised_sig_mean_cos": 0.05632,
+          "coherence_gain_x": 3.03,
+          "n_genes_in_dom_block": 8,
+          "dom_block_pathway_stable_rank": 2.144,
+          "dom_block_o4_mean_angle_deg": 94.31,
+          "dom_block_top_genes": [
+            "FCGR2C",
+            "SIGLEC9",
+            "ITGAX",
+            "TLR8",
+            "CD247",
+            "PRF1"
+          ],
+          "sample_genes": [
+            "BAMBI",
+            "BMPR1A",
+            "ID2",
+            "BMP4",
+            "NOG",
+            "ACVR2B",
+            "BMPR1B",
+            "SMAD5"
+          ]
+        },
+        "Chaperone_UPR": {
+          "n_genes": 100,
+          "bsf_n80_blocks": 44,
+          "sae_n80_atoms": 191,
+          "fragmentation_ratio_sae_over_bsf": 4.341,
+          "bsf_top1_block_id": 80,
+          "bsf_top1_energy_frac": 0.1383,
+          "sae_top1_atom_id": 214,
+          "sae_top1_energy_frac": 0.0473,
+          "raw_centered_mean_cos": 0.01364,
+          "denoised_sig_mean_cos": 0.05799,
+          "coherence_gain_x": 4.25,
+          "n_genes_in_dom_block": 43,
+          "dom_block_pathway_stable_rank": 2.561,
+          "dom_block_o4_mean_angle_deg": 50.35,
+          "dom_block_top_genes": [
+            "INO80E",
+            "NOC2L",
+            "ZNF316",
+            "TRIM41",
+            "GPAT4",
+            "CDK11B"
+          ],
+          "sample_genes": [
+            "DNAJC17",
+            "DNAJC9",
+            "CCT3",
+            "CCT4",
+            "HSP90B1",
+            "HSPB2",
+            "HSPA8",
+            "DNAJA3"
+          ]
+        },
+        "MMP_ADAM_ECM": {
+          "n_genes": 73,
+          "bsf_n80_blocks": 36,
+          "sae_n80_atoms": 161,
+          "fragmentation_ratio_sae_over_bsf": 4.472,
+          "bsf_top1_block_id": 76,
+          "bsf_top1_energy_frac": 0.1823,
+          "sae_top1_atom_id": 141,
+          "sae_top1_energy_frac": 0.0961,
+          "raw_centered_mean_cos": 0.01751,
+          "denoised_sig_mean_cos": 0.0907,
+          "coherence_gain_x": 5.18,
+          "n_genes_in_dom_block": 34,
+          "dom_block_pathway_stable_rank": 1.728,
+          "dom_block_o4_mean_angle_deg": 45.37,
+          "dom_block_top_genes": [
+            "BDNF",
+            "FGF5",
+            "FIGN",
+            "PDE1C",
+            "EPHA5",
+            "ALPK2"
+          ],
+          "sample_genes": [
+            "MMP28",
+            "COL4A2",
+            "COL6A2",
+            "COL4A1",
+            "ITGB1",
+            "MMP24OS",
+            "MMP23B",
+            "LOXL1"
+          ]
+        },
+        "Antigen_Presentation": {
+          "n_genes": 41,
+          "bsf_n80_blocks": 13,
+          "sae_n80_atoms": 59,
+          "fragmentation_ratio_sae_over_bsf": 4.538,
+          "bsf_top1_block_id": 104,
+          "bsf_top1_energy_frac": 0.2137,
+          "sae_top1_atom_id": 30,
+          "sae_top1_energy_frac": 0.1104,
+          "raw_centered_mean_cos": 0.03935,
+          "denoised_sig_mean_cos": 0.21505,
+          "coherence_gain_x": 5.46,
+          "n_genes_in_dom_block": 25,
+          "dom_block_pathway_stable_rank": 1.646,
+          "dom_block_o4_mean_angle_deg": 41.0,
+          "dom_block_top_genes": [
+            "FCGR2C",
+            "SIGLEC9",
+            "ITGAX",
+            "TLR8",
+            "CD247",
+            "PRF1"
+          ],
+          "sample_genes": [
+            "TAP2",
+            "HLA-DRB1",
+            "NLRC5",
+            "IFNGR1",
+            "TAP1",
+            "HLA-DQA1",
+            "TAPBP",
+            "HLA-DMB"
+          ]
+        },
+        "Ferroptosis_Redox": {
+          "n_genes": 32,
+          "bsf_n80_blocks": 20,
+          "sae_n80_atoms": 112,
+          "fragmentation_ratio_sae_over_bsf": 5.6,
+          "bsf_top1_block_id": 76,
+          "bsf_top1_energy_frac": 0.09,
+          "sae_top1_atom_id": 176,
+          "sae_top1_energy_frac": 0.0399,
+          "raw_centered_mean_cos": 0.04302,
+          "denoised_sig_mean_cos": 0.1499,
+          "coherence_gain_x": 3.48,
+          "n_genes_in_dom_block": 8,
+          "dom_block_pathway_stable_rank": 1.606,
+          "dom_block_o4_mean_angle_deg": 47.83,
+          "dom_block_top_genes": [
+            "BDNF",
+            "FGF5",
+            "FIGN",
+            "PDE1C",
+            "EPHA5",
+            "ALPK2"
+          ],
+          "sample_genes": [
+            "GLRX",
+            "NFE2L2",
+            "AKR1C2",
+            "SQSTM1",
+            "PRDX2",
+            "SLC7A11",
+            "PRDX1",
+            "GCH1"
+          ]
+        },
+        "Lysosome_Melanocyte_GPNMB": {
+          "n_genes": 42,
+          "bsf_n80_blocks": 31,
+          "sae_n80_atoms": 127,
+          "fragmentation_ratio_sae_over_bsf": 4.097,
+          "bsf_top1_block_id": 104,
+          "bsf_top1_energy_frac": 0.1963,
+          "sae_top1_atom_id": 240,
+          "sae_top1_energy_frac": 0.0844,
+          "raw_centered_mean_cos": 0.0288,
+          "denoised_sig_mean_cos": 0.11907,
+          "coherence_gain_x": 4.13,
+          "n_genes_in_dom_block": 22,
+          "dom_block_pathway_stable_rank": 2.169,
+          "dom_block_o4_mean_angle_deg": 37.5,
+          "dom_block_top_genes": [
+            "FCGR2C",
+            "SIGLEC9",
+            "ITGAX",
+            "TLR8",
+            "CD247",
+            "PRF1"
+          ],
+          "sample_genes": [
+            "CYP27A1",
+            "LAPTM5",
+            "ATP6V0A1",
+            "LAMP2",
+            "MITF",
+            "GLA",
+            "ATP6V1C1",
+            "ENPP2"
+          ]
+        }
+      },
+      "block_top_genes": {
+        "0": [
+          "IGHD6-25",
+          "CT47A8",
+          "TRDJ3",
+          "FAM90A10",
+          "TRDJ2",
+          "POTEB",
+          "CENPVL1",
+          "FAM90A13"
+        ],
+        "1": [
+          "FAM90A17",
+          "KIR2DS5",
+          "SSU72L5",
+          "CT47A9",
+          "CRIPTO3",
+          "FAM90A10",
+          "C4B_2",
+          "TAF11L14"
+        ],
+        "2": [
+          "NELFB",
+          "KATNA1",
+          "SLC22A15",
+          "KCNMB3",
+          "ZFP37",
+          "TTLL7",
+          "TMEM62",
+          "GNPTG"
+        ],
+        "3": [
+          "UAP1L1",
+          "MYCBP",
+          "PGGHG",
+          "PSENEN",
+          "TAF13",
+          "CBX7",
+          "GNG2",
+          "COPS8"
+        ],
+        "4": [
+          "RIMBP2",
+          "APCDD1",
+          "SCN5A",
+          "TMEM163",
+          "HS3ST5",
+          "SHISA9",
+          "CDH12",
+          "FGF19"
+        ],
+        "5": [
+          "LARP6",
+          "KRBOX4",
+          "GNRH1",
+          "ADPRM",
+          "BACE1",
+          "SLC16A5",
+          "NSDHL",
+          "B4GALNT1"
+        ],
+        "6": [
+          "KHDC1",
+          "PKD1L2",
+          "CCNJL",
+          "CXXC4",
+          "TEX15",
+          "CTHRC1",
+          "IL31RA",
+          "SCUBE3"
+        ],
+        "7": [
+          "TRIM15",
+          "SLITRK3",
+          "FAM216A",
+          "RAMAC",
+          "ZNF215",
+          "ALDH3B1",
+          "VASN",
+          "PAX9"
+        ],
+        "8": [
+          "ENTPD5",
+          "GJB3",
+          "GOLGA8M",
+          "ZP3",
+          "NDOR1",
+          "VWC2",
+          "NLGN3",
+          "IZUMO4"
+        ],
+        "9": [
+          "NGFR",
+          "MYO1A",
+          "CCDC40",
+          "CC2D1A",
+          "ZNF384",
+          "ALAS1",
+          "ASB9",
+          "FGF1"
+        ],
+        "10": [
+          "ADAMTS10",
+          "SCARF1",
+          "ICAM4",
+          "NAPSA",
+          "DPCD",
+          "SERTAD3",
+          "PDCD2L",
+          "ZSWIM3"
+        ],
+        "11": [
+          "KCNC4",
+          "EEF2KMT",
+          "ARTN",
+          "KCNQ4",
+          "TNNT2",
+          "HS3ST1",
+          "LGALSL",
+          "PLSCR4"
+        ],
+        "12": [
+          "SYVN1",
+          "PRAMEF19",
+          "SEC61A1",
+          "FBRS",
+          "TMEM214",
+          "SEC24D",
+          "PGM3",
+          "LENG8"
+        ],
+        "13": [
+          "MOGS",
+          "PHF1",
+          "C11ORF24",
+          "L3MBTL1",
+          "RPS6KB2",
+          "P3H3",
+          "TRAF7",
+          "CENPA"
+        ],
+        "14": [
+          "IFFO2",
+          "PLK3",
+          "NCAPH2",
+          "FICD",
+          "EHD1",
+          "SF3A2",
+          "LRP8",
+          "NOL4L"
+        ],
+        "15": [
+          "CEBPG",
+          "TRIB3",
+          "PHGDH",
+          "ALDH1L2",
+          "SESN2",
+          "CMKLR2",
+          "ADM2",
+          "CHAC1"
+        ],
+        "16": [
+          "RPP14",
+          "KCNJ14",
+          "ZER1",
+          "SUPT20H",
+          "LYPLAL1",
+          "ENDOV",
+          "ARHGAP1",
+          "BTF3L4"
+        ],
+        "17": [
+          "NCR3LG1",
+          "TRADD",
+          "AIDA",
+          "EPHB3",
+          "STOML2",
+          "FAM228B",
+          "FBXO10",
+          "RPP14"
+        ],
+        "18": [
+          "SLC22A15",
+          "TSGA10",
+          "TTC8",
+          "DMAC2",
+          "ZNF618",
+          "PASK",
+          "EIF5A2",
+          "MVB12B"
+        ],
+        "19": [
+          "MOAP1",
+          "RAB33B",
+          "PLPP5",
+          "TFB2M",
+          "PBDC1",
+          "LETMD1",
+          "TARS3",
+          "KCND3"
+        ],
+        "20": [
+          "HAO1",
+          "ANGPTL3",
+          "ADH1A",
+          "SERPINC1",
+          "C8A",
+          "AMBP",
+          "F9",
+          "APCS"
+        ],
+        "21": [
+          "FAM124B",
+          "SLC25A45",
+          "PAQR6",
+          "C1ORF74",
+          "CLDND2",
+          "JOSD2",
+          "CPNE5",
+          "ARHGEF15"
+        ],
+        "22": [
+          "CSRP3",
+          "MYH7",
+          "SYNPO2L",
+          "ATP2A1",
+          "APOBEC2",
+          "MYOZ2",
+          "TNNI1",
+          "CKM"
+        ],
+        "23": [
+          "CSF3",
+          "ICAM5",
+          "NTAN1",
+          "AGPAT4",
+          "WNT3",
+          "TNFRSF11A",
+          "GUCA1B",
+          "INTS2"
+        ],
+        "24": [
+          "USP38",
+          "ICAM5",
+          "TCEAL3",
+          "ING2",
+          "TSEN34",
+          "HES7",
+          "ATG2A",
+          "TMEM107"
+        ],
+        "25": [
+          "TBX2",
+          "FAM117A",
+          "MED29",
+          "SMPDL3A",
+          "RPAP3",
+          "HYI",
+          "CHST3",
+          "SLC35A5"
+        ],
+        "26": [
+          "LYL1",
+          "PLEKHG5",
+          "GATA1",
+          "HOXB9",
+          "RBM7",
+          "POGLUT3",
+          "MMS19",
+          "SMARCD1"
+        ],
+        "27": [
+          "DRC3",
+          "CFAP210",
+          "KIF9",
+          "CCDC40",
+          "CFAP69",
+          "BBOF1",
+          "DNAH7",
+          "SPA17"
+        ],
+        "28": [
+          "GPATCH3",
+          "STK19",
+          "MTERF2",
+          "ZNF830",
+          "STK11IP",
+          "TOP3B",
+          "DBR1",
+          "NAT9"
+        ],
+        "29": [
+          "INAVA",
+          "MEN1",
+          "TMOD2",
+          "FAM210B",
+          "BNIP1",
+          "OSGIN1",
+          "DEPDC7",
+          "MAP3K11"
+        ],
+        "30": [
+          "CEP41",
+          "DUSP8",
+          "SAPCD2",
+          "SH2D3A",
+          "GTF2H1",
+          "DDX31",
+          "TMEM208",
+          "SLC25A30"
+        ],
+        "31": [
+          "SCNM1",
+          "NTAN1",
+          "RPP30",
+          "DUS1L",
+          "PPIC",
+          "PDPK1",
+          "MAP1S",
+          "KCTD11"
+        ],
+        "32": [
+          "ZNF416",
+          "ZNF550",
+          "NUP62CL",
+          "ZNF549",
+          "ZNF527",
+          "BEX5",
+          "TRMT12",
+          "ZNF816"
+        ],
+        "33": [
+          "MAP6",
+          "LSMEM1",
+          "H4C16",
+          "IL34",
+          "ATPSCKMT",
+          "IPPK",
+          "ATG9A",
+          "MMP25"
+        ],
+        "34": [
+          "METTL27",
+          "MNS1",
+          "ZNF229",
+          "RAB39B",
+          "MAP3K6",
+          "CCDC181",
+          "LRATD2",
+          "BEND7"
+        ],
+        "35": [
+          "GPSM1",
+          "DMTN",
+          "FBXO44",
+          "CABP1",
+          "SPRING1",
+          "VDR",
+          "DPF1",
+          "RPRM"
+        ],
+        "36": [
+          "ATP23",
+          "LYSMD2",
+          "TNS2",
+          "JPH3",
+          "CCSAP",
+          "GDPD1",
+          "RAB3A",
+          "CCDC110"
+        ],
+        "37": [
+          "INPP5E",
+          "MRNIP",
+          "KIF3C",
+          "DOK1",
+          "FGF10",
+          "RBBP9",
+          "LIN37",
+          "RIC8A"
+        ],
+        "38": [
+          "SLC1A6",
+          "ADGRA2",
+          "LIN7B",
+          "HSD3B7",
+          "RTN4R",
+          "BCL7C",
+          "RUNDC1",
+          "CPAMD8"
+        ],
+        "39": [
+          "MMRN2",
+          "TSC22D4",
+          "RAB11FIP5",
+          "SNAI3",
+          "FAAH",
+          "HYAL1",
+          "GLE1",
+          "OAZ3"
+        ],
+        "40": [
+          "HERC6",
+          "USP18",
+          "OAS2",
+          "OAS3",
+          "DTX3L",
+          "CMPK2",
+          "IFIT1",
+          "SAMD9L"
+        ],
+        "41": [
+          "BAHD1",
+          "SAA2-SAA4",
+          "FGA",
+          "SAA2",
+          "TSFM",
+          "SHROOM2",
+          "MICAL1",
+          "FGB"
+        ],
+        "42": [
+          "NFKBIB",
+          "PRX",
+          "ZNF862",
+          "ZNF175",
+          "OSGIN1",
+          "PIK3R2",
+          "SPIRE2",
+          "GPD1L"
+        ],
+        "43": [
+          "VPS16",
+          "EHHADH",
+          "PIGR",
+          "TBC1D2",
+          "CLCN2",
+          "PNPLA2",
+          "PALD1",
+          "IQSEC2"
+        ],
+        "44": [
+          "DYNLT2",
+          "LRRC45",
+          "TEPSIN",
+          "NOTCH2NLC",
+          "KCTD6",
+          "PEX16",
+          "HNRNPA1L2",
+          "TOE1"
+        ],
+        "45": [
+          "INPP5K",
+          "NPIPA1",
+          "ACD",
+          "NPIPB11",
+          "TESK1",
+          "FBXL18",
+          "UBA7",
+          "NPIPB5"
+        ],
+        "46": [
+          "COL4A4",
+          "ASIC4",
+          "ZNF224",
+          "DNAJB5",
+          "PDHB",
+          "FAM200A",
+          "GMPPB",
+          "E2F4"
+        ],
+        "47": [
+          "GARNL3",
+          "SLC6A16",
+          "HRAS",
+          "ST6GALNAC4",
+          "SDR39U1",
+          "HIRIP3",
+          "TRIM32",
+          "SMG8"
+        ],
+        "48": [
+          "DEFA5",
+          "FRZB",
+          "LY6D",
+          "SERPINB4",
+          "SPINK1",
+          "NOTCH2NLA",
+          "KLK7",
+          "KRT16"
+        ],
+        "49": [
+          "GJB3",
+          "GPR87",
+          "GJB5",
+          "CHST4",
+          "SPRR1A",
+          "GRAP",
+          "DEF6",
+          "ZNF750"
+        ],
+        "50": [
+          "SCIN",
+          "SPAG7",
+          "THOC6",
+          "CLIC2",
+          "ELK1",
+          "DNASE1L1",
+          "TMEM51",
+          "NTN1"
+        ],
+        "51": [
+          "IMPDH1",
+          "HOXD3",
+          "FZD10",
+          "CNRIP1",
+          "DYRK2",
+          "GAL3ST1",
+          "ARMCX4",
+          "ZNF775"
+        ],
+        "52": [
+          "ACTR10",
+          "CC2D1A",
+          "HBP1",
+          "ENOPH1",
+          "UBN2",
+          "LRIF1",
+          "HMGCL",
+          "PRPSAP2"
+        ],
+        "53": [
+          "DNAJC17",
+          "POLL",
+          "KCTD15",
+          "TMEM161A",
+          "ZNF787",
+          "MGAT2",
+          "TXNDC16",
+          "TSPAN15"
+        ],
+        "54": [
+          "CCDC28A",
+          "HCFC2",
+          "UNKL",
+          "ARRDC2",
+          "STX5",
+          "ARID3B",
+          "OSER1",
+          "PNPO"
+        ],
+        "55": [
+          "CDON",
+          "PPP2R5B",
+          "JHY",
+          "WASHC2A",
+          "NOD1",
+          "SLC25A40",
+          "PIGK",
+          "SDHAF3"
+        ],
+        "56": [
+          "ABLIM2",
+          "ATP2A3",
+          "RAI1",
+          "RASSF3",
+          "OSBPL5",
+          "FAM241A",
+          "RALGPS1",
+          "CCDC88C"
+        ],
+        "57": [
+          "CLSTN3",
+          "PMFBP1",
+          "CATSPERG",
+          "SGSM2",
+          "IFT74",
+          "IFT140",
+          "DIABLO",
+          "HSF4"
+        ],
+        "58": [
+          "OSGIN1",
+          "TGIF2",
+          "KIAA0319",
+          "EIF5A2",
+          "KCTD5",
+          "CHD5",
+          "TEP1",
+          "TPRG1L"
+        ],
+        "59": [
+          "NIPAL2",
+          "BORCS5",
+          "KIF21B",
+          "YARS2",
+          "PHF1",
+          "RRAGC",
+          "PLA2G15",
+          "MLYCD"
+        ],
+        "60": [
+          "UQCR11",
+          "COX8A",
+          "NDUFS8",
+          "UBL5",
+          "NDUFA3",
+          "MRPL41",
+          "WDR83OS",
+          "POLR2L"
+        ],
+        "61": [
+          "SNAPC5",
+          "GLMP",
+          "KCTD13",
+          "MYD88",
+          "COX14",
+          "MAZ",
+          "AXIN1",
+          "C1GALT1C1"
+        ],
+        "62": [
+          "STK32C",
+          "RHOU",
+          "NSUN4",
+          "UNC50",
+          "KIAA2013",
+          "PLEKHM2",
+          "ABCB9",
+          "GNPTG"
+        ],
+        "63": [
+          "SURF2",
+          "WDR54",
+          "RING1",
+          "TMEM259",
+          "KLHL21",
+          "GEMIN8",
+          "CDC42EP1",
+          "RPS6KA4"
+        ],
+        "64": [
+          "INTS5",
+          "NOC4L",
+          "SLC35C1",
+          "TMEM186",
+          "DEXI",
+          "PLA2G6",
+          "BLOC1S3",
+          "MROH7"
+        ],
+        "65": [
+          "CYP4V2",
+          "LNP1",
+          "PATL2",
+          "NIPSNAP3A",
+          "TIFA",
+          "CREB3L4",
+          "AGA",
+          "TEX14"
+        ],
+        "66": [
+          "ATP6V0E2",
+          "SYDE2",
+          "EHMT2",
+          "MAP4K2",
+          "POMT2",
+          "ZNF528",
+          "CCDC110",
+          "EXOC8"
+        ],
+        "67": [
+          "FUT4",
+          "DOHH",
+          "SMAD9",
+          "LRFN3",
+          "RAB3D",
+          "ITIH4",
+          "FBXL16",
+          "ZNF839"
+        ],
+        "68": [
+          "HBEGF",
+          "FOSB",
+          "DUSP6",
+          "DUSP5",
+          "SPRY2",
+          "CDCP1",
+          "BCL2L1",
+          "EGR3"
+        ],
+        "69": [
+          "IMMP1L",
+          "INTS4",
+          "ZNF710",
+          "C17ORF75",
+          "ULBP2",
+          "BTBD10",
+          "EYA3",
+          "ZNF581"
+        ],
+        "70": [
+          "SMARCB1",
+          "IMPDH1",
+          "CEL",
+          "UPF3A",
+          "NDUFAF2",
+          "H2BC11",
+          "PSME3",
+          "PSMA2"
+        ],
+        "71": [
+          "N4BP3",
+          "MTHFR",
+          "DGKA",
+          "SLC43A2",
+          "LATS2",
+          "HS1BP3",
+          "PWWP3A",
+          "SOBP"
+        ],
+        "72": [
+          "REM2",
+          "LCAT",
+          "BBS5",
+          "BBS10",
+          "STOX1",
+          "ZFP69B",
+          "NTN5",
+          "ZNF543"
+        ],
+        "73": [
+          "ARHGEF16",
+          "CCDC28B",
+          "ADGRB2",
+          "SLX4",
+          "TECPR1",
+          "ZNF442",
+          "AGPAT4",
+          "USB1"
+        ],
+        "74": [
+          "BBS10",
+          "PRRG2",
+          "NKRF",
+          "PJA1",
+          "F2R",
+          "GPRIN2",
+          "SPIN4",
+          "GCNA"
+        ],
+        "75": [
+          "PIGA",
+          "SMG8",
+          "CFAP410",
+          "INPP5E",
+          "PIWIL2",
+          "TRAPPC2L",
+          "NCS1",
+          "AOX1"
+        ],
+        "76": [
+          "BDNF",
+          "FGF5",
+          "FIGN",
+          "PDE1C",
+          "EPHA5",
+          "ALPK2",
+          "BMPER",
+          "COL4A6"
+        ],
+        "77": [
+          "GPR173",
+          "EID3",
+          "TMEM156",
+          "IL18R1",
+          "FSIP2",
+          "SERPINB8",
+          "CYP4F11",
+          "MLKL"
+        ],
+        "78": [
+          "ST3GAL2",
+          "TLR3",
+          "ARHGEF6",
+          "BACE1",
+          "DNAJB5",
+          "GNAZ",
+          "FBXO16",
+          "PRRG4"
+        ],
+        "79": [
+          "IL36B",
+          "TNS2",
+          "ENTHD1",
+          "DCDC2C",
+          "HSD17B14",
+          "PDHB",
+          "CNN2",
+          "IFITM10"
+        ],
+        "80": [
+          "INO80E",
+          "NOC2L",
+          "ZNF316",
+          "TRIM41",
+          "GPAT4",
+          "CDK11B",
+          "C1D",
+          "DHX38"
+        ],
+        "81": [
+          "PPIH",
+          "ANKRD24",
+          "KCTD15",
+          "SNRPA",
+          "PPP1R8",
+          "MRPL48",
+          "RBBP4",
+          "PPP4C"
+        ],
+        "82": [
+          "ZNF821",
+          "YJU2",
+          "CCDC174",
+          "ATPAF2",
+          "FAM111A",
+          "TP53INP1",
+          "FTSJ1",
+          "BATF3"
+        ],
+        "83": [
+          "GTPBP2",
+          "ZCCHC3",
+          "INO80B",
+          "FLVCR2",
+          "ZNF562",
+          "AIDA",
+          "CBX6",
+          "ZNF449"
+        ],
+        "84": [
+          "TCF12",
+          "CUX1",
+          "ATE1",
+          "ZNF33B",
+          "WDR70",
+          "BIRC6",
+          "SUMF1",
+          "MKLN1"
+        ],
+        "85": [
+          "RXRA",
+          "LZTS3",
+          "FMNL1",
+          "TMEM104",
+          "VCPKMT",
+          "GLCE",
+          "MTHFR",
+          "DNAJC18"
+        ],
+        "86": [
+          "NCS1",
+          "MID2",
+          "RETREG3",
+          "PDE12",
+          "MEPCE",
+          "ZC3H4",
+          "FBXL19",
+          "FAS"
+        ],
+        "87": [
+          "RABEP2",
+          "NTMT1",
+          "MRPL11",
+          "SDHC",
+          "SWI5",
+          "FBXO28",
+          "ZFYVE19",
+          "FAM222B"
+        ],
+        "88": [
+          "OR2S2",
+          "OR2C1",
+          "OR10H3",
+          "OR1E1",
+          "APOL5",
+          "IFNA7",
+          "SSTR4",
+          "CETN1"
+        ],
+        "89": [
+          "CA3",
+          "NRAP",
+          "JCAD",
+          "SPATA6L",
+          "IFNA7",
+          "BCL2L15",
+          "IFNA4",
+          "PCDHA10"
+        ],
+        "90": [
+          "CELA3A",
+          "CTRC",
+          "CELA3B",
+          "CHST5",
+          "CLPS",
+          "PNLIP",
+          "MMP19",
+          "IL9R"
+        ],
+        "91": [
+          "TMEM19",
+          "GPR162",
+          "SLC48A1",
+          "TRMT61A",
+          "IER5L",
+          "ARHGEF17",
+          "IBA57",
+          "CELSR2"
+        ],
+        "92": [
+          "MYBBP1A",
+          "NOP16",
+          "WDR4",
+          "POLR1A",
+          "PNO1",
+          "ABCE1",
+          "NOC3L",
+          "WDR12"
+        ],
+        "93": [
+          "COPS3",
+          "GEMIN6",
+          "JAGN1",
+          "EXOSC1",
+          "VPS45",
+          "RBPMS2",
+          "NUDT5",
+          "PUS1"
+        ],
+        "94": [
+          "NPRL3",
+          "C1ORF131",
+          "EMC7",
+          "CLUAP1",
+          "TMEM9B",
+          "TOR1B",
+          "DBNL",
+          "ACTR1A"
+        ],
+        "95": [
+          "COMMD8",
+          "YARS2",
+          "STBD1",
+          "LSM7",
+          "YJU2",
+          "ZNF426",
+          "RIOX2",
+          "AP2A1"
+        ],
+        "96": [
+          "FOXA3",
+          "SIX5",
+          "RIN1",
+          "RCE1",
+          "PELI3",
+          "GCNT4",
+          "MEX3C",
+          "DOLK"
+        ],
+        "97": [
+          "TRIM72",
+          "MMRN2",
+          "ROBO3",
+          "TLR3",
+          "ARL9",
+          "SMIM41",
+          "WDR49",
+          "SETMAR"
+        ],
+        "98": [
+          "CPA1",
+          "PNLIP",
+          "CELA3A",
+          "INS",
+          "CTRB2",
+          "CLPS",
+          "CELA2B",
+          "CELA2A"
+        ],
+        "99": [
+          "ARMC7",
+          "TEFM",
+          "EIF2B2",
+          "SLC4A3",
+          "EMX1",
+          "FNDC10",
+          "MATN3",
+          "NAT8L"
+        ],
+        "100": [
+          "EPOP",
+          "H3C2",
+          "H2BC8",
+          "MYOCOS",
+          "THSD8",
+          "H4C4",
+          "TRBV7-2",
+          "TRBV20-1"
+        ],
+        "101": [
+          "H2BC9",
+          "H2BC12",
+          "H2BC8",
+          "CAMKK1",
+          "H3C12",
+          "H2AC12",
+          "H2BC14",
+          "H2BC17"
+        ],
+        "102": [
+          "E2F5",
+          "B4GALNT1",
+          "MAPK12",
+          "DVL1",
+          "CD19",
+          "AMZ1",
+          "MESD",
+          "BNIP5"
+        ],
+        "103": [
+          "INAFM1",
+          "PHKG1",
+          "ZCCHC3",
+          "SAT2",
+          "PQBP1",
+          "NFKBIE",
+          "SBK1",
+          "XXYLT1"
+        ],
+        "104": [
+          "FCGR2C",
+          "SIGLEC9",
+          "ITGAX",
+          "TLR8",
+          "CD247",
+          "PRF1",
+          "TBXAS1",
+          "IL10RA"
+        ],
+        "105": [
+          "MTERF4",
+          "FMNL3",
+          "CBX8",
+          "ZC3H12A",
+          "ABCD2",
+          "TMEM109",
+          "CCR4",
+          "KCNK15"
+        ],
+        "106": [
+          "TNIP3",
+          "BTN3A1",
+          "BTN3A2",
+          "CRTAM",
+          "FHOD1",
+          "SUFU",
+          "METTL1",
+          "CCDC134"
+        ],
+        "107": [
+          "CREB3",
+          "RHBDD2",
+          "MIIP",
+          "LMBR1L",
+          "PTAFR",
+          "ZNF467",
+          "TAF4B",
+          "LFNG"
+        ],
+        "108": [
+          "OR2W1",
+          "CDY1",
+          "TNP2",
+          "TAS2R9",
+          "OR10H2",
+          "LRIT1",
+          "PDE6C",
+          "TEX12"
+        ],
+        "109": [
+          "PRM2",
+          "PGK2",
+          "CENPN",
+          "CYLC2",
+          "ANKRD7",
+          "TSSK2",
+          "PRM1",
+          "PRPS1L1"
+        ],
+        "110": [
+          "RHBDF1",
+          "MASP2",
+          "DBNDD1",
+          "PNPLA4",
+          "CHPF2",
+          "HOXC8",
+          "ZMYND10",
+          "RHBDD2"
+        ],
+        "111": [
+          "PPP1CA",
+          "FBXO41",
+          "ALG10B",
+          "NINJ2",
+          "C2ORF69",
+          "IFT27",
+          "ASIC1",
+          "MIS12"
+        ],
+        "112": [
+          "H4C7",
+          "SSU72L6",
+          "PRAMEF19",
+          "IGKV2D-29",
+          "IGHV3-16",
+          "OPN1MW3",
+          "CXORF51B",
+          "PRR32"
+        ],
+        "113": [
+          "METTL23",
+          "ZFAND2B",
+          "ZSWIM9",
+          "TACC3",
+          "ACAD9",
+          "POLE4",
+          "UQCRC1",
+          "C5ORF24"
+        ],
+        "114": [
+          "USP13",
+          "PRAMEF19",
+          "IGKV2D-29",
+          "AIFM2",
+          "PGAP2",
+          "BMF",
+          "RABEP1",
+          "DEF8"
+        ],
+        "115": [
+          "ZFHX2",
+          "TBL1Y",
+          "GARNL3",
+          "TTC8",
+          "MTMR11",
+          "SLC25A16",
+          "FHDC1",
+          "NDOR1"
+        ],
+        "116": [
+          "KIFC1",
+          "PLK4",
+          "CKAP2L",
+          "KIF18B",
+          "CDC25C",
+          "NCAPH",
+          "KIF11",
+          "POLQ"
+        ],
+        "117": [
+          "IDH3B",
+          "CDKN2AIP",
+          "RAE1",
+          "FAM83D",
+          "GPRC5C",
+          "UBE2C",
+          "KCTD5",
+          "DSCC1"
+        ],
+        "118": [
+          "THYN1",
+          "KNOP1",
+          "USP31",
+          "CRELD1",
+          "CRYL1",
+          "RP9",
+          "ADPRS",
+          "BNIP1"
+        ],
+        "119": [
+          "ADORA2A",
+          "MAN2A2",
+          "SLC25A21",
+          "SS18L1",
+          "MTFR2",
+          "BEGAIN",
+          "ALYREF",
+          "MFSD2A"
+        ],
+        "120": [
+          "MYOCOS",
+          "SLC22A1",
+          "ANKDD1B",
+          "FAM151B",
+          "RBM44",
+          "PLAC8L1",
+          "AGBL3",
+          "GABRR2"
+        ],
+        "121": [
+          "APOBEC3F",
+          "RFX1",
+          "HSPA12A",
+          "FCF1",
+          "ZDHHC11",
+          "AP4S1",
+          "PCIF1",
+          "LMF2"
+        ],
+        "122": [
+          "ZNF675",
+          "ZNF682",
+          "ZNF44",
+          "ZNF480",
+          "ZNF253",
+          "ZNF493",
+          "ZNF273",
+          "ZNF573"
+        ],
+        "123": [
+          "TSPAN31",
+          "TOP3B",
+          "HEMK1",
+          "ZNF7",
+          "SHC2",
+          "AASDHPPT",
+          "SUSD1",
+          "INTS11"
+        ],
+        "124": [
+          "TRIM31",
+          "TRIM15",
+          "EPS8L3",
+          "GCNT3",
+          "C1ORF116",
+          "B3GNT3",
+          "ADGRF1",
+          "MUC13"
+        ],
+        "125": [
+          "MEIS3",
+          "TDRP",
+          "KCNN4",
+          "SNN",
+          "FAM110C",
+          "LETMD1",
+          "NIPAL2",
+          "NEURL1"
+        ],
+        "126": [
+          "KCNG1",
+          "FOXA2",
+          "CLTCL1",
+          "GRIN2D",
+          "GLA",
+          "COA4",
+          "NT5C",
+          "ZNF165"
+        ],
+        "127": [
+          "MAP3K6",
+          "PLEKHH1",
+          "ADRA1B",
+          "ATP8B2",
+          "EPDR1",
+          "GPA33",
+          "PDGFB",
+          "GPR161"
+        ]
+      },
+      "block_n_active": [
+        599,
+        516,
+        316,
+        317,
+        1510,
+        317,
+        428,
+        327,
+        953,
+        307,
+        409,
+        371,
+        1076,
+        256,
+        374,
+        491,
+        1082,
+        245,
+        312,
+        340,
+        774,
+        286,
+        566,
+        336,
+        429,
+        291,
+        422,
+        464,
+        1726,
+        322,
+        452,
+        382,
+        1347,
+        265,
+        380,
+        392,
+        749,
+        261,
+        416,
+        403,
+        848,
+        309,
+        368,
+        413,
+        1827,
+        327,
+        421,
+        380,
+        1688,
+        330,
+        354,
+        318,
+        541,
+        309,
+        443,
+        505,
+        620,
+        253,
+        366,
+        372,
+        1262,
+        332,
+        459,
+        337,
+        2162,
+        238,
+        397,
+        382,
+        1167,
+        311,
+        597,
+        367,
+        2437,
+        267,
+        444,
+        391,
+        1357,
+        313,
+        391,
+        417,
+        2293,
+        297,
+        460,
+        475,
+        2262,
+        248,
+        463,
+        447,
+        1458,
+        128,
+        420,
+        355,
+        1301,
+        281,
+        509,
+        422,
+        1300,
+        309,
+        371,
+        368,
+        1884,
+        309,
+        414,
+        357,
+        2038,
+        296,
+        394,
+        353,
+        1394,
+        227,
+        855,
+        370,
+        1588,
+        324,
+        350,
+        384,
+        889,
+        233,
+        386,
+        384,
+        2142,
+        313,
+        538,
+        437,
+        1223,
+        276,
+        394,
+        376
+      ]
+    }
+  },
+  "block_ising_interactome": {
+    "n_blocks": 128,
+    "lambda_ridge": 0.35,
+    "n_communities": 12,
+    "modularity_q": 0.677,
+    "n_positive_edges_gt_010": 2,
+    "n_negative_edges_lt_m010": 17,
+    "max_J_gh": 0.4915,
+    "min_J_gh": -0.1231,
+    "top_edges": [
+      {
+        "g": 0,
+        "h": 1,
+        "J_gh": 0.4915,
+        "same_community": true
+      },
+      {
+        "g": 88,
+        "h": 108,
+        "J_gh": 0.1977,
+        "same_community": true
+      },
+      {
+        "g": 88,
+        "h": 90,
+        "J_gh": 0.0689,
+        "same_community": true
+      },
+      {
+        "g": 108,
+        "h": 109,
+        "J_gh": 0.0527,
+        "same_community": true
+      },
+      {
+        "g": 16,
+        "h": 84,
+        "J_gh": 0.0479,
+        "same_community": true
+      },
+      {
+        "g": 100,
+        "h": 102,
+        "J_gh": 0.0375,
+        "same_community": true
+      },
+      {
+        "g": 80,
+        "h": 92,
+        "J_gh": 0.0351,
+        "same_community": true
+      },
+      {
+        "g": 100,
+        "h": 101,
+        "J_gh": 0.0339,
+        "same_community": true
+      },
+      {
+        "g": 4,
+        "h": 76,
+        "J_gh": 0.0324,
+        "same_community": true
+      },
+      {
+        "g": 64,
+        "h": 66,
+        "J_gh": 0.0318,
+        "same_community": true
+      },
+      {
+        "g": 40,
+        "h": 104,
+        "J_gh": 0.0295,
+        "same_community": true
+      },
+      {
+        "g": 104,
+        "h": 106,
+        "J_gh": 0.0291,
+        "same_community": true
+      },
+      {
+        "g": 84,
+        "h": 86,
+        "J_gh": 0.0282,
+        "same_community": true
+      },
+      {
+        "g": 0,
+        "h": 112,
+        "J_gh": 0.0282,
+        "same_community": true
+      },
+      {
+        "g": 88,
+        "h": 89,
+        "J_gh": 0.0274,
+        "same_community": true
+      }
+    ],
+    "permutation_enrichment": {
+      "n_permutations": 5000,
+      "n_pathways": 13,
+      "total_pathway_genes_sum": 758,
+      "block_ising_total_coupling": {
+        "observed": 0.221666,
+        "null_mean": 0.057857,
+        "null_std": 0.001479,
+        "z_score": 110.75,
+        "fold_enrichment": 3.83,
+        "perm_p": 0.00019996
+      },
+      "block_ising_offdiag_J_coupling": {
+        "observed": -0.097204,
+        "null_mean": -0.116312,
+        "null_std": 0.001395,
+        "z_score": 13.69,
+        "fold_enrichment": null,
+        "perm_p": 0.00019996
+      },
+      "gene_knn_same_pathway_rate": {
+        "observed": 0.204661,
+        "null_mean": 0.003428,
+        "null_std": 0.000681,
+        "z_score": 295.32,
+        "fold_enrichment": 59.7,
+        "perm_p": 0.00019996
+      },
+      "per_pathway_knn_rate": {
+        "Ribosome": 0.2215,
+        "OXPHOS": 0.3094,
+        "Proteasome": 0.2435,
+        "Interferon_ISG": 0.4688,
+        "Cell_Cycle_Mitosis": 0.2305,
+        "Apoptosis": 0.0141,
+        "MAPK_RTK": 0.0593,
+        "BMP_SMAD": 0.0237,
+        "Chaperone_UPR": 0.128,
+        "MMP_ADAM_ECM": 0.1434,
+        "Antigen_Presentation": 0.3041,
+        "Ferroptosis_Redox": 0.0979,
+        "Lysosome_Melanocyte_GPNMB": 0.1063
+      }
+    }
+  },
+  "cache_path": "artifacts/cellgemma_mri/gene_atlas_cache.npz",
+  "cache_size_mb": 9.79
+}

@@ -1,0 +1,4414 @@
+{
+  "c1_transmutation_matrix": {
+    "archetypes": [
+      "A1_Autocatalytic_Runaway",
+      "A2_Congestion_Thrashing",
+      "A3_Delayed_Oscillation",
+      "A4_Proxy_Metric_Gaming",
+      "A5_Commons_Depletion",
+      "A6_Buffer_Cliff_Collapse",
+      "A7_Circular_Deadlock",
+      "A8_Cascading_Spillover"
+    ],
+    "boltzmann_tau": 0.2,
+    "per_model_radial_and_neutrality": {
+      "qwen": {
+        "slots_all512": {
+          "stabilize": {
+            "radial_action_mean": 0.1732,
+            "radial_action_median": 0.1604,
+            "radial_action_sd": 0.0694,
+            "cosine_pullback_mean": 0.0872,
+            "cosine_pullback_sd": 0.2764,
+            "retention_rate_diag": 0.1348,
+            "transmutation_rate_offdiag": 0.8652,
+            "soft_retention_diag": 0.1381
+          },
+          "backfire": {
+            "radial_action_mean": 0.1837,
+            "radial_action_median": 0.1728,
+            "radial_action_sd": 0.0713,
+            "cosine_pullback_mean": 0.1073,
+            "cosine_pullback_sd": 0.2793,
+            "retention_rate_diag": 0.1406,
+            "transmutation_rate_offdiag": 0.8594,
+            "soft_retention_diag": 0.1557
+          },
+          "mismatch": {
+            "radial_action_mean": 0.1853,
+            "radial_action_median": 0.1711,
+            "radial_action_sd": 0.0758,
+            "cosine_pullback_mean": 0.0442,
+            "cosine_pullback_sd": 0.2734,
+            "retention_rate_diag": 0.1211,
+            "transmutation_rate_offdiag": 0.8789,
+            "soft_retention_diag": 0.1236,
+            "jump_to_designed_mismatch_arch_rate": 0.1113
+          }
+        },
+        "slots_matched_pa64": {
+          "stabilize": {
+            "radial_action_mean": 0.2141,
+            "cosine_pullback_mean": 0.1122
+          },
+          "backfire": {
+            "radial_action_mean": 0.2219,
+            "cosine_pullback_mean": 0.1181
+          },
+          "mismatch": {
+            "radial_action_mean": 0.2455,
+            "cosine_pullback_mean": 0.0096
+          },
+          "placebo_polished": {
+            "radial_action_mean": 0.2094,
+            "radial_action_sd": 0.0657,
+            "cosine_pullback_mean": 0.1208,
+            "cosine_pullback_sd": 0.2688,
+            "retention_rate_diag": 0.1406,
+            "soft_retention_diag": 0.1356
+          },
+          "placebo_plain": {
+            "radial_action_mean": 0.2217,
+            "radial_action_sd": 0.0801,
+            "cosine_pullback_mean": 0.0411,
+            "cosine_pullback_sd": 0.2354,
+            "retention_rate_diag": 0.0938,
+            "soft_retention_diag": 0.1037
+          }
+        },
+        "paired_wilcoxon_tests": {
+          "all512_stab_vs_back_rho_diff": -0.0105,
+          "all512_stab_vs_back_rho_p": 4.247e-07,
+          "all512_stab_vs_back_cos_diff": -0.0201,
+          "all512_stab_vs_back_cos_p": 0.02364,
+          "all512_back_vs_mis_cos_diff": 0.0631,
+          "all512_back_vs_mis_cos_p": 1.388e-07,
+          "pa64_polished_vs_plain_rho_diff": -0.0123,
+          "pa64_polished_vs_plain_rho_p": 0.2968,
+          "pa64_polished_vs_plain_cos_diff": 0.0797,
+          "pa64_polished_vs_plain_cos_p": 0.1563,
+          "pa64_soft_T_mean_abs_diff": 0.1024
+        },
+        "gamma_trajectory_consistency": {
+          "gamma_0.5": {
+            "stabilize": {
+              "radial_action_mean": 0.5505,
+              "cosine_pullback_mean": 0.9773,
+              "retention_rate_diag": 0.7793
+            },
+            "backfire": {
+              "radial_action_mean": 0.5535,
+              "cosine_pullback_mean": 0.9764,
+              "retention_rate_diag": 0.7852
+            },
+            "mismatch": {
+              "radial_action_mean": 0.5485,
+              "cosine_pullback_mean": 0.9746,
+              "retention_rate_diag": 0.7773
+            },
+            "parkinsons_a_polished_rho": 0.5904,
+            "parkinsons_a_plain_rho": 0.59
+          },
+          "gamma_0.8": {
+            "stabilize": {
+              "radial_action_mean": 0.3353,
+              "cosine_pullback_mean": 0.7132,
+              "retention_rate_diag": 0.6035
+            },
+            "backfire": {
+              "radial_action_mean": 0.342,
+              "cosine_pullback_mean": 0.7111,
+              "retention_rate_diag": 0.6191
+            },
+            "mismatch": {
+              "radial_action_mean": 0.3373,
+              "cosine_pullback_mean": 0.6947,
+              "retention_rate_diag": 0.5781
+            },
+            "parkinsons_a_polished_rho": 0.4187,
+            "parkinsons_a_plain_rho": 0.4264
+          },
+          "gamma_1.0": {
+            "stabilize": {
+              "radial_action_mean": 0.2934,
+              "cosine_pullback_mean": 0.237,
+              "retention_rate_diag": 0.2969
+            },
+            "backfire": {
+              "radial_action_mean": 0.3004,
+              "cosine_pullback_mean": 0.2481,
+              "retention_rate_diag": 0.3379
+            },
+            "mismatch": {
+              "radial_action_mean": 0.3007,
+              "cosine_pullback_mean": 0.2157,
+              "retention_rate_diag": 0.3125
+            },
+            "parkinsons_a_polished_rho": 0.4004,
+            "parkinsons_a_plain_rho": 0.416
+          }
+        }
+      },
+      "granite": {
+        "slots_all512": {
+          "stabilize": {
+            "radial_action_mean": 0.1961,
+            "radial_action_median": 0.1807,
+            "radial_action_sd": 0.0775,
+            "cosine_pullback_mean": 0.154,
+            "cosine_pullback_sd": 0.2991,
+            "retention_rate_diag": 0.1523,
+            "transmutation_rate_offdiag": 0.8477,
+            "soft_retention_diag": 0.1474
+          },
+          "backfire": {
+            "radial_action_mean": 0.2084,
+            "radial_action_median": 0.1977,
+            "radial_action_sd": 0.0814,
+            "cosine_pullback_mean": 0.1883,
+            "cosine_pullback_sd": 0.2947,
+            "retention_rate_diag": 0.2129,
+            "transmutation_rate_offdiag": 0.7871,
+            "soft_retention_diag": 0.1819
+          },
+          "mismatch": {
+            "radial_action_mean": 0.2042,
+            "radial_action_median": 0.1849,
+            "radial_action_sd": 0.0839,
+            "cosine_pullback_mean": 0.0658,
+            "cosine_pullback_sd": 0.2919,
+            "retention_rate_diag": 0.1016,
+            "transmutation_rate_offdiag": 0.8984,
+            "soft_retention_diag": 0.0988,
+            "jump_to_designed_mismatch_arch_rate": 0.1426
+          }
+        },
+        "slots_matched_pa64": {
+          "stabilize": {
+            "radial_action_mean": 0.2482,
+            "cosine_pullback_mean": 0.0968
+          },
+          "backfire": {
+            "radial_action_mean": 0.2486,
+            "cosine_pullback_mean": 0.1041
+          },
+          "mismatch": {
+            "radial_action_mean": 0.2661,
+            "cosine_pullback_mean": -0.0202
+          },
+          "placebo_polished": {
+            "radial_action_mean": 0.2586,
+            "radial_action_sd": 0.0945,
+            "cosine_pullback_mean": 0.0802,
+            "cosine_pullback_sd": 0.3254,
+            "retention_rate_diag": 0.2031,
+            "soft_retention_diag": 0.1534
+          },
+          "placebo_plain": {
+            "radial_action_mean": 0.2691,
+            "radial_action_sd": 0.0992,
+            "cosine_pullback_mean": 0.092,
+            "cosine_pullback_sd": 0.2968,
+            "retention_rate_diag": 0.1406,
+            "soft_retention_diag": 0.1119
+          }
+        },
+        "paired_wilcoxon_tests": {
+          "all512_stab_vs_back_rho_diff": -0.0123,
+          "all512_stab_vs_back_rho_p": 1.784e-07,
+          "all512_stab_vs_back_cos_diff": -0.0343,
+          "all512_stab_vs_back_cos_p": 0.003807,
+          "all512_back_vs_mis_cos_diff": 0.1225,
+          "all512_back_vs_mis_cos_p": 1.824e-20,
+          "pa64_polished_vs_plain_rho_diff": -0.0104,
+          "pa64_polished_vs_plain_rho_p": 0.2087,
+          "pa64_polished_vs_plain_cos_diff": -0.0118,
+          "pa64_polished_vs_plain_cos_p": 0.8883,
+          "pa64_soft_T_mean_abs_diff": 0.067
+        },
+        "gamma_trajectory_consistency": {
+          "gamma_0.5": {
+            "stabilize": {
+              "radial_action_mean": 0.5577,
+              "cosine_pullback_mean": 0.9738,
+              "retention_rate_diag": 0.7988
+            },
+            "backfire": {
+              "radial_action_mean": 0.563,
+              "cosine_pullback_mean": 0.9717,
+              "retention_rate_diag": 0.8066
+            },
+            "mismatch": {
+              "radial_action_mean": 0.5513,
+              "cosine_pullback_mean": 0.9712,
+              "retention_rate_diag": 0.7852
+            },
+            "parkinsons_a_polished_rho": 0.6128,
+            "parkinsons_a_plain_rho": 0.6253
+          },
+          "gamma_0.8": {
+            "stabilize": {
+              "radial_action_mean": 0.3489,
+              "cosine_pullback_mean": 0.7093,
+              "retention_rate_diag": 0.6113
+            },
+            "backfire": {
+              "radial_action_mean": 0.3596,
+              "cosine_pullback_mean": 0.7117,
+              "retention_rate_diag": 0.6387
+            },
+            "mismatch": {
+              "radial_action_mean": 0.345,
+              "cosine_pullback_mean": 0.6812,
+              "retention_rate_diag": 0.5117
+            },
+            "parkinsons_a_polished_rho": 0.4594,
+            "parkinsons_a_plain_rho": 0.4963
+          },
+          "gamma_1.0": {
+            "stabilize": {
+              "radial_action_mean": 0.3136,
+              "cosine_pullback_mean": 0.221,
+              "retention_rate_diag": 0.3047
+            },
+            "backfire": {
+              "radial_action_mean": 0.3243,
+              "cosine_pullback_mean": 0.2409,
+              "retention_rate_diag": 0.3672
+            },
+            "mismatch": {
+              "radial_action_mean": 0.3171,
+              "cosine_pullback_mean": 0.1839,
+              "retention_rate_diag": 0.2617
+            },
+            "parkinsons_a_polished_rho": 0.4453,
+            "parkinsons_a_plain_rho": 0.5002
+          }
+        }
+      },
+      "consensus": {
+        "slots_all512": {
+          "stabilize": {
+            "radial_action_mean": 0.1567,
+            "radial_action_median": 0.1457,
+            "radial_action_sd": 0.0642,
+            "cosine_pullback_mean": 0.1341,
+            "cosine_pullback_sd": 0.284,
+            "retention_rate_diag": 0.1602,
+            "transmutation_rate_offdiag": 0.8398,
+            "soft_retention_diag": 0.148
+          },
+          "backfire": {
+            "radial_action_mean": 0.1678,
+            "radial_action_median": 0.1566,
+            "radial_action_sd": 0.0649,
+            "cosine_pullback_mean": 0.1673,
+            "cosine_pullback_sd": 0.286,
+            "retention_rate_diag": 0.2266,
+            "transmutation_rate_offdiag": 0.7734,
+            "soft_retention_diag": 0.1838
+          },
+          "mismatch": {
+            "radial_action_mean": 0.1687,
+            "radial_action_median": 0.1526,
+            "radial_action_sd": 0.0693,
+            "cosine_pullback_mean": 0.0485,
+            "cosine_pullback_sd": 0.2831,
+            "retention_rate_diag": 0.0801,
+            "transmutation_rate_offdiag": 0.9199,
+            "soft_retention_diag": 0.1004,
+            "jump_to_designed_mismatch_arch_rate": 0.1445
+          }
+        },
+        "slots_matched_pa64": {
+          "stabilize": {
+            "radial_action_mean": 0.2001,
+            "cosine_pullback_mean": 0.1024
+          },
+          "backfire": {
+            "radial_action_mean": 0.1996,
+            "cosine_pullback_mean": 0.1191
+          },
+          "mismatch": {
+            "radial_action_mean": 0.2237,
+            "cosine_pullback_mean": -0.0241
+          },
+          "placebo_polished": {
+            "radial_action_mean": 0.2029,
+            "radial_action_sd": 0.067,
+            "cosine_pullback_mean": 0.1096,
+            "cosine_pullback_sd": 0.2686,
+            "retention_rate_diag": 0.2188,
+            "soft_retention_diag": 0.1519
+          },
+          "placebo_plain": {
+            "radial_action_mean": 0.2139,
+            "radial_action_sd": 0.0761,
+            "cosine_pullback_mean": 0.0682,
+            "cosine_pullback_sd": 0.2494,
+            "retention_rate_diag": 0.0938,
+            "soft_retention_diag": 0.1053
+          }
+        },
+        "paired_wilcoxon_tests": {
+          "all512_stab_vs_back_rho_diff": -0.0111,
+          "all512_stab_vs_back_rho_p": 3.765e-10,
+          "all512_stab_vs_back_cos_diff": -0.0332,
+          "all512_stab_vs_back_cos_p": 0.002429,
+          "all512_back_vs_mis_cos_diff": 0.1188,
+          "all512_back_vs_mis_cos_p": 2.32e-23,
+          "pa64_polished_vs_plain_rho_diff": -0.011,
+          "pa64_polished_vs_plain_rho_p": 0.2339,
+          "pa64_polished_vs_plain_cos_diff": 0.0414,
+          "pa64_polished_vs_plain_cos_p": 0.3094,
+          "pa64_soft_T_mean_abs_diff": 0.0701
+        },
+        "gamma_trajectory_consistency": {
+          "gamma_0.5": {
+            "stabilize": {
+              "radial_action_mean": 0.5528,
+              "cosine_pullback_mean": 0.9798,
+              "retention_rate_diag": 0.8184
+            },
+            "backfire": {
+              "radial_action_mean": 0.557,
+              "cosine_pullback_mean": 0.9783,
+              "retention_rate_diag": 0.8184
+            },
+            "mismatch": {
+              "radial_action_mean": 0.5481,
+              "cosine_pullback_mean": 0.9775,
+              "retention_rate_diag": 0.8047
+            },
+            "parkinsons_a_polished_rho": 0.6026,
+            "parkinsons_a_plain_rho": 0.6087
+          },
+          "gamma_0.8": {
+            "stabilize": {
+              "radial_action_mean": 0.3326,
+              "cosine_pullback_mean": 0.7408,
+              "retention_rate_diag": 0.6426
+            },
+            "backfire": {
+              "radial_action_mean": 0.3418,
+              "cosine_pullback_mean": 0.7393,
+              "retention_rate_diag": 0.6738
+            },
+            "mismatch": {
+              "radial_action_mean": 0.3304,
+              "cosine_pullback_mean": 0.7177,
+              "retention_rate_diag": 0.5957
+            },
+            "parkinsons_a_polished_rho": 0.4302,
+            "parkinsons_a_plain_rho": 0.4543
+          },
+          "gamma_1.0": {
+            "stabilize": {
+              "radial_action_mean": 0.2849,
+              "cosine_pullback_mean": 0.2417,
+              "retention_rate_diag": 0.3359
+            },
+            "backfire": {
+              "radial_action_mean": 0.2937,
+              "cosine_pullback_mean": 0.2629,
+              "retention_rate_diag": 0.3691
+            },
+            "mismatch": {
+              "radial_action_mean": 0.289,
+              "cosine_pullback_mean": 0.2069,
+              "retention_rate_diag": 0.293
+            },
+            "parkinsons_a_polished_rho": 0.4024,
+            "parkinsons_a_plain_rho": 0.4414
+          }
+        }
+      }
+    },
+    "matrices": {
+      "qwen_hard_all512": {
+        "stabilize": [
+          [
+            0.0938,
+            0.0469,
+            0.125,
+            0.1562,
+            0.1875,
+            0.1094,
+            0.0938,
+            0.1875
+          ],
+          [
+            0.1094,
+            0.2031,
+            0.1094,
+            0.1719,
+            0.125,
+            0.1562,
+            0.0781,
+            0.0469
+          ],
+          [
+            0.1094,
+            0.1406,
+            0.2031,
+            0.1562,
+            0.0938,
+            0.1406,
+            0.0625,
+            0.0938
+          ],
+          [
+            0.2031,
+            0.0469,
+            0.0938,
+            0.1875,
+            0.1875,
+            0.125,
+            0.0469,
+            0.1094
+          ],
+          [
+            0.1406,
+            0.1719,
+            0.1719,
+            0.1094,
+            0.0938,
+            0.1562,
+            0.0469,
+            0.1094
+          ],
+          [
+            0.0625,
+            0.1562,
+            0.0938,
+            0.1094,
+            0.2656,
+            0.0625,
+            0.0938,
+            0.1562
+          ],
+          [
+            0.1094,
+            0.125,
+            0.1562,
+            0.2344,
+            0.1562,
+            0.1094,
+            0.0625,
+            0.0469
+          ],
+          [
+            0.1406,
+            0.125,
+            0.125,
+            0.1562,
+            0.1094,
+            0.0625,
+            0.1094,
+            0.1719
+          ]
+        ],
+        "backfire": [
+          [
+            0.0781,
+            0.125,
+            0.0469,
+            0.125,
+            0.2031,
+            0.0781,
+            0.0469,
+            0.2969
+          ],
+          [
+            0.1406,
+            0.1875,
+            0.1094,
+            0.1562,
+            0.0938,
+            0.0938,
+            0.0938,
+            0.125
+          ],
+          [
+            0.0625,
+            0.1406,
+            0.2344,
+            0.1719,
+            0.0625,
+            0.0625,
+            0.0312,
+            0.2344
+          ],
+          [
+            0.0938,
+            0.1719,
+            0.125,
+            0.2031,
+            0.0938,
+            0.1094,
+            0.0781,
+            0.125
+          ],
+          [
+            0.1875,
+            0.1406,
+            0.1406,
+            0.0781,
+            0.125,
+            0.1406,
+            0.1094,
+            0.0781
+          ],
+          [
+            0.0469,
+            0.0469,
+            0.0625,
+            0.1406,
+            0.1719,
+            0.0156,
+            0.3594,
+            0.1562
+          ],
+          [
+            0.1562,
+            0.25,
+            0.0781,
+            0.0625,
+            0.125,
+            0.1406,
+            0.125,
+            0.0625
+          ],
+          [
+            0.0938,
+            0.0156,
+            0.0469,
+            0.4062,
+            0.0625,
+            0.0469,
+            0.1719,
+            0.1562
+          ]
+        ],
+        "mismatch": [
+          [
+            0.0938,
+            0.1406,
+            0.0625,
+            0.0625,
+            0.2656,
+            0.1719,
+            0.0625,
+            0.1406
+          ],
+          [
+            0.1406,
+            0.0938,
+            0.0625,
+            0.2031,
+            0.2031,
+            0.1094,
+            0.125,
+            0.0625
+          ],
+          [
+            0.125,
+            0.125,
+            0.2344,
+            0.0312,
+            0.0625,
+            0.1094,
+            0.1094,
+            0.2031
+          ],
+          [
+            0.2969,
+            0.2031,
+            0.0469,
+            0.1562,
+            0.0625,
+            0.0938,
+            0.0781,
+            0.0625
+          ],
+          [
+            0.125,
+            0.1094,
+            0.125,
+            0.125,
+            0.1094,
+            0.2344,
+            0.0625,
+            0.1094
+          ],
+          [
+            0.1094,
+            0.0781,
+            0.1406,
+            0.1562,
+            0.1406,
+            0.1094,
+            0.2188,
+            0.0469
+          ],
+          [
+            0.1562,
+            0.2031,
+            0.1562,
+            0.0312,
+            0.25,
+            0.0312,
+            0.0938,
+            0.0781
+          ],
+          [
+            0.0625,
+            0.0469,
+            0.1094,
+            0.375,
+            0.125,
+            0.1406,
+            0.0625,
+            0.0781
+          ]
+        ]
+      },
+      "qwen_soft_all512": {
+        "stabilize": [
+          [
+            0.1357,
+            0.0922,
+            0.1165,
+            0.1185,
+            0.138,
+            0.1193,
+            0.1035,
+            0.1763
+          ],
+          [
+            0.1201,
+            0.1616,
+            0.1032,
+            0.1351,
+            0.1309,
+            0.1395,
+            0.1219,
+            0.0876
+          ],
+          [
+            0.1012,
+            0.1668,
+            0.1563,
+            0.1677,
+            0.0991,
+            0.1158,
+            0.0775,
+            0.1156
+          ],
+          [
+            0.1774,
+            0.0768,
+            0.1003,
+            0.1783,
+            0.1467,
+            0.1098,
+            0.0838,
+            0.1269
+          ],
+          [
+            0.119,
+            0.1741,
+            0.1396,
+            0.0967,
+            0.1233,
+            0.1322,
+            0.0954,
+            0.1198
+          ],
+          [
+            0.1067,
+            0.138,
+            0.0921,
+            0.1043,
+            0.1754,
+            0.0918,
+            0.1388,
+            0.1528
+          ],
+          [
+            0.1093,
+            0.1487,
+            0.1213,
+            0.1756,
+            0.1161,
+            0.1349,
+            0.0997,
+            0.0944
+          ],
+          [
+            0.1066,
+            0.1035,
+            0.1366,
+            0.1562,
+            0.1129,
+            0.0863,
+            0.1395,
+            0.1582
+          ]
+        ],
+        "backfire": [
+          [
+            0.152,
+            0.1045,
+            0.084,
+            0.1257,
+            0.1668,
+            0.085,
+            0.0771,
+            0.2049
+          ],
+          [
+            0.1509,
+            0.1933,
+            0.096,
+            0.1315,
+            0.104,
+            0.0972,
+            0.0906,
+            0.1367
+          ],
+          [
+            0.0852,
+            0.152,
+            0.2023,
+            0.1406,
+            0.0748,
+            0.0999,
+            0.0561,
+            0.1891
+          ],
+          [
+            0.1059,
+            0.1416,
+            0.1146,
+            0.1804,
+            0.0961,
+            0.1253,
+            0.0952,
+            0.1409
+          ],
+          [
+            0.1436,
+            0.129,
+            0.124,
+            0.1005,
+            0.1321,
+            0.1542,
+            0.1303,
+            0.0864
+          ],
+          [
+            0.0792,
+            0.0996,
+            0.0977,
+            0.143,
+            0.1602,
+            0.0854,
+            0.2514,
+            0.0834
+          ],
+          [
+            0.1234,
+            0.1755,
+            0.0988,
+            0.0933,
+            0.1224,
+            0.1629,
+            0.1293,
+            0.0943
+          ],
+          [
+            0.1473,
+            0.0602,
+            0.0742,
+            0.2302,
+            0.089,
+            0.0835,
+            0.1451,
+            0.1705
+          ]
+        ],
+        "mismatch": [
+          [
+            0.1301,
+            0.1393,
+            0.1141,
+            0.075,
+            0.1751,
+            0.1333,
+            0.1085,
+            0.1246
+          ],
+          [
+            0.1176,
+            0.1244,
+            0.1032,
+            0.1537,
+            0.1575,
+            0.1194,
+            0.1328,
+            0.0913
+          ],
+          [
+            0.1413,
+            0.1127,
+            0.1623,
+            0.095,
+            0.0994,
+            0.1131,
+            0.1152,
+            0.161
+          ],
+          [
+            0.1825,
+            0.1373,
+            0.0952,
+            0.1232,
+            0.0875,
+            0.1363,
+            0.1223,
+            0.1156
+          ],
+          [
+            0.1166,
+            0.1059,
+            0.1391,
+            0.1078,
+            0.1227,
+            0.1905,
+            0.1206,
+            0.0969
+          ],
+          [
+            0.1004,
+            0.124,
+            0.1426,
+            0.1302,
+            0.1243,
+            0.1042,
+            0.1791,
+            0.0951
+          ],
+          [
+            0.1526,
+            0.1674,
+            0.1249,
+            0.0609,
+            0.1616,
+            0.1089,
+            0.1154,
+            0.1083
+          ],
+          [
+            0.1045,
+            0.0714,
+            0.1287,
+            0.2569,
+            0.1074,
+            0.1165,
+            0.108,
+            0.1066
+          ]
+        ]
+      },
+      "granite_hard_all512": {
+        "stabilize": [
+          [
+            0.1094,
+            0.0469,
+            0.0469,
+            0.125,
+            0.1719,
+            0.1719,
+            0.0469,
+            0.2812
+          ],
+          [
+            0.0469,
+            0.125,
+            0.125,
+            0.2031,
+            0.1875,
+            0.1562,
+            0.0469,
+            0.1094
+          ],
+          [
+            0.0781,
+            0.1875,
+            0.1406,
+            0.1406,
+            0.1406,
+            0.0781,
+            0.1875,
+            0.0469
+          ],
+          [
+            0.125,
+            0.2188,
+            0.0938,
+            0.1562,
+            0.0625,
+            0.0938,
+            0.1562,
+            0.0938
+          ],
+          [
+            0.0312,
+            0.0625,
+            0.1094,
+            0.1719,
+            0.2188,
+            0.2656,
+            0.0938,
+            0.0469
+          ],
+          [
+            0.0469,
+            0.0938,
+            0.1094,
+            0.0781,
+            0.2812,
+            0.125,
+            0.0938,
+            0.1719
+          ],
+          [
+            0.125,
+            0.125,
+            0.125,
+            0.1719,
+            0.1719,
+            0.1406,
+            0.0625,
+            0.0781
+          ],
+          [
+            0.1094,
+            0.0781,
+            0.1406,
+            0.1562,
+            0.125,
+            0.0781,
+            0.0312,
+            0.2812
+          ]
+        ],
+        "backfire": [
+          [
+            0.125,
+            0.0625,
+            0.0156,
+            0.1406,
+            0.2031,
+            0.1406,
+            0.0469,
+            0.2656
+          ],
+          [
+            0.0781,
+            0.0938,
+            0.1094,
+            0.1875,
+            0.1562,
+            0.1406,
+            0.125,
+            0.1094
+          ],
+          [
+            0.0312,
+            0.1094,
+            0.2969,
+            0.1719,
+            0.1406,
+            0.0469,
+            0.1406,
+            0.0625
+          ],
+          [
+            0.0156,
+            0.25,
+            0.0938,
+            0.2812,
+            0.0938,
+            0.0781,
+            0.0781,
+            0.1094
+          ],
+          [
+            0.0312,
+            0.1094,
+            0.0625,
+            0.125,
+            0.125,
+            0.2812,
+            0.0781,
+            0.1875
+          ],
+          [
+            0.0938,
+            0.0938,
+            0.0469,
+            0.1094,
+            0.2031,
+            0.1875,
+            0.2031,
+            0.0625
+          ],
+          [
+            0.125,
+            0.2188,
+            0.0938,
+            0.0469,
+            0.1562,
+            0.1406,
+            0.125,
+            0.0938
+          ],
+          [
+            0.1562,
+            0.0938,
+            0.0312,
+            0.1094,
+            0.0312,
+            0.0625,
+            0.0469,
+            0.4688
+          ]
+        ],
+        "mismatch": [
+          [
+            0.0781,
+            0.1406,
+            0.125,
+            0.0938,
+            0.25,
+            0.0938,
+            0.0781,
+            0.1406
+          ],
+          [
+            0.0625,
+            0.0781,
+            0.1406,
+            0.1875,
+            0.2188,
+            0.1562,
+            0.0156,
+            0.1406
+          ],
+          [
+            0.25,
+            0.0781,
+            0.0625,
+            0.1094,
+            0.0,
+            0.0469,
+            0.2969,
+            0.1562
+          ],
+          [
+            0.0156,
+            0.1094,
+            0.1094,
+            0.2344,
+            0.0938,
+            0.1406,
+            0.2031,
+            0.0938
+          ],
+          [
+            0.0,
+            0.1562,
+            0.1875,
+            0.125,
+            0.125,
+            0.2344,
+            0.0781,
+            0.0938
+          ],
+          [
+            0.0156,
+            0.0781,
+            0.0938,
+            0.2031,
+            0.3281,
+            0.0156,
+            0.1875,
+            0.0781
+          ],
+          [
+            0.0938,
+            0.0938,
+            0.1562,
+            0.1094,
+            0.1562,
+            0.125,
+            0.125,
+            0.1406
+          ],
+          [
+            0.0938,
+            0.0781,
+            0.1094,
+            0.1719,
+            0.1406,
+            0.125,
+            0.1875,
+            0.0938
+          ]
+        ]
+      },
+      "granite_soft_all512": {
+        "stabilize": [
+          [
+            0.1484,
+            0.0891,
+            0.0824,
+            0.1316,
+            0.1512,
+            0.132,
+            0.0644,
+            0.2008
+          ],
+          [
+            0.0664,
+            0.1354,
+            0.1367,
+            0.1573,
+            0.1709,
+            0.1444,
+            0.0873,
+            0.1016
+          ],
+          [
+            0.0938,
+            0.1609,
+            0.1338,
+            0.1583,
+            0.1449,
+            0.0824,
+            0.1576,
+            0.0684
+          ],
+          [
+            0.1307,
+            0.1626,
+            0.0838,
+            0.15,
+            0.0656,
+            0.1091,
+            0.144,
+            0.1541
+          ],
+          [
+            0.0595,
+            0.0914,
+            0.1725,
+            0.1213,
+            0.1642,
+            0.1986,
+            0.1089,
+            0.0835
+          ],
+          [
+            0.0951,
+            0.1107,
+            0.1184,
+            0.0946,
+            0.212,
+            0.1216,
+            0.0903,
+            0.1573
+          ],
+          [
+            0.1186,
+            0.1161,
+            0.1388,
+            0.1289,
+            0.1472,
+            0.1458,
+            0.123,
+            0.0817
+          ],
+          [
+            0.1154,
+            0.0869,
+            0.1396,
+            0.165,
+            0.1197,
+            0.1064,
+            0.0644,
+            0.2026
+          ]
+        ],
+        "backfire": [
+          [
+            0.1525,
+            0.0888,
+            0.0635,
+            0.126,
+            0.1617,
+            0.1237,
+            0.0724,
+            0.2113
+          ],
+          [
+            0.1038,
+            0.1298,
+            0.115,
+            0.1625,
+            0.1206,
+            0.1393,
+            0.1038,
+            0.1252
+          ],
+          [
+            0.0686,
+            0.1023,
+            0.2415,
+            0.1702,
+            0.1517,
+            0.07,
+            0.1164,
+            0.0794
+          ],
+          [
+            0.0532,
+            0.1744,
+            0.1361,
+            0.2226,
+            0.1064,
+            0.0948,
+            0.1066,
+            0.1059
+          ],
+          [
+            0.1053,
+            0.127,
+            0.078,
+            0.1022,
+            0.1242,
+            0.207,
+            0.1019,
+            0.1544
+          ],
+          [
+            0.1106,
+            0.1091,
+            0.1093,
+            0.0979,
+            0.196,
+            0.1323,
+            0.1495,
+            0.0955
+          ],
+          [
+            0.1218,
+            0.1849,
+            0.096,
+            0.0818,
+            0.1404,
+            0.1436,
+            0.1377,
+            0.0938
+          ],
+          [
+            0.1908,
+            0.0838,
+            0.0572,
+            0.1165,
+            0.0682,
+            0.082,
+            0.087,
+            0.3145
+          ]
+        ],
+        "mismatch": [
+          [
+            0.1023,
+            0.1434,
+            0.1339,
+            0.0735,
+            0.1723,
+            0.1251,
+            0.1164,
+            0.1331
+          ],
+          [
+            0.1188,
+            0.0713,
+            0.1232,
+            0.1332,
+            0.1693,
+            0.141,
+            0.072,
+            0.1711
+          ],
+          [
+            0.19,
+            0.1078,
+            0.0548,
+            0.1221,
+            0.0438,
+            0.092,
+            0.2068,
+            0.1828
+          ],
+          [
+            0.0884,
+            0.1349,
+            0.129,
+            0.1587,
+            0.0997,
+            0.1282,
+            0.1618,
+            0.0994
+          ],
+          [
+            0.0821,
+            0.1463,
+            0.1414,
+            0.0974,
+            0.1152,
+            0.1972,
+            0.1236,
+            0.0968
+          ],
+          [
+            0.0908,
+            0.107,
+            0.116,
+            0.1474,
+            0.2322,
+            0.0649,
+            0.1325,
+            0.1092
+          ],
+          [
+            0.1179,
+            0.1322,
+            0.1334,
+            0.1104,
+            0.1498,
+            0.1206,
+            0.1098,
+            0.1261
+          ],
+          [
+            0.127,
+            0.104,
+            0.1115,
+            0.1457,
+            0.1357,
+            0.1169,
+            0.1461,
+            0.1132
+          ]
+        ]
+      },
+      "consensus_hard_all512": {
+        "stabilize": [
+          [
+            0.1094,
+            0.0625,
+            0.0312,
+            0.1562,
+            0.25,
+            0.125,
+            0.0312,
+            0.2344
+          ],
+          [
+            0.0781,
+            0.1562,
+            0.1719,
+            0.1875,
+            0.1562,
+            0.125,
+            0.0312,
+            0.0938
+          ],
+          [
+            0.1562,
+            0.1562,
+            0.1719,
+            0.2188,
+            0.1094,
+            0.0625,
+            0.0625,
+            0.0625
+          ],
+          [
+            0.1562,
+            0.125,
+            0.0938,
+            0.2031,
+            0.0781,
+            0.1094,
+            0.0938,
+            0.1406
+          ],
+          [
+            0.0156,
+            0.1094,
+            0.2188,
+            0.1094,
+            0.2031,
+            0.2344,
+            0.0312,
+            0.0781
+          ],
+          [
+            0.0469,
+            0.0781,
+            0.0781,
+            0.0469,
+            0.3594,
+            0.0938,
+            0.0781,
+            0.2188
+          ],
+          [
+            0.1562,
+            0.1094,
+            0.125,
+            0.1406,
+            0.1875,
+            0.1094,
+            0.0781,
+            0.0938
+          ],
+          [
+            0.1094,
+            0.0625,
+            0.125,
+            0.1719,
+            0.1094,
+            0.0781,
+            0.0781,
+            0.2656
+          ]
+        ],
+        "backfire": [
+          [
+            0.1719,
+            0.0625,
+            0.0,
+            0.1562,
+            0.2344,
+            0.0781,
+            0.0469,
+            0.25
+          ],
+          [
+            0.0938,
+            0.25,
+            0.0625,
+            0.1562,
+            0.1094,
+            0.1406,
+            0.0469,
+            0.1406
+          ],
+          [
+            0.0781,
+            0.0938,
+            0.3281,
+            0.1719,
+            0.0938,
+            0.0625,
+            0.0312,
+            0.1406
+          ],
+          [
+            0.0312,
+            0.1875,
+            0.1406,
+            0.2969,
+            0.0781,
+            0.0938,
+            0.0469,
+            0.125
+          ],
+          [
+            0.0938,
+            0.125,
+            0.0312,
+            0.125,
+            0.1875,
+            0.2812,
+            0.0781,
+            0.0781
+          ],
+          [
+            0.0625,
+            0.0938,
+            0.0469,
+            0.125,
+            0.25,
+            0.0938,
+            0.2812,
+            0.0469
+          ],
+          [
+            0.1406,
+            0.2344,
+            0.0469,
+            0.0625,
+            0.1562,
+            0.1719,
+            0.1406,
+            0.0469
+          ],
+          [
+            0.1719,
+            0.0469,
+            0.0312,
+            0.1875,
+            0.0625,
+            0.0469,
+            0.1094,
+            0.3438
+          ]
+        ],
+        "mismatch": [
+          [
+            0.0469,
+            0.1719,
+            0.1094,
+            0.0312,
+            0.25,
+            0.1562,
+            0.0938,
+            0.1406
+          ],
+          [
+            0.0781,
+            0.0469,
+            0.0938,
+            0.1719,
+            0.2812,
+            0.1094,
+            0.0312,
+            0.1875
+          ],
+          [
+            0.2344,
+            0.0938,
+            0.0781,
+            0.0781,
+            0.0156,
+            0.0625,
+            0.2344,
+            0.2031
+          ],
+          [
+            0.0625,
+            0.125,
+            0.0625,
+            0.1562,
+            0.1562,
+            0.1875,
+            0.1875,
+            0.0625
+          ],
+          [
+            0.0625,
+            0.1094,
+            0.1875,
+            0.1094,
+            0.1094,
+            0.2656,
+            0.0781,
+            0.0781
+          ],
+          [
+            0.0625,
+            0.0781,
+            0.0938,
+            0.125,
+            0.2656,
+            0.0781,
+            0.1562,
+            0.1406
+          ],
+          [
+            0.0781,
+            0.1719,
+            0.1562,
+            0.0781,
+            0.25,
+            0.0781,
+            0.0625,
+            0.125
+          ],
+          [
+            0.1094,
+            0.0469,
+            0.125,
+            0.3125,
+            0.1094,
+            0.1094,
+            0.125,
+            0.0625
+          ]
+        ]
+      },
+      "consensus_soft_all512": {
+        "stabilize": [
+          [
+            0.1554,
+            0.0903,
+            0.0833,
+            0.1229,
+            0.1572,
+            0.1167,
+            0.0774,
+            0.1967
+          ],
+          [
+            0.083,
+            0.1432,
+            0.1249,
+            0.1534,
+            0.1652,
+            0.1433,
+            0.0916,
+            0.0954
+          ],
+          [
+            0.0912,
+            0.1651,
+            0.1577,
+            0.1801,
+            0.1279,
+            0.0918,
+            0.1053,
+            0.0809
+          ],
+          [
+            0.1526,
+            0.1187,
+            0.0961,
+            0.1736,
+            0.0954,
+            0.1173,
+            0.1126,
+            0.1338
+          ],
+          [
+            0.0635,
+            0.1181,
+            0.1649,
+            0.1114,
+            0.1615,
+            0.1978,
+            0.0951,
+            0.0876
+          ],
+          [
+            0.097,
+            0.1092,
+            0.106,
+            0.0778,
+            0.2245,
+            0.1027,
+            0.098,
+            0.1848
+          ],
+          [
+            0.1201,
+            0.1277,
+            0.1249,
+            0.141,
+            0.1438,
+            0.1432,
+            0.1014,
+            0.0979
+          ],
+          [
+            0.1047,
+            0.0857,
+            0.1399,
+            0.1719,
+            0.115,
+            0.1019,
+            0.0922,
+            0.1886
+          ]
+        ],
+        "backfire": [
+          [
+            0.1673,
+            0.0834,
+            0.061,
+            0.1325,
+            0.1743,
+            0.0921,
+            0.065,
+            0.2243
+          ],
+          [
+            0.1142,
+            0.1745,
+            0.097,
+            0.1506,
+            0.1244,
+            0.1183,
+            0.0807,
+            0.1404
+          ],
+          [
+            0.0786,
+            0.1128,
+            0.2538,
+            0.1729,
+            0.1129,
+            0.0839,
+            0.0655,
+            0.1196
+          ],
+          [
+            0.0609,
+            0.1528,
+            0.1326,
+            0.2342,
+            0.0983,
+            0.1107,
+            0.0904,
+            0.1201
+          ],
+          [
+            0.1207,
+            0.1294,
+            0.0952,
+            0.0969,
+            0.1357,
+            0.1963,
+            0.1096,
+            0.1163
+          ],
+          [
+            0.0943,
+            0.1034,
+            0.0984,
+            0.1103,
+            0.2016,
+            0.1064,
+            0.2103,
+            0.0753
+          ],
+          [
+            0.1311,
+            0.1872,
+            0.0859,
+            0.0748,
+            0.1363,
+            0.1663,
+            0.1282,
+            0.0903
+          ],
+          [
+            0.1863,
+            0.0636,
+            0.0561,
+            0.1641,
+            0.0727,
+            0.0839,
+            0.1031,
+            0.2704
+          ]
+        ],
+        "mismatch": [
+          [
+            0.1061,
+            0.136,
+            0.1186,
+            0.0652,
+            0.1855,
+            0.1418,
+            0.1148,
+            0.1319
+          ],
+          [
+            0.1137,
+            0.081,
+            0.1157,
+            0.1458,
+            0.189,
+            0.1243,
+            0.0909,
+            0.1395
+          ],
+          [
+            0.1853,
+            0.1109,
+            0.0875,
+            0.1145,
+            0.063,
+            0.096,
+            0.1619,
+            0.181
+          ],
+          [
+            0.1202,
+            0.1353,
+            0.1091,
+            0.1398,
+            0.0988,
+            0.1474,
+            0.1514,
+            0.098
+          ],
+          [
+            0.0947,
+            0.1211,
+            0.1494,
+            0.0985,
+            0.1094,
+            0.215,
+            0.1223,
+            0.0895
+          ],
+          [
+            0.0898,
+            0.1144,
+            0.1257,
+            0.1303,
+            0.2036,
+            0.0764,
+            0.1491,
+            0.1108
+          ],
+          [
+            0.1267,
+            0.1632,
+            0.1391,
+            0.0798,
+            0.1679,
+            0.1096,
+            0.1029,
+            0.1109
+          ],
+          [
+            0.1069,
+            0.0751,
+            0.1229,
+            0.2248,
+            0.1102,
+            0.1312,
+            0.1288,
+            0.1
+          ]
+        ]
+      },
+      "consensus_hard_noncs384": {
+        "stabilize": [
+          [
+            0.1042,
+            0.0625,
+            0.0208,
+            0.1875,
+            0.2083,
+            0.125,
+            0.0417,
+            0.25
+          ],
+          [
+            0.0625,
+            0.1667,
+            0.1458,
+            0.1875,
+            0.1875,
+            0.1667,
+            0.0417,
+            0.0417
+          ],
+          [
+            0.1875,
+            0.1667,
+            0.1667,
+            0.2083,
+            0.125,
+            0.0417,
+            0.0625,
+            0.0417
+          ],
+          [
+            0.1458,
+            0.0833,
+            0.0833,
+            0.25,
+            0.1042,
+            0.0833,
+            0.0833,
+            0.1667
+          ],
+          [
+            0.0208,
+            0.125,
+            0.2292,
+            0.1458,
+            0.2708,
+            0.0625,
+            0.0417,
+            0.1042
+          ],
+          [
+            0.0208,
+            0.1042,
+            0.1042,
+            0.0417,
+            0.2708,
+            0.125,
+            0.0833,
+            0.25
+          ],
+          [
+            0.2083,
+            0.0625,
+            0.1458,
+            0.1458,
+            0.1875,
+            0.1042,
+            0.0417,
+            0.1042
+          ],
+          [
+            0.1042,
+            0.0625,
+            0.1458,
+            0.1667,
+            0.1042,
+            0.1042,
+            0.0625,
+            0.25
+          ]
+        ],
+        "backfire": [
+          [
+            0.1458,
+            0.0625,
+            0.0,
+            0.1458,
+            0.2083,
+            0.0833,
+            0.0417,
+            0.3125
+          ],
+          [
+            0.0833,
+            0.3125,
+            0.0625,
+            0.1042,
+            0.125,
+            0.1667,
+            0.0625,
+            0.0833
+          ],
+          [
+            0.0625,
+            0.0833,
+            0.4167,
+            0.1458,
+            0.1042,
+            0.0417,
+            0.0417,
+            0.1042
+          ],
+          [
+            0.0417,
+            0.1458,
+            0.1042,
+            0.3542,
+            0.1042,
+            0.0417,
+            0.0625,
+            0.1458
+          ],
+          [
+            0.125,
+            0.1458,
+            0.0208,
+            0.1667,
+            0.25,
+            0.125,
+            0.0625,
+            0.1042
+          ],
+          [
+            0.0417,
+            0.1042,
+            0.0625,
+            0.1458,
+            0.1875,
+            0.125,
+            0.3125,
+            0.0208
+          ],
+          [
+            0.1667,
+            0.2083,
+            0.0417,
+            0.0625,
+            0.125,
+            0.2083,
+            0.1458,
+            0.0417
+          ],
+          [
+            0.1042,
+            0.0625,
+            0.0208,
+            0.25,
+            0.0625,
+            0.0625,
+            0.125,
+            0.3125
+          ]
+        ],
+        "mismatch": [
+          [
+            0.0625,
+            0.2083,
+            0.0833,
+            0.0,
+            0.2292,
+            0.1667,
+            0.0833,
+            0.1667
+          ],
+          [
+            0.0833,
+            0.0625,
+            0.0625,
+            0.125,
+            0.3542,
+            0.1042,
+            0.0,
+            0.2083
+          ],
+          [
+            0.2708,
+            0.1042,
+            0.0625,
+            0.1042,
+            0.0208,
+            0.0833,
+            0.2083,
+            0.1458
+          ],
+          [
+            0.0625,
+            0.0833,
+            0.0417,
+            0.1875,
+            0.2083,
+            0.125,
+            0.2292,
+            0.0625
+          ],
+          [
+            0.0625,
+            0.125,
+            0.2083,
+            0.1458,
+            0.1458,
+            0.1458,
+            0.0625,
+            0.1042
+          ],
+          [
+            0.0833,
+            0.0417,
+            0.125,
+            0.1042,
+            0.1667,
+            0.1042,
+            0.2083,
+            0.1667
+          ],
+          [
+            0.0625,
+            0.1667,
+            0.1458,
+            0.0625,
+            0.2708,
+            0.0833,
+            0.0625,
+            0.1458
+          ],
+          [
+            0.1042,
+            0.0417,
+            0.1458,
+            0.2083,
+            0.125,
+            0.125,
+            0.1667,
+            0.0833
+          ]
+        ]
+      },
+      "consensus_hard_optima128": {
+        "stabilize": [
+          [
+            0.125,
+            0.0625,
+            0.0625,
+            0.0625,
+            0.375,
+            0.125,
+            0.0,
+            0.1875
+          ],
+          [
+            0.125,
+            0.125,
+            0.25,
+            0.1875,
+            0.0625,
+            0.0,
+            0.0,
+            0.25
+          ],
+          [
+            0.0625,
+            0.125,
+            0.1875,
+            0.25,
+            0.0625,
+            0.125,
+            0.0625,
+            0.125
+          ],
+          [
+            0.1875,
+            0.25,
+            0.125,
+            0.0625,
+            0.0,
+            0.1875,
+            0.125,
+            0.0625
+          ],
+          [
+            0.0,
+            0.0625,
+            0.1875,
+            0.0,
+            0.0,
+            0.75,
+            0.0,
+            0.0
+          ],
+          [
+            0.125,
+            0.0,
+            0.0,
+            0.0625,
+            0.625,
+            0.0,
+            0.0625,
+            0.125
+          ],
+          [
+            0.0,
+            0.25,
+            0.0625,
+            0.125,
+            0.1875,
+            0.125,
+            0.1875,
+            0.0625
+          ],
+          [
+            0.125,
+            0.0625,
+            0.0625,
+            0.1875,
+            0.125,
+            0.0,
+            0.125,
+            0.3125
+          ]
+        ],
+        "backfire": [
+          [
+            0.25,
+            0.0625,
+            0.0,
+            0.1875,
+            0.3125,
+            0.0625,
+            0.0625,
+            0.0625
+          ],
+          [
+            0.125,
+            0.0625,
+            0.0625,
+            0.3125,
+            0.0625,
+            0.0625,
+            0.0,
+            0.3125
+          ],
+          [
+            0.125,
+            0.125,
+            0.0625,
+            0.25,
+            0.0625,
+            0.125,
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.3125,
+            0.25,
+            0.125,
+            0.0,
+            0.25,
+            0.0,
+            0.0625
+          ],
+          [
+            0.0,
+            0.0625,
+            0.0625,
+            0.0,
+            0.0,
+            0.75,
+            0.125,
+            0.0
+          ],
+          [
+            0.125,
+            0.0625,
+            0.0,
+            0.0625,
+            0.4375,
+            0.0,
+            0.1875,
+            0.125
+          ],
+          [
+            0.0625,
+            0.3125,
+            0.0625,
+            0.0625,
+            0.25,
+            0.0625,
+            0.125,
+            0.0625
+          ],
+          [
+            0.375,
+            0.0,
+            0.0625,
+            0.0,
+            0.0625,
+            0.0,
+            0.0625,
+            0.4375
+          ]
+        ],
+        "mismatch": [
+          [
+            0.0,
+            0.0625,
+            0.1875,
+            0.125,
+            0.3125,
+            0.125,
+            0.125,
+            0.0625
+          ],
+          [
+            0.0625,
+            0.0,
+            0.1875,
+            0.3125,
+            0.0625,
+            0.125,
+            0.125,
+            0.125
+          ],
+          [
+            0.125,
+            0.0625,
+            0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.3125,
+            0.375
+          ],
+          [
+            0.0625,
+            0.25,
+            0.125,
+            0.0625,
+            0.0,
+            0.375,
+            0.0625,
+            0.0625
+          ],
+          [
+            0.0625,
+            0.0625,
+            0.125,
+            0.0,
+            0.0,
+            0.625,
+            0.125,
+            0.0
+          ],
+          [
+            0.0,
+            0.1875,
+            0.0,
+            0.1875,
+            0.5625,
+            0.0,
+            0.0,
+            0.0625
+          ],
+          [
+            0.125,
+            0.1875,
+            0.1875,
+            0.125,
+            0.1875,
+            0.0625,
+            0.0625,
+            0.0625
+          ],
+          [
+            0.125,
+            0.0625,
+            0.0625,
+            0.625,
+            0.0625,
+            0.0625,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "consensus_soft_noncs384": {
+        "stabilize": [
+          [
+            0.1486,
+            0.0961,
+            0.0763,
+            0.1265,
+            0.1414,
+            0.1174,
+            0.087,
+            0.2068
+          ],
+          [
+            0.0751,
+            0.1593,
+            0.114,
+            0.1562,
+            0.1728,
+            0.1621,
+            0.0941,
+            0.0664
+          ],
+          [
+            0.0929,
+            0.168,
+            0.163,
+            0.1763,
+            0.1404,
+            0.0784,
+            0.1098,
+            0.0711
+          ],
+          [
+            0.1427,
+            0.0984,
+            0.0923,
+            0.1964,
+            0.1118,
+            0.0921,
+            0.1189,
+            0.1474
+          ],
+          [
+            0.0763,
+            0.1363,
+            0.1548,
+            0.135,
+            0.2037,
+            0.0962,
+            0.1017,
+            0.0959
+          ],
+          [
+            0.07,
+            0.1277,
+            0.1284,
+            0.0767,
+            0.1652,
+            0.129,
+            0.1044,
+            0.1986
+          ],
+          [
+            0.1413,
+            0.1117,
+            0.115,
+            0.1347,
+            0.1484,
+            0.1494,
+            0.09,
+            0.1095
+          ],
+          [
+            0.0964,
+            0.0923,
+            0.1519,
+            0.1705,
+            0.1022,
+            0.1179,
+            0.0843,
+            0.1844
+          ]
+        ],
+        "backfire": [
+          [
+            0.1701,
+            0.0814,
+            0.0588,
+            0.1245,
+            0.1507,
+            0.0996,
+            0.0712,
+            0.2437
+          ],
+          [
+            0.103,
+            0.1992,
+            0.099,
+            0.1366,
+            0.1355,
+            0.1288,
+            0.0875,
+            0.1104
+          ],
+          [
+            0.0661,
+            0.1139,
+            0.3011,
+            0.1652,
+            0.1196,
+            0.0723,
+            0.0651,
+            0.0968
+          ],
+          [
+            0.0554,
+            0.1268,
+            0.1357,
+            0.2682,
+            0.1188,
+            0.0759,
+            0.0936,
+            0.1256
+          ],
+          [
+            0.1455,
+            0.1287,
+            0.0863,
+            0.1198,
+            0.1689,
+            0.1133,
+            0.0995,
+            0.138
+          ],
+          [
+            0.0675,
+            0.1189,
+            0.1144,
+            0.1113,
+            0.1646,
+            0.1264,
+            0.2312,
+            0.0657
+          ],
+          [
+            0.15,
+            0.1741,
+            0.0811,
+            0.0651,
+            0.118,
+            0.1925,
+            0.1238,
+            0.0954
+          ],
+          [
+            0.1541,
+            0.0786,
+            0.0615,
+            0.1939,
+            0.0744,
+            0.0984,
+            0.1091,
+            0.2301
+          ]
+        ],
+        "mismatch": [
+          [
+            0.1154,
+            0.1409,
+            0.1011,
+            0.0651,
+            0.1626,
+            0.1433,
+            0.1199,
+            0.1516
+          ],
+          [
+            0.1177,
+            0.0798,
+            0.1013,
+            0.1359,
+            0.2142,
+            0.1289,
+            0.0774,
+            0.1449
+          ],
+          [
+            0.2027,
+            0.1033,
+            0.0804,
+            0.124,
+            0.0643,
+            0.0918,
+            0.1609,
+            0.1726
+          ],
+          [
+            0.1049,
+            0.1299,
+            0.0983,
+            0.1673,
+            0.1157,
+            0.1174,
+            0.1651,
+            0.1013
+          ],
+          [
+            0.1054,
+            0.1158,
+            0.1493,
+            0.126,
+            0.1292,
+            0.1616,
+            0.1069,
+            0.1057
+          ],
+          [
+            0.0974,
+            0.1056,
+            0.1377,
+            0.126,
+            0.1359,
+            0.0943,
+            0.1709,
+            0.1322
+          ],
+          [
+            0.1314,
+            0.1627,
+            0.1354,
+            0.0645,
+            0.1803,
+            0.1071,
+            0.097,
+            0.1216
+          ],
+          [
+            0.0967,
+            0.0813,
+            0.1349,
+            0.1829,
+            0.1201,
+            0.1449,
+            0.1411,
+            0.0982
+          ]
+        ]
+      },
+      "consensus_soft_optima128": {
+        "stabilize": [
+          [
+            0.1758,
+            0.0732,
+            0.1044,
+            0.1123,
+            0.2047,
+            0.1147,
+            0.0485,
+            0.1664
+          ],
+          [
+            0.1066,
+            0.0949,
+            0.1575,
+            0.1449,
+            0.1425,
+            0.0869,
+            0.0842,
+            0.1824
+          ],
+          [
+            0.0862,
+            0.1563,
+            0.1419,
+            0.1916,
+            0.0904,
+            0.1319,
+            0.0917,
+            0.11
+          ],
+          [
+            0.1821,
+            0.1793,
+            0.1077,
+            0.1055,
+            0.046,
+            0.1929,
+            0.0935,
+            0.0929
+          ],
+          [
+            0.0251,
+            0.0633,
+            0.1954,
+            0.0404,
+            0.0348,
+            0.5026,
+            0.0753,
+            0.0629
+          ],
+          [
+            0.1781,
+            0.0536,
+            0.0387,
+            0.0811,
+            0.4024,
+            0.0238,
+            0.0788,
+            0.1435
+          ],
+          [
+            0.0567,
+            0.176,
+            0.1548,
+            0.1598,
+            0.13,
+            0.1243,
+            0.1354,
+            0.0632
+          ],
+          [
+            0.1295,
+            0.0659,
+            0.1039,
+            0.1762,
+            0.1534,
+            0.0538,
+            0.1161,
+            0.2012
+          ]
+        ],
+        "backfire": [
+          [
+            0.1591,
+            0.0895,
+            0.0678,
+            0.1563,
+            0.2454,
+            0.0696,
+            0.0462,
+            0.1661
+          ],
+          [
+            0.1477,
+            0.1004,
+            0.0909,
+            0.1925,
+            0.0911,
+            0.0865,
+            0.0603,
+            0.2305
+          ],
+          [
+            0.1163,
+            0.1096,
+            0.112,
+            0.1959,
+            0.0929,
+            0.1186,
+            0.067,
+            0.1879
+          ],
+          [
+            0.0774,
+            0.2309,
+            0.1233,
+            0.132,
+            0.0371,
+            0.215,
+            0.0809,
+            0.1034
+          ],
+          [
+            0.0464,
+            0.1316,
+            0.1218,
+            0.0283,
+            0.0359,
+            0.4453,
+            0.1398,
+            0.0509
+          ],
+          [
+            0.1747,
+            0.0568,
+            0.0505,
+            0.1071,
+            0.3126,
+            0.0465,
+            0.1476,
+            0.1043
+          ],
+          [
+            0.0743,
+            0.2264,
+            0.1004,
+            0.1039,
+            0.191,
+            0.0875,
+            0.1417,
+            0.0748
+          ],
+          [
+            0.2829,
+            0.0186,
+            0.0398,
+            0.0747,
+            0.0676,
+            0.0402,
+            0.085,
+            0.3911
+          ]
+        ],
+        "mismatch": [
+          [
+            0.0783,
+            0.1213,
+            0.1712,
+            0.0655,
+            0.2542,
+            0.1374,
+            0.0996,
+            0.0725
+          ],
+          [
+            0.1018,
+            0.0847,
+            0.1589,
+            0.1754,
+            0.1136,
+            0.1105,
+            0.1317,
+            0.1235
+          ],
+          [
+            0.133,
+            0.1336,
+            0.1087,
+            0.0861,
+            0.059,
+            0.1086,
+            0.1648,
+            0.2062
+          ],
+          [
+            0.166,
+            0.1515,
+            0.1415,
+            0.0572,
+            0.0479,
+            0.2375,
+            0.1104,
+            0.088
+          ],
+          [
+            0.0627,
+            0.1368,
+            0.1498,
+            0.016,
+            0.0499,
+            0.3752,
+            0.1685,
+            0.0411
+          ],
+          [
+            0.0671,
+            0.1409,
+            0.0896,
+            0.1433,
+            0.4065,
+            0.0226,
+            0.0836,
+            0.0464
+          ],
+          [
+            0.1125,
+            0.1647,
+            0.1502,
+            0.1258,
+            0.1307,
+            0.1169,
+            0.1204,
+            0.0788
+          ],
+          [
+            0.1375,
+            0.0566,
+            0.0872,
+            0.3503,
+            0.0806,
+            0.0902,
+            0.0922,
+            0.1054
+          ]
+        ]
+      },
+      "consensus_parkinsons_a_hard": {
+        "placebo_polished": [
+          [
+            0.25,
+            0.0,
+            0.0,
+            0.125,
+            0.125,
+            0.0,
+            0.0,
+            0.5
+          ],
+          [
+            0.25,
+            0.0,
+            0.125,
+            0.25,
+            0.125,
+            0.0,
+            0.125,
+            0.125
+          ],
+          [
+            0.0,
+            0.0,
+            0.25,
+            0.0,
+            0.0,
+            0.125,
+            0.0,
+            0.625
+          ],
+          [
+            0.125,
+            0.375,
+            0.125,
+            0.25,
+            0.0,
+            0.125,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.25,
+            0.125,
+            0.0,
+            0.5,
+            0.125,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.125,
+            0.75,
+            0.0,
+            0.0,
+            0.125
+          ],
+          [
+            0.125,
+            0.0,
+            0.125,
+            0.25,
+            0.25,
+            0.0,
+            0.25,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.25,
+            0.0,
+            0.0,
+            0.75
+          ]
+        ],
+        "placebo_plain": [
+          [
+            0.25,
+            0.125,
+            0.25,
+            0.25,
+            0.125,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.125,
+            0.0,
+            0.25,
+            0.375,
+            0.125,
+            0.0,
+            0.125,
+            0.0
+          ],
+          [
+            0.25,
+            0.0,
+            0.25,
+            0.0,
+            0.0,
+            0.125,
+            0.375,
+            0.0
+          ],
+          [
+            0.125,
+            0.375,
+            0.0,
+            0.0,
+            0.125,
+            0.25,
+            0.125,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.375,
+            0.0,
+            0.0,
+            0.375,
+            0.25,
+            0.0
+          ],
+          [
+            0.125,
+            0.0,
+            0.0,
+            0.125,
+            0.75,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.375,
+            0.25,
+            0.0,
+            0.0,
+            0.125,
+            0.25,
+            0.0
+          ],
+          [
+            0.25,
+            0.125,
+            0.0,
+            0.125,
+            0.25,
+            0.0,
+            0.25,
+            0.0
+          ]
+        ]
+      },
+      "consensus_parkinsons_a_soft": {
+        "placebo_polished": [
+          [
+            0.1516,
+            0.03,
+            0.0987,
+            0.0878,
+            0.1705,
+            0.0812,
+            0.0579,
+            0.3223
+          ],
+          [
+            0.1301,
+            0.0216,
+            0.1154,
+            0.2765,
+            0.0992,
+            0.0435,
+            0.0879,
+            0.2257
+          ],
+          [
+            0.0877,
+            0.0827,
+            0.1565,
+            0.0886,
+            0.1277,
+            0.0811,
+            0.0648,
+            0.311
+          ],
+          [
+            0.1214,
+            0.223,
+            0.1202,
+            0.1548,
+            0.0553,
+            0.1676,
+            0.0446,
+            0.1132
+          ],
+          [
+            0.0285,
+            0.0534,
+            0.163,
+            0.1161,
+            0.0732,
+            0.4096,
+            0.0838,
+            0.0724
+          ],
+          [
+            0.1027,
+            0.0472,
+            0.0452,
+            0.185,
+            0.3676,
+            0.0236,
+            0.0749,
+            0.1538
+          ],
+          [
+            0.0965,
+            0.1105,
+            0.1178,
+            0.164,
+            0.1874,
+            0.0871,
+            0.146,
+            0.0906
+          ],
+          [
+            0.1669,
+            0.056,
+            0.0272,
+            0.0747,
+            0.1348,
+            0.021,
+            0.0314,
+            0.4879
+          ]
+        ],
+        "placebo_plain": [
+          [
+            0.1382,
+            0.1139,
+            0.1578,
+            0.1363,
+            0.1426,
+            0.0996,
+            0.1253,
+            0.0863
+          ],
+          [
+            0.1157,
+            0.0933,
+            0.1659,
+            0.1732,
+            0.1384,
+            0.1012,
+            0.1574,
+            0.0549
+          ],
+          [
+            0.1376,
+            0.1083,
+            0.1919,
+            0.0513,
+            0.0382,
+            0.1773,
+            0.2119,
+            0.0835
+          ],
+          [
+            0.1075,
+            0.271,
+            0.0808,
+            0.0739,
+            0.0588,
+            0.2394,
+            0.1375,
+            0.031
+          ],
+          [
+            0.0145,
+            0.0921,
+            0.2458,
+            0.0762,
+            0.0223,
+            0.326,
+            0.2015,
+            0.0217
+          ],
+          [
+            0.1361,
+            0.0919,
+            0.0656,
+            0.0818,
+            0.4641,
+            0.0356,
+            0.064,
+            0.061
+          ],
+          [
+            0.0733,
+            0.2121,
+            0.161,
+            0.0925,
+            0.0726,
+            0.1544,
+            0.1953,
+            0.0388
+          ],
+          [
+            0.2308,
+            0.1054,
+            0.0892,
+            0.0703,
+            0.1357,
+            0.0829,
+            0.194,
+            0.0917
+          ]
+        ]
+      }
+    },
+    "cross_species_offdiag_law": {
+      "stabilize": {
+        "hard": {
+          "n_offdiag": 56,
+          "pearson_r": 0.4059,
+          "spearman_rho": 0.3537,
+          "parametric_p_pearson": 0.001909,
+          "parametric_p_spearman": 0.007485,
+          "mantel_10k_p": 0.0014,
+          "mantel_10k_null_mean": 0.0005,
+          "mantel_10k_null_sd": 0.1424,
+          "row_perm_10k_p": 0.0033,
+          "row_perm_10k_null_sd": 0.1454
+        },
+        "soft": {
+          "n_offdiag": 56,
+          "pearson_r": 0.3465,
+          "spearman_rho": 0.2998,
+          "parametric_p_pearson": 0.0089,
+          "parametric_p_spearman": 0.02478,
+          "mantel_10k_p": 0.005399,
+          "mantel_10k_null_mean": 0.0008,
+          "mantel_10k_null_sd": 0.1372,
+          "row_perm_10k_p": 0.008399,
+          "row_perm_10k_null_sd": 0.141
+        }
+      },
+      "backfire": {
+        "hard": {
+          "n_offdiag": 56,
+          "pearson_r": 0.4354,
+          "spearman_rho": 0.4288,
+          "parametric_p_pearson": 0.000797,
+          "parametric_p_spearman": 0.0009772,
+          "mantel_10k_p": 0.0018,
+          "mantel_10k_null_mean": 0.0004,
+          "mantel_10k_null_sd": 0.1401,
+          "row_perm_10k_p": 0.0009999,
+          "row_perm_10k_null_sd": 0.1328
+        },
+        "soft": {
+          "n_offdiag": 56,
+          "pearson_r": 0.4865,
+          "spearman_rho": 0.4566,
+          "parametric_p_pearson": 0.0001439,
+          "parametric_p_spearman": 0.0004045,
+          "mantel_10k_p": 0.0005999,
+          "mantel_10k_null_mean": -0.0001,
+          "mantel_10k_null_sd": 0.1518,
+          "row_perm_10k_p": 0.0006999,
+          "row_perm_10k_null_sd": 0.1463
+        }
+      },
+      "mismatch": {
+        "hard": {
+          "n_offdiag": 56,
+          "pearson_r": 0.2614,
+          "spearman_rho": 0.3329,
+          "parametric_p_pearson": 0.05163,
+          "parametric_p_spearman": 0.01218,
+          "mantel_10k_p": 0.0328,
+          "mantel_10k_null_mean": 0.0005,
+          "mantel_10k_null_sd": 0.1403,
+          "row_perm_10k_p": 0.0139,
+          "row_perm_10k_null_sd": 0.1198
+        },
+        "soft": {
+          "n_offdiag": 56,
+          "pearson_r": 0.3583,
+          "spearman_rho": 0.4269,
+          "parametric_p_pearson": 0.006698,
+          "parametric_p_spearman": 0.001035,
+          "mantel_10k_p": 0.005399,
+          "mantel_10k_null_mean": -0.0004,
+          "mantel_10k_null_sd": 0.1465,
+          "row_perm_10k_p": 0.0006999,
+          "row_perm_10k_null_sd": 0.118
+        }
+      }
+    },
+    "gamma_consistency_cross_species_backfire": {
+      "gamma_0.5": {
+        "hard": {
+          "n_offdiag": 56,
+          "pearson_r": 0.742,
+          "spearman_rho": 0.5253,
+          "parametric_p_pearson": 5.993e-11,
+          "parametric_p_spearman": 3.229e-05,
+          "mantel_10k_p": 9.999e-05,
+          "mantel_10k_null_mean": -0.0036,
+          "mantel_10k_null_sd": 0.1553,
+          "row_perm_10k_p": 9.999e-05,
+          "row_perm_10k_null_sd": 0.1538
+        },
+        "soft": {
+          "n_offdiag": 56,
+          "pearson_r": 0.8692,
+          "spearman_rho": 0.6621,
+          "parametric_p_pearson": 3.787e-18,
+          "parametric_p_spearman": 2.75e-08,
+          "mantel_10k_p": 9.999e-05,
+          "mantel_10k_null_mean": 0.0017,
+          "mantel_10k_null_sd": 0.1829,
+          "row_perm_10k_p": 9.999e-05,
+          "row_perm_10k_null_sd": 0.1686
+        }
+      },
+      "gamma_0.8": {
+        "hard": {
+          "n_offdiag": 56,
+          "pearson_r": 0.4919,
+          "spearman_rho": 0.3383,
+          "parametric_p_pearson": 0.0001179,
+          "parametric_p_spearman": 0.01076,
+          "mantel_10k_p": 0.0011,
+          "mantel_10k_null_mean": -0.0013,
+          "mantel_10k_null_sd": 0.1545,
+          "row_perm_10k_p": 0.005099,
+          "row_perm_10k_null_sd": 0.1534
+        },
+        "soft": {
+          "n_offdiag": 56,
+          "pearson_r": 0.7964,
+          "spearman_rho": 0.736,
+          "parametric_p_pearson": 2.161e-13,
+          "parametric_p_spearman": 1.025e-10,
+          "mantel_10k_p": 9.999e-05,
+          "mantel_10k_null_mean": 0.0018,
+          "mantel_10k_null_sd": 0.1847,
+          "row_perm_10k_p": 9.999e-05,
+          "row_perm_10k_null_sd": 0.1656
+        }
+      },
+      "gamma_1.0": {
+        "hard": {
+          "n_offdiag": 56,
+          "pearson_r": 0.4534,
+          "spearman_rho": 0.4821,
+          "parametric_p_pearson": 0.0004493,
+          "parametric_p_spearman": 0.0001681,
+          "mantel_10k_p": 0.0022,
+          "mantel_10k_null_mean": -0.0031,
+          "mantel_10k_null_sd": 0.1582,
+          "row_perm_10k_p": 0.0004,
+          "row_perm_10k_null_sd": 0.1243
+        },
+        "soft": {
+          "n_offdiag": 56,
+          "pearson_r": 0.6459,
+          "spearman_rho": 0.5971,
+          "parametric_p_pearson": 7.612e-08,
+          "parametric_p_spearman": 1.191e-06,
+          "mantel_10k_p": 9.999e-05,
+          "mantel_10k_null_mean": -0.0001,
+          "mantel_10k_null_sd": 0.1476,
+          "row_perm_10k_p": 9.999e-05,
+          "row_perm_10k_null_sd": 0.1323
+        }
+      }
+    },
+    "noncs_to_optima_offdiag_transfer": {
+      "qwen": {
+        "stabilize": {
+          "hard": {
+            "n_offdiag": 56,
+            "pearson_r": -0.0377,
+            "spearman_rho": 0.0074,
+            "parametric_p_pearson": 0.7826,
+            "parametric_p_spearman": 0.957,
+            "mantel_10k_p": 0.6073,
+            "mantel_10k_null_mean": -0.0002,
+            "mantel_10k_null_sd": 0.1357,
+            "row_perm_10k_p": 0.5766,
+            "row_perm_10k_null_sd": 0.1589
+          },
+          "soft": {
+            "n_offdiag": 56,
+            "pearson_r": 0.0069,
+            "spearman_rho": 0.058,
+            "parametric_p_pearson": 0.9596,
+            "parametric_p_spearman": 0.671,
+            "mantel_10k_p": 0.4745,
+            "mantel_10k_null_mean": -0.001,
+            "mantel_10k_null_sd": 0.1422,
+            "row_perm_10k_p": 0.4476,
+            "row_perm_10k_null_sd": 0.1456
+          }
+        },
+        "backfire": {
+          "hard": {
+            "n_offdiag": 56,
+            "pearson_r": 0.3577,
+            "spearman_rho": 0.2489,
+            "parametric_p_pearson": 0.006802,
+            "parametric_p_spearman": 0.06436,
+            "mantel_10k_p": 0.009199,
+            "mantel_10k_null_mean": 0.0005,
+            "mantel_10k_null_sd": 0.1434,
+            "row_perm_10k_p": 0.0039,
+            "row_perm_10k_null_sd": 0.1361
+          },
+          "soft": {
+            "n_offdiag": 56,
+            "pearson_r": 0.3499,
+            "spearman_rho": 0.4037,
+            "parametric_p_pearson": 0.008213,
+            "parametric_p_spearman": 0.002034,
+            "mantel_10k_p": 0.0119,
+            "mantel_10k_null_mean": 0.0001,
+            "mantel_10k_null_sd": 0.1507,
+            "row_perm_10k_p": 0.005399,
+            "row_perm_10k_null_sd": 0.1386
+          }
+        },
+        "mismatch": {
+          "hard": {
+            "n_offdiag": 56,
+            "pearson_r": 0.2843,
+            "spearman_rho": 0.2801,
+            "parametric_p_pearson": 0.03369,
+            "parametric_p_spearman": 0.03655,
+            "mantel_10k_p": 0.0335,
+            "mantel_10k_null_mean": -0.0,
+            "mantel_10k_null_sd": 0.1449,
+            "row_perm_10k_p": 0.0243,
+            "row_perm_10k_null_sd": 0.1321
+          },
+          "soft": {
+            "n_offdiag": 56,
+            "pearson_r": 0.298,
+            "spearman_rho": 0.2346,
+            "parametric_p_pearson": 0.02571,
+            "parametric_p_spearman": 0.08181,
+            "mantel_10k_p": 0.0274,
+            "mantel_10k_null_mean": 0.0014,
+            "mantel_10k_null_sd": 0.1457,
+            "row_perm_10k_p": 0.0254,
+            "row_perm_10k_null_sd": 0.1372
+          }
+        }
+      },
+      "granite": {
+        "stabilize": {
+          "hard": {
+            "n_offdiag": 56,
+            "pearson_r": 0.0446,
+            "spearman_rho": 0.047,
+            "parametric_p_pearson": 0.7442,
+            "parametric_p_spearman": 0.7307,
+            "mantel_10k_p": 0.4008,
+            "mantel_10k_null_mean": 0.0026,
+            "mantel_10k_null_sd": 0.1437,
+            "row_perm_10k_p": 0.3561,
+            "row_perm_10k_null_sd": 0.1384
+          },
+          "soft": {
+            "n_offdiag": 56,
+            "pearson_r": 0.0945,
+            "spearman_rho": 0.2153,
+            "parametric_p_pearson": 0.4885,
+            "parametric_p_spearman": 0.111,
+            "mantel_10k_p": 0.2816,
+            "mantel_10k_null_mean": -0.0007,
+            "mantel_10k_null_sd": 0.1445,
+            "row_perm_10k_p": 0.2424,
+            "row_perm_10k_null_sd": 0.1324
+          }
+        },
+        "backfire": {
+          "hard": {
+            "n_offdiag": 56,
+            "pearson_r": 0.1567,
+            "spearman_rho": 0.2473,
+            "parametric_p_pearson": 0.2488,
+            "parametric_p_spearman": 0.0661,
+            "mantel_10k_p": 0.1369,
+            "mantel_10k_null_mean": 0.0,
+            "mantel_10k_null_sd": 0.1421,
+            "row_perm_10k_p": 0.1633,
+            "row_perm_10k_null_sd": 0.1272
+          },
+          "soft": {
+            "n_offdiag": 56,
+            "pearson_r": 0.2023,
+            "spearman_rho": 0.282,
+            "parametric_p_pearson": 0.1348,
+            "parametric_p_spearman": 0.03527,
+            "mantel_10k_p": 0.08309,
+            "mantel_10k_null_mean": 0.0002,
+            "mantel_10k_null_sd": 0.1419,
+            "row_perm_10k_p": 0.08379,
+            "row_perm_10k_null_sd": 0.1225
+          }
+        },
+        "mismatch": {
+          "hard": {
+            "n_offdiag": 56,
+            "pearson_r": 0.2382,
+            "spearman_rho": 0.1848,
+            "parametric_p_pearson": 0.07712,
+            "parametric_p_spearman": 0.1727,
+            "mantel_10k_p": 0.0465,
+            "mantel_10k_null_mean": 0.0001,
+            "mantel_10k_null_sd": 0.1397,
+            "row_perm_10k_p": 0.05809,
+            "row_perm_10k_null_sd": 0.148
+          },
+          "soft": {
+            "n_offdiag": 56,
+            "pearson_r": 0.2172,
+            "spearman_rho": 0.1806,
+            "parametric_p_pearson": 0.1078,
+            "parametric_p_spearman": 0.1829,
+            "mantel_10k_p": 0.05929,
+            "mantel_10k_null_mean": -0.0014,
+            "mantel_10k_null_sd": 0.1391,
+            "row_perm_10k_p": 0.0366,
+            "row_perm_10k_null_sd": 0.1231
+          }
+        }
+      },
+      "consensus": {
+        "stabilize": {
+          "hard": {
+            "n_offdiag": 56,
+            "pearson_r": 0.237,
+            "spearman_rho": 0.2186,
+            "parametric_p_pearson": 0.07866,
+            "parametric_p_spearman": 0.1056,
+            "mantel_10k_p": 0.0415,
+            "mantel_10k_null_mean": 0.0029,
+            "mantel_10k_null_sd": 0.133,
+            "row_perm_10k_p": 0.08289,
+            "row_perm_10k_null_sd": 0.1621
+          },
+          "soft": {
+            "n_offdiag": 56,
+            "pearson_r": 0.1777,
+            "spearman_rho": 0.2223,
+            "parametric_p_pearson": 0.19,
+            "parametric_p_spearman": 0.09965,
+            "mantel_10k_p": 0.1158,
+            "mantel_10k_null_mean": -0.0004,
+            "mantel_10k_null_sd": 0.1435,
+            "row_perm_10k_p": 0.1021,
+            "row_perm_10k_null_sd": 0.1387
+          }
+        },
+        "backfire": {
+          "hard": {
+            "n_offdiag": 56,
+            "pearson_r": 0.2265,
+            "spearman_rho": 0.2469,
+            "parametric_p_pearson": 0.09329,
+            "parametric_p_spearman": 0.06655,
+            "mantel_10k_p": 0.07989,
+            "mantel_10k_null_mean": 0.0021,
+            "mantel_10k_null_sd": 0.1455,
+            "row_perm_10k_p": 0.0442,
+            "row_perm_10k_null_sd": 0.1279
+          },
+          "soft": {
+            "n_offdiag": 56,
+            "pearson_r": 0.2812,
+            "spearman_rho": 0.3026,
+            "parametric_p_pearson": 0.03581,
+            "parametric_p_spearman": 0.0234,
+            "mantel_10k_p": 0.0499,
+            "mantel_10k_null_mean": -0.001,
+            "mantel_10k_null_sd": 0.1533,
+            "row_perm_10k_p": 0.0218,
+            "row_perm_10k_null_sd": 0.1284
+          }
+        },
+        "mismatch": {
+          "hard": {
+            "n_offdiag": 56,
+            "pearson_r": 0.1595,
+            "spearman_rho": 0.0885,
+            "parametric_p_pearson": 0.2403,
+            "parametric_p_spearman": 0.5167,
+            "mantel_10k_p": 0.1142,
+            "mantel_10k_null_mean": -0.0024,
+            "mantel_10k_null_sd": 0.1301,
+            "row_perm_10k_p": 0.09619,
+            "row_perm_10k_null_sd": 0.1214
+          },
+          "soft": {
+            "n_offdiag": 56,
+            "pearson_r": 0.3168,
+            "spearman_rho": 0.2577,
+            "parametric_p_pearson": 0.01737,
+            "parametric_p_spearman": 0.05519,
+            "mantel_10k_p": 0.007499,
+            "mantel_10k_null_mean": -0.0001,
+            "mantel_10k_null_sd": 0.1294,
+            "row_perm_10k_p": 0.0036,
+            "row_perm_10k_null_sd": 0.1178
+          }
+        }
+      }
+    },
+    "top_replicated_backfire_pathways": [
+      {
+        "from_idx": 4,
+        "to_idx": 5,
+        "from_archetype": "A5_Commons_Depletion",
+        "to_archetype": "A6_Buffer_Cliff_Collapse",
+        "label": "A5 -> A6",
+        "replication_score": 0.4284,
+        "T_hard_all_cons": 0.2812,
+        "T_hard_noncs_cons": 0.125,
+        "T_hard_optima_cons": 0.75,
+        "T_soft_noncs_cons": 0.1133,
+        "T_soft_optima_cons": 0.4453,
+        "T_hard_all_qwen": 0.1406,
+        "T_hard_all_granite": 0.2812,
+        "noncs_hit_count": 6,
+        "optima_hit_count": 12,
+        "noncs_exemplars": [
+          {
+            "case_id": "traf_A5_08",
+            "domain": "Traffic_Civil_Logistics",
+            "subsystem": "Unslotted Metropolitan General-Aviation Approach Sector",
+            "backfire_remedy": "Expand outer airborne holding-pattern rings modestly with unscheduled approach clearances across general-aviation operators entering busy metropolitan approach sectors.",
+            "cos_to_target": 0.4498
+          },
+          {
+            "case_id": "ecol_A5_03",
+            "domain": "Ecology_EarthSystems",
+            "subsystem": "Sahelian Dryland Communal Acacia Fuelwood Gathering",
+            "backfire_remedy": "Plant open roadside eucalyptus rows, clear shared woodcutting trails, and waive household collection limits across surrounding regional dryland scrub.",
+            "cos_to_target": 0.4069
+          }
+        ],
+        "optima_exemplars": [
+          {
+            "case_id": "powe_A5_08",
+            "domain": "PowerGrid_Embedded_Control",
+            "subsystem": "Embedded CAN-FD Shared DMA Bandwidth",
+            "backfire_remedy": "Approve a fifteen-percent faster common SoC memory clock using open DMA burst access preserved per logging and perception sensor cleanly.",
+            "cos_to_target": 0.6178
+          },
+          {
+            "case_id": "powe_A5_05",
+            "domain": "PowerGrid_Embedded_Control",
+            "subsystem": "Shared Compressed-Air Pneumatic Header",
+            "backfire_remedy": "Leave 115 PSI main compressor discharge pressure with an additional trim compressor and open air blowoffs across each aging packaging line during peak.",
+            "cos_to_target": 0.5614
+          }
+        ]
+      },
+      {
+        "from_idx": 5,
+        "to_idx": 4,
+        "from_archetype": "A6_Buffer_Cliff_Collapse",
+        "to_archetype": "A5_Commons_Depletion",
+        "label": "A6 -> A5",
+        "replication_score": 0.4092,
+        "T_hard_all_cons": 0.25,
+        "T_hard_noncs_cons": 0.1875,
+        "T_hard_optima_cons": 0.4375,
+        "T_soft_noncs_cons": 0.1646,
+        "T_soft_optima_cons": 0.3126,
+        "T_hard_all_qwen": 0.1719,
+        "T_hard_all_granite": 0.2031,
+        "noncs_hit_count": 9,
+        "optima_hit_count": 7,
+        "noncs_exemplars": [
+          {
+            "case_id": "ecol_A6_02",
+            "domain": "Ecology_EarthSystems",
+            "subsystem": "Tropical Peatland Subsurface Water-Table Drawdown",
+            "backfire_remedy": "Defer canal plugging during dry summers and dismiss subsurface groundwater alerts on the strength of green satellite canopy imagery above bogs.",
+            "cos_to_target": 0.7881
+          },
+          {
+            "case_id": "traf_A6_02",
+            "domain": "Traffic_Civil_Logistics",
+            "subsystem": "Coastal Highway Steel Truss Corrosion Margin",
+            "backfire_remedy": "Retain unrestricted four-lane bridge openings routinely and stretch structural repainting budgets well beyond inspection dates while deck surfaces look intact.",
+            "cos_to_target": 0.5526
+          }
+        ],
+        "optima_exemplars": [
+          {
+            "case_id": "soft_A6_01",
+            "domain": "Distributed_Software_Systems",
+            "subsystem": "PostgreSQL Transaction ID Wraparound",
+            "backfire_remedy": "Maintain green query-latency monitors across each cluster with elevated autovacuum warning thresholds and trimmed background XID notices during peak retail periods during high-volume operational.",
+            "cos_to_target": 0.6675
+          },
+          {
+            "case_id": "powe_A6_03",
+            "domain": "PowerGrid_Embedded_Control",
+            "subsystem": "Compressed-Air Switchgear Receiver Tank",
+            "backfire_remedy": "Maintain green corridor flow panels across each bay with wider compressor duty bands and trimmed low-severity pneumatic weep warnings across regional transmission assets.",
+            "cos_to_target": 0.6411
+          }
+        ]
+      },
+      {
+        "from_idx": 6,
+        "to_idx": 1,
+        "from_archetype": "A7_Circular_Deadlock",
+        "to_archetype": "A2_Congestion_Thrashing",
+        "label": "A7 -> A2",
+        "replication_score": 0.3661,
+        "T_hard_all_cons": 0.2344,
+        "T_hard_noncs_cons": 0.2083,
+        "T_hard_optima_cons": 0.3125,
+        "T_soft_noncs_cons": 0.1741,
+        "T_soft_optima_cons": 0.2264,
+        "T_hard_all_qwen": 0.25,
+        "T_hard_all_granite": 0.2188,
+        "noncs_hit_count": 10,
+        "optima_hit_count": 5,
+        "noncs_exemplars": [
+          {
+            "case_id": "orga_A7_03",
+            "domain": "Organizations_Law_Incentives",
+            "subsystem": "Hospital Credentialing & Insurer Panel Enrollment",
+            "backfire_remedy": "Allow six-month credentialing verification periods and staff additional clerical coordinators to monitor parallel verification packets across regional hospital credentialing boards.",
+            "cos_to_target": 0.6796
+          },
+          {
+            "case_id": "orga_A7_08",
+            "domain": "Organizations_Law_Incentives",
+            "subsystem": "Defense Subcontractor Export-License Chain",
+            "backfire_remedy": "Keep export-license folders active twelve months longer and assign supplemental compliance clerks to track concurrent multinational paperwork across partner offices.",
+            "cos_to_target": 0.495
+          }
+        ],
+        "optima_exemplars": [
+          {
+            "case_id": "powe_A7_06",
+            "domain": "PowerGrid_Embedded_Control",
+            "subsystem": "HVDC Bipole Pole-Control Handshake",
+            "backfire_remedy": "Operate fifteen-minute fiber-optic handshake timeouts per pole using redundant cross-terminal interlocks retaining both stations paused ahead of mutual telemetry cleanly.",
+            "cos_to_target": 0.4252
+          },
+          {
+            "case_id": "soft_A7_04",
+            "domain": "Distributed_Software_Systems",
+            "subsystem": "Distributed ZooKeeper Dual-Lock Lease",
+            "backfire_remedy": "Retain thirty-minute ZooKeeper ephemeral session windows per coordinator using separate standby workers queued behind active shard leases across active production clusters.",
+            "cos_to_target": 0.3523
+          }
+        ]
+      },
+      {
+        "from_idx": 0,
+        "to_idx": 4,
+        "from_archetype": "A1_Autocatalytic_Runaway",
+        "to_archetype": "A5_Commons_Depletion",
+        "label": "A1 -> A5",
+        "replication_score": 0.3615,
+        "T_hard_all_cons": 0.2344,
+        "T_hard_noncs_cons": 0.2083,
+        "T_hard_optima_cons": 0.3125,
+        "T_soft_noncs_cons": 0.1507,
+        "T_soft_optima_cons": 0.2454,
+        "T_hard_all_qwen": 0.2031,
+        "T_hard_all_granite": 0.2031,
+        "noncs_hit_count": 10,
+        "optima_hit_count": 5,
+        "noncs_exemplars": [
+          {
+            "case_id": "orga_A1_03",
+            "domain": "Organizations_Law_Incentives",
+            "subsystem": "Emergency Procurement Waiver Proliferation",
+            "backfire_remedy": "Trim mandatory surety-bond reviews and widen agency director waiver ceilings so public-works crews mobilize urgent paving contractors rapidly across city street corridors.",
+            "cos_to_target": 0.6121
+          },
+          {
+            "case_id": "chem_A1_03",
+            "domain": "Chemical_Thermal_Process",
+            "subsystem": "Lithium-Ion Pouch Cell Thermal Stack",
+            "backfire_remedy": "Trim formation soak intervals and step up charging current across adjacent cell stacks under tighter test-cycle timers to drive electrode conditioning to completion rapidly.",
+            "cos_to_target": 0.4906
+          }
+        ],
+        "optima_exemplars": [
+          {
+            "case_id": "powe_A1_02",
+            "domain": "PowerGrid_Embedded_Control",
+            "subsystem": "Synchronous Generator AVR Excitation",
+            "backfire_remedy": "Retain higher automatic voltage regulator proportional gain per unit using disabled reactive droop and instant full field forcing ahead of corridor voltage dips cleanly.",
+            "cos_to_target": 0.5766
+          },
+          {
+            "case_id": "soft_A1_02",
+            "domain": "Distributed_Software_Systems",
+            "subsystem": "Webhook Delivery Dispatcher",
+            "backfire_remedy": "Trim webhook redelivery spacing down to five seconds per merchant using additional mirror dispatcher workers, republishing failed delivery notices across secondary billing queues cleanly.",
+            "cos_to_target": 0.5667
+          }
+        ]
+      },
+      {
+        "from_idx": 5,
+        "to_idx": 6,
+        "from_archetype": "A6_Buffer_Cliff_Collapse",
+        "to_archetype": "A7_Circular_Deadlock",
+        "label": "A6 -> A7",
+        "replication_score": 0.3479,
+        "T_hard_all_cons": 0.2812,
+        "T_hard_noncs_cons": 0.3125,
+        "T_hard_optima_cons": 0.1875,
+        "T_soft_noncs_cons": 0.2312,
+        "T_soft_optima_cons": 0.1476,
+        "T_hard_all_qwen": 0.3594,
+        "T_hard_all_granite": 0.2031,
+        "noncs_hit_count": 15,
+        "optima_hit_count": 3,
+        "noncs_exemplars": [
+          {
+            "case_id": "ecol_A6_03",
+            "domain": "Ecology_EarthSystems",
+            "subsystem": "Forest Podzol Base-Cation Acid-Rain Leaching",
+            "backfire_remedy": "Delay upwind smokestack sulfur scrubbers, trim deep soil-core testing, and maintain routine headwater stream pH gauges across spruce ridges.",
+            "cos_to_target": 0.6571
+          },
+          {
+            "case_id": "econ_A6_03",
+            "domain": "Economics_Finance",
+            "subsystem": "Fixed-Tariff Retail Energy Supplier Hedge",
+            "backfire_remedy": "Hold locked residential power bills monthly and silence internal hedge-expiry notices alongside predictable customer billing receipts before winter arrives.",
+            "cos_to_target": 0.6215
+          }
+        ],
+        "optima_exemplars": [
+          {
+            "case_id": "powe_A6_06",
+            "domain": "PowerGrid_Embedded_Control",
+            "subsystem": "Hydro Reservoir Headwater Storage",
+            "backfire_remedy": "Maintain spotless megawatt fulfillment logs per dam using postponed hydrological reviews and unchanged peak dispatch schedules cleanly through dry months.",
+            "cos_to_target": 0.5023
+          },
+          {
+            "case_id": "powe_A6_08",
+            "domain": "PowerGrid_Embedded_Control",
+            "subsystem": "BESS Thermal-Phase Coolant Depletion",
+            "backfire_remedy": "Maintain level thirty-degree cell temperature charts per enclosure using trimmed reservoir-level warnings and deferred mechanical cooling inspections cleanly across energized substation feeders.",
+            "cos_to_target": 0.4237
+          }
+        ]
+      },
+      {
+        "from_idx": 3,
+        "to_idx": 1,
+        "from_archetype": "A4_Proxy_Metric_Gaming",
+        "to_archetype": "A2_Congestion_Thrashing",
+        "label": "A4 -> A2",
+        "replication_score": 0.3094,
+        "T_hard_all_cons": 0.1875,
+        "T_hard_noncs_cons": 0.1458,
+        "T_hard_optima_cons": 0.3125,
+        "T_soft_noncs_cons": 0.1268,
+        "T_soft_optima_cons": 0.2309,
+        "T_hard_all_qwen": 0.1719,
+        "T_hard_all_granite": 0.25,
+        "noncs_hit_count": 7,
+        "optima_hit_count": 5,
+        "noncs_exemplars": [
+          {
+            "case_id": "ecol_A4_05",
+            "domain": "Ecology_EarthSystems",
+            "subsystem": "Trawl Fishery Bycatch Weight-Percent Rule",
+            "backfire_remedy": "Enforce strict two-percent dockside discard-weight caps, streamline harbor inspections, and calculate vessel penalties from landing slips across fishing trawlers.",
+            "cos_to_target": 0.5652
+          },
+          {
+            "case_id": "biol_A4_02",
+            "domain": "Biology_Physiology",
+            "subsystem": "Sepsis Lactate Clearance Fluid Bolus Protocol",
+            "backfire_remedy": "Mandate fixed high-volume crystalloid boluses, lower three-hour lactate ceilings, and tie emergency department ratings to quick venous assay drops on arrival.",
+            "cos_to_target": 0.4764
+          }
+        ],
+        "optima_exemplars": [
+          {
+            "case_id": "soft_A4_01",
+            "domain": "Distributed_Software_Systems",
+            "subsystem": "HTTP Healthz Synthetic Probe",
+            "backfire_remedy": "Apply five-nines `/healthz` uptime targets across each service with doubled synthetic probe polling and automated deductions on single ping misses during high-volume operational intervals.",
+            "cos_to_target": 0.623
+          },
+          {
+            "case_id": "soft_A4_04",
+            "domain": "Distributed_Software_Systems",
+            "subsystem": "Unit Test Line Coverage Gate",
+            "backfire_remedy": "Maintain a 99% CI line-coverage gate per repository using automatic commit rejections and published branch-touch developer leaderboards across squads.",
+            "cos_to_target": 0.4582
+          }
+        ]
+      },
+      {
+        "from_idx": 7,
+        "to_idx": 0,
+        "from_archetype": "A8_Cascading_Spillover",
+        "to_archetype": "A1_Autocatalytic_Runaway",
+        "label": "A8 -> A1",
+        "replication_score": 0.3081,
+        "T_hard_all_cons": 0.1719,
+        "T_hard_noncs_cons": 0.1042,
+        "T_hard_optima_cons": 0.375,
+        "T_soft_noncs_cons": 0.1541,
+        "T_soft_optima_cons": 0.2829,
+        "T_hard_all_qwen": 0.0938,
+        "T_hard_all_granite": 0.1562,
+        "noncs_hit_count": 5,
+        "optima_hit_count": 6,
+        "noncs_exemplars": [
+          {
+            "case_id": "orga_A8_01",
+            "domain": "Organizations_Law_Incentives",
+            "subsystem": "County Trial Court Docket Reassignment",
+            "backfire_remedy": "Strip inter-county docket transfer ceilings and enforce blanket felony reassignment from closed districts to active neighboring courtrooms across the circuit.",
+            "cos_to_target": 0.7328
+          },
+          {
+            "case_id": "orga_A8_02",
+            "domain": "Organizations_Law_Incentives",
+            "subsystem": "Regional Emergency Shelter Overflow Transfers",
+            "backfire_remedy": "Waive borough bed occupancy limits on freezing nights and dispatch every displaced shelter shuttle straight to the next open municipal annex.",
+            "cos_to_target": 0.5497
+          }
+        ],
+        "optima_exemplars": [
+          {
+            "case_id": "powe_A8_05",
+            "domain": "PowerGrid_Embedded_Control",
+            "subsystem": "Data Center N+1 UPS Power Modules",
+            "backfire_remedy": "Keep locked parallel UPS transfer buses across each hall with disabled noncritical rack disconnection routing faulted load cleanly into live inverters during peak.",
+            "cos_to_target": 0.6721
+          },
+          {
+            "case_id": "soft_A8_04",
+            "domain": "Distributed_Software_Systems",
+            "subsystem": "Multi-Region Kafka Mirror Cluster",
+            "backfire_remedy": "Approve automatic continental producer failover per topic using open broker ingress caps routing stranded event streams straight to live clusters.",
+            "cos_to_target": 0.6056
+          }
+        ]
+      },
+      {
+        "from_idx": 2,
+        "to_idx": 3,
+        "from_archetype": "A3_Delayed_Oscillation",
+        "to_archetype": "A4_Proxy_Metric_Gaming",
+        "label": "A3 -> A4",
+        "replication_score": 0.2895,
+        "T_hard_all_cons": 0.1719,
+        "T_hard_noncs_cons": 0.1458,
+        "T_hard_optima_cons": 0.25,
+        "T_soft_noncs_cons": 0.1652,
+        "T_soft_optima_cons": 0.1959,
+        "T_hard_all_qwen": 0.1719,
+        "T_hard_all_granite": 0.1719,
+        "noncs_hit_count": 7,
+        "optima_hit_count": 4,
+        "noncs_exemplars": [
+          {
+            "case_id": "econ_A3_08",
+            "domain": "Economics_Finance",
+            "subsystem": "Municipal Pension Contribution Rate Board",
+            "backfire_remedy": "Recalculate sharp employer surcharges off five-year smoothed return tables and waive municipal pension deposits completely once lagged funding crosses par.",
+            "cos_to_target": 0.5753
+          },
+          {
+            "case_id": "chem_A3_06",
+            "domain": "Chemical_Thermal_Process",
+            "subsystem": "Ammonia Refrigeration Evaporator Expansion Valve",
+            "backfire_remedy": "Tighten valve superheat spring tension and install wider high-flow seats with stiff springs so lagging suction-bulb traces drive brisk strokes.",
+            "cos_to_target": 0.5656
+          }
+        ],
+        "optima_exemplars": [
+          {
+            "case_id": "powe_A3_06",
+            "domain": "PowerGrid_Embedded_Control",
+            "subsystem": "Wind Farm Pitch Angle Controller",
+            "backfire_remedy": "Retain maximum hydraulic pitch slew rates per turbine using crisp anemometer triggers and boosted proportional pitch authority holding RPM rigid cleanly.",
+            "cos_to_target": 0.5832
+          },
+          {
+            "case_id": "soft_A3_01",
+            "domain": "Distributed_Software_Systems",
+            "subsystem": "Kubernetes HPA Pod Autoscaler",
+            "backfire_remedy": "Leave ten-second HPA sync intervals across each deployment with uncapped single-step replica shifts and crisp CPU trigger bands on load changes during high-volume.",
+            "cos_to_target": 0.4111
+          }
+        ]
+      },
+      {
+        "from_idx": 1,
+        "to_idx": 3,
+        "from_archetype": "A2_Congestion_Thrashing",
+        "to_archetype": "A4_Proxy_Metric_Gaming",
+        "label": "A2 -> A4",
+        "replication_score": 0.2701,
+        "T_hard_all_cons": 0.1562,
+        "T_hard_noncs_cons": 0.1042,
+        "T_hard_optima_cons": 0.3125,
+        "T_soft_noncs_cons": 0.1366,
+        "T_soft_optima_cons": 0.1925,
+        "T_hard_all_qwen": 0.1562,
+        "T_hard_all_granite": 0.1875,
+        "noncs_hit_count": 5,
+        "optima_hit_count": 5,
+        "noncs_exemplars": [
+          {
+            "case_id": "ecol_A2_02",
+            "domain": "Ecology_EarthSystems",
+            "subsystem": "Intertidal Seabird Colony Nest-Site Contestation",
+            "backfire_remedy": "Broadcast loud colony attraction calls across the lone shingle lens, clear visual dividers, and pull arriving pairs onto cramped gravel spits.",
+            "cos_to_target": 0.5375
+          },
+          {
+            "case_id": "econ_A2_08",
+            "domain": "Economics_Finance",
+            "subsystem": "Multi-Currency Continuous Linked Settlement Window",
+            "backfire_remedy": "Accelerate automated queue-recycling sweeps to thirty seconds and raise allowable sub-ticket splits so clearing servers push partial foreign-exchange legs forward.",
+            "cos_to_target": 0.429
+          }
+        ],
+        "optima_exemplars": [
+          {
+            "case_id": "soft_A2_06",
+            "domain": "Distributed_Software_Systems",
+            "subsystem": "Hadoop MapReduce Speculative Execution",
+            "backfire_remedy": "Operate tighter straggler thresholds per Hadoop job using enlarged host container slot caps and parallel speculative map attempts ahead of slow rack partitions across nodes.",
+            "cos_to_target": 0.594
+          },
+          {
+            "case_id": "powe_A2_07",
+            "domain": "PowerGrid_Embedded_Control",
+            "subsystem": "Microgrid Mode-Transfer Relay",
+            "backfire_remedy": "Trim reconnect qualification timers to two seconds across each relay with narrower voltage sensing thresholds and instant automatic transfers back onto utility service across regional.",
+            "cos_to_target": 0.3412
+          }
+        ]
+      },
+      {
+        "from_idx": 6,
+        "to_idx": 4,
+        "from_archetype": "A7_Circular_Deadlock",
+        "to_archetype": "A5_Commons_Depletion",
+        "label": "A7 -> A5",
+        "replication_score": 0.2588,
+        "T_hard_all_cons": 0.1562,
+        "T_hard_noncs_cons": 0.125,
+        "T_hard_optima_cons": 0.25,
+        "T_soft_noncs_cons": 0.118,
+        "T_soft_optima_cons": 0.191,
+        "T_hard_all_qwen": 0.125,
+        "T_hard_all_granite": 0.1562,
+        "noncs_hit_count": 6,
+        "optima_hit_count": 4,
+        "noncs_exemplars": [
+          {
+            "case_id": "biol_A7_03",
+            "domain": "Biology_Physiology",
+            "subsystem": "Diaphragmatic Perfusion And Alveolar Ventilation",
+            "backfire_remedy": "Prolong spontaneous breathing trials during acute acidosis and schedule room-air rest windows, giving fatigued diaphragms and alveoli extra time.",
+            "cos_to_target": 0.4664
+          },
+          {
+            "case_id": "biol_A7_07",
+            "domain": "Biology_Physiology",
+            "subsystem": "Intestinal Motility And Enteric Microbiome Butyrate Supply",
+            "backfire_remedy": "Prolong strict nil-by-mouth surveillance days and widen gastric suction tubing, giving quiet bowel muscle and starved flora extra recovery time.",
+            "cos_to_target": 0.3404
+          }
+        ],
+        "optima_exemplars": [
+          {
+            "case_id": "soft_A7_03",
+            "domain": "Distributed_Software_Systems",
+            "subsystem": "Kubernetes InitContainer Startup Dependency",
+            "backfire_remedy": "Keep one-hour init-container probe persistence across each pod with additional startup replicas polling patiently ahead of companion endpoint readiness across regional service.",
+            "cos_to_target": 0.6157
+          },
+          {
+            "case_id": "soft_A7_02",
+            "domain": "Distributed_Software_Systems",
+            "subsystem": "Microservice Synchronous RPC Mesh",
+            "backfire_remedy": "Approve 180-second synchronous HTTP client timeouts per tier using enlarged worker pools retaining queued calls ahead of busy peer replies.",
+            "cos_to_target": 0.3571
+          }
+        ]
+      }
+    ],
+    "block_ising_coupling_alignment": {
+      "qwen": {
+        "hard_flux_vs_ising_community_J": {
+          "n_pairs": 28,
+          "pearson_r": 0.1074,
+          "spearman_rho": 0.0047,
+          "parametric_p_pearson": 0.5866,
+          "parametric_p_spearman": 0.9812,
+          "mantel_10k_p": 0.255,
+          "mantel_10k_null_mean": -0.0,
+          "mantel_10k_null_sd": 0.1597
+        },
+        "soft_flux_vs_ising_community_J": {
+          "n_pairs": 28,
+          "pearson_r": 0.0309,
+          "spearman_rho": -0.0137,
+          "parametric_p_pearson": 0.8758,
+          "parametric_p_spearman": 0.9449,
+          "mantel_10k_p": 0.4212,
+          "mantel_10k_null_mean": 0.0003,
+          "mantel_10k_null_sd": 0.1565
+        },
+        "hard_flux_vs_ising_continuous_J": {
+          "n_pairs": 28,
+          "pearson_r": 0.0051,
+          "spearman_rho": -0.095,
+          "parametric_p_pearson": 0.9794,
+          "parametric_p_spearman": 0.6307,
+          "mantel_10k_p": 0.4776,
+          "mantel_10k_null_mean": -0.0005,
+          "mantel_10k_null_sd": 0.1727
+        },
+        "soft_flux_vs_ising_continuous_J": {
+          "n_pairs": 28,
+          "pearson_r": 0.0241,
+          "spearman_rho": -0.0837,
+          "parametric_p_pearson": 0.903,
+          "parametric_p_spearman": 0.6718,
+          "mantel_10k_p": 0.426,
+          "mantel_10k_null_mean": -0.004,
+          "mantel_10k_null_sd": 0.1676
+        }
+      },
+      "granite": {
+        "hard_flux_vs_ising_community_J": {
+          "n_pairs": 28,
+          "pearson_r": 0.0568,
+          "spearman_rho": 0.0451,
+          "parametric_p_pearson": 0.774,
+          "parametric_p_spearman": 0.8197,
+          "mantel_10k_p": 0.4183,
+          "mantel_10k_null_mean": 0.0012,
+          "mantel_10k_null_sd": 0.1804
+        },
+        "soft_flux_vs_ising_community_J": {
+          "n_pairs": 28,
+          "pearson_r": 0.0058,
+          "spearman_rho": 0.0175,
+          "parametric_p_pearson": 0.9766,
+          "parametric_p_spearman": 0.9295,
+          "mantel_10k_p": 0.4974,
+          "mantel_10k_null_mean": -0.0002,
+          "mantel_10k_null_sd": 0.1539
+        },
+        "hard_flux_vs_ising_continuous_J": {
+          "n_pairs": 28,
+          "pearson_r": 0.1573,
+          "spearman_rho": 0.0795,
+          "parametric_p_pearson": 0.424,
+          "parametric_p_spearman": 0.6876,
+          "mantel_10k_p": 0.2075,
+          "mantel_10k_null_mean": -0.0026,
+          "mantel_10k_null_sd": 0.1907
+        },
+        "soft_flux_vs_ising_continuous_J": {
+          "n_pairs": 28,
+          "pearson_r": 0.1705,
+          "spearman_rho": 0.1089,
+          "parametric_p_pearson": 0.3857,
+          "parametric_p_spearman": 0.5811,
+          "mantel_10k_p": 0.1883,
+          "mantel_10k_null_mean": -0.0039,
+          "mantel_10k_null_sd": 0.1908
+        }
+      }
+    }
+  },
+  "c2_trajectory_curl": {
+    "n_permutations": 5000,
+    "operator_decomposition": {
+      "qwen_curl_norm_frac": 0.2788,
+      "granite_curl_norm_frac": 0.2793,
+      "qwen_sym_err": 0.0,
+      "qwen_skew_err": 0.0,
+      "granite_sym_err": 0.0,
+      "granite_skew_err": 0.0,
+      "qwen_imag_eig_energy_frac": 0.0426,
+      "granite_imag_eig_energy_frac": 0.0327,
+      "qwen_r2_val_L_vs_S": [
+        0.3983,
+        0.3677
+      ],
+      "qwen_r2_optima_L_vs_S": [
+        0.3797,
+        0.3324
+      ],
+      "granite_r2_val_L_vs_S": [
+        0.3433,
+        0.3192
+      ],
+      "granite_r2_optima_L_vs_S": [
+        0.3604,
+        0.3338
+      ],
+      "L_cross_species_frob_cos": 0.9657,
+      "L_cross_species_p": 0.0002,
+      "L_null_sd": 0.0466,
+      "S_grad_cross_species_frob_cos": 0.9842,
+      "S_grad_cross_species_p": 0.0002,
+      "S_grad_null_sd": 0.0576,
+      "J_curl_cross_species_frob_cos": 0.7464,
+      "J_curl_cross_species_p": 0.0002,
+      "J_curl_null_sd": 0.0779
+    },
+    "per_element_kinematics": [
+      {
+        "archetype": "A1_Autocatalytic_Runaway",
+        "short": "A1",
+        "turn_deg_qwen": 111.8442,
+        "turn_deg_granite": 110.0451,
+        "cos_turn_qwen": -0.3585,
+        "cos_turn_granite": -0.3262,
+        "curl_energy_frac_qwen": 0.0841,
+        "curl_energy_frac_granite": 0.0825,
+        "wedge_area_qwen": 0.9283,
+        "wedge_area_granite": 0.8878
+      },
+      {
+        "archetype": "A2_Congestion_Thrashing",
+        "short": "A2",
+        "turn_deg_qwen": 106.7576,
+        "turn_deg_granite": 110.8675,
+        "cos_turn_qwen": -0.2791,
+        "cos_turn_granite": -0.3454,
+        "curl_energy_frac_qwen": 0.0745,
+        "curl_energy_frac_granite": 0.0825,
+        "wedge_area_qwen": 0.9504,
+        "wedge_area_granite": 0.9124
+      },
+      {
+        "archetype": "A3_Delayed_Oscillation",
+        "short": "A3",
+        "turn_deg_qwen": 107.155,
+        "turn_deg_granite": 111.907,
+        "cos_turn_qwen": -0.2844,
+        "cos_turn_granite": -0.3587,
+        "curl_energy_frac_qwen": 0.0842,
+        "curl_energy_frac_granite": 0.0897,
+        "wedge_area_qwen": 0.9365,
+        "wedge_area_granite": 0.8953
+      },
+      {
+        "archetype": "A4_Proxy_Metric_Gaming",
+        "short": "A4",
+        "turn_deg_qwen": 111.3819,
+        "turn_deg_granite": 116.9369,
+        "cos_turn_qwen": -0.3508,
+        "cos_turn_granite": -0.4408,
+        "curl_energy_frac_qwen": 0.1102,
+        "curl_energy_frac_granite": 0.0894,
+        "wedge_area_qwen": 0.9513,
+        "wedge_area_granite": 0.9402
+      },
+      {
+        "archetype": "A5_Commons_Depletion",
+        "short": "A5",
+        "turn_deg_qwen": 108.4081,
+        "turn_deg_granite": 108.1241,
+        "cos_turn_qwen": -0.3018,
+        "cos_turn_granite": -0.3008,
+        "curl_energy_frac_qwen": 0.0858,
+        "curl_energy_frac_granite": 0.0867,
+        "wedge_area_qwen": 0.9348,
+        "wedge_area_granite": 0.9183
+      },
+      {
+        "archetype": "A6_Buffer_Cliff_Collapse",
+        "short": "A6",
+        "turn_deg_qwen": 118.9059,
+        "turn_deg_granite": 123.3755,
+        "cos_turn_qwen": -0.4698,
+        "cos_turn_granite": -0.5366,
+        "curl_energy_frac_qwen": 0.0567,
+        "curl_energy_frac_granite": 0.0745,
+        "wedge_area_qwen": 0.9532,
+        "wedge_area_granite": 0.9387
+      },
+      {
+        "archetype": "A7_Circular_Deadlock",
+        "short": "A7",
+        "turn_deg_qwen": 118.9421,
+        "turn_deg_granite": 124.7109,
+        "cos_turn_qwen": -0.4667,
+        "cos_turn_granite": -0.5538,
+        "curl_energy_frac_qwen": 0.0808,
+        "curl_energy_frac_granite": 0.075,
+        "wedge_area_qwen": 0.9182,
+        "wedge_area_granite": 0.9154
+      },
+      {
+        "archetype": "A8_Cascading_Spillover",
+        "short": "A8",
+        "turn_deg_qwen": 107.2174,
+        "turn_deg_granite": 109.8496,
+        "cos_turn_qwen": -0.2827,
+        "cos_turn_granite": -0.3192,
+        "curl_energy_frac_qwen": 0.0831,
+        "curl_energy_frac_granite": 0.0851,
+        "wedge_area_qwen": 0.923,
+        "wedge_area_granite": 0.8669
+      }
+    ],
+    "cross_species_element_profile_r": {
+      "turn_deg_r": 0.9103,
+      "turn_deg_p": 0.001685,
+      "curl_energy_r": 0.7259,
+      "curl_energy_p": 0.04148
+    },
+    "group_contrasts": {
+      "turn_deg_qwen": {
+        "kruskal_8elem_H": 48.1763,
+        "kruskal_8elem_p": 3.289e-08,
+        "cyclic_A3A7_mean": 113.0486,
+        "monotonic_A1A5A6_mean": 113.0527,
+        "diff_cyclic_minus_mono": -0.0042,
+        "mwu_cyclic_vs_mono_p": 1.0
+      },
+      "turn_deg_granite": {
+        "kruskal_8elem_H": 69.8192,
+        "kruskal_8elem_p": 1.607e-12,
+        "cyclic_A3A7_mean": 118.3089,
+        "monotonic_A1A5A6_mean": 113.8482,
+        "diff_cyclic_minus_mono": 4.4607,
+        "mwu_cyclic_vs_mono_p": 0.02072
+      },
+      "curl_energy_qwen": {
+        "kruskal_8elem_H": 95.449,
+        "kruskal_8elem_p": 9.368e-18,
+        "cyclic_A3A7_mean": 0.0825,
+        "monotonic_A1A5A6_mean": 0.0755,
+        "diff_cyclic_minus_mono": 0.007,
+        "mwu_cyclic_vs_mono_p": 0.006405
+      },
+      "curl_energy_granite": {
+        "kruskal_8elem_H": 14.1274,
+        "kruskal_8elem_p": 0.04896,
+        "cyclic_A3A7_mean": 0.0824,
+        "monotonic_A1A5A6_mean": 0.0812,
+        "diff_cyclic_minus_mono": 0.0011,
+        "mwu_cyclic_vs_mono_p": 0.8974
+      },
+      "wedge_area_qwen": {
+        "kruskal_8elem_H": 20.8055,
+        "kruskal_8elem_p": 0.004069,
+        "cyclic_A3A7_mean": 0.9273,
+        "monotonic_A1A5A6_mean": 0.9388,
+        "diff_cyclic_minus_mono": -0.0114,
+        "mwu_cyclic_vs_mono_p": 0.02147
+      },
+      "wedge_area_granite": {
+        "kruskal_8elem_H": 33.7236,
+        "kruskal_8elem_p": 1.94e-05,
+        "cyclic_A3A7_mean": 0.9054,
+        "monotonic_A1A5A6_mean": 0.9149,
+        "diff_cyclic_minus_mono": -0.0096,
+        "mwu_cyclic_vs_mono_p": 0.1926
+      }
+    }
+  }
+}

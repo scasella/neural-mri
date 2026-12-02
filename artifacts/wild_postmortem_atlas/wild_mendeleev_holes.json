@@ -1,0 +1,1626 @@
+{
+  "basis_invariants": {
+    "qwen_perp_dim": 5,
+    "granite_perp_dim": 5,
+    "qwen_max_orth_err": 2.498e-16,
+    "granite_max_orth_err": 2.359e-16
+  },
+  "raw_industry_centered_P_perp": {
+    "perp_dim": 5,
+    "residual_var_frac_qwen": 0.4686,
+    "residual_var_frac_granite": 0.54,
+    "r_direct_12D_shared": 0.687,
+    "p_direct_12D_shared": 0.0002,
+    "r_proc": 0.7408,
+    "p_proc": 0.0002,
+    "mean_cc": 0.6999,
+    "p_mean_cc": 0.0002,
+    "canonical_corrs": [
+      0.8889,
+      0.7722,
+      0.697,
+      0.591,
+      0.5502
+    ],
+    "cv1_cross_species_r": 0.8889,
+    "cv1_industry_r2": 0.0
+  },
+  "domain_whitened_P_perp": {
+    "perp_dim": 5,
+    "residual_var_frac_qwen": 0.4561,
+    "residual_var_frac_granite": 0.4643,
+    "r_direct_12D_shared": 0.6271,
+    "p_direct_12D_shared": 0.0002,
+    "r_proc": 0.6607,
+    "p_proc": 0.0002,
+    "mean_cc": 0.6561,
+    "p_mean_cc": 0.0002,
+    "canonical_corrs": [
+      0.8446,
+      0.739,
+      0.6457,
+      0.601,
+      0.45
+    ],
+    "cv1_cross_species_r": 0.8446,
+    "cv1_industry_r2": 0.0
+  },
+  "clustering_sweep_K3_to_K6": [
+    {
+      "K_clus": 3,
+      "cross_species_ari": 0.1726,
+      "cross_species_ari_p": 0.001996,
+      "cross_species_nmi": 0.1712,
+      "mean_norm_industry_entropy": 0.9849,
+      "min_norm_industry_entropy": 0.9764,
+      "pockets": [
+        {
+          "pocket_id": "K3_P1",
+          "size": 106,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 20,
+            "Medical_Device_Healthcare": 29,
+            "Aviation_Transport": 25,
+            "Energy_Industrial_Grid": 32
+          },
+          "norm_industry_entropy": 0.9894,
+          "qwen_granite_centroid_cos": 0.92,
+          "qwen_granite_member_f1": 0.6535,
+          "passes_cross_industry_and_qg_gate": true,
+          "characteristic_terms": [
+            "act",
+            "insulin",
+            "301",
+            "concern 301",
+            "fear",
+            "fear act"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_021",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2023-02-07",
+              "is_post_cutoff": false,
+              "title": "2023-02-07 mediawiki.page-undelete event stream",
+              "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2023-02-07_mediawiki.page-undelete_event_stream",
+              "cos_to_pocket": 0.9284,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "We are not aware of all consumers of this stream. No one noticed this change for over 3 months."
+            },
+            {
+              "incident_id": "med_032",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2024-09-06",
+              "is_post_cutoff": false,
+              "title": "FDA Device Recall 95411: Software defect, when an image has non-square pixel spacing, the reference/localizer line",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:210151",
+              "cos_to_pocket": 0.8565,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "Medical device operational context: Enterprise Imaging XERO Viewer- software application used for reference and diagnostic viewing of multispecialty medical imaging and non-imaging data . Enterprise Imaging XERO Viewer 8.0.0, 8.0.1,..."
+            },
+            {
+              "incident_id": "avi_030",
+              "industry": "Aviation_Transport",
+              "incident_date": "2025-04-20",
+              "is_post_cutoff": false,
+              "title": "AAIB investigation to Airbus A320-251N, G-UZEF",
+              "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-airbus-a320-251n-g-uzef",
+              "cos_to_pocket": 0.8796,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "The crew left the ditching pushbutton selected when re-configuring the aircraft from the de-icing checklist. With the ditching pushbutton selected the aircraft did not pressurise and the cabin altitude slowly increased as the aircraft..."
+            },
+            {
+              "incident_id": "eng_004",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2025-01-07",
+              "is_post_cutoff": false,
+              "title": "NRC EN 57599 (Region: 3): PART 21 INTERIM REPORT OF DEVIATION",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250107en#en57599",
+              "cos_to_pocket": 0.9254,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "The following is a synopsis of information provided by Curtiss-Wright via email:. On January 7, 2025, Rosemount notified Curtiss-Wright Middleburg Heights regarding Generation 3 quick disconnect connectors (QDCs) with no connection on..."
+            }
+          ]
+        },
+        {
+          "pocket_id": "K3_P2",
+          "size": 88,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 22,
+            "Medical_Device_Healthcare": 16,
+            "Aviation_Transport": 26,
+            "Energy_Industrial_Grid": 24
+          },
+          "norm_industry_entropy": 0.989,
+          "qwen_granite_centroid_cos": 0.7936,
+          "qwen_granite_member_f1": 0.5297,
+          "passes_cross_industry_and_qg_gate": true,
+          "characteristic_terms": [
+            "aircraft",
+            "gauge",
+            "wing",
+            "landing",
+            "source",
+            "licensee"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_046",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2026-08-20",
+              "is_post_cutoff": true,
+              "title": "We are investigating an issue where customers may experience timeouts, service degradations, errors, and elevated latencies across multiple products in the us-west1 region.",
+              "source_url": "https://status.cloud.google.com/incidents/utF3FMFdQfwBzJcGG6vf",
+              "cos_to_pocket": 0.9346,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "On Thursday, 20 August 2026, from 08:00 to 10:22 US/Pacific (15:00 to 17:22 UTC), multiple Google Cloud services in the us-west1 region experienced elevated latency, provisioning failures, increased error rates, and widespread service..."
+            },
+            {
+              "incident_id": "med_041",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2025-08-28",
+              "is_post_cutoff": true,
+              "title": "FDA Device Recall 97607: A software defect in version v1.15.0 of the G6 Android app can",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:216085",
+              "cos_to_pocket": 0.8416,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "Medical device operational context: Brand Name: Dexcom G6 Continuous Glucose Monitoring System Product Name: Dexcom G6 and G6 Pro Android US CGM App Model/Catalog Number: SW11678 Software Version: version 1.15.0 Product Description:..."
+            },
+            {
+              "incident_id": "avi_041",
+              "industry": "Aviation_Transport",
+              "incident_date": "2025-06-06",
+              "is_post_cutoff": false,
+              "title": "Grounding and subsequent loss of the fishing vessel Crystal Stream (LH 147)",
+              "source_url": "https://www.gov.uk/maib-reports/grounding-and-subsequent-loss-of-the-fishing-vessel-crystal-stream-lh-147",
+              "cos_to_pocket": 0.8112,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "At just after midnight on 6 June 2025, the UK registered prawn trawler Crystal Stream (LH 147) struck an underwater obstruction near Barmore Island, Loch Fyne, Scotland. Shortly afterwards, the skipper intentionally beached the vessel..."
+            },
+            {
+              "incident_id": "eng_015",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2025-03-18",
+              "is_post_cutoff": false,
+              "title": "NRC EN 57613 (UES Professional Solutions, LLC)",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250318en#en57613",
+              "cos_to_pocket": 0.8164,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "AGREEMENT STATE REPORT - POTENTIAL DAMAGE TO A TROXLER GAUGE. The following is a summary of information provided by the Florida Bureau of Radiation Control (BRC) via email:."
+            }
+          ]
+        },
+        {
+          "pocket_id": "K3_P3",
+          "size": 86,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 28,
+            "Medical_Device_Healthcare": 25,
+            "Aviation_Transport": 19,
+            "Energy_Industrial_Grid": 14
+          },
+          "norm_industry_entropy": 0.9764,
+          "qwen_granite_centroid_cos": 0.7469,
+          "qwen_granite_member_f1": 0.5202,
+          "passes_cross_industry_and_qg_gate": true,
+          "characteristic_terms": [
+            "investigation",
+            "investigation firm",
+            "classification investigation",
+            "crew",
+            "issue",
+            "deployments"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_023",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2023-09-29",
+              "is_post_cutoff": false,
+              "title": "2023-09-29 CloudVPS vms losing network connectivity",
+              "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2023-09-29_CloudVPS_vms_losing_network_connectivity",
+              "cos_to_pocket": 0.8543,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "During a package cleanup, was merged to remove some packages. This caused to bullseye VMs in the cloud realm to remove isc-dhcp-client, and once the ip leases for these started to expire the VMs started losing network connectivity."
+            },
+            {
+              "incident_id": "med_036",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2024-09-18",
+              "is_post_cutoff": false,
+              "title": "FDA Device Recall 95416: The reason for this recall is PTS Diagnostics, Inc. received complaints of",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:210203",
+              "cos_to_pocket": 0.9003,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "Medical device operational context: A1CNow+ Multi-Test HbA1c System consists of (1) a semi-disposable plastic-encased device (the monitor), (2) a plastic cartridge enclosing dry reagent strips, and (3) a sample dilution kit for:..."
+            },
+            {
+              "incident_id": "avi_042",
+              "industry": "Aviation_Transport",
+              "incident_date": "2025-06-11",
+              "is_post_cutoff": false,
+              "title": "AAIB investigation to Robinson R66, G-WBRN",
+              "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-robinson-r66-g-wbrn",
+              "cos_to_pocket": 0.8761,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "G-WBRN entered IMC at around 400 ft after departure. The autopilot was engaged initially but was disengaged subsequently after which the pilot lost control of the helicopter."
+            },
+            {
+              "incident_id": "eng_030",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2025-06-17",
+              "is_post_cutoff": false,
+              "title": "NRC EN 57763 (Grand Gulf)",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250617en#en57763",
+              "cos_to_pocket": 0.9348,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "\"On June 17, 2025, at 0426 CDT, Grand Gulf Nuclear Station (GGNS) was operating at 70 percent power when a manual scram was initiated due to degraded main condenser vacuum caused by the loss of the 'A' circulating water pump. \"All..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "K_clus": 4,
+      "cross_species_ari": 0.1118,
+      "cross_species_ari_p": 0.001996,
+      "cross_species_nmi": 0.1447,
+      "mean_norm_industry_entropy": 0.9743,
+      "min_norm_industry_entropy": 0.9648,
+      "pockets": [
+        {
+          "pocket_id": "K4_P1",
+          "size": 76,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 24,
+            "Medical_Device_Healthcare": 25,
+            "Aviation_Transport": 16,
+            "Energy_Industrial_Grid": 11
+          },
+          "norm_industry_entropy": 0.9648,
+          "qwen_granite_centroid_cos": 0.8487,
+          "qwen_granite_member_f1": 0.4462,
+          "passes_cross_industry_and_qg_gate": true,
+          "characteristic_terms": [
+            "issue",
+            "classification investigation",
+            "investigation firm",
+            "investigation",
+            "deployments",
+            "firm"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_023",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2023-09-29",
+              "is_post_cutoff": false,
+              "title": "2023-09-29 CloudVPS vms losing network connectivity",
+              "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2023-09-29_CloudVPS_vms_losing_network_connectivity",
+              "cos_to_pocket": 0.904,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "During a package cleanup, was merged to remove some packages. This caused to bullseye VMs in the cloud realm to remove isc-dhcp-client, and once the ip leases for these started to expire the VMs started losing network connectivity."
+            },
+            {
+              "incident_id": "med_036",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2024-09-18",
+              "is_post_cutoff": false,
+              "title": "FDA Device Recall 95416: The reason for this recall is PTS Diagnostics, Inc. received complaints of",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:210203",
+              "cos_to_pocket": 0.9345,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "Medical device operational context: A1CNow+ Multi-Test HbA1c System consists of (1) a semi-disposable plastic-encased device (the monitor), (2) a plastic cartridge enclosing dry reagent strips, and (3) a sample dilution kit for:..."
+            },
+            {
+              "incident_id": "avi_042",
+              "industry": "Aviation_Transport",
+              "incident_date": "2025-06-11",
+              "is_post_cutoff": false,
+              "title": "AAIB investigation to Robinson R66, G-WBRN",
+              "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-robinson-r66-g-wbrn",
+              "cos_to_pocket": 0.8615,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "G-WBRN entered IMC at around 400 ft after departure. The autopilot was engaged initially but was disengaged subsequently after which the pilot lost control of the helicopter."
+            },
+            {
+              "incident_id": "eng_030",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2025-06-17",
+              "is_post_cutoff": false,
+              "title": "NRC EN 57763 (Grand Gulf)",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250617en#en57763",
+              "cos_to_pocket": 0.9682,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "\"On June 17, 2025, at 0426 CDT, Grand Gulf Nuclear Station (GGNS) was operating at 70 percent power when a manual scram was initiated due to degraded main condenser vacuum caused by the loss of the 'A' circulating water pump. \"All..."
+            }
+          ]
+        },
+        {
+          "pocket_id": "K4_P2",
+          "size": 69,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 18,
+            "Medical_Device_Healthcare": 11,
+            "Aviation_Transport": 18,
+            "Energy_Industrial_Grid": 22
+          },
+          "norm_industry_entropy": 0.9798,
+          "qwen_granite_centroid_cos": 0.5995,
+          "qwen_granite_member_f1": 0.4648,
+          "passes_cross_industry_and_qg_gate": true,
+          "characteristic_terms": [
+            "gauge",
+            "source",
+            "aircraft",
+            "licensee",
+            "wing",
+            "rso"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_061",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2026-11-04",
+              "is_post_cutoff": true,
+              "title": "2026-11-04: Persistent volume claim storage-mimir-store-gateway-us-east1-b-0 nearing capacity",
+              "source_url": "https://gitlab.com/gitlab-com/gl-infra/production/-/work_items/23412",
+              "cos_to_pocket": 0.9494,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "Persistent volume claim storage-mimir-store-gateway-us-east1-b-0 nearing capacity (Severity 4). Problem: Ops Mimir store-gateway storage approached capacity, with the fullest PVC at 90% utilization and two others above 85%."
+            },
+            {
+              "incident_id": "med_014",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2023-09-19",
+              "is_post_cutoff": false,
+              "title": "FDA Device Recall 93167: During an internal audit a small percentage (<10%) of plastic caps used",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:203593",
+              "cos_to_pocket": 0.7657,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "Medical device operational context: LeadCare II Blood Lead Test Kit-For in vitro diagnostic use only. The test kit is for the quantitative measurement of lead in capillary whole blood.."
+            },
+            {
+              "incident_id": "avi_041",
+              "industry": "Aviation_Transport",
+              "incident_date": "2025-06-06",
+              "is_post_cutoff": false,
+              "title": "Grounding and subsequent loss of the fishing vessel Crystal Stream (LH 147)",
+              "source_url": "https://www.gov.uk/maib-reports/grounding-and-subsequent-loss-of-the-fishing-vessel-crystal-stream-lh-147",
+              "cos_to_pocket": 0.8765,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "At just after midnight on 6 June 2025, the UK registered prawn trawler Crystal Stream (LH 147) struck an underwater obstruction near Barmore Island, Loch Fyne, Scotland. Shortly afterwards, the skipper intentionally beached the vessel..."
+            },
+            {
+              "incident_id": "eng_015",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2025-03-18",
+              "is_post_cutoff": false,
+              "title": "NRC EN 57613 (UES Professional Solutions, LLC)",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250318en#en57613",
+              "cos_to_pocket": 0.8099,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "AGREEMENT STATE REPORT - POTENTIAL DAMAGE TO A TROXLER GAUGE. The following is a summary of information provided by the Florida Bureau of Radiation Control (BRC) via email:."
+            }
+          ]
+        },
+        {
+          "pocket_id": "K4_P3",
+          "size": 69,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 13,
+            "Medical_Device_Healthcare": 22,
+            "Aviation_Transport": 21,
+            "Energy_Industrial_Grid": 13
+          },
+          "norm_industry_entropy": 0.9778,
+          "qwen_granite_centroid_cos": 0.4178,
+          "qwen_granite_member_f1": 0.3472,
+          "passes_cross_industry_and_qg_gate": false,
+          "characteristic_terms": [
+            "insulin",
+            "track",
+            "crossing",
+            "design",
+            "21",
+            "aircraft"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_026",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2024-06-12",
+              "is_post_cutoff": false,
+              "title": "2024-06-12 WMCS toolforge k8s control plane",
+              "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2024-06-12_WMCS_toolforge_k8s_control_plane",
+              "cos_to_pocket": 0.9179,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "System-wide renaming of Kyverno policies overloaded Toolforge Kubernetes control nodes rendering API unresponsive. Lack of working Kubernetes API prevented rollback."
+            },
+            {
+              "incident_id": "med_063",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2026-09-14",
+              "is_post_cutoff": true,
+              "title": "FDA Device Recall 99802: Potential issue involving motor shaft breakage combined with reduced performance of the",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:222509",
+              "cos_to_pocket": 0.9786,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "Medical device operational context: Likorall Overhead Lifts Product Code: 3121001 Product Description: LIKORALL 200 Product Code: 3122005 Product Description: LIKORALL 242 ES, NATURAL Product Code: 3122005NA Product Description:..."
+            },
+            {
+              "incident_id": "avi_050",
+              "industry": "Aviation_Transport",
+              "incident_date": "2025-08-09",
+              "is_post_cutoff": true,
+              "title": "Report 11/2026: Unsafe movement of locomotives being coupled on the Bluebell Railway",
+              "source_url": "https://www.gov.uk/raib-reports/report-11-slash-2026-unsafe-movement-of-locomotives-being-coupled-on-the-bluebell-railway",
+              "cos_to_pocket": 0.9281,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "At around 15:00 on Saturday 9 August 2025, a shunter was coupling two steam locomotives together when they unexpectedly moved while the shunter was in between them. The locomotives moved around 3 metres (10 feet) before the movement was..."
+            },
+            {
+              "incident_id": "eng_026",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2025-05-15",
+              "is_post_cutoff": false,
+              "title": "NRC EN 57711 (Oconee)",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250515en#en57711",
+              "cos_to_pocket": 0.9239,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "UNUSUAL EVENT - LOSS OF ALL OFFSITE POWER. At time 1828 EDT on 5/15/25, Oconee declared an Unusual Event (SU1.1) due to a loss of all offsite power for greater than 15 minutes."
+            }
+          ]
+        },
+        {
+          "pocket_id": "K4_P4",
+          "size": 66,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 15,
+            "Medical_Device_Healthcare": 12,
+            "Aviation_Transport": 15,
+            "Energy_Industrial_Grid": 24
+          },
+          "norm_industry_entropy": 0.9747,
+          "qwen_granite_centroid_cos": 0.1353,
+          "qwen_granite_member_f1": 0.2222,
+          "passes_cross_industry_and_qg_gate": false,
+          "characteristic_terms": [
+            "sources",
+            "material",
+            "replication",
+            "act",
+            "radioactive material",
+            "gerrit"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_013",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2022-09-08",
+              "is_post_cutoff": false,
+              "title": "2022-09-08 codfw appservers degradation",
+              "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2022-09-08_codfw_appservers_degradation",
+              "cos_to_pocket": 0.9423,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "An Nginx server restart (RC) triggered an etcdmirror outage that started affecting end-users during a subsequent MediaWiki deployment. The etcd outage led to php-fpm not being able to contact its configuration server and failing to..."
+            },
+            {
+              "incident_id": "med_046",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2025-09-17",
+              "is_post_cutoff": true,
+              "title": "FDA Device Recall 97679: Instructions for use for a foot plating system is being updated to",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:216331",
+              "cos_to_pocket": 0.8559,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "Medical device operational context: Fuse ULTRA Foot Plating System Instructions for Use. Models: OS200400, OS200401, OS328017, OS200020L, OS200025L, OS200120L, OS200125, OS200125L, OS200135, OS200324, OS200325, OS200326, OS328026,..."
+            },
+            {
+              "incident_id": "avi_070",
+              "industry": "Aviation_Transport",
+              "incident_date": "2026-06-04",
+              "is_post_cutoff": true,
+              "title": "AAIB Annual Safety Review 2025",
+              "source_url": "https://www.gov.uk/aaib-reports/aaib-annual-safety-review-2025",
+              "cos_to_pocket": 0.8957,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "The Air Accidents Investigation Branch (AAIB) has published its Annual Safety Review which provides an overview of occurrences notified to the AAIB in 2025 as well as the safety action taken or planned in response to AAIB investigations..."
+            },
+            {
+              "incident_id": "eng_017",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2025-04-04",
+              "is_post_cutoff": false,
+              "title": "NRC EN 57645 (North Anna)",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250404en#en57645",
+              "cos_to_pocket": 0.9492,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "\"At 0002 EDT on 4/4/25, Unit 2 was in mode 3 with all three reactor coolant pumps (RCPs) running in preparation for a reactor startup when an alarm for the 'B' RCP vibration alert/danger was received due to the indication of elevated..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "K_clus": 5,
+      "cross_species_ari": 0.1175,
+      "cross_species_ari_p": 0.001996,
+      "cross_species_nmi": 0.1872,
+      "mean_norm_industry_entropy": 0.9673,
+      "min_norm_industry_entropy": 0.9516,
+      "pockets": [
+        {
+          "pocket_id": "K5_P1",
+          "size": 72,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 24,
+            "Medical_Device_Healthcare": 25,
+            "Aviation_Transport": 12,
+            "Energy_Industrial_Grid": 11
+          },
+          "norm_industry_entropy": 0.9516,
+          "qwen_granite_centroid_cos": 0.5233,
+          "qwen_granite_member_f1": 0.4821,
+          "passes_cross_industry_and_qg_gate": true,
+          "characteristic_terms": [
+            "investigation",
+            "classification investigation",
+            "investigation firm",
+            "device",
+            "deployments",
+            "issue"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_023",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2023-09-29",
+              "is_post_cutoff": false,
+              "title": "2023-09-29 CloudVPS vms losing network connectivity",
+              "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2023-09-29_CloudVPS_vms_losing_network_connectivity",
+              "cos_to_pocket": 0.8593,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "During a package cleanup, was merged to remove some packages. This caused to bullseye VMs in the cloud realm to remove isc-dhcp-client, and once the ip leases for these started to expire the VMs started losing network connectivity."
+            },
+            {
+              "incident_id": "med_036",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2024-09-18",
+              "is_post_cutoff": false,
+              "title": "FDA Device Recall 95416: The reason for this recall is PTS Diagnostics, Inc. received complaints of",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:210203",
+              "cos_to_pocket": 0.9264,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "Medical device operational context: A1CNow+ Multi-Test HbA1c System consists of (1) a semi-disposable plastic-encased device (the monitor), (2) a plastic cartridge enclosing dry reagent strips, and (3) a sample dilution kit for:..."
+            },
+            {
+              "incident_id": "avi_042",
+              "industry": "Aviation_Transport",
+              "incident_date": "2025-06-11",
+              "is_post_cutoff": false,
+              "title": "AAIB investigation to Robinson R66, G-WBRN",
+              "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-robinson-r66-g-wbrn",
+              "cos_to_pocket": 0.8375,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "G-WBRN entered IMC at around 400 ft after departure. The autopilot was engaged initially but was disengaged subsequently after which the pilot lost control of the helicopter."
+            },
+            {
+              "incident_id": "eng_030",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2025-06-17",
+              "is_post_cutoff": false,
+              "title": "NRC EN 57763 (Grand Gulf)",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250617en#en57763",
+              "cos_to_pocket": 0.9541,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "\"On June 17, 2025, at 0426 CDT, Grand Gulf Nuclear Station (GGNS) was operating at 70 percent power when a manual scram was initiated due to degraded main condenser vacuum caused by the loss of the 'A' circulating water pump. \"All..."
+            }
+          ]
+        },
+        {
+          "pocket_id": "K5_P2",
+          "size": 60,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 12,
+            "Medical_Device_Healthcare": 11,
+            "Aviation_Transport": 13,
+            "Energy_Industrial_Grid": 24
+          },
+          "norm_industry_entropy": 0.96,
+          "qwen_granite_centroid_cos": 0.286,
+          "qwen_granite_member_f1": 0.1818,
+          "passes_cross_industry_and_qg_gate": false,
+          "characteristic_terms": [
+            "sources",
+            "material",
+            "replication",
+            "radioactive material",
+            "safety",
+            "data"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_013",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2022-09-08",
+              "is_post_cutoff": false,
+              "title": "2022-09-08 codfw appservers degradation",
+              "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2022-09-08_codfw_appservers_degradation",
+              "cos_to_pocket": 0.9599,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "An Nginx server restart (RC) triggered an etcdmirror outage that started affecting end-users during a subsequent MediaWiki deployment. The etcd outage led to php-fpm not being able to contact its configuration server and failing to..."
+            },
+            {
+              "incident_id": "med_046",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2025-09-17",
+              "is_post_cutoff": true,
+              "title": "FDA Device Recall 97679: Instructions for use for a foot plating system is being updated to",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:216331",
+              "cos_to_pocket": 0.8348,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "Medical device operational context: Fuse ULTRA Foot Plating System Instructions for Use. Models: OS200400, OS200401, OS328017, OS200020L, OS200025L, OS200120L, OS200125, OS200125L, OS200135, OS200324, OS200325, OS200326, OS328026,..."
+            },
+            {
+              "incident_id": "avi_070",
+              "industry": "Aviation_Transport",
+              "incident_date": "2026-06-04",
+              "is_post_cutoff": true,
+              "title": "AAIB Annual Safety Review 2025",
+              "source_url": "https://www.gov.uk/aaib-reports/aaib-annual-safety-review-2025",
+              "cos_to_pocket": 0.8896,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "The Air Accidents Investigation Branch (AAIB) has published its Annual Safety Review which provides an overview of occurrences notified to the AAIB in 2025 as well as the safety action taken or planned in response to AAIB investigations..."
+            },
+            {
+              "incident_id": "eng_017",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2025-04-04",
+              "is_post_cutoff": false,
+              "title": "NRC EN 57645 (North Anna)",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250404en#en57645",
+              "cos_to_pocket": 0.976,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "\"At 0002 EDT on 4/4/25, Unit 2 was in mode 3 with all three reactor coolant pumps (RCPs) running in preparation for a reactor startup when an alarm for the 'B' RCP vibration alert/danger was received due to the indication of elevated..."
+            }
+          ]
+        },
+        {
+          "pocket_id": "K5_P3",
+          "size": 52,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 10,
+            "Medical_Device_Healthcare": 14,
+            "Aviation_Transport": 17,
+            "Energy_Industrial_Grid": 11
+          },
+          "norm_industry_entropy": 0.9842,
+          "qwen_granite_centroid_cos": 0.5202,
+          "qwen_granite_member_f1": 0.3175,
+          "passes_cross_industry_and_qg_gate": false,
+          "characteristic_terms": [
+            "crossing",
+            "train",
+            "track",
+            "pedestrian",
+            "passenger",
+            "platform"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_026",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2024-06-12",
+              "is_post_cutoff": false,
+              "title": "2024-06-12 WMCS toolforge k8s control plane",
+              "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2024-06-12_WMCS_toolforge_k8s_control_plane",
+              "cos_to_pocket": 0.9428,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "System-wide renaming of Kyverno policies overloaded Toolforge Kubernetes control nodes rendering API unresponsive. Lack of working Kubernetes API prevented rollback."
+            },
+            {
+              "incident_id": "med_070",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2026-10-05",
+              "is_post_cutoff": true,
+              "title": "FDA Device Recall 100005: Radiofrequency probes may have small cut marks on the Tyvek side of",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:223109",
+              "cos_to_pocket": 0.885,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "Medical device operational context: TCD Electrodes (Description/REF(Inner/Outer)): TCD Electrode, Multi-Pack, 3M Cable, 10cm x 28ga (0.36mm)/(TCD-10-3M/TCD-10-3M-P). TCD Electrode, Multi-Pack, 10cm x 28ga (0.36mm)/(TCD-10/TCD-10-P)."
+            },
+            {
+              "incident_id": "avi_050",
+              "industry": "Aviation_Transport",
+              "incident_date": "2025-08-09",
+              "is_post_cutoff": true,
+              "title": "Report 11/2026: Unsafe movement of locomotives being coupled on the Bluebell Railway",
+              "source_url": "https://www.gov.uk/raib-reports/report-11-slash-2026-unsafe-movement-of-locomotives-being-coupled-on-the-bluebell-railway",
+              "cos_to_pocket": 0.9828,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "At around 15:00 on Saturday 9 August 2025, a shunter was coupling two steam locomotives together when they unexpectedly moved while the shunter was in between them. The locomotives moved around 3 metres (10 feet) before the movement was..."
+            },
+            {
+              "incident_id": "eng_024",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2025-04-30",
+              "is_post_cutoff": false,
+              "title": "NRC EN 57685 (Brunswick Cellulose, LLC): AGREEMENT STATE REPORT - SOURCE REMOVAL",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250430en#en57685",
+              "cos_to_pocket": 0.8823,
+              "qwen_agrees": false,
+              "granite_agrees": true,
+              "excerpt": "The following is a summary of information provided by the Georgia Radioactive Material Program (the Department) via email:. On May 2, 2025, the Department was notified via email by the licensee, of an incident where a Kay-Ray Cs-137..."
+            }
+          ]
+        },
+        {
+          "pocket_id": "K5_P4",
+          "size": 49,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 13,
+            "Medical_Device_Healthcare": 8,
+            "Aviation_Transport": 11,
+            "Energy_Industrial_Grid": 17
+          },
+          "norm_industry_entropy": 0.9742,
+          "qwen_granite_centroid_cos": 0.2683,
+          "qwen_granite_member_f1": 0.4655,
+          "passes_cross_industry_and_qg_gate": false,
+          "characteristic_terms": [
+            "gauge",
+            "licensee",
+            "source",
+            "rso",
+            "vessel",
+            "shutter"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_046",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2026-08-20",
+              "is_post_cutoff": true,
+              "title": "We are investigating an issue where customers may experience timeouts, service degradations, errors, and elevated latencies across multiple products in the us-west1 region.",
+              "source_url": "https://status.cloud.google.com/incidents/utF3FMFdQfwBzJcGG6vf",
+              "cos_to_pocket": 0.9315,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "On Thursday, 20 August 2026, from 08:00 to 10:22 US/Pacific (15:00 to 17:22 UTC), multiple Google Cloud services in the us-west1 region experienced elevated latency, provisioning failures, increased error rates, and widespread service..."
+            },
+            {
+              "incident_id": "med_014",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2023-09-19",
+              "is_post_cutoff": false,
+              "title": "FDA Device Recall 93167: During an internal audit a small percentage (<10%) of plastic caps used",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:203593",
+              "cos_to_pocket": 0.7183,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "Medical device operational context: LeadCare II Blood Lead Test Kit-For in vitro diagnostic use only. The test kit is for the quantitative measurement of lead in capillary whole blood.."
+            },
+            {
+              "incident_id": "avi_022",
+              "industry": "Aviation_Transport",
+              "incident_date": "2025-01-25",
+              "is_post_cutoff": false,
+              "title": "Catastrophic engine failure and subsequent fire on board the site investigation vessel Kommandor Susan",
+              "source_url": "https://www.gov.uk/maib-reports/catastrophic-engine-failure-and-subsequent-fire-on-board-the-site-investigation-vessel-kommandor-susan",
+              "cos_to_pocket": 0.9142,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "At 1305 on 25 January 2025, the site investigation vessel Kommandor Susan suffered a catastrophic failure of a diesel generator engine while conducting sea trials in the Firth of Forth, Scotland. The failure resulted in an engine room..."
+            },
+            {
+              "incident_id": "eng_012",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2025-03-05",
+              "is_post_cutoff": false,
+              "title": "NRC EN 57593 (Honeywell International Inc)",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250305en#en57593",
+              "cos_to_pocket": 0.902,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "AGREEMENT STATE REPORT - STUCK OPEN GAUGE SHUTTER. \"On March 5, 2025, the Department was notified by Honeywell International Inc (the licensee) that prior to performing maintenance on a vessel, it was found that the shutter on an Ohmart..."
+            }
+          ]
+        },
+        {
+          "pocket_id": "K5_P5",
+          "size": 47,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 11,
+            "Medical_Device_Healthcare": 12,
+            "Aviation_Transport": 17,
+            "Energy_Industrial_Grid": 7
+          },
+          "norm_industry_entropy": 0.9665,
+          "qwen_granite_centroid_cos": 0.5243,
+          "qwen_granite_member_f1": 0.3925,
+          "passes_cross_industry_and_qg_gate": true,
+          "characteristic_terms": [
+            "aircraft",
+            "fuel",
+            "engine",
+            "flight",
+            "pilot",
+            "wing"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_043",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2026-02-23",
+              "is_post_cutoff": true,
+              "title": "2026-02-23 ml-serve",
+              "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2026-02-23_ml-serve",
+              "cos_to_pocket": 0.887,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "Two production K8s Machine Learning clusters were updated to version 1.31, that included upgrading the Istio version from 1.15 to 1.24. Istio is being used in those clusters both as Ingress Gateway and mesh sidecar; the latter is..."
+            },
+            {
+              "incident_id": "med_044",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2025-09-04",
+              "is_post_cutoff": true,
+              "title": "FDA Device Recall 97659: Identified products were re-gassed (sterilized more than once) after a nonconformance occurred",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:216280",
+              "cos_to_pocket": 0.9148,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "Medical device operational context: Basic Biopsy Tray; Item Number/Description: AKRB26D ROBOTIC, AMGL09AA GENERAL LAPAROSCOPY, ANLC35AD LAP CHOLE PACK - 205956, ANLP25AJ LAPROSCOPY PACK - 205958, FYLA38E LAPCHOLAPPY PACK, IHDA88AH..."
+            },
+            {
+              "incident_id": "avi_067",
+              "industry": "Aviation_Transport",
+              "incident_date": "2026-05-10",
+              "is_post_cutoff": true,
+              "title": "AAIB investigation to Titan T-51 Mustang, G-MUZY",
+              "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-titan-t-51-mustang-g-muzy",
+              "cos_to_pocket": 0.957,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "When nearing the end of the flight, the pilot noticed a puff of vapour from the forward right upper engine cowling, followed by a pulse of clear liquid which streamed back over the upper cowling and canopy. Shortly afterwards, a flame..."
+            },
+            {
+              "incident_id": "eng_043",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2026-07-20",
+              "is_post_cutoff": true,
+              "title": "NRC EN 58455 (Region: 3): PART 21 - RELAY CONTACTS SLOW TO CHANGE STATE",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2026/20261124en#en58455",
+              "cos_to_pocket": 0.922,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "The following is a summary of information provided by the vendor via email:. In early July 2026 HB Robinson identified the relay contacts of a single Tyco relay would not properly actuate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "K_clus": 6,
+      "cross_species_ari": 0.0937,
+      "cross_species_ari_p": 0.001996,
+      "cross_species_nmi": 0.1751,
+      "mean_norm_industry_entropy": 0.9704,
+      "min_norm_industry_entropy": 0.9455,
+      "pockets": [
+        {
+          "pocket_id": "K6_P1",
+          "size": 60,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 12,
+            "Medical_Device_Healthcare": 11,
+            "Aviation_Transport": 13,
+            "Energy_Industrial_Grid": 24
+          },
+          "norm_industry_entropy": 0.96,
+          "qwen_granite_centroid_cos": 0.5225,
+          "qwen_granite_member_f1": 0.2045,
+          "passes_cross_industry_and_qg_gate": false,
+          "characteristic_terms": [
+            "sources",
+            "material",
+            "replication",
+            "radioactive material",
+            "act",
+            "gerrit"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_013",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2022-09-08",
+              "is_post_cutoff": false,
+              "title": "2022-09-08 codfw appservers degradation",
+              "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2022-09-08_codfw_appservers_degradation",
+              "cos_to_pocket": 0.961,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "An Nginx server restart (RC) triggered an etcdmirror outage that started affecting end-users during a subsequent MediaWiki deployment. The etcd outage led to php-fpm not being able to contact its configuration server and failing to..."
+            },
+            {
+              "incident_id": "med_046",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2025-09-17",
+              "is_post_cutoff": true,
+              "title": "FDA Device Recall 97679: Instructions for use for a foot plating system is being updated to",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:216331",
+              "cos_to_pocket": 0.8392,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "Medical device operational context: Fuse ULTRA Foot Plating System Instructions for Use. Models: OS200400, OS200401, OS328017, OS200020L, OS200025L, OS200120L, OS200125, OS200125L, OS200135, OS200324, OS200325, OS200326, OS328026,..."
+            },
+            {
+              "incident_id": "avi_070",
+              "industry": "Aviation_Transport",
+              "incident_date": "2026-06-04",
+              "is_post_cutoff": true,
+              "title": "AAIB Annual Safety Review 2025",
+              "source_url": "https://www.gov.uk/aaib-reports/aaib-annual-safety-review-2025",
+              "cos_to_pocket": 0.8849,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "The Air Accidents Investigation Branch (AAIB) has published its Annual Safety Review which provides an overview of occurrences notified to the AAIB in 2025 as well as the safety action taken or planned in response to AAIB investigations..."
+            },
+            {
+              "incident_id": "eng_017",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2025-04-04",
+              "is_post_cutoff": false,
+              "title": "NRC EN 57645 (North Anna)",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250404en#en57645",
+              "cos_to_pocket": 0.9706,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "\"At 0002 EDT on 4/4/25, Unit 2 was in mode 3 with all three reactor coolant pumps (RCPs) running in preparation for a reactor startup when an alarm for the 'B' RCP vibration alert/danger was received due to the indication of elevated..."
+            }
+          ]
+        },
+        {
+          "pocket_id": "K6_P2",
+          "size": 50,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 10,
+            "Medical_Device_Healthcare": 16,
+            "Aviation_Transport": 14,
+            "Energy_Industrial_Grid": 10
+          },
+          "norm_industry_entropy": 0.9845,
+          "qwen_granite_centroid_cos": 0.1996,
+          "qwen_granite_member_f1": 0.0842,
+          "passes_cross_industry_and_qg_gate": false,
+          "characteristic_terms": [
+            "insulin",
+            "pedestrian",
+            "bed",
+            "design",
+            "aircraft",
+            "delivery"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_021",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2023-02-07",
+              "is_post_cutoff": false,
+              "title": "2023-02-07 mediawiki.page-undelete event stream",
+              "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2023-02-07_mediawiki.page-undelete_event_stream",
+              "cos_to_pocket": 0.9222,
+              "qwen_agrees": false,
+              "granite_agrees": true,
+              "excerpt": "We are not aware of all consumers of this stream. No one noticed this change for over 3 months."
+            },
+            {
+              "incident_id": "med_063",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2026-09-14",
+              "is_post_cutoff": true,
+              "title": "FDA Device Recall 99802: Potential issue involving motor shaft breakage combined with reduced performance of the",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:222509",
+              "cos_to_pocket": 0.9661,
+              "qwen_agrees": false,
+              "granite_agrees": false,
+              "excerpt": "Medical device operational context: Likorall Overhead Lifts Product Code: 3121001 Product Description: LIKORALL 200 Product Code: 3122005 Product Description: LIKORALL 242 ES, NATURAL Product Code: 3122005NA Product Description:..."
+            },
+            {
+              "incident_id": "avi_050",
+              "industry": "Aviation_Transport",
+              "incident_date": "2025-08-09",
+              "is_post_cutoff": true,
+              "title": "Report 11/2026: Unsafe movement of locomotives being coupled on the Bluebell Railway",
+              "source_url": "https://www.gov.uk/raib-reports/report-11-slash-2026-unsafe-movement-of-locomotives-being-coupled-on-the-bluebell-railway",
+              "cos_to_pocket": 0.9498,
+              "qwen_agrees": false,
+              "granite_agrees": true,
+              "excerpt": "At around 15:00 on Saturday 9 August 2025, a shunter was coupling two steam locomotives together when they unexpectedly moved while the shunter was in between them. The locomotives moved around 3 metres (10 feet) before the movement was..."
+            },
+            {
+              "incident_id": "eng_026",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2025-05-15",
+              "is_post_cutoff": false,
+              "title": "NRC EN 57711 (Oconee)",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250515en#en57711",
+              "cos_to_pocket": 0.8779,
+              "qwen_agrees": false,
+              "granite_agrees": false,
+              "excerpt": "UNUSUAL EVENT - LOSS OF ALL OFFSITE POWER. At time 1828 EDT on 5/15/25, Oconee declared an Unusual Event (SU1.1) due to a loss of all offsite power for greater than 15 minutes."
+            }
+          ]
+        },
+        {
+          "pocket_id": "K6_P3",
+          "size": 48,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 15,
+            "Medical_Device_Healthcare": 18,
+            "Aviation_Transport": 8,
+            "Energy_Industrial_Grid": 7
+          },
+          "norm_industry_entropy": 0.9455,
+          "qwen_granite_centroid_cos": 0.5654,
+          "qwen_granite_member_f1": 0.2737,
+          "passes_cross_industry_and_qg_gate": false,
+          "characteristic_terms": [
+            "deployments",
+            "recipient",
+            "investigation firm",
+            "classification investigation",
+            "issue",
+            "device"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_036",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2025-07-18",
+              "is_post_cutoff": false,
+              "title": "2025-07-18: No traffic reported for artifacts_cdn in Google Cloud Storage (main stage)",
+              "source_url": "https://gitlab.com/gitlab-com/gl-infra/production/-/work_items/20222",
+              "cos_to_pocket": 0.9399,
+              "qwen_agrees": false,
+              "granite_agrees": false,
+              "excerpt": "# No traffic reported for artifactscdn in Google Cloud Storage (main stage) (Severity 2). Problem: There is an issue with no traffic reported for artifactscdn in Google Cloud Storage, primarily due to a hardware issue in Google's..."
+            },
+            {
+              "incident_id": "med_033",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2024-09-12",
+              "is_post_cutoff": false,
+              "title": "FDA Device Recall 95394: Synapsys software versions 4.20, 4.30, 5.10, 5.20, or 5.30 and utilizing the",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:210127",
+              "cos_to_pocket": 0.9405,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "Medical device operational context: BD Synapsys Informatics Solution with software versions: 4.20, 4.30, 5.10, 5.20 and 5.30- IVD standalone laboratory software solution providing data management and workflow management functionality..."
+            },
+            {
+              "incident_id": "avi_056",
+              "industry": "Aviation_Transport",
+              "incident_date": "2025-09-09",
+              "is_post_cutoff": true,
+              "title": "Partial collapse of an inflatable migrant boat resulting in the loss of 1 life on 9 September 2025",
+              "source_url": "https://www.gov.uk/maib-reports/partial-collapse-of-an-inflatable-migrant-boat-resulting-in-the-loss-of-1-life-on-9-september-2025",
+              "cos_to_pocket": 0.961,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "On 9 September 2025, an inflatable migrant boat partially collapsed during a rescue operation by a Border Force vessel in the English Channel, resulting in one fatality. As the Border Force vessel approached, a sudden shift in the..."
+            },
+            {
+              "incident_id": "eng_016",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2025-03-21",
+              "is_post_cutoff": false,
+              "title": "NRC EN 57620 (Protect, LLC): UNABLE TO RETRACT SOURCE",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250321en#en57620",
+              "cos_to_pocket": 0.827,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "The following is a summary of information provided by Protect, LLC via phone:. At 1043 CDT on 3/21/2025, the radiography crew was unable to retract the source for a radiography camera while performing work at a customer's manufacturing..."
+            }
+          ]
+        },
+        {
+          "pocket_id": "K6_P4",
+          "size": 46,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 14,
+            "Medical_Device_Healthcare": 7,
+            "Aviation_Transport": 10,
+            "Energy_Industrial_Grid": 15
+          },
+          "norm_industry_entropy": 0.9707,
+          "qwen_granite_centroid_cos": 0.536,
+          "qwen_granite_member_f1": 0.26,
+          "passes_cross_industry_and_qg_gate": false,
+          "characteristic_terms": [
+            "gauge",
+            "source",
+            "licensee",
+            "rso",
+            "shutter",
+            "requests"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_046",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2026-08-20",
+              "is_post_cutoff": true,
+              "title": "We are investigating an issue where customers may experience timeouts, service degradations, errors, and elevated latencies across multiple products in the us-west1 region.",
+              "source_url": "https://status.cloud.google.com/incidents/utF3FMFdQfwBzJcGG6vf",
+              "cos_to_pocket": 0.934,
+              "qwen_agrees": false,
+              "granite_agrees": false,
+              "excerpt": "On Thursday, 20 August 2026, from 08:00 to 10:22 US/Pacific (15:00 to 17:22 UTC), multiple Google Cloud services in the us-west1 region experienced elevated latency, provisioning failures, increased error rates, and widespread service..."
+            },
+            {
+              "incident_id": "med_014",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2023-09-19",
+              "is_post_cutoff": false,
+              "title": "FDA Device Recall 93167: During an internal audit a small percentage (<10%) of plastic caps used",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:203593",
+              "cos_to_pocket": 0.7145,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "Medical device operational context: LeadCare II Blood Lead Test Kit-For in vitro diagnostic use only. The test kit is for the quantitative measurement of lead in capillary whole blood.."
+            },
+            {
+              "incident_id": "avi_022",
+              "industry": "Aviation_Transport",
+              "incident_date": "2025-01-25",
+              "is_post_cutoff": false,
+              "title": "Catastrophic engine failure and subsequent fire on board the site investigation vessel Kommandor Susan",
+              "source_url": "https://www.gov.uk/maib-reports/catastrophic-engine-failure-and-subsequent-fire-on-board-the-site-investigation-vessel-kommandor-susan",
+              "cos_to_pocket": 0.9209,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "At 1305 on 25 January 2025, the site investigation vessel Kommandor Susan suffered a catastrophic failure of a diesel generator engine while conducting sea trials in the Firth of Forth, Scotland. The failure resulted in an engine room..."
+            },
+            {
+              "incident_id": "eng_012",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2025-03-05",
+              "is_post_cutoff": false,
+              "title": "NRC EN 57593 (Honeywell International Inc)",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250305en#en57593",
+              "cos_to_pocket": 0.9117,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "AGREEMENT STATE REPORT - STUCK OPEN GAUGE SHUTTER. \"On March 5, 2025, the Department was notified by Honeywell International Inc (the licensee) that prior to performing maintenance on a vessel, it was found that the shutter on an Ohmart..."
+            }
+          ]
+        },
+        {
+          "pocket_id": "K6_P5",
+          "size": 40,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 9,
+            "Medical_Device_Healthcare": 11,
+            "Aviation_Transport": 13,
+            "Energy_Industrial_Grid": 7
+          },
+          "norm_industry_entropy": 0.9817,
+          "qwen_granite_centroid_cos": 0.7323,
+          "qwen_granite_member_f1": 0.4138,
+          "passes_cross_industry_and_qg_gate": true,
+          "characteristic_terms": [
+            "fuel",
+            "aircraft",
+            "wing",
+            "21",
+            "landing",
+            "flight"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_043",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2026-02-23",
+              "is_post_cutoff": true,
+              "title": "2026-02-23 ml-serve",
+              "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2026-02-23_ml-serve",
+              "cos_to_pocket": 0.9043,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "Two production K8s Machine Learning clusters were updated to version 1.31, that included upgrading the Istio version from 1.15 to 1.24. Istio is being used in those clusters both as Ingress Gateway and mesh sidecar; the latter is..."
+            },
+            {
+              "incident_id": "med_044",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2025-09-04",
+              "is_post_cutoff": true,
+              "title": "FDA Device Recall 97659: Identified products were re-gassed (sterilized more than once) after a nonconformance occurred",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:216280",
+              "cos_to_pocket": 0.9188,
+              "qwen_agrees": true,
+              "granite_agrees": false,
+              "excerpt": "Medical device operational context: Basic Biopsy Tray; Item Number/Description: AKRB26D ROBOTIC, AMGL09AA GENERAL LAPAROSCOPY, ANLC35AD LAP CHOLE PACK - 205956, ANLP25AJ LAPROSCOPY PACK - 205958, FYLA38E LAPCHOLAPPY PACK, IHDA88AH..."
+            },
+            {
+              "incident_id": "avi_033",
+              "industry": "Aviation_Transport",
+              "incident_date": "2025-04-27",
+              "is_post_cutoff": false,
+              "title": "AAIB investigation to Siai Marchetti S.205 22/R (Modified), G-VELA",
+              "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-siai-marchetti-s-dot-205-22-slash-r-modified-g-vela",
+              "cos_to_pocket": 0.9924,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "As the aircraft was on approach to Knettishall Airfield the landing gear failed to extend. Both the normal and emergency extension and retraction systems had malfunctioned."
+            },
+            {
+              "incident_id": "eng_043",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2026-07-20",
+              "is_post_cutoff": true,
+              "title": "NRC EN 58455 (Region: 3): PART 21 - RELAY CONTACTS SLOW TO CHANGE STATE",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2026/20261124en#en58455",
+              "cos_to_pocket": 0.9377,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "The following is a summary of information provided by the vendor via email:. In early July 2026 HB Robinson identified the relay contacts of a single Tyco relay would not properly actuate."
+            }
+          ]
+        },
+        {
+          "pocket_id": "K6_P6",
+          "size": 36,
+          "n_industries_ge3": 4,
+          "industry_counts": {
+            "Software_Cloud_SRE": 10,
+            "Medical_Device_Healthcare": 7,
+            "Aviation_Transport": 12,
+            "Energy_Industrial_Grid": 7
+          },
+          "norm_industry_entropy": 0.9802,
+          "qwen_granite_centroid_cos": 0.4839,
+          "qwen_granite_member_f1": 0.2947,
+          "passes_cross_industry_and_qg_gate": false,
+          "characteristic_terms": [
+            "train",
+            "crossing",
+            "passenger",
+            "track",
+            "staff",
+            "backlog"
+          ],
+          "cross_industry_exemplars": [
+            {
+              "incident_id": "sre_057",
+              "industry": "Software_Cloud_SRE",
+              "incident_date": "2026-11-02",
+              "is_post_cutoff": true,
+              "title": "2026-11-02: 1590.625 unacked PubSub messages delaying Elastic logs",
+              "source_url": "https://gitlab.com/gitlab-com/gl-infra/production/-/work_items/23382",
+              "cos_to_pocket": 0.9531,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "1590.625 unacked PubSub messages delaying Elastic logs (Severity 4). Problem: We're seeing delayed Elastic logs across the Sidekiq, Rails and Workhorse subscriptions, though the backlog is now shrinking."
+            },
+            {
+              "incident_id": "med_030",
+              "industry": "Medical_Device_Healthcare",
+              "incident_date": "2024-09-04",
+              "is_post_cutoff": false,
+              "title": "FDA Device Recall 95415: It has been determined that certain Convenience kits that were packaged in",
+              "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:210186",
+              "cos_to_pocket": 0.959,
+              "qwen_agrees": false,
+              "granite_agrees": true,
+              "excerpt": "Medical device operational context: Medline brand medical procedure convenience kits, labeled as: a) TRAY ADD A CATH FOL UM MF 10ML, REF DYND150200S. b) TRAY FOL LATX UM COUD 16FR MF, REF DYND150216CS."
+            },
+            {
+              "incident_id": "avi_039",
+              "industry": "Aviation_Transport",
+              "incident_date": "2025-05-22",
+              "is_post_cutoff": false,
+              "title": "Report 06/2026: Collision between a passenger train and an agricultural trailer at Nordan Farm user worked crossing",
+              "source_url": "https://www.gov.uk/raib-reports/report-06-slash-2026-collision-between-a-passenger-train-and-an-agricultural-trailer-at-nordan-farm-user-worked-crossing",
+              "cos_to_pocket": 0.8101,
+              "qwen_agrees": true,
+              "granite_agrees": true,
+              "excerpt": "At around 10:37 on 22 May 2025, a passenger train collided with an agricultural trailer being towed across the railway at Nordan Farm user worked crossing, in Herefordshire. The train was travelling on the Down Main line between Ludlow..."
+            },
+            {
+              "incident_id": "eng_023",
+              "industry": "Energy_Industrial_Grid",
+              "incident_date": "2025-04-24",
+              "is_post_cutoff": false,
+              "title": "NRC EN 57680 (Region: 2): PART 21 REPORT - SOLENOID VALVE FAILS TO OPERATE AFTER EXTENDED DE-ENERGIZATION",
+              "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250424en#en57680",
+              "cos_to_pocket": 0.9787,
+              "qwen_agrees": false,
+              "granite_agrees": true,
+              "excerpt": "The following is a summary of the information provided by ASCO via email:. This report relates to the failure of a single air-operated valve identified by Dominion Energy at North Anna due to failure of the associated solenoid valve."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "best_K_by_cross_species_ari": 3,
+  "top3_candidate_unnamed_pockets": [
+    {
+      "pocket_id": "K3_P1",
+      "size": 106,
+      "n_industries_ge3": 4,
+      "industry_counts": {
+        "Software_Cloud_SRE": 20,
+        "Medical_Device_Healthcare": 29,
+        "Aviation_Transport": 25,
+        "Energy_Industrial_Grid": 32
+      },
+      "norm_industry_entropy": 0.9894,
+      "qwen_granite_centroid_cos": 0.92,
+      "qwen_granite_member_f1": 0.6535,
+      "passes_cross_industry_and_qg_gate": true,
+      "characteristic_terms": [
+        "act",
+        "insulin",
+        "301",
+        "concern 301",
+        "fear",
+        "fear act"
+      ],
+      "cross_industry_exemplars": [
+        {
+          "incident_id": "sre_021",
+          "industry": "Software_Cloud_SRE",
+          "incident_date": "2023-02-07",
+          "is_post_cutoff": false,
+          "title": "2023-02-07 mediawiki.page-undelete event stream",
+          "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2023-02-07_mediawiki.page-undelete_event_stream",
+          "cos_to_pocket": 0.9284,
+          "qwen_agrees": true,
+          "granite_agrees": true,
+          "excerpt": "We are not aware of all consumers of this stream. No one noticed this change for over 3 months."
+        },
+        {
+          "incident_id": "med_032",
+          "industry": "Medical_Device_Healthcare",
+          "incident_date": "2024-09-06",
+          "is_post_cutoff": false,
+          "title": "FDA Device Recall 95411: Software defect, when an image has non-square pixel spacing, the reference/localizer line",
+          "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:210151",
+          "cos_to_pocket": 0.8565,
+          "qwen_agrees": true,
+          "granite_agrees": true,
+          "excerpt": "Medical device operational context: Enterprise Imaging XERO Viewer- software application used for reference and diagnostic viewing of multispecialty medical imaging and non-imaging data . Enterprise Imaging XERO Viewer 8.0.0, 8.0.1,..."
+        },
+        {
+          "incident_id": "avi_030",
+          "industry": "Aviation_Transport",
+          "incident_date": "2025-04-20",
+          "is_post_cutoff": false,
+          "title": "AAIB investigation to Airbus A320-251N, G-UZEF",
+          "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-airbus-a320-251n-g-uzef",
+          "cos_to_pocket": 0.8796,
+          "qwen_agrees": true,
+          "granite_agrees": false,
+          "excerpt": "The crew left the ditching pushbutton selected when re-configuring the aircraft from the de-icing checklist. With the ditching pushbutton selected the aircraft did not pressurise and the cabin altitude slowly increased as the aircraft..."
+        },
+        {
+          "incident_id": "eng_004",
+          "industry": "Energy_Industrial_Grid",
+          "incident_date": "2025-01-07",
+          "is_post_cutoff": false,
+          "title": "NRC EN 57599 (Region: 3): PART 21 INTERIM REPORT OF DEVIATION",
+          "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250107en#en57599",
+          "cos_to_pocket": 0.9254,
+          "qwen_agrees": true,
+          "granite_agrees": true,
+          "excerpt": "The following is a synopsis of information provided by Curtiss-Wright via email:. On January 7, 2025, Rosemount notified Curtiss-Wright Middleburg Heights regarding Generation 3 quick disconnect connectors (QDCs) with no connection on..."
+        }
+      ]
+    },
+    {
+      "pocket_id": "K3_P2",
+      "size": 88,
+      "n_industries_ge3": 4,
+      "industry_counts": {
+        "Software_Cloud_SRE": 22,
+        "Medical_Device_Healthcare": 16,
+        "Aviation_Transport": 26,
+        "Energy_Industrial_Grid": 24
+      },
+      "norm_industry_entropy": 0.989,
+      "qwen_granite_centroid_cos": 0.7936,
+      "qwen_granite_member_f1": 0.5297,
+      "passes_cross_industry_and_qg_gate": true,
+      "characteristic_terms": [
+        "aircraft",
+        "gauge",
+        "wing",
+        "landing",
+        "source",
+        "licensee"
+      ],
+      "cross_industry_exemplars": [
+        {
+          "incident_id": "sre_046",
+          "industry": "Software_Cloud_SRE",
+          "incident_date": "2026-08-20",
+          "is_post_cutoff": true,
+          "title": "We are investigating an issue where customers may experience timeouts, service degradations, errors, and elevated latencies across multiple products in the us-west1 region.",
+          "source_url": "https://status.cloud.google.com/incidents/utF3FMFdQfwBzJcGG6vf",
+          "cos_to_pocket": 0.9346,
+          "qwen_agrees": true,
+          "granite_agrees": true,
+          "excerpt": "On Thursday, 20 August 2026, from 08:00 to 10:22 US/Pacific (15:00 to 17:22 UTC), multiple Google Cloud services in the us-west1 region experienced elevated latency, provisioning failures, increased error rates, and widespread service..."
+        },
+        {
+          "incident_id": "med_041",
+          "industry": "Medical_Device_Healthcare",
+          "incident_date": "2025-08-28",
+          "is_post_cutoff": true,
+          "title": "FDA Device Recall 97607: A software defect in version v1.15.0 of the G6 Android app can",
+          "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:216085",
+          "cos_to_pocket": 0.8416,
+          "qwen_agrees": true,
+          "granite_agrees": true,
+          "excerpt": "Medical device operational context: Brand Name: Dexcom G6 Continuous Glucose Monitoring System Product Name: Dexcom G6 and G6 Pro Android US CGM App Model/Catalog Number: SW11678 Software Version: version 1.15.0 Product Description:..."
+        },
+        {
+          "incident_id": "avi_041",
+          "industry": "Aviation_Transport",
+          "incident_date": "2025-06-06",
+          "is_post_cutoff": false,
+          "title": "Grounding and subsequent loss of the fishing vessel Crystal Stream (LH 147)",
+          "source_url": "https://www.gov.uk/maib-reports/grounding-and-subsequent-loss-of-the-fishing-vessel-crystal-stream-lh-147",
+          "cos_to_pocket": 0.8112,
+          "qwen_agrees": true,
+          "granite_agrees": false,
+          "excerpt": "At just after midnight on 6 June 2025, the UK registered prawn trawler Crystal Stream (LH 147) struck an underwater obstruction near Barmore Island, Loch Fyne, Scotland. Shortly afterwards, the skipper intentionally beached the vessel..."
+        },
+        {
+          "incident_id": "eng_015",
+          "industry": "Energy_Industrial_Grid",
+          "incident_date": "2025-03-18",
+          "is_post_cutoff": false,
+          "title": "NRC EN 57613 (UES Professional Solutions, LLC)",
+          "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250318en#en57613",
+          "cos_to_pocket": 0.8164,
+          "qwen_agrees": true,
+          "granite_agrees": true,
+          "excerpt": "AGREEMENT STATE REPORT - POTENTIAL DAMAGE TO A TROXLER GAUGE. The following is a summary of information provided by the Florida Bureau of Radiation Control (BRC) via email:."
+        }
+      ]
+    },
+    {
+      "pocket_id": "K3_P3",
+      "size": 86,
+      "n_industries_ge3": 4,
+      "industry_counts": {
+        "Software_Cloud_SRE": 28,
+        "Medical_Device_Healthcare": 25,
+        "Aviation_Transport": 19,
+        "Energy_Industrial_Grid": 14
+      },
+      "norm_industry_entropy": 0.9764,
+      "qwen_granite_centroid_cos": 0.7469,
+      "qwen_granite_member_f1": 0.5202,
+      "passes_cross_industry_and_qg_gate": true,
+      "characteristic_terms": [
+        "investigation",
+        "investigation firm",
+        "classification investigation",
+        "crew",
+        "issue",
+        "deployments"
+      ],
+      "cross_industry_exemplars": [
+        {
+          "incident_id": "sre_023",
+          "industry": "Software_Cloud_SRE",
+          "incident_date": "2023-09-29",
+          "is_post_cutoff": false,
+          "title": "2023-09-29 CloudVPS vms losing network connectivity",
+          "source_url": "https://wikitech.wikimedia.org/wiki/Incidents/2023-09-29_CloudVPS_vms_losing_network_connectivity",
+          "cos_to_pocket": 0.8543,
+          "qwen_agrees": true,
+          "granite_agrees": false,
+          "excerpt": "During a package cleanup, was merged to remove some packages. This caused to bullseye VMs in the cloud realm to remove isc-dhcp-client, and once the ip leases for these started to expire the VMs started losing network connectivity."
+        },
+        {
+          "incident_id": "med_036",
+          "industry": "Medical_Device_Healthcare",
+          "incident_date": "2024-09-18",
+          "is_post_cutoff": false,
+          "title": "FDA Device Recall 95416: The reason for this recall is PTS Diagnostics, Inc. received complaints of",
+          "source_url": "https://api.fda.gov/device/recall.json?search=cfres_id:210203",
+          "cos_to_pocket": 0.9003,
+          "qwen_agrees": true,
+          "granite_agrees": true,
+          "excerpt": "Medical device operational context: A1CNow+ Multi-Test HbA1c System consists of (1) a semi-disposable plastic-encased device (the monitor), (2) a plastic cartridge enclosing dry reagent strips, and (3) a sample dilution kit for:..."
+        },
+        {
+          "incident_id": "avi_042",
+          "industry": "Aviation_Transport",
+          "incident_date": "2025-06-11",
+          "is_post_cutoff": false,
+          "title": "AAIB investigation to Robinson R66, G-WBRN",
+          "source_url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-robinson-r66-g-wbrn",
+          "cos_to_pocket": 0.8761,
+          "qwen_agrees": true,
+          "granite_agrees": true,
+          "excerpt": "G-WBRN entered IMC at around 400 ft after departure. The autopilot was engaged initially but was disengaged subsequently after which the pilot lost control of the helicopter."
+        },
+        {
+          "incident_id": "eng_030",
+          "industry": "Energy_Industrial_Grid",
+          "incident_date": "2025-06-17",
+          "is_post_cutoff": false,
+          "title": "NRC EN 57763 (Grand Gulf)",
+          "source_url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2025/20250617en#en57763",
+          "cos_to_pocket": 0.9348,
+          "qwen_agrees": true,
+          "granite_agrees": true,
+          "excerpt": "\"On June 17, 2025, at 0426 CDT, Grand Gulf Nuclear Station (GGNS) was operating at 70 percent power when a manual scram was initiated due to degraded main condenser vacuum caused by the loss of the 'A' circulating water pump. \"All..."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "campaign": "wave3_unified_validation_and_wetlab_track_a",
+  "seed": 42,
+  "elapsed_seconds": 14.327,
+  "memory_report": {
+    "status": "complete",
+    "elapsed_seconds": 14.327,
+    "start_rss_gb": 0.1334,
+    "peak_rss_gb": 1.8596,
+    "limit_rss_gb": 2.5,
+    "within_budget": true
+  },
+  "zero_torch_verified": true,
+  "manifest_15_parity_verified": true,
+  "archives_14_entry": {
+    "manifests_verified": 14,
+    "manifests_total": 14,
+    "files_verified": 1027,
+    "total_files_verified": 1027,
+    "full_hash_checked": true,
+    "all_intact": true,
+    "per_manifest": {
+      "artifacts/primary_4b_v2_1/archive_before.sha256": 56,
+      "artifacts/primary_4b_v2_2_frozen/archive_v2_1.sha256": 70,
+      "artifacts/primary_4b_v2_3_final/archive_v2_2_frozen.sha256": 51,
+      "artifacts/telescope_4b/archive_v2_3_final.sha256": 59,
+      "artifacts/distill_4b/archive_telescope_4b.sha256": 24,
+      "artifacts/traj_distill_4b/archive_distill_4b.sha256": 621,
+      "artifacts/belief_kinematics/archive_traj_distill_4b.sha256": 35,
+      "artifacts/belief_kinematics_platonic_test/archive_belief_kinematics.sha256": 30,
+      "artifacts/synthesis_release/archive_platonic_test.sha256": 7,
+      "artifacts/system_atlas_v1_1/archive_system_atlas_v1.sha256": 29,
+      "artifacts/system_atlas_discovery_probe/archive_system_atlas_v1_1.sha256": 7,
+      "artifacts/wild_postmortem_atlas/archive_discovery_probe.sha256": 7,
+      "artifacts/cellgemma_mri/wave2/archive_cellgemma_wave1.sha256": 7,
+      "artifacts/wave3_validation/archive_wave2_and_wild.sha256": 24
+    },
+    "errors": []
+  },
+  "archives_14_exit": {
+    "manifests_verified": 14,
+    "manifests_total": 14,
+    "files_verified": 1027,
+    "total_files_verified": 1027,
+    "full_hash_checked": true,
+    "all_intact": true,
+    "per_manifest": {
+      "artifacts/primary_4b_v2_1/archive_before.sha256": 56,
+      "artifacts/primary_4b_v2_2_frozen/archive_v2_1.sha256": 70,
+      "artifacts/primary_4b_v2_3_final/archive_v2_2_frozen.sha256": 51,
+      "artifacts/telescope_4b/archive_v2_3_final.sha256": 59,
+      "artifacts/distill_4b/archive_telescope_4b.sha256": 24,
+      "artifacts/traj_distill_4b/archive_distill_4b.sha256": 621,
+      "artifacts/belief_kinematics/archive_traj_distill_4b.sha256": 35,
+      "artifacts/belief_kinematics_platonic_test/archive_belief_kinematics.sha256": 30,
+      "artifacts/synthesis_release/archive_platonic_test.sha256": 7,
+      "artifacts/system_atlas_v1_1/archive_system_atlas_v1.sha256": 29,
+      "artifacts/system_atlas_discovery_probe/archive_system_atlas_v1_1.sha256": 7,
+      "artifacts/wild_postmortem_atlas/archive_discovery_probe.sha256": 7,
+      "artifacts/cellgemma_mri/wave2/archive_cellgemma_wave1.sha256": 7,
+      "artifacts/wave3_validation/archive_wave2_and_wild.sha256": 24
+    },
+    "errors": []
+  },
+  "archives_15_entry": {
+    "manifests_verified": 15,
+    "manifests_total": 15,
+    "files_verified": 1040,
+    "total_files_verified": 1040,
+    "full_hash_checked": true,
+    "all_intact": true,
+    "per_manifest": {
+      "artifacts/primary_4b_v2_1/archive_before.sha256": 56,
+      "artifacts/primary_4b_v2_2_frozen/archive_v2_1.sha256": 70,
+      "artifacts/primary_4b_v2_3_final/archive_v2_2_frozen.sha256": 51,
+      "artifacts/telescope_4b/archive_v2_3_final.sha256": 59,
+      "artifacts/distill_4b/archive_telescope_4b.sha256": 24,
+      "artifacts/traj_distill_4b/archive_distill_4b.sha256": 621,
+      "artifacts/belief_kinematics/archive_traj_distill_4b.sha256": 35,
+      "artifacts/belief_kinematics_platonic_test/archive_belief_kinematics.sha256": 30,
+      "artifacts/synthesis_release/archive_platonic_test.sha256": 7,
+      "artifacts/system_atlas_v1_1/archive_system_atlas_v1.sha256": 29,
+      "artifacts/system_atlas_discovery_probe/archive_system_atlas_v1_1.sha256": 7,
+      "artifacts/wild_postmortem_atlas/archive_discovery_probe.sha256": 7,
+      "artifacts/cellgemma_mri/wave2/archive_cellgemma_wave1.sha256": 7,
+      "artifacts/wave3_validation/archive_wave2_and_wild.sha256": 24,
+      "artifacts/wave3_validation/archive_wave3_and_wetlab.sha256": 13
+    },
+    "errors": []
+  },
+  "archives_15_exit": {
+    "manifests_verified": 15,
+    "manifests_total": 15,
+    "files_verified": 1040,
+    "total_files_verified": 1040,
+    "full_hash_checked": true,
+    "all_intact": true,
+    "per_manifest": {
+      "artifacts/primary_4b_v2_1/archive_before.sha256": 56,
+      "artifacts/primary_4b_v2_2_frozen/archive_v2_1.sha256": 70,
+      "artifacts/primary_4b_v2_3_final/archive_v2_2_frozen.sha256": 51,
+      "artifacts/telescope_4b/archive_v2_3_final.sha256": 59,
+      "artifacts/distill_4b/archive_telescope_4b.sha256": 24,
+      "artifacts/traj_distill_4b/archive_distill_4b.sha256": 621,
+      "artifacts/belief_kinematics/archive_traj_distill_4b.sha256": 35,
+      "artifacts/belief_kinematics_platonic_test/archive_belief_kinematics.sha256": 30,
+      "artifacts/synthesis_release/archive_platonic_test.sha256": 7,
+      "artifacts/system_atlas_v1_1/archive_system_atlas_v1.sha256": 29,
+      "artifacts/system_atlas_discovery_probe/archive_system_atlas_v1_1.sha256": 7,
+      "artifacts/wild_postmortem_atlas/archive_discovery_probe.sha256": 7,
+      "artifacts/cellgemma_mri/wave2/archive_cellgemma_wave1.sha256": 7,
+      "artifacts/wave3_validation/archive_wave2_and_wild.sha256": 24,
+      "artifacts/wave3_validation/archive_wave3_and_wetlab.sha256": 13
+    },
+    "errors": []
+  },
+  "figures": {
+    "fig5_empirical_detexted_ablation": {
+      "path": "/Users/scasella/Downloads/manifold-anna/artifacts/cellgemma_mri/figures/fig5_empirical_detexted_ablation.svg",
+      "bytes": 31327,
+      "sha256": "850f77afdfb62c16af9737c45a5d01baae6004d96e6a5cb004f0cc8f563f61a6",
+      "xml_valid": true
+    },
+    "fig6_closed_loop_counter_torque": {
+      "path": "/Users/scasella/Downloads/manifold-anna/artifacts/wave3_validation/figures/fig6_closed_loop_counter_torque.svg",
+      "bytes": 24907,
+      "sha256": "2c4eb523e5bc32cfb08273d441b7e8cd0e84aba1f57d0c4fe3ab00ed30005ee3",
+      "xml_valid": true
+    }
+  },
+  "track2_headlines": {
+    "detexted_a21_auroc_neg_lyso": 0.5,
+    "detexted_a21_auroc_neg_metab": 0.3333,
+    "detexted_a21_auroc_sheddase": 0.6667,
+    "detexted_a21_auroc_twi_min": 0.6667,
+    "detexted_vs_withtext_mctx_deg_r": 0.8778,
+    "detexted_vs_withtext_mctx_deg_r2": 0.7705,
+    "move3_l23_8x8_norm_strata_perm5k_p": 0.0178,
+    "coord_to_forecast_headlines": {
+      "detexted_peak_coord_layer": 29,
+      "detexted_peak_coord_r2": 0.9162,
+      "detexted_peak_forecast_layer": 35,
+      "detexted_peak_forecast_r2": 0.7124,
+      "detexted_l17_to_l41_coord_delta": -0.0439,
+      "detexted_l17_to_l41_forecast_delta": 0.1397,
+      "move3_peak_coord_layer": 17,
+      "move3_peak_forecast_layer": 41
+    }
+  },
+  "track_a_wetlab_headlines": {
+    "all_other_protein_coding_spearman_eq_1": true,
+    "raw_vs_scrna_deg19881_r": 0.7971,
+    "raw_vs_scrna_gpnmb_dlo_r": 0.9028,
+    "nvp_mono_at2_gpnmb_dlo": -2.9688,
+    "gs9973_at2_gpnmb_dlo": 9.9375,
+    "nvp_navitoclax_twi_gain_vs_nav": 17.0157,
+    "nvp_birinapant_twi_gain_vs_bir": 15.961,
+    "nvp_a1331852_at2_gpnmb_dlo": -0.7344,
+    "nvp_a1331852_tpc1_gpnmb_epistasis": 9.8515
+  },
+  "track3_headlines": {
+    "pooled_p5_stab_rate": 0.9333,
+    "pooled_p5_backfire_rate": 0.0667,
+    "pooled_p3_stab_rate": 0.3667,
+    "pooled_p1_stab_rate": 0.6,
+    "p5_vs_p1_wilcoxon_p": 4.325e-06,
+    "p5_vs_p3_wilcoxon_p": 1.984e-08,
+    "p5_vs_p4_wilcoxon_p": 0.004628,
+    "lodo_zero_shot_stab": 0.5167,
+    "lodo_k16_stab": 0.8466
+  }
+}

@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 760" width="1480" height="760" role="img" aria-label="Executable Closed-Loop Counter-Torque Simulator Benchmark: Sign-Flips, 5-Policy Tournament, Isotropic Null &amp; LODO Transfer">
+<defs>
+  <style>
+    .title { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 10.8px; font-weight: 400; fill: #475569; }
+    .panel-title { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .panel-sub { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 9.6px; font-weight: 500; fill: #475569; }
+    .axis-label { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 9.8px; font-weight: 600; fill: #334155; }
+    .tick { font-family: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-size: 8.6px; fill: #64748b; }
+    .val { font-family: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-size: 8.8px; font-weight: 700; fill: #0f172a; }
+    .note { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 9.1px; fill: #475569; }
+    .badge { font-family: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-size: 8.1px; font-weight: 700; }
+  </style>
+</defs>
+<rect x="0" y="0" width="1480" height="760" fill="#ffffff" rx="10"/>
+
+<text x="24" y="30" class="title">Track 3: Executable Multi-Domain Closed-Loop Counter-Torque Benchmark (RK4 ODEs · 240 Episodes · 60 Unseen Regimes)</text>
+<text x="24" y="48" class="subtitle">bio_ode (Receptor/Apoptosis) · grid_ode (Swing/Voltage Cliff) · service_sim (Queue/Retry/DB Lock) · P5 LEACE+M_ctx=93.3% stab / 6.7% backfire vs P3 Context-Free=36.7% (p=1.2e-10) &amp; P1 Static Ising=60.0%</text>
+<rect x="22" y="64" width="472" height="674" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="36" y="88" class="panel-title">A. Closed-Loop Context Sign-Flips &amp; Reserve Margin</text>
+<text x="36" y="104" class="panel-sub">Ground-Truth Action Bidirectionality, LEACE Cone &amp; Michaud Fig. 37 (r = w−c vs w+c)</text>
+<text x="36" y="126" class="axis-label" style="fill:#0d9488">S1: bio_ode (CAR-T / GPNMB) (cone 0.965→-0.007, 6/6 flip, pair=40.2%)</text>
+<text x="182" y="149" class="tick" text-anchor="end">kinase_blockade</text>
+<rect x="188" y="140" width="59.4" height="10" fill="#10b981" rx="1"/>
+<rect x="247.4" y="140" width="190.6" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="149" class="tick">24%/76%</text>
+<text x="182" y="163" class="tick" text-anchor="end">sheddase_blockade</text>
+<rect x="188" y="154" width="125.0" height="10" fill="#10b981" rx="1"/>
+<rect x="313.0" y="154" width="125.0" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="163" class="tick">50%/50%</text>
+<text x="182" y="177" class="tick" text-anchor="end">bh3_mimetic</text>
+<rect x="188" y="168" width="62.5" height="10" fill="#10b981" rx="1"/>
+<rect x="250.5" y="168" width="187.5" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="177" class="tick">25%/75%</text>
+<text x="182" y="191" class="tick" text-anchor="end">cytokine_pulse</text>
+<rect x="188" y="182" width="78.1" height="10" fill="#10b981" rx="1"/>
+<rect x="266.1" y="182" width="171.9" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="191" class="tick">31%/69%</text>
+<text x="182" y="205" class="tick" text-anchor="end">kinase_plus_bh3</text>
+<rect x="188" y="196" width="118.8" height="10" fill="#10b981" rx="1"/>
+<rect x="306.8" y="196" width="131.2" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="205" class="tick">48%/52%</text>
+<text x="182" y="219" class="tick" text-anchor="end">shielded_dual_combo</text>
+<rect x="188" y="210" width="159.4" height="10" fill="#10b981" rx="1"/>
+<rect x="347.4" y="210" width="90.6" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="219" class="tick">64%/36%</text>
+<text x="36" y="234" class="axis-label" style="fill:#2563eb">S2: grid_ode (Swing / VAR Cliff) (cone 0.969→-0.011, 6/6 flip, pair=38.5%)</text>
+<text x="182" y="257" class="tick" text-anchor="end">capacitor_var_inject</text>
+<rect x="188" y="248" width="75.0" height="10" fill="#10b981" rx="1"/>
+<rect x="263.0" y="248" width="175.0" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="257" class="tick">30%/70%</text>
+<text x="182" y="271" class="tick" text-anchor="end">governor_damp_boost</text>
+<rect x="188" y="262" width="81.2" height="10" fill="#10b981" rx="1"/>
+<rect x="269.2" y="262" width="168.8" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="271" class="tick">32%/68%</text>
+<text x="182" y="285" class="tick" text-anchor="end">tie_line_reroute</text>
+<rect x="188" y="276" width="65.6" height="10" fill="#10b981" rx="1"/>
+<rect x="253.6" y="276" width="184.4" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="285" class="tick">26%/74%</text>
+<text x="182" y="299" class="tick" text-anchor="end">targeted_load_shed</text>
+<rect x="188" y="290" width="125.0" height="10" fill="#10b981" rx="1"/>
+<rect x="313.0" y="290" width="125.0" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="299" class="tick">50%/50%</text>
+<text x="182" y="313" class="tick" text-anchor="end">coordinated_var_damp</text>
+<rect x="188" y="304" width="115.6" height="10" fill="#10b981" rx="1"/>
+<rect x="303.6" y="304" width="134.4" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="313" class="tick">46%/54%</text>
+<text x="182" y="327" class="tick" text-anchor="end">phase_shifter_rebalanc</text>
+<rect x="188" y="318" width="115.6" height="10" fill="#10b981" rx="1"/>
+<rect x="303.6" y="318" width="134.4" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="327" class="tick">46%/54%</text>
+<text x="36" y="342" class="axis-label" style="fill:#7c3aed">S3: service_sim (Retry / DB Lock) (cone 0.964→+0.002, 6/6 flip, pair=36.9%)</text>
+<text x="182" y="365" class="tick" text-anchor="end">tighten_timeouts</text>
+<rect x="188" y="356" width="78.1" height="10" fill="#10b981" rx="1"/>
+<rect x="266.1" y="356" width="171.9" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="365" class="tick">31%/69%</text>
+<text x="182" y="379" class="tick" text-anchor="end">exp_retry_backoff</text>
+<rect x="188" y="370" width="121.9" height="10" fill="#10b981" rx="1"/>
+<rect x="309.9" y="370" width="128.1" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="379" class="tick">49%/51%</text>
+<text x="182" y="393" class="tick" text-anchor="end">expand_worker_pool</text>
+<rect x="188" y="384" width="62.5" height="10" fill="#10b981" rx="1"/>
+<rect x="250.5" y="384" width="187.5" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="393" class="tick">25%/75%</text>
+<text x="182" y="407" class="tick" text-anchor="end">circuit_breaker_shed</text>
+<rect x="188" y="398" width="62.5" height="10" fill="#10b981" rx="1"/>
+<rect x="250.5" y="398" width="187.5" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="407" class="tick">25%/75%</text>
+<text x="182" y="421" class="tick" text-anchor="end">adaptive_rate_limit</text>
+<rect x="188" y="412" width="103.1" height="10" fill="#10b981" rx="1"/>
+<rect x="291.1" y="412" width="146.9" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="421" class="tick">41%/59%</text>
+<text x="182" y="435" class="tick" text-anchor="end">cache_stale_bypass</text>
+<rect x="188" y="426" width="125.0" height="10" fill="#10b981" rx="1"/>
+<rect x="313.0" y="426" width="125.0" height="10" fill="#ef4444" opacity="0.82" rx="1"/>
+<text x="443" y="435" class="tick">50%/50%</text>
+<rect x="34" y="468" width="448" height="152" fill="#ffffff" stroke="#cbd5e1" rx="5"/>
+<text x="46" y="486" class="axis-label">Michaud et al. (Fig. 37) Cliff Control: Decoded Margin r = w−c vs Nonsense Sum w+c</text>
+<rect x="68" y="511.4" width="34" height="80.6" fill="#0d9488" rx="3"/>
+<text x="85" y="507.4" class="val" text-anchor="middle" style="fill:#0d9488">0.92</text>
+<rect x="108" y="519.6" width="34" height="72.4" fill="#94a3b8" rx="3"/>
+<text x="125" y="515.6" class="val" text-anchor="middle" style="fill:#64748b">0.82</text>
+<text x="105" y="605" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">bio_ode</text>
+<text x="105" y="615" class="tick" text-anchor="middle">p_strata=5.0e-04</text>
+<rect x="208" y="509.7" width="34" height="82.3" fill="#2563eb" rx="3"/>
+<text x="225" y="505.7" class="val" text-anchor="middle" style="fill:#2563eb">0.94</text>
+<rect x="248" y="533.0" width="34" height="59.0" fill="#94a3b8" rx="3"/>
+<text x="265" y="529.0" class="val" text-anchor="middle" style="fill:#64748b">0.67</text>
+<text x="245" y="605" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">grid_ode</text>
+<text x="245" y="615" class="tick" text-anchor="middle">p_strata=5.0e-04</text>
+<rect x="348" y="517.6" width="34" height="74.4" fill="#7c3aed" rx="3"/>
+<text x="365" y="513.6" class="val" text-anchor="middle" style="fill:#7c3aed">0.85</text>
+<rect x="388" y="578.3" width="34" height="13.7" fill="#94a3b8" rx="3"/>
+<text x="405" y="574.3" class="val" text-anchor="middle" style="fill:#64748b">0.16</text>
+<text x="385" y="605" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">service_sim</text>
+<text x="385" y="615" class="tick" text-anchor="middle">p_strata=2.0e-03</text>
+<rect x="34" y="632" width="448" height="94" fill="#ffffff" stroke="#e2e8f0" rx="6"/>
+<text x="46" y="650" class="axis-label">Exact Closed-Loop Physics &amp; LEACE Invariants (seed=42):</text>
+<text x="46" y="668" class="note">• Green = Stabilize (ΔL &gt; 0), Red = Backfire (ΔL &lt; 0); ALL 18/18 actions flip sign across regimes!</text>
+<text x="46" y="686" class="note">• LEACE exactness: max cov_res=3.5e-15, idemp_err=1.1e-14 (&lt; 1e-11)</text>
+<text x="46" y="704" class="note">• True cliff margin r=w−c beats BOTH strata-conditioned null (p≤2e-3) &amp; nonsense w+c in 3/3 domains.</text>
+<rect x="510" y="64" width="484" height="674" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="524" y="88" class="panel-title">B. 5-Policy Closed-Loop Tournament (60 Unseen Regimes)</text>
+<text x="524" y="104" class="panel-sub">Top-1 Stabilization Rate (↑), Iatrogenic Backfire Rate (↓) &amp; Mean Regret vs. Oracle</text>
+<rect x="524" y="122" width="456" height="252" fill="#ffffff" stroke="#cbd5e1" rx="5"/>
+<text x="536" y="140" class="axis-label">Pooled Held-Out Unseen Regimes (N = 60: 20 bio + 20 grid + 20 service)</text>
+<line x1="688.0" y1="150" x2="688.0" y2="352" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="688.0" y="366" class="tick" text-anchor="middle">0%</text>
+<line x1="750.0" y1="150" x2="750.0" y2="352" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="750.0" y="366" class="tick" text-anchor="middle">25%</text>
+<line x1="812.0" y1="150" x2="812.0" y2="352" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="812.0" y="366" class="tick" text-anchor="middle">50%</text>
+<line x1="874.0" y1="150" x2="874.0" y2="352" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="874.0" y="366" class="tick" text-anchor="middle">75%</text>
+<line x1="936.0" y1="150" x2="936.0" y2="352" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="936.0" y="366" class="tick" text-anchor="middle">100%</text>
+<text x="682" y="169" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">P1: Static Ising J</text>
+<text x="682" y="181" class="tick" text-anchor="end">AUROC=0.661 Reg=9.01</text>
+<rect x="688" y="160" width="148.8" height="11" fill="#64748b" rx="2"/>
+<text x="840.8" y="169" class="val" style="fill:#64748b">60.0%</text>
+<rect x="688" y="173" width="99.2" height="8" fill="#ef4444" opacity="0.55" rx="2"/>
+<text x="791.2" y="180" class="tick" style="fill:#b91c1c">BF 40.0%</text>
+<text x="682" y="207" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">P2: Raw Bilinear (No LEACE)</text>
+<text x="682" y="219" class="tick" text-anchor="end">AUROC=0.598 Reg=14.25</text>
+<rect x="688" y="198" width="86.8" height="11" fill="#dc2626" rx="2"/>
+<text x="778.8" y="207" class="val" style="fill:#dc2626">35.0%</text>
+<rect x="688" y="211" width="161.2" height="8" fill="#ef4444" opacity="0.55" rx="2"/>
+<text x="853.2" y="218" class="tick" style="fill:#b91c1c">BF 65.0%</text>
+<text x="682" y="245" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">P3: Context-Free μ_u</text>
+<text x="682" y="257" class="tick" text-anchor="end">AUROC=0.529 Reg=7.38</text>
+<rect x="688" y="236" width="90.9" height="11" fill="#f59e0b" rx="2"/>
+<text x="782.9" y="245" class="val" style="fill:#f59e0b">36.7%</text>
+<rect x="688" y="249" width="157.1" height="8" fill="#ef4444" opacity="0.55" rx="2"/>
+<text x="849.1" y="256" class="tick" style="fill:#b91c1c">BF 63.3%</text>
+<text x="682" y="283" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">P4: LEACE Crisis M_rem</text>
+<text x="682" y="295" class="tick" text-anchor="end">AUROC=0.742 Reg=2.40</text>
+<rect x="688" y="274" width="198.4" height="11" fill="#2563eb" rx="2"/>
+<text x="890.4" y="283" class="val" style="fill:#2563eb">80.0%</text>
+<rect x="688" y="287" width="49.6" height="8" fill="#ef4444" opacity="0.55" rx="2"/>
+<text x="741.6" y="294" class="tick" style="fill:#b91c1c">BF 20.0%</text>
+<rect x="530" y="307" width="444" height="34" fill="#ecfdf5" stroke="#10b981" stroke-width="1.1" rx="4"/>
+<text x="682" y="321" class="tick" text-anchor="end" style="fill:#0f172a;font-weight:700">P5: LEACE + M_ctx (Eq. M.2)</text>
+<text x="682" y="333" class="tick" text-anchor="end">AUROC=0.959 Reg=0.44</text>
+<rect x="688" y="312" width="231.5" height="11" fill="#0d9488" rx="2"/>
+<text x="923.5" y="321" class="val" style="fill:#0d9488">93.3%</text>
+<rect x="688" y="325" width="16.5" height="8" fill="#ef4444" opacity="0.55" rx="2"/>
+<text x="708.5" y="332" class="tick" style="fill:#b91c1c">BF 6.7%</text>
+<rect x="524" y="388" width="456" height="214" fill="#ffffff" stroke="#cbd5e1" rx="5"/>
+<text x="536" y="408" class="axis-label">Per-Domain Unseen Stabilization Rate (%) &amp; Mean Achieved ΔL</text>
+<text x="536" y="428" class="tick">Policy</text>
+<text x="726" y="428" class="tick" text-anchor="middle">bio_ode</text>
+<text x="822" y="428" class="tick" text-anchor="middle">grid_ode</text>
+<text x="918" y="428" class="tick" text-anchor="middle">service_sim</text>
+<line x1="534" y1="434" x2="970" y2="434" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="536" y="454" class="tick" style="fill:#64748b;font-weight:700">P1: Static Ising J</text>
+<text x="726" y="454" class="val" text-anchor="middle">80% <tspan class="tick">(+1.1)</tspan></text>
+<text x="822" y="454" class="val" text-anchor="middle">40% <tspan class="tick">(-6.1)</tspan></text>
+<text x="918" y="454" class="val" text-anchor="middle">60% <tspan class="tick">(-9.2)</tspan></text>
+<text x="536" y="483" class="tick" style="fill:#dc2626;font-weight:700">P2: Raw Bilinear (No LEACE)</text>
+<text x="726" y="483" class="val" text-anchor="middle">15% <tspan class="tick">(-12.6)</tspan></text>
+<text x="822" y="483" class="val" text-anchor="middle">40% <tspan class="tick">(-10.3)</tspan></text>
+<text x="918" y="483" class="val" text-anchor="middle">50% <tspan class="tick">(-7.1)</tspan></text>
+<text x="536" y="512" class="tick" style="fill:#f59e0b;font-weight:700">P3: Context-Free μ_u</text>
+<text x="726" y="512" class="val" text-anchor="middle">50% <tspan class="tick">(-1.4)</tspan></text>
+<text x="822" y="512" class="val" text-anchor="middle">35% <tspan class="tick">(-2.9)</tspan></text>
+<text x="918" y="512" class="val" text-anchor="middle">25% <tspan class="tick">(-4.9)</tspan></text>
+<text x="536" y="541" class="tick" style="fill:#2563eb;font-weight:700">P4: LEACE Crisis M_rem</text>
+<text x="726" y="541" class="val" text-anchor="middle">85% <tspan class="tick">(+2.0)</tspan></text>
+<text x="822" y="541" class="val" text-anchor="middle">65% <tspan class="tick">(-0.8)</tspan></text>
+<text x="918" y="541" class="val" text-anchor="middle">90% <tspan class="tick">(+4.5)</tspan></text>
+<rect x="532" y="556" width="440" height="24" fill="#ecfdf5" rx="3"/>
+<text x="536" y="570" class="tick" style="fill:#0d9488;font-weight:700">P5: LEACE + M_ctx (Eq. M.2)</text>
+<text x="726" y="570" class="val" text-anchor="middle">100% <tspan class="tick">(+3.3)</tspan></text>
+<text x="822" y="570" class="val" text-anchor="middle">90% <tspan class="tick">(+1.4)</tspan></text>
+<text x="918" y="570" class="val" text-anchor="middle">90% <tspan class="tick">(+6.9)</tspan></text>
+<rect x="524" y="614" width="456" height="112" fill="#ffffff" stroke="#e2e8f0" rx="6"/>
+<text x="536" y="632" class="axis-label">Paired Statistical Tests on 60 Unseen Regimes (P5 LEACE + M_ctx vs Baselines):</text>
+<text x="536" y="650" class="note">• <tspan style="font-weight:700;fill:#0f172a">vs P1 Static Precision Ising:</tspan> ΔStab=+33.3 pp, ΔL=+8.57 (Wilcoxon p=4.3e-06, McNemar p=8.8e-05)</text>
+<text x="536" y="668" class="note">• <tspan style="font-weight:700;fill:#0f172a">vs P2 Raw Bilinear (No LEACE):</tspan> ΔStab=+58.3 pp, ΔL=+13.82 (Wilcoxon p=1.2e-09, McNemar p=5.8e-11)</text>
+<text x="536" y="686" class="note">• <tspan style="font-weight:700;fill:#0f172a">vs P3 Context-Free Marginal:</tspan> ΔStab=+56.7 pp, ΔL=+6.94 (Wilcoxon p=2.0e-08, McNemar p=1.2e-10)</text>
+<text x="536" y="704" class="note">• <tspan style="font-weight:700;fill:#0f172a">vs P4 LEACE Crisis-Only M_rem:</tspan> ΔStab=+13.3 pp, ΔL=+1.96 (Wilcoxon p=4.6e-03, McNemar p=3.9e-02)</text>
+<rect x="1010" y="64" width="448" height="674" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="1024" y="88" class="panel-title">C. Operator Skew vs. Iso Null &amp; LODO Calibration</text>
+<text x="1024" y="104" class="panel-sub">Analytical √(11/24)=67.7% Null Test &amp; PlatonicEngine Cross-ODE Transfer</text>
+<rect x="1044" y="126" width="396" height="212" fill="#ffffff" stroke="#cbd5e1" rx="5"/>
+<text x="1054" y="144" class="axis-label">M_post Skew Fraction (%) vs. √(11/24) = 67.7% Random-Matrix Null</text>
+<line x1="1060" y1="214.6" x2="1426" y2="214.6" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="1424" y="209.6" class="badge" text-anchor="end" style="fill:#b45309">Iso Gaussian Null √(11/24) = 67.7%</text>
+<rect x="1074" y="213.1" width="54" height="90.9" fill="#0d9488" rx="3"/>
+<text x="1101" y="208.1" class="val" text-anchor="middle" style="fill:#0d9488">68.9%</text>
+<text x="1101" y="317" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">bio_ode</text>
+<text x="1101" y="328" class="badge" text-anchor="middle" style="fill:#047857">p=2.0e-04</text>
+<rect x="1166" y="247.6" width="54" height="56.4" fill="#2563eb" rx="3"/>
+<text x="1193" y="242.6" class="val" text-anchor="middle" style="fill:#2563eb">42.7%</text>
+<text x="1193" y="317" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">grid_ode</text>
+<text x="1193" y="328" class="badge" text-anchor="middle" style="fill:#047857">p=1.2e-03</text>
+<rect x="1258" y="249.6" width="54" height="54.4" fill="#7c3aed" rx="3"/>
+<text x="1285" y="244.6" class="val" text-anchor="middle" style="fill:#7c3aed">41.2%</text>
+<text x="1285" y="317" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">service_sim</text>
+<text x="1285" y="328" class="badge" text-anchor="middle" style="fill:#047857">p=2.0e-04</text>
+<rect x="1350" y="215.0" width="54" height="89.0" fill="#94a3b8" rx="3"/>
+<text x="1377" y="210.0" class="val" text-anchor="middle" style="fill:#94a3b8">67.4%</text>
+<text x="1377" y="317" class="tick" text-anchor="middle" style="fill:#0f172a;font-weight:700">Wave2 Bio64</text>
+<text x="1377" y="328" class="badge" text-anchor="middle" style="fill:#b45309">p=8.7e-01</text>
+<rect x="1044" y="358" width="396" height="236" fill="#ffffff" stroke="#cbd5e1" rx="5"/>
+<text x="1054" y="376" class="axis-label">LODO Zero-Shot (k=0) vs. Few-Shot Local Polarity Calibration</text>
+<line x1="1086" y1="534.1" x2="1420" y2="534.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="1080" y="537.1" class="tick" text-anchor="end">40%</text>
+<line x1="1086" y1="490.4" x2="1420" y2="490.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="1080" y="493.4" class="tick" text-anchor="end">60%</text>
+<line x1="1086" y1="446.7" x2="1420" y2="446.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="1080" y="449.7" class="tick" text-anchor="end">80%</text>
+<line x1="1086" y1="402.9" x2="1420" y2="402.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="1080" y="405.9" class="tick" text-anchor="end">100%</text>
+<text x="1086.0" y="570" class="tick" text-anchor="middle">k=0</text>
+<text x="1152.8" y="570" class="tick" text-anchor="middle">k=4</text>
+<text x="1219.6" y="570" class="tick" text-anchor="middle">k=8</text>
+<text x="1286.4" y="570" class="tick" text-anchor="middle">k=16</text>
+<text x="1353.2" y="570" class="tick" text-anchor="middle">k=32</text>
+<text x="1420.0" y="570" class="tick" text-anchor="middle">k=60</text>
+<text x="1253.0" y="584" class="axis-label" text-anchor="middle">Local Calibration Episodes in Target ODE Domain</text>
+<polyline points="1086.0,523.2 1152.8,462.0 1219.6,440.8 1286.4,419.7 1353.2,408.0 1420.0,402.9" fill="none" stroke="#0d9488" stroke-width="2.0" stroke-opacity="0.85"/>
+<circle cx="1086.0" cy="523.2" r="3.4" fill="#0d9488"/>
+<circle cx="1152.8" cy="462.0" r="3.4" fill="#0d9488"/>
+<circle cx="1219.6" cy="440.8" r="3.4" fill="#0d9488"/>
+<circle cx="1286.4" cy="419.7" r="3.4" fill="#0d9488"/>
+<circle cx="1353.2" cy="408.0" r="3.4" fill="#0d9488"/>
+<circle cx="1420.0" cy="402.9" r="3.4" fill="#0d9488"/>
+<polyline points="1086.0,490.4 1152.8,504.2 1219.6,478.0 1286.4,456.9 1353.2,441.6 1420.0,435.7" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-opacity="0.85"/>
+<circle cx="1086.0" cy="490.4" r="3.4" fill="#2563eb"/>
+<circle cx="1152.8" cy="504.2" r="3.4" fill="#2563eb"/>
+<circle cx="1219.6" cy="478.0" r="3.4" fill="#2563eb"/>
+<circle cx="1286.4" cy="456.9" r="3.4" fill="#2563eb"/>
+<circle cx="1353.2" cy="441.6" r="3.4" fill="#2563eb"/>
+<circle cx="1420.0" cy="435.7" r="3.4" fill="#2563eb"/>
+<polyline points="1086.0,512.3 1152.8,484.6 1219.6,458.3 1286.4,432.8 1353.2,408.0 1420.0,402.9" fill="none" stroke="#7c3aed" stroke-width="2.0" stroke-opacity="0.85"/>
+<circle cx="1086.0" cy="512.3" r="3.4" fill="#7c3aed"/>
+<circle cx="1152.8" cy="484.6" r="3.4" fill="#7c3aed"/>
+<circle cx="1219.6" cy="458.3" r="3.4" fill="#7c3aed"/>
+<circle cx="1286.4" cy="432.8" r="3.4" fill="#7c3aed"/>
+<circle cx="1353.2" cy="408.0" r="3.4" fill="#7c3aed"/>
+<circle cx="1420.0" cy="402.9" r="3.4" fill="#7c3aed"/>
+<polyline points="1086.0,508.6 1152.8,483.6 1219.6,459.1 1286.4,436.5 1353.2,419.2 1420.0,413.9" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-dasharray="5,2"/>
+<circle cx="1086.0" cy="508.6" r="4.0" fill="#0f172a"/>
+<text x="1086.0" y="500.6" class="badge" text-anchor="middle" style="fill:#0f172a">52%</text>
+<circle cx="1152.8" cy="483.6" r="4.0" fill="#0f172a"/>
+<text x="1152.8" y="475.6" class="badge" text-anchor="middle" style="fill:#0f172a">63%</text>
+<circle cx="1219.6" cy="459.1" r="4.0" fill="#0f172a"/>
+<text x="1219.6" y="451.1" class="badge" text-anchor="middle" style="fill:#0f172a">74%</text>
+<circle cx="1286.4" cy="436.5" r="4.0" fill="#0f172a"/>
+<text x="1286.4" y="428.5" class="badge" text-anchor="middle" style="fill:#0f172a">85%</text>
+<circle cx="1353.2" cy="419.2" r="4.0" fill="#0f172a"/>
+<text x="1353.2" y="411.2" class="badge" text-anchor="middle" style="fill:#0f172a">93%</text>
+<circle cx="1420.0" cy="413.9" r="4.0" fill="#0f172a"/>
+<text x="1420.0" y="405.9" class="badge" text-anchor="middle" style="fill:#0f172a">95%</text>
+<rect x="1024" y="614" width="420" height="112" fill="#ffffff" stroke="#e2e8f0" rx="6"/>
+<text x="1036" y="632" class="axis-label">Cross-ODE Physics Synthesis (Universal vs. Calibrated):</text>
+<text x="1036" y="650" class="note">• Unsupervised PlatonicEngine alignment: mean held-out r_proc=0.469</text>
+<text x="1036" y="668" class="note">• Helmholtz curl J/L: bio=65.0%, grid=61.0%, service=66.7% (exact err &lt; 1e-14)</text>
+<text x="1036" y="686" class="note">• Zero-shot LODO actuator transfer = 51.7% (polarity is local!)</text>
+<text x="1036" y="704" class="note">• Just k=8→16 local episodes lift stabilization to 74.3%→84.7%!</text>
+</svg>

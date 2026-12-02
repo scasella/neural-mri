@@ -1,20 +1,20 @@
-\section{Discussion: Practitioner Decision Matrix, Candid Limitations, and Reproducibility}
+\section{Discussion: Practitioner Decision Matrix, Four-Regime Synthesis, and Reproducibility}
 \label{sec:discussion}
 
-Taken together, our five checksum-locked studies replace vague intuitions about ``probes versus steering versus sparse autoencoders'' with an actionable engineering framework grounded in the geometry of the target substrate.
+Taken together, our seven checksum-locked campaigns replace vague intuitions about ``probes versus steering versus sparse autoencoders'' with an actionable engineering framework grounded in the geometry of the target substrate and stress-tested across curated prose, post-cutoff wild incidents, empirical human transcriptomics, and closed-loop nonlinear dynamics.
 
-\subsection{The Four-Tier Practitioner Decision Matrix}
+\subsection{The Practitioner Decision Matrix and Four-Regime Synthesis}
 \label{sec:decision_matrix}
 
-Table~\ref{tab:decision_matrix} synthesizes our recommended compilation depth across four progressively more abstract representational regimes. When a problem sits on formal syntax (Regime~I-A) or semi-structured action traces (Regime~I-B), keeping an LLM in the inference loop is both unnecessary and counterproductive: mid-network Layer~\mriEpiPeakLayer\ geometry discovers cleaner structural biomarkers and unsupervised $\kappa(x)$ tipping points than human intuition, and full symbolic compilation delivers $1{,}500\times$--$2{,}500\times$ speedups alongside dramatic reductions in confounder false positives.
+Table~\ref{tab:decision_matrix} synthesizes our recommended compilation depth across progressively richer representational regimes, while Table~\ref{tab:four_regime} distills which geometric laws proved universal across all four validation regimes versus which require statistical or domain-local calibration gates. When a problem sits on formal syntax (Regime~I-A) or semi-structured action traces (Regime~I-B), keeping an LLM in the inference loop is both unnecessary and counterproductive: mid-network Layer~\mriEpiPeakLayer\ geometry discovers cleaner structural biomarkers and unsupervised $\kappa(x)$ tipping points than human intuition, and full symbolic compilation delivers $1{,}500\times$--$2{,}500\times$ speedups alongside dramatic reductions in confounder false positives.
 
 \begin{table}[t]
   \centering
-  \caption{\textbf{Practitioner Decision Matrix derived from Studies 1--5.} Compilation depth should track the structural recoverability of the target substrate rather than defaulting either to full LLM deployment or to brittle surface regexes.}
+  \caption{\textbf{Practitioner Decision Matrix derived from Studies 1--7.} Compilation depth should track the structural recoverability of the target substrate and state-dependence of interventions rather than defaulting either to full LLM deployment or to static heuristics.}
   \label{tab:decision_matrix}
   \footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X@{}}
+  \setlength{\tabcolsep}{3.8pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.85cm}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
     \toprule
     \textbf{Substrate \& Regime} & \textbf{Recommended Pipeline} & \textbf{Runtime Footprint} & \textbf{Verified Generalization \& Specificity} \\
     \midrule
@@ -33,31 +33,106 @@ Table~\ref{tab:decision_matrix} synthesizes our recommended compilation depth ac
       Frozen encoder + \cmvPlatNWeights\ weights (\cmvPlatCompressX$\times$ compression) &
       \cmvPlatAllPct\% All-\cmvNAllHeldout\ (\cmvTeacherRetAllPct\% teacher vs.\ \cmvRegexAllPct\% regex); Q$\to$G \cmvQtoGPct\% ($+\cmvQtoGDiffPP$\,pp); \cmvSharedSameSign/\cmvSharedTerms\ signs \\
     \addlinespace[3pt]
-    \textbf{III. Cross-Domain Dynamical Systems} &
-      Unlabeled baseline + LEACE Quotient Atlas ($K=\saKDims$) + \saVElevenWts-wt pure bilinear counter-torque &
+    \textbf{III-A. Static / Text Dynamical Atlases} &
+      Unlabeled baseline + LEACE Quotient ($K=\saKDims$) + \saVElevenWts-wt pure bilinear counter-torque &
       Frozen encoder + \saVElevenWts\ bilinear weights (0-shot transfer) &
-      \saTwinConsTopOnePct\% twin Top-1 ($+\saVElevenOpenGainQwenPP$/$+\saVElevenOpenGainGranitePP$\,pp Open-Pool); \saVElevenOptimaPct\% OPTIMA (\saVElevenLODOPct\% LODO), \saVElevenParkAPct\% placebo, \saVElevenShuffleOptimaPct\% shuffle \\
+      \saTwinConsTopOnePct\% twin Top-1; \saVElevenOptimaPct\% OPTIMA, \saVElevenParkAPct\% placebo; wild 12D $r_{\mathrm{proc}}=\wildTwelveDProcR$ ($\Delta r=\wildPostDeltaR$), static wild remedies fail (\wildRemRealPct\%) \\
+    \addlinespace[3pt]
+    \textbf{III-B. Closed-Loop / Perturbation Control} &
+      Closed-form LEACE + context-bilinear $M_{\mathrm{ctx}}$ + $k=8$--$16$ local polarity calibration &
+      Frozen encoder / sensor + low-rank $M_{\mathrm{ctx}}$ (perm norm gate) &
+      \clPFiveStabPct\% RK4 stabilization (\clPFiveBFPct\% BF, AUROC \clPFiveAUROC) vs.\ Ising \clPOneStabPct\% \& ctx-free \clPThreeStabPct\%; LODO \clLodoZeroPct\%$\to$\clLodoSixteenPct\% ($k=16$); \code{CellGemma} AT2 shielding \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Conversely, when causal semantics live in unconstrained prose (Regime~II) or cross-domain mechanical analogies sharing zero nouns (Regime~III), attempting full symbolic regex compilation destroys signal. Stopping compilation one layer higher---retaining a frozen mid-network encoder strictly as an invariant geometric sensor behind closed-form LEACE erasure and $\le 10$ antisymmetric or bilinear algebraic weights---captures nearly all neural signal while preserving auditability, provable placebo neutrality, and zero-shot portability across completely independent transformer families.
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Four-Regime Master Synthesis across Curated Prose, Post-Cutoff Wild Postmortems, De-Texted Empirical \code{CellGemma-E4B}, and Executable Closed-Loop ODEs.} Distinguishes universal geometric laws (4/4) from properties requiring permutation gates or local polarity calibration.}
+  \label{tab:four_regime}
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Geometric Law} & \textbf{R1: Curated Prose ($N=512$)} & \textbf{R2: Wild Postmortems ($N=\wildNIncidents$)} & \textbf{R3: Empirical De-Texted \code{CellGemma}} & \textbf{R4: Closed-Loop RK4 ODEs (\clNEpisodes)} & \textbf{Verdict} \\
+    \midrule
+    \textbf{Carrier Erasure (LEACE)} &
+      0.995 cone; 10.2--18.9$\times$ SNR (L20/L22) &
+      Masked $\cos=\wildMaskCosSixD$; cutoff $\Delta r=\wildPostDeltaR$ &
+      0.994 cone; \cgLTwentyThreeSNR$\times$ SNR at L\cgPLELayer\ (55\% depth) &
+      0.966$\to$0.000 cone; lifts P2 \clPTwoStabPct\%$\to$P5 \clPFiveStabPct\% &
+      \textbf{Universal (4/4)} \\
+    \addlinespace[2pt]
+    \textbf{Factored \code{BSF} / Platonic Geometry} &
+      12D Quotient; $\SO(4)$ $-\telWheelRedPct\%$ drift &
+      12D $r_{\mathrm{proc}}=\wildTwelveDProcR$; 5D $P_\perp$ \wildPPerpWhiteProcR &
+      4D BSF \cgBSFFragX$\times$ tighter than SAE; L23$\leftrightarrow$BSF \cgLTwentyThreeBSFR &
+      Unsup.\ cross-ODE Platonic $r_{\mathrm{proc}}=0.44$--$0.50$ &
+      \textbf{Universal (4/4)} \\
+    \addlinespace[2pt]
+    \textbf{Coordinate $\to$ Forecast Depth} &
+      L20 epistemic vs.\ L33 body; $\kappa_1$ \trajPeelOnePeakRatio$\times$ kink &
+      Mid-layer geometry holds post-cutoff &
+      Cell peaks L23 (\cgMichaudCellPeakRTwo), Pert $-\cgMichaudPertDropPP$\,pp L41, Fcast \cgMichaudFcastPeakRTwo &
+      State $\to$ readout tracks exact $\Delta\mathcal{L}$ ($R^2\le 0.91$) &
+      \textbf{Universal (4/4)} \\
+    \addlinespace[2pt]
+    \textbf{Intervention $\neq$ Static Ising} &
+      Static $J_{ij}$ vs.\ backfire flux $p\ge 0.19$ &
+      Wild $M_{\mathrm{post}}$ orth.\ to S5 static ($\cos\le 0.04$) &
+      Static 128-blk $J_{gh}$ vs.\ live flux $r=\cgIsingFluxR$ ($p=\cgIsingFluxP$) &
+      P1 Ising \clPOneStabPct\% (40\% BF) vs.\ P5 \clPFiveStabPct\% ($p=\clPFiveVsPOneWilcP$) &
+      \textbf{Universal (4/4)} \\
+    \addlinespace[2pt]
+    \textbf{$M_{\mathrm{post}}$ Skew vs.\ $\sqrt{\frac{d-1}{2d}}$ Null} &
+      66.1\% (non-null, perm $p<2\times 10^{-4}$) &
+      62.7\% real / 76.5\% placebo (iso trap) &
+      \cgMPostSkewPct\% vs.\ \cgIsoSkewPct\% null ($p=\cgMPostPermP$, NULL) &
+      \clBioSkewPct\%/\clGridSkewPct\%/\clSvcSkewPct\% all non-null ($p\le \clGridSkewP$) &
+      \textbf{Needs Perm Gate} \\
+    \addlinespace[2pt]
+    \textbf{Context-Bilinear Control ($M_{\mathrm{ctx}}$)} &
+      \saVElevenOptimaPct\% OPTIMA on clean pairs &
+      Context-free fails (\wildRemRealPct\% / \wildRemBalPct\%) &
+      Source drives \cgDetextMCtxDegPct\%--\cgDetextMCtxGpnPct\% $M_{\mathrm{ctx}}$; AT2 shield &
+      P3 \clPThreeStabPct\%$\to$P4 \clPFourStabPct\%$\to$P5 \clPFiveStabPct\% ($p=\clPFiveVsPThreeWilcP$) &
+      \textbf{Universal Control} \\
+    \addlinespace[2pt]
+    \textbf{Margin $r=w-c$ \& Strata Nulls} &
+      \code{A2} verified ($r=0.97$); \code{A6} flagged &
+      \code{A2} (\wildATwoR) \& \code{A6} (\wildASixR) replicate &
+      Move~3 $8\times 8$ passes norm-strata ($p=\cgCentroidNormStrataP$) &
+      True $r=w-c$ beats $w+c$ \& strata null (3/3 ODEs) &
+      \textbf{Verified Control} \\
+    \addlinespace[2pt]
+    \textbf{Cross-Domain Actuator Transfer} &
+      \saVElevenOptimaPct\% on prose-matched SW/Grid &
+      Static text fails wild pairs (\wildRemRealPct\%) &
+      $T_{\mathrm{bio}}$ vs.\ prose null ($r=-0.119$) &
+      LODO \clLodoZeroPct\% $\to$ $k=8$ \clLodoEightPct\% $\to$ $k=16$ \clLodoSixteenPct\% &
+      \textbf{Few-Shot Polarity} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \subsection{Candid Summary of Negative Results and Boundary Conditions}
 \label{sec:limitations}
 
-Scientific credibility in interpretability demands reporting boundary conditions with the same precision as positive discoveries. Across all five studies, seven concrete limitations frame the scope of our claims:
+Scientific credibility in interpretability demands reporting boundary conditions with the same precision as positive discoveries. Across all seven campaigns, eight concrete limitations and resolved boundaries frame the scope of our claims:
 \begin{enumerate}
-  \item \textbf{Free-Text Steering Ceiling:} Both Study~1 (\mriOpenSiteHits/\mriSiteCount\ open-site body hits; 0/\mriModeTwoInvN\ Mode-1 API repairs; \mriDetectorAUROC\ guard AUROC) and Study~5 ($<32\%$ Top-1 shell flipping under $<0.6\%$ subspace clamping, despite highly significant $p < 10^{-15}$ symptom-span log-odds shifts) demonstrate that narrow residual clamps cannot fully override intact multi-head KV-cache routing during open generation.
+  \item \textbf{Free-Text Steering Ceiling:} Both Study~1 (\mriOpenSiteHits/\mriSiteCount\ open-site body hits; 0/\mriModeTwoInvN\ Mode-1 API repairs; \mriDetectorAUROC\ guard AUROC) and Study~5 ($<32\%$ Top-1 shell flipping under $<0.6\%$ subspace clamping, despite $p < 10^{-15}$ symptom-span log-odds shifts) demonstrate that narrow residual clamps cannot wholly override intact multi-head KV-cache routing during open generation.
   \item \textbf{Single-Function Context Blindness:} In Study~3A, frozen single-pass \code{Qwen3-4B} lacked repository-wide context (\astOptTeacherAUROC\ OPTIMA), and the distilled AST scanner inherited single-function ownership blindspots on context-manager factories (\code{\_\_enter\_\_}).
   \item \textbf{Custom-Harness Grammar Fracture:} In Study~3B, our 5-weight stdlib guard dropped to \trajConanAUROC\ on unseen \code{conan-io\_\_conan} (vs.\ 0.7556 for frozen \code{Qwen3-4B}) because Conan's bespoke C++ test invocations escaped generic Python test-runner regexes.
-  \item \textbf{Semantic Compilation Ceiling of Regexes:} In Study~4, pure stdlib regexes over peeled velocity operators stalled at $|r| = 0.08$--$0.14$ and inverted to \cmvRegexValPct\% on validation (\cmvRegexAllPct\% All-\cmvNAllHeldout), confirming that natural-language belief shifts cannot be reduced to surface string patterns.
-  \item \textbf{Shared Instruction-Tuned Authority Varnish:} Study~5 \code{v1} revealed that even a 4,608-D black-box probe prefers authoritative SLA-charter placebos at \saVOneBBParkAPct\% (\code{v1} white-box \saVOneWBParkAPct\%), demonstrating why adversarial placebo controls are indispensable whenever scoring LLM-evaluated interventions.
-  \item \textbf{Cross-Species Donor Asymmetry in \code{v1.1}:} Once additive authority shortcuts are stripped away, transferring from the smaller 2B donor (\code{Granite} $\to$ \code{Qwen3}) reached \saVElevenGtoQPct\%---strongly above Non-Platonic control ($+\saVElevenGtoQGainPP$\,pp, $p = \saVElevenGtoQPVal$) and exact \saVElevenGtoQParkAPct\% on placebos, yet 2.12\,pp shy of the 74.0\% target due to \code{Granite-3.1-2B}'s lower within-species baseline (\saVElevenGraniteOptimaPct\%).
-  \item \textbf{Corpus Scale and Synthetic Authorship in Study~5:} While Studies~1--4 used authentic real-world corpora (OSS commits, SWE-Gym traces, \code{/r/ChangeMyView} threads), Study~5's 512-case zero-jargon Periodic Table was purposefully authored to guarantee zero buzzword leakage across 8 disjoint domains. Extending the Quotient Atlas to messy, naturally occurring multi-industry incident postmortems is an important next step.
+  \item \textbf{Semantic Compilation Ceiling of Regexes:} In Study~4, pure stdlib regexes over peeled velocity operators stalled at $|r| = 0.08$--$0.14$ and inverted to \cmvRegexValPct\% on validation (\cmvRegexAllPct\% All-\cmvNAllHeldout).
+  \item \textbf{Shared Instruction-Tuned Authority Varnish:} Study~5 \code{v1} revealed that even a 4,608-D black-box probe prefers authoritative SLA-charter placebos at \saVOneBBParkAPct\% (\code{v1} white-box \saVOneWBParkAPct\%), resolved in \code{v1.1} via zero-additive pure bilinear counter-torque (\saVElevenParkAPct\%).
+  \item \textbf{Cross-Species Donor Asymmetry in \code{v1.1}:} Stripping additive shortcuts left the smaller 2B donor (\code{Granite} $\to$ \code{Qwen3}) at \saVElevenGtoQPct\% ($+\saVElevenGtoQGainPP$\,pp vs.\ Non-Platonic, exact \saVElevenGtoQParkAPct\% placebo), 2.12\,pp shy of 74.0\% due to \code{Granite}'s lower baseline (\saVElevenGraniteOptimaPct\%).
+  \item \textbf{Synthetic-to-Wild Boundary (Resolved via $N=\wildNIncidents$ Postmortems and Closed-Loop ODEs):} Our original \code{v2.0} limitation---relying on authored zero-jargon vignettes in Study~5---has now been resolved directly. On $N=\wildNIncidents$ authentic post-cutoff industrial postmortems, unsupervised 12D/5D Quotient geometry and \code{A2}/\code{A6} isotopes transferred with zero post-cutoff decay ($\Delta r=\wildPostDeltaR$), while static context-free remedy rules candidly failed (\wildRemRealPct\%). Study~7 resolved this static-remedy boundary inside \clNEpisodes\ executable RK4 episodes, proving that \code{LEACE} + state-dependent $M_{\mathrm{ctx}}$ lifts stabilization to \clPFiveStabPct\% and quantifying the exact $k=8$--$16$ local calibration budget required for cross-domain actuator polarity.
+  \item \textbf{Isotropic Random-Matrix Skew Trap and Pre-Experimental Biological Scope:} Auditing $M_{\mathrm{post}}^{\mathrm{bio}}$ (\cgMPostSkewPct\% vs.\ $\sqrt{(d-1)/(2d)} = \cgIsoSkewPct\%$, $p=\cgMPostPermP$) and wild placebo skew (76.5\%) establishes that raw skew Frobenius fractions can never substitute for permutation norm gates (which cleanly certify all three Study~7 ODE operators even at \clGridSkewPct\%--\clSvcSkewPct\% skew, $p\le \clGridSkewP$). Likewise, empirical de-texting falsified Wave~2's semi-synthetic \code{-LysosomalTrap}/\code{-MetabolicDrift} AUROCs and \code{GS-9973}'s pulmonary safety, leaving our scRNA-calibrated \code{NVP-BHG712} combination nominations ready for prospective wet-lab testing under pre-committed falsification thresholds.
 \end{enumerate}
 
-\subsection{Laptop-Scale Open-Science Reproducibility}
+\subsection{Theoretical Convergence and Laptop-Scale Reproducibility}
 \label{sec:reproducibility}
 
-A practical takeaway of this work is that rigorous, dual-architecture mechanistic interpretability does not require datacenter clusters. All five campaigns---including full \code{Qwen3-4B} and \code{Granite-3.1-2B} activation harvests, \code{GrassmannianBSF}/\code{ScalarTopKSAE} training, live mid-band causal patching, and zero-GPU Platonic/bilinear law discovery---ran sequentially on a single 24\,GiB Apple Silicon M4 Pro laptop (full telemetry in Appendix~\ref{app:telemetry}). Downstream practitioners can reproduce Study~4 in \cmvPlatElapsedSec\,s (\code{scripts/\allowbreak run\_platonic\_\allowbreak coordinate\_test.py}) and Study~5 \code{v1.1} in \saVElevenElapsedSec\,s (\code{scripts/\allowbreak run\_system\_\allowbreak atlas\_v1\_1.py}, \saVElevenPeakRSS\,GB RSS, 0 PyTorch), apply the core algorithm in ${\sim}15$ lines of Python via \code{src/neural\_mri/\allowbreak platonic\_engine.py}, inspect every interactive experiment through the zero-GPU FastAPI Observatory Hub (\code{scripts/\allowbreak serve\_observatory.py}), and audit all 982 historical artifacts across 10 SHA-256 manifests together with the exact JSON-to-LaTeX macro parity of this preprint (\code{scripts/\allowbreak verify\_latex\_preprint.py}).
+Our seven-campaign evidence unifies five recent mechanistic interpretability pillars. First, 4D \code{GrassmannianBSF} and closed-form \code{LEACE} provide a target-free resolution to both unsupervised bottlenecks identified by \citet{michaud2026manifold} and \citet{fel2025archetypal}---preventing scalar 1D SAE bimodal manifold tiling (\cgBSFFragX$\times$ tighter pathway capture; $-\telWheelRedPct\%$ geodesic drift) and removing carrier/nuisance sheets that contaminate raw corpus PCA (\cgLTwentyThreeSNR$\times$ \code{CellGemma} L23 SNR; \clPTwoStabPct\%$\to$\clPFiveStabPct\% closed-loop stabilization). Second, our universal ${\sim}55\%$ depth peak (\code{Qwen3} L20, \code{Granite} L22, \code{CellGemma} L23), Study~3's $\kappa_1(x)$ kink ($x^*=\trajPeelOneXStar$), and Study~6's L23--L41 empirical Coordinate $\to$ Forecast crossover directly realize \citeauthor{michaud2026manifold}'s geometric folding, while passing both strata-conditioned permutation nulls ($p=\cgCentroidNormStrataP$) and Fig.~37 reserve-cliff margin controls ($r=w-c > w+c$, 3/3 ODEs). Third, factored direct-sum subspaces \citep{shai2026factored}, L23 multi-head $W_{VO}$ bilinear rank expansion (\cgOtsukaVOSRank, \citealt{otsuka2026slth}), and perturbation-breadth sharpness (\cgTuciSlopeX$\times$, \citealt{tuci2026edge}) explain why compact 4B scientific transformers such as \code{CellGemma} \citep{wang2026cellgemma} organize rich factored Coordinate manifolds at mid-network depth before projecting into predictive Forecasts.
+
+All seven campaigns ran on a single 24\,GiB Apple Silicon M4 Pro laptop (full telemetry in Appendix~\ref{app:telemetry}). Downstream practitioners can reproduce Study~4 in \cmvPlatElapsedSec\,s (\code{scripts/\allowbreak run\_platonic\_\allowbreak coordinate\_test.py}), Study~5 \code{v1.1} in \saVElevenElapsedSec\,s (\code{scripts/\allowbreak run\_system\_\allowbreak atlas\_v1\_1.py}), and the full Wave~3 + Track~A offline validation suite in ${\sim}14$\,s (\code{scripts/\allowbreak run\_wave3\_\allowbreak offline\_suite.py}, $\le 1.9$\,GB RSS, 0 PyTorch), inspect every study interactively via the zero-GPU FastAPI Observatory Hub (\code{scripts/\allowbreak serve\_observatory.py}), and audit all \archFifteenFiles\ locked artifacts across \archFifteenManifests\ SHA-256 manifests together with the exact JSON-to-LaTeX macro parity of this preprint (\code{scripts/\allowbreak verify\_latex\_preprint.py}).

@@ -1,0 +1,2370 @@
+{
+  "module": "gpnmb_scout_move2",
+  "seed": 42,
+  "elapsed_seconds": 0.26,
+  "gpnmb_anchor": {
+    "gene": "GPNMB",
+    "vocab_id": 279833,
+    "top_blocks": [
+      {
+        "block": 104,
+        "r": 0.4497,
+        "top_genes": [
+          "FCGR2C",
+          "SIGLEC9",
+          "ITGAX",
+          "TLR8",
+          "CD247",
+          "PRF1"
+        ]
+      },
+      {
+        "block": 69,
+        "r": 0.3054,
+        "top_genes": [
+          "IMMP1L",
+          "INTS4",
+          "ZNF710",
+          "C17ORF75",
+          "ULBP2",
+          "BTBD10"
+        ]
+      },
+      {
+        "block": 48,
+        "r": 0.2717,
+        "top_genes": [
+          "DEFA5",
+          "FRZB",
+          "LY6D",
+          "SERPINB4",
+          "SPINK1",
+          "NOTCH2NLA"
+        ]
+      },
+      {
+        "block": 32,
+        "r": 0.2491,
+        "top_genes": [
+          "ZNF416",
+          "ZNF550",
+          "NUP62CL",
+          "ZNF549",
+          "ZNF527",
+          "BEX5"
+        ]
+      }
+    ],
+    "top_10_knn_neighbors": [
+      {
+        "gene": "CD36",
+        "cos": 0.5459
+      },
+      {
+        "gene": "CYP27A1",
+        "cos": 0.4756
+      },
+      {
+        "gene": "EVI2A",
+        "cos": 0.4609
+      },
+      {
+        "gene": "ACP5",
+        "cos": 0.4529
+      },
+      {
+        "gene": "CCN3",
+        "cos": 0.4431
+      },
+      {
+        "gene": "PLXNC1",
+        "cos": 0.4426
+      },
+      {
+        "gene": "GASK1B",
+        "cos": 0.4414
+      },
+      {
+        "gene": "ADAMDEC1",
+        "cos": 0.4294
+      },
+      {
+        "gene": "LYZ",
+        "cos": 0.4231
+      },
+      {
+        "gene": "CYBB",
+        "cos": 0.4224
+      }
+    ]
+  },
+  "biological_parkinsons_a_leace": {
+    "erased_confounds": [
+      "raw_embed_norm",
+      "OXPHOS_centroid",
+      "Ribosome_centroid",
+      "Chaperone_UPR_centroid",
+      "Cell_Cycle_centroid"
+    ],
+    "leace_rank": 5,
+    "max_proj_residual": 4.976e-15,
+    "max_cov_residual": 7.396e-16,
+    "hits_vs_fps_before_bio_leace": {
+      "hits_mean_margin": 0.1913,
+      "fps_mean_margin": 0.0828,
+      "margin_gap_hits_minus_fps": 0.1085,
+      "hits_mean_abs_cos_gpnmb": 0.2114,
+      "fps_mean_abs_cos_gpnmb": 0.1175,
+      "hits_vs_fps_auroc": 0.8333
+    },
+    "hits_vs_fps_move1_leace": {
+      "hits_mean_margin": 0.1722,
+      "fps_mean_margin": 0.0584,
+      "margin_gap_hits_minus_fps": 0.1138,
+      "hits_mean_abs_cos_gpnmb": 0.2111,
+      "fps_mean_abs_cos_gpnmb": 0.1081,
+      "hits_vs_fps_auroc": 0.8333
+    },
+    "hits_vs_fps_after_bio_leace": {
+      "hits_mean_margin": 0.1185,
+      "fps_mean_margin": 0.0438,
+      "margin_gap_hits_minus_fps": 0.0747,
+      "hits_mean_abs_cos_gpnmb": 0.2161,
+      "fps_mean_abs_cos_gpnmb": 0.1184,
+      "hits_vs_fps_auroc": 0.6667
+    },
+    "fp_shared_hub_blocks": [
+      84
+    ],
+    "fp_hub_block_84_top_genes": [
+      "TCF12",
+      "CUX1",
+      "ATE1",
+      "ZNF33B",
+      "WDR70",
+      "BIRC6",
+      "SUMF1",
+      "MKLN1"
+    ]
+  },
+  "convergence_vs_distinct_pathway_verdict": {
+    "verdict": "Three Distinct Upstream Axes Converging onto a Bridged 4-Block Circuit (Blocks 104, 48, 68, 124)",
+    "shared_convergence_blocks": {
+      "104": {
+        "members": [
+          "GPNMB",
+          "MITF",
+          "TFEB",
+          "ACVR1",
+          "BMPR1A",
+          "ACVRL1"
+        ],
+        "top_genes": [
+          "FCGR2C",
+          "SIGLEC9",
+          "ITGAX",
+          "TLR8",
+          "CD247",
+          "PRF1"
+        ]
+      },
+      "84": {
+        "members": [
+          "MITF",
+          "ADAM10",
+          "ADAM17",
+          "BMPR1A"
+        ],
+        "top_genes": [
+          "TCF12",
+          "CUX1",
+          "ATE1",
+          "ZNF33B",
+          "WDR70",
+          "BIRC6"
+        ]
+      },
+      "48": {
+        "members": [
+          "GPNMB",
+          "MMP2",
+          "ACVRL1"
+        ],
+        "top_genes": [
+          "DEFA5",
+          "FRZB",
+          "LY6D",
+          "SERPINB4",
+          "SPINK1",
+          "NOTCH2NLA"
+        ]
+      },
+      "68": {
+        "members": [
+          "EPHA2",
+          "ADAM17",
+          "ACVR1"
+        ],
+        "top_genes": [
+          "HBEGF",
+          "FOSB",
+          "DUSP6",
+          "DUSP5",
+          "SPRY2",
+          "CDCP1"
+        ]
+      },
+      "32": {
+        "members": [
+          "GPNMB",
+          "TFEB"
+        ],
+        "top_genes": [
+          "ZNF416",
+          "ZNF550",
+          "NUP62CL",
+          "ZNF549",
+          "ZNF527",
+          "BEX5"
+        ]
+      },
+      "76": {
+        "members": [
+          "MITF",
+          "MMP2"
+        ],
+        "top_genes": [
+          "BDNF",
+          "FGF5",
+          "FIGN",
+          "PDE1C",
+          "EPHA5",
+          "ALPK2"
+        ]
+      },
+      "79": {
+        "members": [
+          "EPHA2",
+          "ACVR1"
+        ],
+        "top_genes": [
+          "IL36B",
+          "TNS2",
+          "ENTHD1",
+          "DCDC2C",
+          "HSD17B14",
+          "PDHB"
+        ]
+      },
+      "80": {
+        "members": [
+          "ADAM10",
+          "ADAM17"
+        ],
+        "top_genes": [
+          "INO80E",
+          "NOC2L",
+          "ZNF316",
+          "TRIM41",
+          "GPAT4",
+          "CDK11B"
+        ]
+      }
+    },
+    "mechanistic_summary": "DeepMind & UPenn asked whether EPHA2, Marimastat (MMP2/ADAM10), and DMH-1 (BMPR1B/ACVR1/BMPR1A/ACVRL1) converge on one pathway or act independently. CellGemma's unsupervised 4D BSF atlas resolves the dichotomy: the three validated hits occupy distinct upstream poles\u2014(1) MMP2 shares Block 48 (secreted protease/barrier) directly with GPNMB (cos=+0.342); (2) DMH-1's BMP type-I receptors ACVR1, BMPR1A, and ACVRL1 share Block 104 (immune/lysosomal surface module, also housing MITF & TFEB) directly with GPNMB while bridging to EPHA2 via Blocks 68 & 124; (3) EPHA2 sits on Block 68 & Block 124 (MAPK/RTK survival module) anti-correlated with GPNMB (cos=-0.196, consistent with derepression upon knockdown/inhibition). By contrast, BOTH wet-lab false positives (Tesaglitazar/PPARA and TGX-221/PIK3CB) share ZERO blocks with GPNMB or the hit circuit and collapse onto the generic basal-signaling hub Block 84."
+  },
+  "table_a21_leads": [
+    {
+      "rank": 1,
+      "drug": "NVP-BHG712",
+      "primary_target": "EPHA2",
+      "companion_targets": [
+        "EPHA2",
+        "EPHB4"
+      ],
+      "r_kd": 1,
+      "r_drug": 883,
+      "lfc_kd": 0.17,
+      "z_kd": 4.91,
+      "lfc_drug": 3.67,
+      "z_drug": 1.32,
+      "s_comb": 4.0,
+      "status": "validated_hit",
+      "wetlab_note": "3/3 thyroid lines surface GPNMB shift (B-CPAP 1.56x, IHH-4 1.65x, TPC-1 2.08x); CAR-T killing hit in B-CPAP (8.8% vs 80.5%) & IHH-4 (62.0% vs 225.2%); TPC-1 refractory (101.5-104.0%).",
+      "primary_blocks": [
+        {
+          "block": 68,
+          "r": 0.4216,
+          "top_genes": [
+            "HBEGF",
+            "FOSB",
+            "DUSP6",
+            "DUSP5",
+            "SPRY2"
+          ]
+        },
+        {
+          "block": 124,
+          "r": 0.377,
+          "top_genes": [
+            "TRIM31",
+            "TRIM15",
+            "EPS8L3",
+            "GCNT3",
+            "C1ORF116"
+          ]
+        },
+        {
+          "block": 12,
+          "r": 0.3042,
+          "top_genes": [
+            "SYVN1",
+            "PRAMEF19",
+            "SEC61A1",
+            "FBRS",
+            "TMEM214"
+          ]
+        },
+        {
+          "block": 79,
+          "r": 0.2996,
+          "top_genes": [
+            "IL36B",
+            "TNS2",
+            "ENTHD1",
+            "DCDC2C",
+            "HSD17B14"
+          ]
+        }
+      ],
+      "shared_blocks_with_gpnmb_primary": [],
+      "shared_blocks_with_gpnmb_companion": [],
+      "shared_convergence_blocks": [
+        68,
+        79,
+        124
+      ],
+      "shared_fp_hub_blocks": [],
+      "shortest_ising_path_primary_to_gpnmb": {
+        "hops": 1,
+        "path_blocks": [
+          124,
+          48
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": 0.0007,
+        "cost": 0.9986
+      },
+      "shortest_ising_path_companion_to_gpnmb": {
+        "hops": 1,
+        "path_blocks": [
+          124,
+          48
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": 0.0007,
+        "cost": 0.9986
+      },
+      "before_bio_leace": {
+        "cos_gpnmb": -0.105,
+        "abs_cos_gpnmb": 0.105,
+        "hit_subspace_proj": 0.3117,
+        "fp_subspace_proj": 0.1158,
+        "hit_minus_fp_margin": 0.1959
+      },
+      "move1_leace_sig": {
+        "cos_gpnmb": -0.1956,
+        "abs_cos_gpnmb": 0.1956,
+        "hit_subspace_proj": 0.255,
+        "fp_subspace_proj": 0.0385,
+        "hit_minus_fp_margin": 0.2165
+      },
+      "after_bio_leace": {
+        "cos_gpnmb": -0.1996,
+        "abs_cos_gpnmb": 0.1996,
+        "hit_subspace_proj": 0.2136,
+        "fp_subspace_proj": 0.0622,
+        "hit_minus_fp_margin": 0.1515
+      },
+      "geometric_hit_score": 0.3915
+    },
+    {
+      "rank": 2,
+      "drug": "Tesaglitazar",
+      "primary_target": "PPARA",
+      "companion_targets": [
+        "PPARA",
+        "PPARG"
+      ],
+      "r_kd": 7,
+      "r_drug": 165,
+      "lfc_kd": 0.04,
+      "z_kd": 4.91,
+      "lfc_drug": 4.1,
+      "z_drug": 5.67,
+      "s_comb": 3.15,
+      "status": "false_positive",
+      "wetlab_note": "No shift in surface GPNMB despite Z_Drug=5.67 & S_comb=3.15.",
+      "primary_blocks": [
+        {
+          "block": 45,
+          "r": 0.2754,
+          "top_genes": [
+            "INPP5K",
+            "NPIPA1",
+            "ACD",
+            "NPIPB11",
+            "TESK1"
+          ]
+        },
+        {
+          "block": 84,
+          "r": 0.2642,
+          "top_genes": [
+            "TCF12",
+            "CUX1",
+            "ATE1",
+            "ZNF33B",
+            "WDR70"
+          ]
+        },
+        {
+          "block": 85,
+          "r": 0.2556,
+          "top_genes": [
+            "RXRA",
+            "LZTS3",
+            "FMNL1",
+            "TMEM104",
+            "VCPKMT"
+          ]
+        },
+        {
+          "block": 31,
+          "r": 0.2383,
+          "top_genes": [
+            "SCNM1",
+            "NTAN1",
+            "RPP30",
+            "DUS1L",
+            "PPIC"
+          ]
+        }
+      ],
+      "shared_blocks_with_gpnmb_primary": [],
+      "shared_blocks_with_gpnmb_companion": [],
+      "shared_convergence_blocks": [
+        84
+      ],
+      "shared_fp_hub_blocks": [
+        84
+      ],
+      "shortest_ising_path_primary_to_gpnmb": {
+        "hops": 1,
+        "path_blocks": [
+          84,
+          69
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": -0.0033,
+        "cost": 1.0068
+      },
+      "shortest_ising_path_companion_to_gpnmb": {
+        "hops": 1,
+        "path_blocks": [
+          124,
+          48
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": 0.0007,
+        "cost": 0.9986
+      },
+      "before_bio_leace": {
+        "cos_gpnmb": -0.1482,
+        "abs_cos_gpnmb": 0.1482,
+        "hit_subspace_proj": 0.2572,
+        "fp_subspace_proj": 0.2517,
+        "hit_minus_fp_margin": 0.0055
+      },
+      "move1_leace_sig": {
+        "cos_gpnmb": -0.1774,
+        "abs_cos_gpnmb": 0.1774,
+        "hit_subspace_proj": 0.2091,
+        "fp_subspace_proj": 0.2086,
+        "hit_minus_fp_margin": 0.0005
+      },
+      "after_bio_leace": {
+        "cos_gpnmb": -0.215,
+        "abs_cos_gpnmb": 0.215,
+        "hit_subspace_proj": 0.1926,
+        "fp_subspace_proj": 0.1596,
+        "hit_minus_fp_margin": 0.0329
+      },
+      "geometric_hit_score": -0.0071
+    },
+    {
+      "rank": 3,
+      "drug": "TGX-221",
+      "primary_target": "PIK3CB",
+      "companion_targets": [
+        "PIK3CB"
+      ],
+      "r_kd": 46,
+      "r_drug": 670,
+      "lfc_kd": 0.17,
+      "z_kd": 0.96,
+      "lfc_drug": 4.78,
+      "z_drug": 5.25,
+      "s_comb": 2.34,
+      "status": "false_positive",
+      "wetlab_note": "No shift in surface GPNMB despite Z_Drug=5.25 & S_comb=2.34.",
+      "primary_blocks": [
+        {
+          "block": 84,
+          "r": 0.3352,
+          "top_genes": [
+            "TCF12",
+            "CUX1",
+            "ATE1",
+            "ZNF33B",
+            "WDR70"
+          ]
+        },
+        {
+          "block": 103,
+          "r": 0.2998,
+          "top_genes": [
+            "INAFM1",
+            "PHKG1",
+            "ZCCHC3",
+            "SAT2",
+            "PQBP1"
+          ]
+        },
+        {
+          "block": 72,
+          "r": 0.2267,
+          "top_genes": [
+            "REM2",
+            "LCAT",
+            "BBS5",
+            "BBS10",
+            "STOX1"
+          ]
+        },
+        {
+          "block": 61,
+          "r": 0.2146,
+          "top_genes": [
+            "SNAPC5",
+            "GLMP",
+            "KCTD13",
+            "MYD88",
+            "COX14"
+          ]
+        }
+      ],
+      "shared_blocks_with_gpnmb_primary": [],
+      "shared_blocks_with_gpnmb_companion": [],
+      "shared_convergence_blocks": [
+        84
+      ],
+      "shared_fp_hub_blocks": [
+        84
+      ],
+      "shortest_ising_path_primary_to_gpnmb": {
+        "hops": 1,
+        "path_blocks": [
+          72,
+          32
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": -0.0001,
+        "cost": 1.0001
+      },
+      "shortest_ising_path_companion_to_gpnmb": {
+        "hops": 1,
+        "path_blocks": [
+          72,
+          32
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": -0.0001,
+        "cost": 1.0001
+      },
+      "before_bio_leace": {
+        "cos_gpnmb": 0.0868,
+        "abs_cos_gpnmb": 0.0868,
+        "hit_subspace_proj": 0.4118,
+        "fp_subspace_proj": 0.2517,
+        "hit_minus_fp_margin": 0.1601
+      },
+      "move1_leace_sig": {
+        "cos_gpnmb": 0.0389,
+        "abs_cos_gpnmb": 0.0389,
+        "hit_subspace_proj": 0.3248,
+        "fp_subspace_proj": 0.2086,
+        "hit_minus_fp_margin": 0.1163
+      },
+      "after_bio_leace": {
+        "cos_gpnmb": 0.0219,
+        "abs_cos_gpnmb": 0.0219,
+        "hit_subspace_proj": 0.2143,
+        "fp_subspace_proj": 0.1596,
+        "hit_minus_fp_margin": 0.0547
+      },
+      "geometric_hit_score": 0.0147
+    },
+    {
+      "rank": 4,
+      "drug": "Prednisone",
+      "primary_target": "NR3C1",
+      "companion_targets": [
+        "NR3C1"
+      ],
+      "r_kd": 51,
+      "r_drug": 107,
+      "lfc_kd": 0.02,
+      "z_kd": 0.96,
+      "lfc_drug": 3.27,
+      "z_drug": 3.02,
+      "s_comb": 2.3,
+      "status": "untested",
+      "wetlab_note": "Not tested in Wang et al. (2026) wet-lab screen.",
+      "primary_blocks": [
+        {
+          "block": 84,
+          "r": 0.2207,
+          "top_genes": [
+            "TCF12",
+            "CUX1",
+            "ATE1",
+            "ZNF33B",
+            "WDR70"
+          ]
+        },
+        {
+          "block": 124,
+          "r": 0.2151,
+          "top_genes": [
+            "TRIM31",
+            "TRIM15",
+            "EPS8L3",
+            "GCNT3",
+            "C1ORF116"
+          ]
+        },
+        {
+          "block": 68,
+          "r": 0.2104,
+          "top_genes": [
+            "HBEGF",
+            "FOSB",
+            "DUSP6",
+            "DUSP5",
+            "SPRY2"
+          ]
+        },
+        {
+          "block": 40,
+          "r": 0.1903,
+          "top_genes": [
+            "HERC6",
+            "USP18",
+            "OAS2",
+            "OAS3",
+            "DTX3L"
+          ]
+        }
+      ],
+      "shared_blocks_with_gpnmb_primary": [],
+      "shared_blocks_with_gpnmb_companion": [],
+      "shared_convergence_blocks": [
+        68,
+        84,
+        124
+      ],
+      "shared_fp_hub_blocks": [
+        84
+      ],
+      "shortest_ising_path_primary_to_gpnmb": {
+        "hops": 1,
+        "path_blocks": [
+          40,
+          104
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": 0.0295,
+        "cost": 0.9399
+      },
+      "shortest_ising_path_companion_to_gpnmb": {
+        "hops": 1,
+        "path_blocks": [
+          40,
+          104
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": 0.0295,
+        "cost": 0.9399
+      },
+      "before_bio_leace": {
+        "cos_gpnmb": 0.2234,
+        "abs_cos_gpnmb": 0.2234,
+        "hit_subspace_proj": 0.5462,
+        "fp_subspace_proj": 0.3008,
+        "hit_minus_fp_margin": 0.2454
+      },
+      "move1_leace_sig": {
+        "cos_gpnmb": 0.1134,
+        "abs_cos_gpnmb": 0.1134,
+        "hit_subspace_proj": 0.3566,
+        "fp_subspace_proj": 0.1807,
+        "hit_minus_fp_margin": 0.176
+      },
+      "after_bio_leace": {
+        "cos_gpnmb": 0.1131,
+        "abs_cos_gpnmb": 0.1131,
+        "hit_subspace_proj": 0.2104,
+        "fp_subspace_proj": 0.1197,
+        "hit_minus_fp_margin": 0.0907
+      },
+      "geometric_hit_score": 0.2107
+    },
+    {
+      "rank": 5,
+      "drug": "GO-6976",
+      "primary_target": "PRKD1",
+      "companion_targets": [
+        "PRKD1",
+        "PRKCA",
+        "PRKCB"
+      ],
+      "r_kd": 69,
+      "r_drug": 492,
+      "lfc_kd": 0.01,
+      "z_kd": 4.91,
+      "lfc_drug": 3.64,
+      "z_drug": 3.57,
+      "s_comb": 2.16,
+      "status": "untested",
+      "wetlab_note": "Not tested in Wang et al. (2026) wet-lab screen.",
+      "primary_blocks": [
+        {
+          "block": 76,
+          "r": 0.344,
+          "top_genes": [
+            "BDNF",
+            "FGF5",
+            "FIGN",
+            "PDE1C",
+            "EPHA5"
+          ]
+        },
+        {
+          "block": 16,
+          "r": 0.2404,
+          "top_genes": [
+            "RPP14",
+            "KCNJ14",
+            "ZER1",
+            "SUPT20H",
+            "LYPLAL1"
+          ]
+        },
+        {
+          "block": 4,
+          "r": 0.2303,
+          "top_genes": [
+            "RIMBP2",
+            "APCDD1",
+            "SCN5A",
+            "TMEM163",
+            "HS3ST5"
+          ]
+        },
+        {
+          "block": 123,
+          "r": 0.2137,
+          "top_genes": [
+            "TSPAN31",
+            "TOP3B",
+            "HEMK1",
+            "ZNF7",
+            "SHC2"
+          ]
+        }
+      ],
+      "shared_blocks_with_gpnmb_primary": [],
+      "shared_blocks_with_gpnmb_companion": [
+        104
+      ],
+      "shared_convergence_blocks": [
+        76
+      ],
+      "shared_fp_hub_blocks": [],
+      "shortest_ising_path_primary_to_gpnmb": {
+        "hops": 2,
+        "path_blocks": [
+          16,
+          84,
+          69
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": 0.0223,
+        "cost": 1.9094
+      },
+      "shortest_ising_path_companion_to_gpnmb": {
+        "hops": 0,
+        "path_blocks": [
+          104
+        ],
+        "shared_blocks": [
+          104
+        ],
+        "mean_edge_J": 1.0,
+        "cost": 0.0
+      },
+      "before_bio_leace": {
+        "cos_gpnmb": 0.0474,
+        "abs_cos_gpnmb": 0.0474,
+        "hit_subspace_proj": 0.3724,
+        "fp_subspace_proj": 0.1786,
+        "hit_minus_fp_margin": 0.1939
+      },
+      "move1_leace_sig": {
+        "cos_gpnmb": -0.0096,
+        "abs_cos_gpnmb": 0.0096,
+        "hit_subspace_proj": 0.3306,
+        "fp_subspace_proj": 0.1493,
+        "hit_minus_fp_margin": 0.1813
+      },
+      "after_bio_leace": {
+        "cos_gpnmb": -0.0085,
+        "abs_cos_gpnmb": 0.0085,
+        "hit_subspace_proj": 0.2514,
+        "fp_subspace_proj": 0.1365,
+        "hit_minus_fp_margin": 0.1149
+      },
+      "geometric_hit_score": 0.1949
+    },
+    {
+      "rank": 6,
+      "drug": "GS-9973",
+      "primary_target": "SYK",
+      "companion_targets": [
+        "SYK"
+      ],
+      "r_kd": 113,
+      "r_drug": 137,
+      "lfc_kd": 0.13,
+      "z_kd": 1.49,
+      "lfc_drug": 4.44,
+      "z_drug": 9.37,
+      "s_comb": 1.97,
+      "status": "untested",
+      "wetlab_note": "Not tested in Wang et al. (2026) wet-lab screen; highest Z_Drug=9.37 in Table A.21.",
+      "primary_blocks": [
+        {
+          "block": 104,
+          "r": 0.342,
+          "top_genes": [
+            "FCGR2C",
+            "SIGLEC9",
+            "ITGAX",
+            "TLR8",
+            "CD247"
+          ]
+        },
+        {
+          "block": 63,
+          "r": 0.3208,
+          "top_genes": [
+            "SURF2",
+            "WDR54",
+            "RING1",
+            "TMEM259",
+            "KLHL21"
+          ]
+        },
+        {
+          "block": 4,
+          "r": 0.3103,
+          "top_genes": [
+            "RIMBP2",
+            "APCDD1",
+            "SCN5A",
+            "TMEM163",
+            "HS3ST5"
+          ]
+        },
+        {
+          "block": 48,
+          "r": 0.2957,
+          "top_genes": [
+            "DEFA5",
+            "FRZB",
+            "LY6D",
+            "SERPINB4",
+            "SPINK1"
+          ]
+        }
+      ],
+      "shared_blocks_with_gpnmb_primary": [
+        48,
+        104
+      ],
+      "shared_blocks_with_gpnmb_companion": [
+        48,
+        104
+      ],
+      "shared_convergence_blocks": [
+        48,
+        104
+      ],
+      "shared_fp_hub_blocks": [],
+      "shortest_ising_path_primary_to_gpnmb": {
+        "hops": 0,
+        "path_blocks": [
+          48
+        ],
+        "shared_blocks": [
+          48,
+          104
+        ],
+        "mean_edge_J": 1.0,
+        "cost": 0.0
+      },
+      "shortest_ising_path_companion_to_gpnmb": {
+        "hops": 0,
+        "path_blocks": [
+          48
+        ],
+        "shared_blocks": [
+          48,
+          104
+        ],
+        "mean_edge_J": 1.0,
+        "cost": 0.0
+      },
+      "before_bio_leace": {
+        "cos_gpnmb": 0.1655,
+        "abs_cos_gpnmb": 0.1655,
+        "hit_subspace_proj": 0.2661,
+        "fp_subspace_proj": 0.28,
+        "hit_minus_fp_margin": -0.014
+      },
+      "move1_leace_sig": {
+        "cos_gpnmb": 0.1195,
+        "abs_cos_gpnmb": 0.1195,
+        "hit_subspace_proj": 0.1796,
+        "fp_subspace_proj": 0.2362,
+        "hit_minus_fp_margin": -0.0566
+      },
+      "after_bio_leace": {
+        "cos_gpnmb": 0.1133,
+        "abs_cos_gpnmb": 0.1133,
+        "hit_subspace_proj": 0.193,
+        "fp_subspace_proj": 0.1644,
+        "hit_minus_fp_margin": 0.0286
+      },
+      "geometric_hit_score": 0.4886
+    },
+    {
+      "rank": 7,
+      "drug": "Marimastat",
+      "primary_target": "MMP2",
+      "companion_targets": [
+        "MMP2",
+        "ADAM10",
+        "ADAM17"
+      ],
+      "r_kd": 145,
+      "r_drug": 419,
+      "lfc_kd": 0.06,
+      "z_kd": 0.96,
+      "lfc_drug": 3.03,
+      "z_drug": 0.42,
+      "s_comb": 1.85,
+      "status": "validated_hit",
+      "wetlab_note": "Validated surface hit in B-CPAP (1.50x MFI; 59.2% tumor area under CAR-T); blocks ADAM10/MMP ectodomain shedding.",
+      "primary_blocks": [
+        {
+          "block": 78,
+          "r": 0.3474,
+          "top_genes": [
+            "ST3GAL2",
+            "TLR3",
+            "ARHGEF6",
+            "BACE1",
+            "DNAJB5"
+          ]
+        },
+        {
+          "block": 48,
+          "r": 0.3372,
+          "top_genes": [
+            "DEFA5",
+            "FRZB",
+            "LY6D",
+            "SERPINB4",
+            "SPINK1"
+          ]
+        },
+        {
+          "block": 76,
+          "r": 0.2554,
+          "top_genes": [
+            "BDNF",
+            "FGF5",
+            "FIGN",
+            "PDE1C",
+            "EPHA5"
+          ]
+        },
+        {
+          "block": 37,
+          "r": 0.2379,
+          "top_genes": [
+            "INPP5E",
+            "MRNIP",
+            "KIF3C",
+            "DOK1",
+            "FGF10"
+          ]
+        }
+      ],
+      "shared_blocks_with_gpnmb_primary": [
+        48
+      ],
+      "shared_blocks_with_gpnmb_companion": [
+        48
+      ],
+      "shared_convergence_blocks": [
+        48,
+        76
+      ],
+      "shared_fp_hub_blocks": [],
+      "shortest_ising_path_primary_to_gpnmb": {
+        "hops": 0,
+        "path_blocks": [
+          48
+        ],
+        "shared_blocks": [
+          48
+        ],
+        "mean_edge_J": 1.0,
+        "cost": 0.0
+      },
+      "shortest_ising_path_companion_to_gpnmb": {
+        "hops": 0,
+        "path_blocks": [
+          48
+        ],
+        "shared_blocks": [
+          48
+        ],
+        "mean_edge_J": 1.0,
+        "cost": 0.0
+      },
+      "before_bio_leace": {
+        "cos_gpnmb": 0.3987,
+        "abs_cos_gpnmb": 0.3987,
+        "hit_subspace_proj": 0.4152,
+        "fp_subspace_proj": 0.1636,
+        "hit_minus_fp_margin": 0.2516
+      },
+      "move1_leace_sig": {
+        "cos_gpnmb": 0.3418,
+        "abs_cos_gpnmb": 0.3418,
+        "hit_subspace_proj": 0.3803,
+        "fp_subspace_proj": 0.1702,
+        "hit_minus_fp_margin": 0.2101
+      },
+      "after_bio_leace": {
+        "cos_gpnmb": 0.355,
+        "abs_cos_gpnmb": 0.355,
+        "hit_subspace_proj": 0.3914,
+        "fp_subspace_proj": 0.1992,
+        "hit_minus_fp_margin": 0.1922
+      },
+      "geometric_hit_score": 0.5022
+    },
+    {
+      "rank": 8,
+      "drug": "DMH-1",
+      "primary_target": "BMPR1B",
+      "companion_targets": [
+        "BMPR1B",
+        "ACVR1",
+        "BMPR1A",
+        "ACVRL1"
+      ],
+      "r_kd": 183,
+      "r_drug": 141,
+      "lfc_kd": 0.06,
+      "z_kd": 1.04,
+      "lfc_drug": 3.89,
+      "z_drug": 1.12,
+      "s_comb": 1.77,
+      "status": "validated_hit",
+      "wetlab_note": "Validated surface hit in B-CPAP (1.52x MFI; 52.2% tumor area under CAR-T); selective BMP type-I receptor (ALK2/ACVR1, ALK3/BMPR1A, ALK1/ACVRL1, BMPR1B) inhibitor.",
+      "primary_blocks": [
+        {
+          "block": 4,
+          "r": 0.3564,
+          "top_genes": [
+            "RIMBP2",
+            "APCDD1",
+            "SCN5A",
+            "TMEM163",
+            "HS3ST5"
+          ]
+        },
+        {
+          "block": 77,
+          "r": 0.2971,
+          "top_genes": [
+            "GPR173",
+            "EID3",
+            "TMEM156",
+            "IL18R1",
+            "FSIP2"
+          ]
+        },
+        {
+          "block": 16,
+          "r": 0.2947,
+          "top_genes": [
+            "RPP14",
+            "KCNJ14",
+            "ZER1",
+            "SUPT20H",
+            "LYPLAL1"
+          ]
+        },
+        {
+          "block": 124,
+          "r": 0.2808,
+          "top_genes": [
+            "TRIM31",
+            "TRIM15",
+            "EPS8L3",
+            "GCNT3",
+            "C1ORF116"
+          ]
+        }
+      ],
+      "shared_blocks_with_gpnmb_primary": [],
+      "shared_blocks_with_gpnmb_companion": [
+        48,
+        104
+      ],
+      "shared_convergence_blocks": [
+        124
+      ],
+      "shared_fp_hub_blocks": [],
+      "shortest_ising_path_primary_to_gpnmb": {
+        "hops": 1,
+        "path_blocks": [
+          124,
+          48
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": 0.0007,
+        "cost": 0.9986
+      },
+      "shortest_ising_path_companion_to_gpnmb": {
+        "hops": 0,
+        "path_blocks": [
+          48
+        ],
+        "shared_blocks": [
+          48,
+          104
+        ],
+        "mean_edge_J": 1.0,
+        "cost": 0.0
+      },
+      "before_bio_leace": {
+        "cos_gpnmb": 0.1305,
+        "abs_cos_gpnmb": 0.1305,
+        "hit_subspace_proj": 0.2689,
+        "fp_subspace_proj": 0.1426,
+        "hit_minus_fp_margin": 0.1263
+      },
+      "move1_leace_sig": {
+        "cos_gpnmb": 0.0958,
+        "abs_cos_gpnmb": 0.0958,
+        "hit_subspace_proj": 0.2316,
+        "fp_subspace_proj": 0.1415,
+        "hit_minus_fp_margin": 0.0901
+      },
+      "after_bio_leace": {
+        "cos_gpnmb": 0.0937,
+        "abs_cos_gpnmb": 0.0937,
+        "hit_subspace_proj": 0.1967,
+        "fp_subspace_proj": 0.185,
+        "hit_minus_fp_margin": 0.0117
+      },
+      "geometric_hit_score": 0.0917
+    },
+    {
+      "rank": 9,
+      "drug": "Tazarotene",
+      "primary_target": "RARB",
+      "companion_targets": [
+        "RARB",
+        "RARG"
+      ],
+      "r_kd": 227,
+      "r_drug": 118,
+      "lfc_kd": 0.01,
+      "z_kd": 0.96,
+      "lfc_drug": 4.2,
+      "z_drug": 0.9,
+      "s_comb": 1.69,
+      "status": "untested",
+      "wetlab_note": "Not tested in Wang et al. (2026) wet-lab screen.",
+      "primary_blocks": [
+        {
+          "block": 76,
+          "r": 0.4185,
+          "top_genes": [
+            "BDNF",
+            "FGF5",
+            "FIGN",
+            "PDE1C",
+            "EPHA5"
+          ]
+        },
+        {
+          "block": 63,
+          "r": 0.3418,
+          "top_genes": [
+            "SURF2",
+            "WDR54",
+            "RING1",
+            "TMEM259",
+            "KLHL21"
+          ]
+        },
+        {
+          "block": 44,
+          "r": 0.3269,
+          "top_genes": [
+            "DYNLT2",
+            "LRRC45",
+            "TEPSIN",
+            "NOTCH2NLC",
+            "KCTD6"
+          ]
+        },
+        {
+          "block": 88,
+          "r": 0.2588,
+          "top_genes": [
+            "OR2S2",
+            "OR2C1",
+            "OR10H3",
+            "OR1E1",
+            "APOL5"
+          ]
+        }
+      ],
+      "shared_blocks_with_gpnmb_primary": [],
+      "shared_blocks_with_gpnmb_companion": [],
+      "shared_convergence_blocks": [
+        76
+      ],
+      "shared_fp_hub_blocks": [],
+      "shortest_ising_path_primary_to_gpnmb": {
+        "hops": 1,
+        "path_blocks": [
+          44,
+          32
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": 0.0171,
+        "cost": 0.9653
+      },
+      "shortest_ising_path_companion_to_gpnmb": {
+        "hops": 1,
+        "path_blocks": [
+          49,
+          48
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": 0.0191,
+        "cost": 0.9611
+      },
+      "before_bio_leace": {
+        "cos_gpnmb": 0.0942,
+        "abs_cos_gpnmb": 0.0942,
+        "hit_subspace_proj": 0.2444,
+        "fp_subspace_proj": 0.0801,
+        "hit_minus_fp_margin": 0.1643
+      },
+      "move1_leace_sig": {
+        "cos_gpnmb": 0.056,
+        "abs_cos_gpnmb": 0.056,
+        "hit_subspace_proj": 0.2405,
+        "fp_subspace_proj": 0.069,
+        "hit_minus_fp_margin": 0.1715
+      },
+      "after_bio_leace": {
+        "cos_gpnmb": 0.0677,
+        "abs_cos_gpnmb": 0.0677,
+        "hit_subspace_proj": 0.2731,
+        "fp_subspace_proj": 0.0845,
+        "hit_minus_fp_margin": 0.1886
+      },
+      "geometric_hit_score": 0.2686
+    },
+    {
+      "rank": 10,
+      "drug": "FR-180204",
+      "primary_target": "MAPK3",
+      "companion_targets": [
+        "MAPK3",
+        "MAPK1"
+      ],
+      "r_kd": 378,
+      "r_drug": 203,
+      "lfc_kd": 0.0,
+      "z_kd": 0.05,
+      "lfc_drug": 2.31,
+      "z_drug": 0.05,
+      "s_comb": 1.47,
+      "status": "untested",
+      "wetlab_note": "Not tested in Wang et al. (2026) wet-lab screen; lowest Z_KD/Z_Drug in Table A.21.",
+      "primary_blocks": [
+        {
+          "block": 120,
+          "r": 0.4897,
+          "top_genes": [
+            "MYOCOS",
+            "SLC22A1",
+            "ANKDD1B",
+            "FAM151B",
+            "RBM44"
+          ]
+        },
+        {
+          "block": 71,
+          "r": 0.2673,
+          "top_genes": [
+            "N4BP3",
+            "MTHFR",
+            "DGKA",
+            "SLC43A2",
+            "LATS2"
+          ]
+        },
+        {
+          "block": 66,
+          "r": 0.2656,
+          "top_genes": [
+            "ATP6V0E2",
+            "SYDE2",
+            "EHMT2",
+            "MAP4K2",
+            "POMT2"
+          ]
+        },
+        {
+          "block": 3,
+          "r": 0.2629,
+          "top_genes": [
+            "UAP1L1",
+            "MYCBP",
+            "PGGHG",
+            "PSENEN",
+            "TAF13"
+          ]
+        }
+      ],
+      "shared_blocks_with_gpnmb_primary": [],
+      "shared_blocks_with_gpnmb_companion": [
+        69
+      ],
+      "shared_convergence_blocks": [],
+      "shared_fp_hub_blocks": [],
+      "shortest_ising_path_primary_to_gpnmb": {
+        "hops": 1,
+        "path_blocks": [
+          71,
+          104
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": -0.0112,
+        "cost": 1.0227
+      },
+      "shortest_ising_path_companion_to_gpnmb": {
+        "hops": 0,
+        "path_blocks": [
+          69
+        ],
+        "shared_blocks": [
+          69
+        ],
+        "mean_edge_J": 1.0,
+        "cost": 0.0
+      },
+      "before_bio_leace": {
+        "cos_gpnmb": 0.0689,
+        "abs_cos_gpnmb": 0.0689,
+        "hit_subspace_proj": 0.1913,
+        "fp_subspace_proj": 0.1089,
+        "hit_minus_fp_margin": 0.0823
+      },
+      "move1_leace_sig": {
+        "cos_gpnmb": 0.0669,
+        "abs_cos_gpnmb": 0.0669,
+        "hit_subspace_proj": 0.1744,
+        "fp_subspace_proj": 0.1221,
+        "hit_minus_fp_margin": 0.0523
+      },
+      "after_bio_leace": {
+        "cos_gpnmb": 0.0757,
+        "abs_cos_gpnmb": 0.0757,
+        "hit_subspace_proj": 0.2517,
+        "fp_subspace_proj": 0.1932,
+        "hit_minus_fp_margin": 0.0586
+      },
+      "geometric_hit_score": 0.0586
+    }
+  ],
+  "untested_leads_ranked_predictions": [
+    {
+      "predicted_rank": 1,
+      "table_a21_rank": 6,
+      "drug": "GS-9973",
+      "target": "SYK",
+      "z_drug": 9.37,
+      "s_comb": 1.97,
+      "geometric_hit_score": 0.4886,
+      "shared_blocks_with_gpnmb": [
+        48,
+        104
+      ],
+      "shared_convergence_blocks": [
+        48,
+        104
+      ],
+      "shared_fp_hub_blocks": [],
+      "cos_gpnmb_after_bio_leace": 0.1133,
+      "prediction_tier": "HIGH_PRIORITY_PREDICTED_HIT"
+    },
+    {
+      "predicted_rank": 2,
+      "table_a21_rank": 9,
+      "drug": "Tazarotene",
+      "target": "RARB",
+      "z_drug": 0.9,
+      "s_comb": 1.69,
+      "geometric_hit_score": 0.2686,
+      "shared_blocks_with_gpnmb": [],
+      "shared_convergence_blocks": [
+        76
+      ],
+      "shared_fp_hub_blocks": [],
+      "cos_gpnmb_after_bio_leace": 0.0677,
+      "prediction_tier": "MODERATE_AXIS_CANDIDATE"
+    },
+    {
+      "predicted_rank": 3,
+      "table_a21_rank": 4,
+      "drug": "Prednisone",
+      "target": "NR3C1",
+      "z_drug": 3.02,
+      "s_comb": 2.3,
+      "geometric_hit_score": 0.2107,
+      "shared_blocks_with_gpnmb": [],
+      "shared_convergence_blocks": [
+        68,
+        84,
+        124
+      ],
+      "shared_fp_hub_blocks": [
+        84
+      ],
+      "cos_gpnmb_after_bio_leace": 0.1131,
+      "prediction_tier": "MODERATE_AXIS_CANDIDATE"
+    },
+    {
+      "predicted_rank": 4,
+      "table_a21_rank": 5,
+      "drug": "GO-6976",
+      "target": "PRKD1",
+      "z_drug": 3.57,
+      "s_comb": 2.16,
+      "geometric_hit_score": 0.1949,
+      "shared_blocks_with_gpnmb": [],
+      "shared_convergence_blocks": [
+        76
+      ],
+      "shared_fp_hub_blocks": [],
+      "cos_gpnmb_after_bio_leace": -0.0085,
+      "prediction_tier": "LOW_PRIORITY_OR_WEAK"
+    },
+    {
+      "predicted_rank": 5,
+      "table_a21_rank": 10,
+      "drug": "FR-180204",
+      "target": "MAPK3",
+      "z_drug": 0.05,
+      "s_comb": 1.47,
+      "geometric_hit_score": 0.0586,
+      "shared_blocks_with_gpnmb": [],
+      "shared_convergence_blocks": [],
+      "shared_fp_hub_blocks": [],
+      "cos_gpnmb_after_bio_leace": 0.0757,
+      "prediction_tier": "LOW_PRIORITY_OR_WEAK"
+    }
+  ],
+  "melanoma_gpnmb_regulators": [
+    {
+      "gene": "MITF",
+      "cos_gpnmb_sig": 0.2412,
+      "cos_gpnmb_after_bio_leace": 0.2433,
+      "blocks": [
+        28,
+        104,
+        84,
+        76
+      ],
+      "shared_with_gpnmb": [
+        104
+      ],
+      "shortest_ising_path": {
+        "hops": 0,
+        "path_blocks": [
+          104
+        ],
+        "shared_blocks": [
+          104
+        ],
+        "mean_edge_J": 1.0,
+        "cost": 0.0
+      }
+    },
+    {
+      "gene": "TFEB",
+      "cos_gpnmb_sig": 0.1803,
+      "cos_gpnmb_after_bio_leace": 0.1744,
+      "blocks": [
+        49,
+        32,
+        104,
+        19
+      ],
+      "shared_with_gpnmb": [
+        32,
+        104
+      ],
+      "shortest_ising_path": {
+        "hops": 0,
+        "path_blocks": [
+          32
+        ],
+        "shared_blocks": [
+          32,
+          104
+        ],
+        "mean_edge_J": 1.0,
+        "cost": 0.0
+      }
+    },
+    {
+      "gene": "BRAF",
+      "cos_gpnmb_sig": 0.0168,
+      "cos_gpnmb_after_bio_leace": -0.0044,
+      "blocks": [
+        84,
+        21,
+        16,
+        13
+      ],
+      "shared_with_gpnmb": [],
+      "shortest_ising_path": {
+        "hops": 1,
+        "path_blocks": [
+          84,
+          69
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": -0.0033,
+        "cost": 1.0068
+      }
+    },
+    {
+      "gene": "MAP2K1",
+      "cos_gpnmb_sig": 0.0484,
+      "cos_gpnmb_after_bio_leace": 0.0369,
+      "blocks": [
+        70,
+        80,
+        119,
+        75
+      ],
+      "shared_with_gpnmb": [],
+      "shortest_ising_path": {
+        "hops": 2,
+        "path_blocks": [
+          70,
+          84,
+          69
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": 0.0112,
+        "cost": 1.9543
+      }
+    },
+    {
+      "gene": "ADAM10",
+      "cos_gpnmb_sig": 0.1323,
+      "cos_gpnmb_after_bio_leace": 0.1325,
+      "blocks": [
+        84,
+        92,
+        80,
+        108
+      ],
+      "shared_with_gpnmb": [],
+      "shortest_ising_path": {
+        "hops": 1,
+        "path_blocks": [
+          84,
+          69
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": -0.0033,
+        "cost": 1.0068
+      }
+    },
+    {
+      "gene": "ADAM17",
+      "cos_gpnmb_sig": -0.0991,
+      "cos_gpnmb_after_bio_leace": -0.1337,
+      "blocks": [
+        80,
+        68,
+        46,
+        84
+      ],
+      "shared_with_gpnmb": [],
+      "shortest_ising_path": {
+        "hops": 1,
+        "path_blocks": [
+          84,
+          69
+        ],
+        "shared_blocks": [],
+        "mean_edge_J": -0.0033,
+        "cost": 1.0068
+      }
+    },
+    {
+      "gene": "ACVR1",
+      "cos_gpnmb_sig": 0.0713,
+      "cos_gpnmb_after_bio_leace": 0.0615,
+      "blocks": [
+        68,
+        79,
+        104,
+        91
+      ],
+      "shared_with_gpnmb": [
+        104
+      ],
+      "shortest_ising_path": {
+        "hops": 0,
+        "path_blocks": [
+          104
+        ],
+        "shared_blocks": [
+          104
+        ],
+        "mean_edge_J": 1.0,
+        "cost": 0.0
+      }
+    },
+    {
+      "gene": "BMPR1A",
+      "cos_gpnmb_sig": -0.1069,
+      "cos_gpnmb_after_bio_leace": -0.1177,
+      "blocks": [
+        86,
+        84,
+        104,
+        10
+      ],
+      "shared_with_gpnmb": [
+        104
+      ],
+      "shortest_ising_path": {
+        "hops": 0,
+        "path_blocks": [
+          104
+        ],
+        "shared_blocks": [
+          104
+        ],
+        "mean_edge_J": 1.0,
+        "cost": 0.0
+      }
+    },
+    {
+      "gene": "ACVRL1",
+      "cos_gpnmb_sig": 0.0114,
+      "cos_gpnmb_after_bio_leace": 0.0097,
+      "blocks": [
+        104,
+        90,
+        88,
+        48
+      ],
+      "shared_with_gpnmb": [
+        48,
+        104
+      ],
+      "shortest_ising_path": {
+        "hops": 0,
+        "path_blocks": [
+          48
+        ],
+        "shared_blocks": [
+          48,
+          104
+        ],
+        "mean_edge_J": 1.0,
+        "cost": 0.0
+      }
+    }
+  ],
+  "cart_cytolysis_orthogonal_axis": {
+    "antigen_axis_genes": [
+      "GPNMB",
+      "MITF",
+      "TFEB",
+      "CD36",
+      "ACP5",
+      "MMP2",
+      "ADAM10",
+      "ACVRL1",
+      "ACVR1"
+    ],
+    "pro_cytolysis_genes": [
+      "FAS",
+      "TNFRSF10B",
+      "CASP8",
+      "BID",
+      "ICAM1",
+      "IFNGR1",
+      "BAX",
+      "BAK1"
+    ],
+    "anti_apoptosis_genes": [
+      "BCL2",
+      "BCL2L1",
+      "MCL1",
+      "CFLAR",
+      "XIAP",
+      "BIRC2",
+      "BIRC3"
+    ],
+    "raw_antigen_vs_cytolysis_cos": 0.1754,
+    "raw_antigen_vs_cytolysis_angle_deg": 79.9,
+    "orthogonality_residual": 2.082e-17,
+    "epha2_bcl2l1_colocalization": {
+      "shared_blocks": [
+        68,
+        124
+      ],
+      "signal_cos": 0.4634,
+      "bcl2l1_cos_gpnmb": -0.2487,
+      "bcl2l1_in_block68_top_genes": true
+    },
+    "panel_coordinates": [
+      {
+        "gene": "ACP5",
+        "role": "antigen_axis",
+        "antigen_axis_score": 0.4938,
+        "orth_cytolysis_score": 0.0954,
+        "blocks": [
+          104,
+          64,
+          107,
+          33
+        ]
+      },
+      {
+        "gene": "ACVR1",
+        "role": "antigen_axis",
+        "antigen_axis_score": 0.3692,
+        "orth_cytolysis_score": -0.224,
+        "blocks": [
+          68,
+          79,
+          104,
+          91
+        ]
+      },
+      {
+        "gene": "ACVRL1",
+        "role": "antigen_axis",
+        "antigen_axis_score": 0.2312,
+        "orth_cytolysis_score": 0.1056,
+        "blocks": [
+          104,
+          90,
+          88,
+          48
+        ]
+      },
+      {
+        "gene": "ADAM10",
+        "role": "antigen_axis",
+        "antigen_axis_score": 0.432,
+        "orth_cytolysis_score": -0.2258,
+        "blocks": [
+          84,
+          92,
+          80,
+          108
+        ]
+      },
+      {
+        "gene": "BAK1",
+        "role": "pro_cytolysis",
+        "antigen_axis_score": -0.0096,
+        "orth_cytolysis_score": 0.3477,
+        "blocks": [
+          120,
+          110,
+          31,
+          14
+        ]
+      },
+      {
+        "gene": "BAX",
+        "role": "pro_cytolysis",
+        "antigen_axis_score": 0.1548,
+        "orth_cytolysis_score": 0.2371,
+        "blocks": [
+          29,
+          60,
+          72,
+          101
+        ]
+      },
+      {
+        "gene": "BCL2",
+        "role": "anti_apoptosis_buffer",
+        "antigen_axis_score": 0.0363,
+        "orth_cytolysis_score": -0.2383,
+        "blocks": [
+          104,
+          96,
+          116,
+          112
+        ]
+      },
+      {
+        "gene": "BCL2L1",
+        "role": "anti_apoptosis_buffer",
+        "antigen_axis_score": -0.0348,
+        "orth_cytolysis_score": -0.36,
+        "blocks": [
+          68,
+          87,
+          70,
+          124
+        ]
+      },
+      {
+        "gene": "BID",
+        "role": "pro_cytolysis",
+        "antigen_axis_score": 0.0434,
+        "orth_cytolysis_score": 0.2689,
+        "blocks": [
+          61,
+          49,
+          60,
+          92
+        ]
+      },
+      {
+        "gene": "BIRC2",
+        "role": "anti_apoptosis_buffer",
+        "antigen_axis_score": 0.0104,
+        "orth_cytolysis_score": -0.4554,
+        "blocks": [
+          80,
+          95,
+          68,
+          113
+        ]
+      },
+      {
+        "gene": "BIRC3",
+        "role": "anti_apoptosis_buffer",
+        "antigen_axis_score": 0.084,
+        "orth_cytolysis_score": -0.3397,
+        "blocks": [
+          104,
+          40,
+          68,
+          113
+        ]
+      },
+      {
+        "gene": "BMPR1B",
+        "role": "screen_or_driver",
+        "antigen_axis_score": 0.0727,
+        "orth_cytolysis_score": -0.0806,
+        "blocks": [
+          4,
+          77,
+          16,
+          124
+        ]
+      },
+      {
+        "gene": "BRAF",
+        "role": "screen_or_driver",
+        "antigen_axis_score": 0.0985,
+        "orth_cytolysis_score": -0.2185,
+        "blocks": [
+          84,
+          21,
+          16,
+          13
+        ]
+      },
+      {
+        "gene": "CASP8",
+        "role": "pro_cytolysis",
+        "antigen_axis_score": 0.0419,
+        "orth_cytolysis_score": 0.0555,
+        "blocks": [
+          40,
+          120,
+          113,
+          25
+        ]
+      },
+      {
+        "gene": "CD36",
+        "role": "antigen_axis",
+        "antigen_axis_score": 0.6247,
+        "orth_cytolysis_score": 0.0125,
+        "blocks": [
+          104,
+          48,
+          90,
+          45
+        ]
+      },
+      {
+        "gene": "CFLAR",
+        "role": "anti_apoptosis_buffer",
+        "antigen_axis_score": 0.1121,
+        "orth_cytolysis_score": -0.4617,
+        "blocks": [
+          87,
+          40,
+          104,
+          56
+        ]
+      },
+      {
+        "gene": "EPHA2",
+        "role": "screen_or_driver",
+        "antigen_axis_score": -0.0835,
+        "orth_cytolysis_score": -0.1054,
+        "blocks": [
+          68,
+          124,
+          12,
+          79
+        ]
+      },
+      {
+        "gene": "FAS",
+        "role": "pro_cytolysis",
+        "antigen_axis_score": 0.0464,
+        "orth_cytolysis_score": 0.154,
+        "blocks": [
+          86,
+          104,
+          120,
+          58
+        ]
+      },
+      {
+        "gene": "GPNMB",
+        "role": "antigen_axis",
+        "antigen_axis_score": 0.7274,
+        "orth_cytolysis_score": 0.0882,
+        "blocks": [
+          104,
+          69,
+          48,
+          32
+        ]
+      },
+      {
+        "gene": "ICAM1",
+        "role": "pro_cytolysis",
+        "antigen_axis_score": 0.2457,
+        "orth_cytolysis_score": -0.0119,
+        "blocks": [
+          68,
+          40,
+          104,
+          112
+        ]
+      },
+      {
+        "gene": "IFNGR1",
+        "role": "pro_cytolysis",
+        "antigen_axis_score": 0.3418,
+        "orth_cytolysis_score": 0.1094,
+        "blocks": [
+          104,
+          80,
+          15,
+          33
+        ]
+      },
+      {
+        "gene": "MCL1",
+        "role": "anti_apoptosis_buffer",
+        "antigen_axis_score": 0.08,
+        "orth_cytolysis_score": -0.4889,
+        "blocks": [
+          80,
+          68,
+          52,
+          104
+        ]
+      },
+      {
+        "gene": "MITF",
+        "role": "antigen_axis",
+        "antigen_axis_score": 0.4328,
+        "orth_cytolysis_score": -0.0125,
+        "blocks": [
+          28,
+          104,
+          84,
+          76
+        ]
+      },
+      {
+        "gene": "MMP2",
+        "role": "antigen_axis",
+        "antigen_axis_score": 0.4712,
+        "orth_cytolysis_score": 0.1011,
+        "blocks": [
+          78,
+          48,
+          76,
+          37
+        ]
+      },
+      {
+        "gene": "NR3C1",
+        "role": "screen_or_driver",
+        "antigen_axis_score": 0.2478,
+        "orth_cytolysis_score": -0.2436,
+        "blocks": [
+          84,
+          124,
+          68,
+          40
+        ]
+      },
+      {
+        "gene": "PIK3CB",
+        "role": "screen_or_driver",
+        "antigen_axis_score": 0.1847,
+        "orth_cytolysis_score": -0.1017,
+        "blocks": [
+          84,
+          103,
+          72,
+          61
+        ]
+      },
+      {
+        "gene": "PPARA",
+        "role": "screen_or_driver",
+        "antigen_axis_score": -0.0287,
+        "orth_cytolysis_score": -0.0522,
+        "blocks": [
+          45,
+          84,
+          85,
+          31
+        ]
+      },
+      {
+        "gene": "PRKD1",
+        "role": "screen_or_driver",
+        "antigen_axis_score": 0.0887,
+        "orth_cytolysis_score": -0.1421,
+        "blocks": [
+          76,
+          16,
+          4,
+          123
+        ]
+      },
+      {
+        "gene": "RET",
+        "role": "screen_or_driver",
+        "antigen_axis_score": -0.0961,
+        "orth_cytolysis_score": -0.0292,
+        "blocks": [
+          98,
+          72,
+          107,
+          38
+        ]
+      },
+      {
+        "gene": "SYK",
+        "role": "screen_or_driver",
+        "antigen_axis_score": 0.1365,
+        "orth_cytolysis_score": -0.0974,
+        "blocks": [
+          104,
+          63,
+          4,
+          48
+        ]
+      },
+      {
+        "gene": "TFEB",
+        "role": "antigen_axis",
+        "antigen_axis_score": 0.3101,
+        "orth_cytolysis_score": 0.0594,
+        "blocks": [
+          49,
+          32,
+          104,
+          19
+        ]
+      },
+      {
+        "gene": "TNFRSF10B",
+        "role": "pro_cytolysis",
+        "antigen_axis_score": 0.0678,
+        "orth_cytolysis_score": 0.0706,
+        "blocks": [
+          68,
+          88,
+          71,
+          15
+        ]
+      },
+      {
+        "gene": "XIAP",
+        "role": "anti_apoptosis_buffer",
+        "antigen_axis_score": -0.1512,
+        "orth_cytolysis_score": -0.3885,
+        "blocks": [
+          123,
+          84,
+          83,
+          108
+        ]
+      }
+    ],
+    "top_genomewide_pro_cytolysis_cotargets": [
+      {
+        "gene": "SLC25A1",
+        "orth_cytolysis_score": 0.3511,
+        "antigen_score": -0.0001
+      },
+      {
+        "gene": "BAK1",
+        "orth_cytolysis_score": 0.3477,
+        "antigen_score": -0.0096
+      },
+      {
+        "gene": "SLC27A5",
+        "orth_cytolysis_score": 0.3475,
+        "antigen_score": -0.2098
+      },
+      {
+        "gene": "IDH3G",
+        "orth_cytolysis_score": 0.3426,
+        "antigen_score": -0.0401
+      },
+      {
+        "gene": "GET3",
+        "orth_cytolysis_score": 0.3357,
+        "antigen_score": -0.0327
+      },
+      {
+        "gene": "GALK1",
+        "orth_cytolysis_score": 0.3314,
+        "antigen_score": -0.0155
+      },
+      {
+        "gene": "ZDHHC8",
+        "orth_cytolysis_score": 0.3302,
+        "antigen_score": 0.0073
+      },
+      {
+        "gene": "G6PC3",
+        "orth_cytolysis_score": 0.3299,
+        "antigen_score": -0.0105
+      },
+      {
+        "gene": "PCDHB4",
+        "orth_cytolysis_score": 0.3295,
+        "antigen_score": -0.0443
+      },
+      {
+        "gene": "TREM2",
+        "orth_cytolysis_score": 0.3245,
+        "antigen_score": 0.2957
+      },
+      {
+        "gene": "PIGS",
+        "orth_cytolysis_score": 0.3235,
+        "antigen_score": -0.0255
+      },
+      {
+        "gene": "YJU2B",
+        "orth_cytolysis_score": 0.3194,
+        "antigen_score": -0.0311
+      },
+      {
+        "gene": "THOC3",
+        "orth_cytolysis_score": 0.3152,
+        "antigen_score": -0.0259
+      },
+      {
+        "gene": "MCAT",
+        "orth_cytolysis_score": 0.3126,
+        "antigen_score": -0.1104
+      },
+      {
+        "gene": "HAGH",
+        "orth_cytolysis_score": 0.312,
+        "antigen_score": -0.087
+      }
+    ],
+    "top_genomewide_resistance_buffers": [
+      {
+        "gene": "MCL1",
+        "orth_cytolysis_score": -0.4889,
+        "antigen_score": 0.08
+      },
+      {
+        "gene": "HIVEP2",
+        "orth_cytolysis_score": -0.465,
+        "antigen_score": 0.0749
+      },
+      {
+        "gene": "CFLAR",
+        "orth_cytolysis_score": -0.4617,
+        "antigen_score": 0.1121
+      },
+      {
+        "gene": "BIRC2",
+        "orth_cytolysis_score": -0.4554,
+        "antigen_score": 0.0104
+      },
+      {
+        "gene": "ETS1",
+        "orth_cytolysis_score": -0.4322,
+        "antigen_score": 0.1449
+      },
+      {
+        "gene": "ACTR3",
+        "orth_cytolysis_score": -0.429,
+        "antigen_score": 0.1953
+      },
+      {
+        "gene": "SAMD4A",
+        "orth_cytolysis_score": -0.4231,
+        "antigen_score": 0.1654
+      },
+      {
+        "gene": "MSN",
+        "orth_cytolysis_score": -0.4184,
+        "antigen_score": 0.155
+      },
+      {
+        "gene": "ROCK2",
+        "orth_cytolysis_score": -0.4162,
+        "antigen_score": 0.0382
+      },
+      {
+        "gene": "DOCK1",
+        "orth_cytolysis_score": -0.4075,
+        "antigen_score": 0.0142
+      },
+      {
+        "gene": "TRIP12",
+        "orth_cytolysis_score": -0.4065,
+        "antigen_score": 0.105
+      },
+      {
+        "gene": "YWHAZ",
+        "orth_cytolysis_score": -0.3969,
+        "antigen_score": 0.1055
+      },
+      {
+        "gene": "MACF1",
+        "orth_cytolysis_score": -0.3926,
+        "antigen_score": 0.1134
+      },
+      {
+        "gene": "XIAP",
+        "orth_cytolysis_score": -0.3885,
+        "antigen_score": -0.1512
+      },
+      {
+        "gene": "BCAR3",
+        "orth_cytolysis_score": -0.3882,
+        "antigen_score": 0.1668
+      }
+    ],
+    "tpc1_wave2_combination_hypotheses": [
+      {
+        "id": "TPC1-H1",
+        "combination": "NVP-BHG712 (EPHA2 -> 2.08x GPNMB) + Navitoclax / A-1331852 (BCL2L1 / BCL-XL inhibitor)",
+        "mechanistic_basis": "In CellGemma's unsupervised 4D BSF atlas, BCL2L1 (BCL-XL) is a defining top gene of Block 68 (the MAPK/RTK immediate-early survival block) and shares BOTH Block 68 and Block 124 with EPHA2 (shared=[68, 124], cos=+0.463; BCL2L1 cos_GPNMB=-0.249). In RET/PTC1-driven TPC-1, raising surface GPNMB via EPHA2 inhibition leaves the orthogonal BCL-XL anti-apoptotic buffer intact.",
+        "predicted_outcome": "Synergistic restoration of GPNMB CAR-T killing in TPC-1 without lowering 2.08x surface GPNMB."
+      },
+      {
+        "id": "TPC1-H2",
+        "combination": "NVP-BHG712 (EPHA2) + Birinapant / LCL161 (SMAC mimetic inhibiting XIAP / BIRC2 / BIRC3)",
+        "mechanistic_basis": "XIAP (Block 84), BIRC2 (Block 68), and BIRC3 (Blocks 104/40/68) sit directly on the negative pole of the orthogonal extrinsic-apoptosis axis opposing CASP8/TNFRSF10B/FAS. Blocking IAPs lowers the extrinsic caspase-8 threshold downstream of CAR-T death-receptor engagement.",
+        "predicted_outcome": "Sensitizes refractory TPC-1 to GPNMB CAR-T via extrinsic CASP8/TNFRSF10B death-receptor amplification."
+      },
+      {
+        "id": "TPC1-H3",
+        "combination": "NVP-BHG712 (EPHA2) + Low-dose IFN-gamma priming (Block 40 ISG / ICAM1 / FAS / CASP8 axis)",
+        "mechanistic_basis": "ICAM1 (Blocks 68/40/104) is the unique immunological-synapse adhesion bridge spanning EPHA2's Block 68, GPNMB's Block 104, and the Interferon-ISG/CASP8 Block 40. Priming Block 40 upregulates ICAM1, FAS, IFNGR1, and CASP8 orthogonally to GPNMB abundance.",
+        "predicted_outcome": "Increases CAR-T conjugate stability and death-receptor susceptibility in TPC-1."
+      }
+    ]
+  },
+  "wave2_readiness_path": "artifacts/cellgemma_mri/wave2_readiness.json",
+  "wave2_readiness_summary": {
+    "model_type": "gemma4_text",
+    "num_hidden_layers": 42,
+    "hidden_size": 2560,
+    "bf16_weights_gb": 15.46,
+    "int4_est_gb": 6.15,
+    "native_gemma4_in_current_venv": false
+  }
+}

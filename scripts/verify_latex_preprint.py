@@ -20,11 +20,13 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT / "scripts") not in sys.path:
-    sys.path.insert(0, str(ROOT / "scripts"))
+for _p in (ROOT / "scripts", ROOT / "src"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 import build_paper_assets  # noqa: E402
 import package_arxiv  # noqa: E402
+from neural_mri.wave3_archives import verify_all_15_archives  # noqa: E402
 
 PAPER_DIR = ROOT / "paper"
 
@@ -240,16 +242,21 @@ def verify_pdf_and_logs(root: Path = ROOT) -> dict[str, Any]:
 def main() -> None:
     t0 = time.perf_counter()
     g1 = verify_10_archives(ROOT)
+    g1_15 = verify_all_15_archives(ROOT, full_hash=True)
     g2 = verify_markdown_cleanups(ROOT)
     g3 = verify_macros_ascii_and_bibtex(ROOT)
     g4 = verify_pdf_and_logs(ROOT)
     bnd = package_arxiv.build_arxiv_bundle(PAPER_DIR, PAPER_DIR / "arxiv_submission.tar.gz")
     g5 = package_arxiv.roundtrip_compile_bundle(PAPER_DIR / "arxiv_submission.tar.gz")
     g1_post = verify_10_archives(ROOT)
+    g1_15_post = verify_all_15_archives(ROOT, full_hash=True)
 
     all_passed = bool(
         g1["all_intact"]
         and g1_post["all_intact"]
+        and g1_15["all_intact"]
+        and g1_15_post["all_intact"]
+        and g1_15_post["manifests_verified"] == 15
         and g2["passed"]
         and g3["passed"]
         and g4["passed"]
@@ -261,6 +268,8 @@ def main() -> None:
         "elapsed_seconds": round(time.perf_counter() - t0, 2),
         "gate1_archives_pre": {k: g1[k] for k in ("manifests_verified", "total_files", "all_intact", "failures")},
         "gate1_archives_post": {k: g1_post[k] for k in ("manifests_verified", "total_files", "all_intact", "failures")},
+        "gate1_archives_15_pre": {k: g1_15[k] for k in ("manifests_verified", "total_files_verified", "all_intact", "errors")},
+        "gate1_archives_15_post": {k: g1_15_post[k] for k in ("manifests_verified", "total_files_verified", "all_intact", "errors")},
         "gate2_markdown_cleanups": g2,
         "gate3_macros_ascii_bibtex": g3,
         "gate4_pdf_typography": g4,
@@ -269,7 +278,11 @@ def main() -> None:
     out_json = PAPER_DIR / "preprint_verification.json"
     out_json.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
-    print(f"[verify_latex_preprint] Gate 1 (10/10 Archives, 982 files): {'PASS' if g1_post['all_intact'] else 'FAIL'}")
+    print(
+        f"[verify_latex_preprint] Gate 1 (10/10 Legacy & 15/15 Unified Archives, "
+        f"{g1_15_post['total_files_verified']} files): "
+        f"{'PASS' if (g1_post['all_intact'] and g1_15_post['all_intact']) else 'FAIL'}"
+    )
     print(f"[verify_latex_preprint] Gate 2 (Markdown Cleanups):        {'PASS' if g2['passed'] else 'FAIL'}")
     print(
         f"[verify_latex_preprint] Gate 3 (Macros={g3['macro_count']}, ASCII, BibTeX={g3['bib_entries']}, Abs={g3['abstract_words']}w): "

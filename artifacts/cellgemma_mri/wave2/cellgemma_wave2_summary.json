@@ -1,0 +1,219 @@
+{
+  "campaign": "cellgemma_neural_mri_wave2",
+  "seed": 42,
+  "elapsed_seconds": 7.109,
+  "memory_report": {
+    "status": "complete",
+    "elapsed_seconds": 7.109,
+    "start_rss_gb": 0.1374,
+    "peak_rss_gb": 1.6117,
+    "limit_rss_gb": 2.5,
+    "within_budget": true
+  },
+  "zero_torch_verified": true,
+  "archives_entry": {
+    "manifests_verified": 12,
+    "total_files_verified": 996,
+    "historical_10_files": 982,
+    "eleventh_v1_1_files": 7,
+    "twelfth_wave1_files": 7,
+    "all_intact": true
+  },
+  "archives_exit": {
+    "manifests_verified": 12,
+    "total_files_verified": 996,
+    "historical_10_files": 982,
+    "eleventh_v1_1_files": 7,
+    "twelfth_wave1_files": 7,
+    "all_intact": true
+  },
+  "harvest_provenance": {
+    "repo_id": "google/cellgemma-e4b",
+    "commit_sha": "6212145e0131d3744171739ea5232afc6aaa7c76",
+    "seed": 42,
+    "device": "mps",
+    "ple_offload": "cpu",
+    "harvest_layers": [
+      17,
+      22,
+      23,
+      29,
+      35,
+      41
+    ],
+    "elapsed_seconds": 7879.97,
+    "memory_report": {
+      "status": "complete",
+      "elapsed_seconds": 841.395,
+      "start_rss_gb": 0.3248,
+      "peak_rss_gb": 1.2,
+      "limit_rss_gb": 17.5,
+      "within_budget": true
+    },
+    "mps_alloc_gb": 9.3919,
+    "mps_driver_gb": 12.9666,
+    "free_disk_start_gib": 19.405,
+    "free_disk_final_gib": 18.234,
+    "shard_prune": {
+      "pruned": false,
+      "free_disk_after_gib": 18.234
+    },
+    "archives_entry": {
+      "manifests_verified": 12,
+      "total_files_verified": 996,
+      "historical_10_files": 982,
+      "eleventh_v1_1_files": 7,
+      "twelfth_wave1_files": 7,
+      "all_intact": true
+    },
+    "archives_exit": {
+      "manifests_verified": 12,
+      "total_files_verified": 996,
+      "historical_10_files": 982,
+      "eleventh_v1_1_files": 7,
+      "twelfth_wave1_files": 7,
+      "all_intact": true
+    },
+    "sanity_gate": {
+      "n_canonical_genes": 19881,
+      "single_token_rate": 1.0,
+      "id_mismatches": 0,
+      "dominant_plus_id": 236862,
+      "dominant_minus_id": 236772,
+      "first_generated_token_id": 236862,
+      "first_generated_token_str": "+",
+      "sanity_generation_preview": "+TNFRSF10D -KRT18 +FA2H -DUSP4 +GPI -DUSP6 +PABPC1 -ACTG1 +CERT1 -ITGA2 +KMT2E -TM4SF1 +ECPAS -OSMR +OGA -ANXA2 +MSI2 -ZFP36L1 +ZFC3H1 -RHCG +TRA2A -IRAK2 +MATR3 -S100A11",
+      "n_valid_signed_genes_in_48toks": 24,
+      "valid_deg_generation": true,
+      "kv_cache_parity_plus_corr": 0.999725,
+      "kv_cache_parity_minus_corr": 0.999684,
+      "kv_cache_parity_plus_max_diff": 0.42471,
+      "kv_cache_parity_minus_max_diff": 0.72021,
+      "forward_extract_seconds": 8.792,
+      "generate_48tok_seconds": 26.556,
+      "mps_alloc_gb": 9.3924,
+      "mps_driver_gb": 12.4918
+    },
+    "caches": {
+      "move2_npz": {
+        "exists": true,
+        "mb": 31.13,
+        "sha256": "4606c495ad92f5b6d64cea3dc742045e81be1523d814d4fe9af05ad9d0838e2d",
+        "n_prompts": 214,
+        "n_rollouts": 52
+      },
+      "move3_npz": {
+        "exists": true,
+        "mb": 37.39,
+        "sha256": "2db10767db756c80c2c2fd274cd91ae8886eb4f5af9b8d41f2b80c3ea8706c58",
+        "n_prompts": 448
+      }
+    },
+    "move2_harvest_seconds": 7105.55,
+    "move3_harvest_seconds": 774.42,
+    "move2_mps_alloc_gb": 9.39,
+    "move2_mps_driver_peak_gb": 17.54,
+    "move2_peak_rss_gb": 1.2
+  },
+  "figures": {
+    "fig3_live_gpnmb_therapeutic_window": {
+      "path": "/Users/scasella/Downloads/manifold-anna/artifacts/cellgemma_mri/figures/fig3_live_gpnmb_therapeutic_window.svg",
+      "bytes": 30117,
+      "sha256": "4e15287a93a47dc57e41693e5a53a0b044302aaab0bd00de6be421de7abcf1e2",
+      "xml_valid": true
+    },
+    "fig4_cross_kingdom_periodic_table": {
+      "path": "/Users/scasella/Downloads/manifold-anna/artifacts/cellgemma_mri/figures/fig4_cross_kingdom_periodic_table.svg",
+      "bytes": 44645,
+      "sha256": "9843a457b8f050ea72316e99f307c6aead70141630664e4657623b20ff1c0c50",
+      "xml_valid": true
+    }
+  },
+  "hypothesis_scorecard": [
+    {
+      "id": "H2A",
+      "title": "Non-Circular Live Table A.21 Resolution (Selection Bias vs. Surface-Trafficking Axes)",
+      "verdict": "SPLIT_TRAFFICKING_HIT_TRANSCRIPT_NULL",
+      "key_metric": "Naive transcript/L23 composite AUROC=0.000 (selection bias: CellGemma predicts FPs high); Post-transcriptional axes separate hits: -LysosomalTrap AUROC=0.833, Sheddase=0.667, TWI=0.667; #1 live untested=GS-9973 (SYK)"
+    },
+    {
+      "id": "H2B",
+      "title": "Breaking TPC-1 CAR-T Resistance Across Orthogonal Survival Shield",
+      "verdict": "CONFIRMED",
+      "key_metric": "4/6 combos enter upper-right (GPNMB>0 & Cyto>0); best=GS-9973+IFNG (GPNMB=+4.297, Cyto=+6.976)"
+    },
+    {
+      "id": "H2C",
+      "title": "Healthy-Tissue Therapeutic Window (Tumor vs. Healthy_Lung_AT2 & Thyrocyte)",
+      "verdict": "CONFIRMED",
+      "key_metric": "Top TWI=NVP-BHG712+IFNG (TWI_min=+3.016); lung backfire flags=3/30; differential lung-shielding hits=5"
+    },
+    {
+      "id": "H2D",
+      "title": "Context-Dependent Bilinear Operator Audit (M_ctx Across 6 Cells x Perturbations)",
+      "verdict": "CONFIRMED",
+      "key_metric": "Eq. M.2 interaction share: 19.9k-gene=14.5% (r_eff=4.39), GPNMB=18.1%; LOCO GPNMB r: free=+0.786 vs M_ctx(L23)=+0.783; 11/20 GPNMB sign flips"
+    },
+    {
+      "id": "H3.1",
+      "title": "Lineage-LEACE A1..A8 Emergence & A2/A6 Continuous Isotopes in Live CellGemma",
+      "verdict": "PARTIAL_SNR_PEAK_AT_L23",
+      "key_metric": "L23 s4 SNR surge 162x (0.0736->11.9731); A2 iso LOO=6/8 (75%); A6 L23 s4 |PC1 r|=0.593 (med-LOO=7/8, DEG LOO r=+0.546)"
+    },
+    {
+      "id": "H3.2",
+      "title": "Cross-Kingdom Quotient (8x8 Centroids vs. Continuous 12D/5D P_perp Substrate Boundary)",
+      "verdict": "SPLIT_COARSE_HIT_FINE_NULL",
+      "key_metric": "8x8 centroid diag=+0.256 (p=1.32e-02); case-level continuous nulls: u1..6 r_p=0.209, u7..12=0.252, 5D P_perp=0.187"
+    },
+    {
+      "id": "H3.3",
+      "title": "Low-Rank M_rem & Exact Curl vs. M_post^bio Isotropic Random-Matrix Skew Null",
+      "verdict": "SPLIT_LOWRANK_CURL_EXACT_MPOST_ISOTROPIC_NULL",
+      "key_metric": "M_post^bio skew=67.4% sits on sqrt(11/24)=67.7% isotropic random-matrix null (excess=-0.0030, askew 5k-perm p=0.8692, M_rem perm p=0.8420); M_rem top-6=83.7%, exact Helmholtz J_curl=58.3%"
+    },
+    {
+      "id": "H3.4",
+      "title": "Intervention != Static Block-Ising Null Replicated (vs. Substrate-Bound T_ij)",
+      "verdict": "ISING_NULL_REPLICATED",
+      "key_metric": "Static Block-Ising J_gh vs live flux r=+0.022 (p=4.732e-01); T_bio vs Prose Mantel r=-0.119 (substrate null)"
+    },
+    {
+      "id": "H3.5",
+      "title": "Internal L23 Interventional Shifts <-> 128-Block GrassmannianBSF Readout (PlatonicEngine)",
+      "verdict": "CONFIRMED",
+      "key_metric": "Held-out bio_te 48 pairs Procrustes r=0.496 (p=9.99e-04, direct r=+0.132); within-L23 stab>back=68.8%"
+    }
+  ],
+  "key_headlines": {
+    "move2_table_a21_noncircular_auroc": 0.0,
+    "move2_top_untested_lead": {
+      "live_rank": 1,
+      "table_a21_rank": 6,
+      "drug": "GS-9973",
+      "primary_target": "SYK",
+      "noncircular_live_score": 0.5928,
+      "tumor3_mean_l23_conc_leace": 0.3278,
+      "tumor3_mean_gpnmb_dlo": 0.6771,
+      "twi_min": 1.8124,
+      "healthy_lung_at2_gpnmb_dlo": -5.7188
+    },
+    "move2_bio_leace_cov_res": 2.341e-16,
+    "move2_mctx_deg_interaction_frac": 0.1448,
+    "move2_mctx_gpnmb_interaction_frac": 0.1809,
+    "move3_l23_oof64_acc": 0.125,
+    "move3_centroid_8x8_diag_cos": 0.2559,
+    "move3_centroid_8x8_perm_p": 0.0132,
+    "move3_a6_l23_s4_pc1_r": 0.5925,
+    "move3_l23_to_bsf_procrustes_r": 0.4959,
+    "move3_l23_to_bsf_procrustes_p": 0.000999,
+    "move3_bio_to_optima_oof_acc": 0.1562,
+    "move3_mrem_top6_energy": 0.8365,
+    "move3_mpost_skew_frac": 0.674,
+    "move3_mpost_iso_skew_null": 0.677,
+    "move3_mpost_skew_excess": -0.003,
+    "move3_mpost_operator_nonnull_verified": false,
+    "move3_jcurl_frac": 0.583,
+    "move3_ising_vs_flux_mantel_p": 0.4732
+  }
+}

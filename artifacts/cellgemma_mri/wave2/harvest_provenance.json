@@ -1,0 +1,88 @@
+{
+  "repo_id": "google/cellgemma-e4b",
+  "commit_sha": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "seed": 42,
+  "device": "mps",
+  "ple_offload": "cpu",
+  "harvest_layers": [
+    17,
+    22,
+    23,
+    29,
+    35,
+    41
+  ],
+  "elapsed_seconds": 7879.97,
+  "memory_report": {
+    "status": "complete",
+    "elapsed_seconds": 841.395,
+    "start_rss_gb": 0.3248,
+    "peak_rss_gb": 1.2,
+    "limit_rss_gb": 17.5,
+    "within_budget": true
+  },
+  "mps_alloc_gb": 9.3919,
+  "mps_driver_gb": 12.9666,
+  "free_disk_start_gib": 19.405,
+  "free_disk_final_gib": 18.234,
+  "shard_prune": {
+    "pruned": false,
+    "free_disk_after_gib": 18.234
+  },
+  "archives_entry": {
+    "manifests_verified": 12,
+    "total_files_verified": 996,
+    "historical_10_files": 982,
+    "eleventh_v1_1_files": 7,
+    "twelfth_wave1_files": 7,
+    "all_intact": true
+  },
+  "archives_exit": {
+    "manifests_verified": 12,
+    "total_files_verified": 996,
+    "historical_10_files": 982,
+    "eleventh_v1_1_files": 7,
+    "twelfth_wave1_files": 7,
+    "all_intact": true
+  },
+  "sanity_gate": {
+    "n_canonical_genes": 19881,
+    "single_token_rate": 1.0,
+    "id_mismatches": 0,
+    "dominant_plus_id": 236862,
+    "dominant_minus_id": 236772,
+    "first_generated_token_id": 236862,
+    "first_generated_token_str": "+",
+    "sanity_generation_preview": "+TNFRSF10D -KRT18 +FA2H -DUSP4 +GPI -DUSP6 +PABPC1 -ACTG1 +CERT1 -ITGA2 +KMT2E -TM4SF1 +ECPAS -OSMR +OGA -ANXA2 +MSI2 -ZFP36L1 +ZFC3H1 -RHCG +TRA2A -IRAK2 +MATR3 -S100A11",
+    "n_valid_signed_genes_in_48toks": 24,
+    "valid_deg_generation": true,
+    "kv_cache_parity_plus_corr": 0.999725,
+    "kv_cache_parity_minus_corr": 0.999684,
+    "kv_cache_parity_plus_max_diff": 0.42471,
+    "kv_cache_parity_minus_max_diff": 0.72021,
+    "forward_extract_seconds": 8.792,
+    "generate_48tok_seconds": 26.556,
+    "mps_alloc_gb": 9.3924,
+    "mps_driver_gb": 12.4918
+  },
+  "caches": {
+    "move2_npz": {
+      "exists": true,
+      "mb": 31.13,
+      "sha256": "4606c495ad92f5b6d64cea3dc742045e81be1523d814d4fe9af05ad9d0838e2d",
+      "n_prompts": 214,
+      "n_rollouts": 52
+    },
+    "move3_npz": {
+      "exists": true,
+      "mb": 37.39,
+      "sha256": "2db10767db756c80c2c2fd274cd91ae8886eb4f5af9b8d41f2b80c3ea8706c58",
+      "n_prompts": 448
+    }
+  },
+  "move2_harvest_seconds": 7105.55,
+  "move3_harvest_seconds": 774.42,
+  "move2_mps_alloc_gb": 9.39,
+  "move2_mps_driver_peak_gb": 17.54,
+  "move2_peak_rss_gb": 1.2
+}
