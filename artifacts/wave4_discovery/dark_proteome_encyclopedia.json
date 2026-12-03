@@ -1,0 +1,1016 @@
+{
+  "module": "wave4_dark_proteome_encyclopedia",
+  "seed": 42,
+  "n_dark_broad_evaluated": 675,
+  "n_dark_corf_evaluated": 218,
+  "n_3way_unanimous_broad": 22,
+  "n_3way_unanimous_corf": 9,
+  "unanimous_pathway_counts": {
+    "Antigen_Presentation": 1,
+    "Apoptosis": 1,
+    "BMP_SMAD": 1,
+    "Cell_Cycle_Mitosis": 2,
+    "Chaperone_UPR": 0,
+    "DNA_Repair": 0,
+    "Ferroptosis_Redox": 0,
+    "Interferon_ISG": 4,
+    "Lysosome_Melanocyte_GPNMB": 1,
+    "MAPK_RTK": 0,
+    "MMP_ADAM_ECM": 2,
+    "OXPHOS": 9,
+    "Proteasome": 0,
+    "Ribosome": 1
+  },
+  "entries": [
+    {
+      "gene": "TMEM258",
+      "is_c_orf": false,
+      "assigned_pathway": "OXPHOS",
+      "consensus_z_geomean": 2.3112,
+      "v1_static_l0_cos": 0.4638,
+      "v1_static_l0_z": 2.98,
+      "v2_deep_ple_cos": 0.3761,
+      "v2_deep_ple_z": 2.2,
+      "v3_live_pert_cos": 0.2546,
+      "v3_live_pert_z": 1.88,
+      "primary_bsf_block": 60,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "UXT",
+          "l0_cos": 0.563
+        },
+        {
+          "gene": "ATP5MC2",
+          "l0_cos": 0.5215
+        },
+        {
+          "gene": "ZNHIT1",
+          "l0_cos": 0.4949
+        },
+        {
+          "gene": "LAMTOR5",
+          "l0_cos": 0.4902
+        },
+        {
+          "gene": "ATP5MF",
+          "l0_cos": 0.4871
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "IFNG",
+        "mean_z_shift": 0.46
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "Nocodazole",
+        "mean_z_shift": -1.33
+      },
+      "wetlab_validation_prediction": "Oligomycin A (1 uM) / Rotenone (500 nM) Seahorse OCR/ECAR + CRISPRi mitochondrial membrane potential (TMRE)",
+      "rank": 1
+    },
+    {
+      "gene": "TMEM14C",
+      "is_c_orf": false,
+      "assigned_pathway": "OXPHOS",
+      "consensus_z_geomean": 2.2982,
+      "v1_static_l0_cos": 0.336,
+      "v1_static_l0_z": 2.91,
+      "v2_deep_ple_cos": 0.2488,
+      "v2_deep_ple_z": 2.07,
+      "v3_live_pert_cos": 0.4198,
+      "v3_live_pert_z": 2.02,
+      "primary_bsf_block": 80,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "ARL6IP4",
+          "l0_cos": 0.4683
+        },
+        {
+          "gene": "ATP5PD",
+          "l0_cos": 0.4641
+        },
+        {
+          "gene": "NHP2",
+          "l0_cos": 0.4622
+        },
+        {
+          "gene": "MRPL51",
+          "l0_cos": 0.4392
+        },
+        {
+          "gene": "PPP2R5D",
+          "l0_cos": 0.4346
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "Torin-1",
+        "mean_z_shift": 0.34
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "Vorinostat",
+        "mean_z_shift": -1.26
+      },
+      "wetlab_validation_prediction": "Oligomycin A (1 uM) / Rotenone (500 nM) Seahorse OCR/ECAR + CRISPRi mitochondrial membrane potential (TMRE)",
+      "rank": 2
+    },
+    {
+      "gene": "C10ORF90",
+      "is_c_orf": true,
+      "assigned_pathway": "MMP_ADAM_ECM",
+      "consensus_z_geomean": 2.2555,
+      "v1_static_l0_cos": 0.2137,
+      "v1_static_l0_z": 2.52,
+      "v2_deep_ple_cos": 0.1257,
+      "v2_deep_ple_z": 1.84,
+      "v3_live_pert_cos": 0.2843,
+      "v3_live_pert_z": 2.47,
+      "primary_bsf_block": 4,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "CLDN14",
+          "l0_cos": 0.4819
+        },
+        {
+          "gene": "CNTNAP4",
+          "l0_cos": 0.4807
+        },
+        {
+          "gene": "SPHKAP",
+          "l0_cos": 0.4531
+        },
+        {
+          "gene": "ADAMTS18",
+          "l0_cos": 0.4397
+        },
+        {
+          "gene": "CCDC175",
+          "l0_cos": 0.4377
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "IFNA2",
+        "mean_z_shift": 1.16
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "Torin-1",
+        "mean_z_shift": -0.98
+      },
+      "wetlab_validation_prediction": "TGFB1 (10 ng/mL) vs Ilomastat (10 uM) ECM remodeling / collagen-FN1 & ectodomain shedding assay",
+      "rank": 3
+    },
+    {
+      "gene": "TMEM38B",
+      "is_c_orf": false,
+      "assigned_pathway": "Lysosome_Melanocyte_GPNMB",
+      "consensus_z_geomean": 2.187,
+      "v1_static_l0_cos": 0.2193,
+      "v1_static_l0_z": 2.19,
+      "v2_deep_ple_cos": 0.2801,
+      "v2_deep_ple_z": 2.43,
+      "v3_live_pert_cos": 0.2586,
+      "v3_live_pert_z": 1.96,
+      "primary_bsf_block": 80,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "AP1AR",
+          "l0_cos": 0.4507
+        },
+        {
+          "gene": "STX3",
+          "l0_cos": 0.4426
+        },
+        {
+          "gene": "RCHY1",
+          "l0_cos": 0.4365
+        },
+        {
+          "gene": "HEXB",
+          "l0_cos": 0.4351
+        },
+        {
+          "gene": "ASAH1",
+          "l0_cos": 0.4336
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "Homoharringtonine",
+        "mean_z_shift": 1.05
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "IFNA2",
+        "mean_z_shift": -0.99
+      },
+      "wetlab_validation_prediction": "Bafilomycin A1 (50 nM) / Torin-1 (250 nM) LysoTracker / LC3-II / surface-GPNMB trafficking assay",
+      "rank": 4
+    },
+    {
+      "gene": "C19ORF53",
+      "is_c_orf": true,
+      "assigned_pathway": "OXPHOS",
+      "consensus_z_geomean": 2.149,
+      "v1_static_l0_cos": 0.4623,
+      "v1_static_l0_z": 2.93,
+      "v2_deep_ple_cos": 0.362,
+      "v2_deep_ple_z": 2.0,
+      "v3_live_pert_cos": 0.3934,
+      "v3_live_pert_z": 1.69,
+      "primary_bsf_block": 60,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "SNRPD2",
+          "l0_cos": 0.605
+        },
+        {
+          "gene": "ATP6V1F",
+          "l0_cos": 0.5532
+        },
+        {
+          "gene": "NDUFS8",
+          "l0_cos": 0.5352
+        },
+        {
+          "gene": "PTOV1",
+          "l0_cos": 0.5327
+        },
+        {
+          "gene": "NDUFAB1",
+          "l0_cos": 0.5303
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "Bortezomib",
+        "mean_z_shift": 0.1
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "RSL3",
+        "mean_z_shift": -1.83
+      },
+      "wetlab_validation_prediction": "Oligomycin A (1 uM) / Rotenone (500 nM) Seahorse OCR/ECAR + CRISPRi mitochondrial membrane potential (TMRE)",
+      "rank": 5
+    },
+    {
+      "gene": "TMEM140",
+      "is_c_orf": false,
+      "assigned_pathway": "Interferon_ISG",
+      "consensus_z_geomean": 2.0813,
+      "v1_static_l0_cos": 0.4729,
+      "v1_static_l0_z": 2.2,
+      "v2_deep_ple_cos": 0.4554,
+      "v2_deep_ple_z": 2.33,
+      "v3_live_pert_cos": 0.4823,
+      "v3_live_pert_z": 1.75,
+      "primary_bsf_block": 40,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "GBP5",
+          "l0_cos": 0.5376
+        },
+        {
+          "gene": "RSAD2",
+          "l0_cos": 0.4971
+        },
+        {
+          "gene": "CD38",
+          "l0_cos": 0.4941
+        },
+        {
+          "gene": "TNFSF10",
+          "l0_cos": 0.4922
+        },
+        {
+          "gene": "SAMD9L",
+          "l0_cos": 0.489
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "Olaparib",
+        "mean_z_shift": 1.05
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "Rotenone",
+        "mean_z_shift": -0.52
+      },
+      "wetlab_validation_prediction": "IFNG / IFNA2 (10 ng/mL, 24h) STAT1-pY701 & ISG15/OAS1 induction panel under CRISPRi",
+      "rank": 6
+    },
+    {
+      "gene": "TMEM198",
+      "is_c_orf": false,
+      "assigned_pathway": "Ribosome",
+      "consensus_z_geomean": 2.0153,
+      "v1_static_l0_cos": 0.0101,
+      "v1_static_l0_z": 1.98,
+      "v2_deep_ple_cos": 0.088,
+      "v2_deep_ple_z": 1.96,
+      "v3_live_pert_cos": 0.2688,
+      "v3_live_pert_z": 2.11,
+      "primary_bsf_block": 72,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "VWA5B2",
+          "l0_cos": 0.4221
+        },
+        {
+          "gene": "ISL1",
+          "l0_cos": 0.418
+        },
+        {
+          "gene": "ZNF98",
+          "l0_cos": 0.4153
+        },
+        {
+          "gene": "TRAPPC14",
+          "l0_cos": 0.4119
+        },
+        {
+          "gene": "VMAC",
+          "l0_cos": 0.4099
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "Bortezomib",
+        "mean_z_shift": 1.05
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "Ilomastat",
+        "mean_z_shift": -0.12
+      },
+      "wetlab_validation_prediction": "Homoharringtonine (500 nM) / Cycloheximide (5 uM) puromycin-incorporation (SUnSET) translation assay",
+      "rank": 7
+    },
+    {
+      "gene": "C19ORF85",
+      "is_c_orf": true,
+      "assigned_pathway": "OXPHOS",
+      "consensus_z_geomean": 2.0059,
+      "v1_static_l0_cos": 0.1076,
+      "v1_static_l0_z": 1.55,
+      "v2_deep_ple_cos": 0.2875,
+      "v2_deep_ple_z": 2.32,
+      "v3_live_pert_cos": 0.2639,
+      "v3_live_pert_z": 2.25,
+      "primary_bsf_block": 112,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "CSNKA2IP",
+          "l0_cos": 0.3428
+        },
+        {
+          "gene": "SLC25A47",
+          "l0_cos": 0.3281
+        },
+        {
+          "gene": "PLEKHS1",
+          "l0_cos": 0.3179
+        },
+        {
+          "gene": "FCAR",
+          "l0_cos": 0.3132
+        },
+        {
+          "gene": "RBBP8NL",
+          "l0_cos": 0.311
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "Nocodazole",
+        "mean_z_shift": 0.74
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "Oligomycin_A",
+        "mean_z_shift": -1.24
+      },
+      "wetlab_validation_prediction": "Oligomycin A (1 uM) / Rotenone (500 nM) Seahorse OCR/ECAR + CRISPRi mitochondrial membrane potential (TMRE)",
+      "rank": 8
+    },
+    {
+      "gene": "C17ORF58",
+      "is_c_orf": true,
+      "assigned_pathway": "Cell_Cycle_Mitosis",
+      "consensus_z_geomean": 2.0015,
+      "v1_static_l0_cos": 0.0667,
+      "v1_static_l0_z": 1.7,
+      "v2_deep_ple_cos": 0.347,
+      "v2_deep_ple_z": 2.15,
+      "v3_live_pert_cos": 0.3132,
+      "v3_live_pert_z": 2.2,
+      "primary_bsf_block": 47,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "SFXN4",
+          "l0_cos": 0.3523
+        },
+        {
+          "gene": "GLRX2",
+          "l0_cos": 0.3501
+        },
+        {
+          "gene": "LENG9",
+          "l0_cos": 0.3428
+        },
+        {
+          "gene": "LRRC75A",
+          "l0_cos": 0.3425
+        },
+        {
+          "gene": "MTX1",
+          "l0_cos": 0.3394
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "Cycloheximide",
+        "mean_z_shift": 1.47
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "IFNA2",
+        "mean_z_shift": -0.93
+      },
+      "wetlab_validation_prediction": "Palbociclib (1 uM) / Nocodazole (500 nM) EdU/DAPI cell-cycle FACS under CRISPRi",
+      "rank": 9
+    },
+    {
+      "gene": "TMEM158",
+      "is_c_orf": false,
+      "assigned_pathway": "MMP_ADAM_ECM",
+      "consensus_z_geomean": 1.9677,
+      "v1_static_l0_cos": 0.4975,
+      "v1_static_l0_z": 2.76,
+      "v2_deep_ple_cos": 0.4537,
+      "v2_deep_ple_z": 1.39,
+      "v3_live_pert_cos": 0.4102,
+      "v3_live_pert_z": 1.99,
+      "primary_bsf_block": 76,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "STC1",
+          "l0_cos": 0.4827
+        },
+        {
+          "gene": "TFPI2",
+          "l0_cos": 0.4651
+        },
+        {
+          "gene": "RAI14",
+          "l0_cos": 0.4595
+        },
+        {
+          "gene": "GJA1",
+          "l0_cos": 0.4536
+        },
+        {
+          "gene": "TIMP1",
+          "l0_cos": 0.4475
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "Nocodazole",
+        "mean_z_shift": 0.5
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "RSL3",
+        "mean_z_shift": -1.27
+      },
+      "wetlab_validation_prediction": "TGFB1 (10 ng/mL) vs Ilomastat (10 uM) ECM remodeling / collagen-FN1 & ectodomain shedding assay",
+      "rank": 10
+    },
+    {
+      "gene": "C9ORF78",
+      "is_c_orf": true,
+      "assigned_pathway": "OXPHOS",
+      "consensus_z_geomean": 1.9446,
+      "v1_static_l0_cos": 0.234,
+      "v1_static_l0_z": 1.79,
+      "v2_deep_ple_cos": 0.3957,
+      "v2_deep_ple_z": 2.06,
+      "v3_live_pert_cos": 0.3785,
+      "v3_live_pert_z": 2.0,
+      "primary_bsf_block": 80,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "TRIR",
+          "l0_cos": 0.4768
+        },
+        {
+          "gene": "GOLGA7",
+          "l0_cos": 0.4448
+        },
+        {
+          "gene": "SF3B2",
+          "l0_cos": 0.4431
+        },
+        {
+          "gene": "ATP6V1G1",
+          "l0_cos": 0.4316
+        },
+        {
+          "gene": "ARPC5L",
+          "l0_cos": 0.4314
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "CIITA_OE",
+        "mean_z_shift": 0.85
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "Venetoclax",
+        "mean_z_shift": -1.59
+      },
+      "wetlab_validation_prediction": "Oligomycin A (1 uM) / Rotenone (500 nM) Seahorse OCR/ECAR + CRISPRi mitochondrial membrane potential (TMRE)",
+      "rank": 11
+    },
+    {
+      "gene": "TMEM106B",
+      "is_c_orf": false,
+      "assigned_pathway": "BMP_SMAD",
+      "consensus_z_geomean": 1.9344,
+      "v1_static_l0_cos": 0.2485,
+      "v1_static_l0_z": 1.96,
+      "v2_deep_ple_cos": 0.2332,
+      "v2_deep_ple_z": 1.63,
+      "v3_live_pert_cos": 0.3568,
+      "v3_live_pert_z": 2.27,
+      "primary_bsf_block": 16,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "CLCN3",
+          "l0_cos": 0.4866
+        },
+        {
+          "gene": "PITRM1",
+          "l0_cos": 0.4241
+        },
+        {
+          "gene": "C1GALT1",
+          "l0_cos": 0.4075
+        },
+        {
+          "gene": "EXOC1",
+          "l0_cos": 0.4048
+        },
+        {
+          "gene": "MTIF2",
+          "l0_cos": 0.3857
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "Torin-1",
+        "mean_z_shift": 0.56
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "Bafilomycin_A1",
+        "mean_z_shift": -1.67
+      },
+      "wetlab_validation_prediction": "BMP4 (25 ng/mL) vs LDN-193189 (500 nM) pSMAD1/5/8 & ID1/ID3 reporter under CRISPRi",
+      "rank": 12
+    },
+    {
+      "gene": "FAM177B",
+      "is_c_orf": false,
+      "assigned_pathway": "Interferon_ISG",
+      "consensus_z_geomean": 1.8903,
+      "v1_static_l0_cos": 0.1127,
+      "v1_static_l0_z": 2.35,
+      "v2_deep_ple_cos": 0.1797,
+      "v2_deep_ple_z": 1.62,
+      "v3_live_pert_cos": 0.3255,
+      "v3_live_pert_z": 1.78,
+      "primary_bsf_block": 64,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "ZNF418",
+          "l0_cos": 0.4097
+        },
+        {
+          "gene": "PLEKHG7",
+          "l0_cos": 0.4009
+        },
+        {
+          "gene": "GLDN",
+          "l0_cos": 0.3738
+        },
+        {
+          "gene": "TCEA3",
+          "l0_cos": 0.3704
+        },
+        {
+          "gene": "ZNF501",
+          "l0_cos": 0.3704
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "IFNA2",
+        "mean_z_shift": 0.82
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "Oligomycin_A",
+        "mean_z_shift": -0.4
+      },
+      "wetlab_validation_prediction": "IFNG / IFNA2 (10 ng/mL, 24h) STAT1-pY701 & ISG15/OAS1 induction panel under CRISPRi",
+      "rank": 13
+    },
+    {
+      "gene": "C5ORF60",
+      "is_c_orf": true,
+      "assigned_pathway": "OXPHOS",
+      "consensus_z_geomean": 1.8518,
+      "v1_static_l0_cos": 0.1071,
+      "v1_static_l0_z": 1.33,
+      "v2_deep_ple_cos": 0.2116,
+      "v2_deep_ple_z": 2.37,
+      "v3_live_pert_cos": 0.3841,
+      "v3_live_pert_z": 2.01,
+      "primary_bsf_block": 100,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "LRRC10B",
+          "l0_cos": 0.4211
+        },
+        {
+          "gene": "TAAR1",
+          "l0_cos": 0.4021
+        },
+        {
+          "gene": "PJVK",
+          "l0_cos": 0.3782
+        },
+        {
+          "gene": "NOTO",
+          "l0_cos": 0.376
+        },
+        {
+          "gene": "PCARE",
+          "l0_cos": 0.3625
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "Bortezomib",
+        "mean_z_shift": 0.94
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "Bafilomycin_A1",
+        "mean_z_shift": -0.96
+      },
+      "wetlab_validation_prediction": "Oligomycin A (1 uM) / Rotenone (500 nM) Seahorse OCR/ECAR + CRISPRi mitochondrial membrane potential (TMRE)",
+      "rank": 14
+    },
+    {
+      "gene": "TMEM205",
+      "is_c_orf": false,
+      "assigned_pathway": "OXPHOS",
+      "consensus_z_geomean": 1.7922,
+      "v1_static_l0_cos": 0.3332,
+      "v1_static_l0_z": 2.61,
+      "v2_deep_ple_cos": 0.2291,
+      "v2_deep_ple_z": 1.94,
+      "v3_live_pert_cos": 0.0855,
+      "v3_live_pert_z": 1.14,
+      "primary_bsf_block": 60,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "WDR83OS",
+          "l0_cos": 0.5522
+        },
+        {
+          "gene": "POLR2G",
+          "l0_cos": 0.4529
+        },
+        {
+          "gene": "DUSP23",
+          "l0_cos": 0.4517
+        },
+        {
+          "gene": "SPCS1",
+          "l0_cos": 0.4507
+        },
+        {
+          "gene": "ROMO1",
+          "l0_cos": 0.4473
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "Vorinostat",
+        "mean_z_shift": 1.1
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "CIITA_OE",
+        "mean_z_shift": -1.74
+      },
+      "wetlab_validation_prediction": "Oligomycin A (1 uM) / Rotenone (500 nM) Seahorse OCR/ECAR + CRISPRi mitochondrial membrane potential (TMRE)",
+      "rank": 15
+    },
+    {
+      "gene": "C4ORF33",
+      "is_c_orf": true,
+      "assigned_pathway": "Interferon_ISG",
+      "consensus_z_geomean": 1.7605,
+      "v1_static_l0_cos": 0.2231,
+      "v1_static_l0_z": 1.88,
+      "v2_deep_ple_cos": 0.2528,
+      "v2_deep_ple_z": 1.81,
+      "v3_live_pert_cos": 0.2563,
+      "v3_live_pert_z": 1.6,
+      "primary_bsf_block": 44,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "SCLT1",
+          "l0_cos": 0.4395
+        },
+        {
+          "gene": "MMAA",
+          "l0_cos": 0.4255
+        },
+        {
+          "gene": "LRRCC1",
+          "l0_cos": 0.4153
+        },
+        {
+          "gene": "RBM45",
+          "l0_cos": 0.3953
+        },
+        {
+          "gene": "SLC35A5",
+          "l0_cos": 0.3855
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "Etoposide",
+        "mean_z_shift": 1.65
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "TGFB1",
+        "mean_z_shift": -0.52
+      },
+      "wetlab_validation_prediction": "IFNG / IFNA2 (10 ng/mL, 24h) STAT1-pY701 & ISG15/OAS1 induction panel under CRISPRi",
+      "rank": 16
+    },
+    {
+      "gene": "C19ORF33",
+      "is_c_orf": true,
+      "assigned_pathway": "OXPHOS",
+      "consensus_z_geomean": 1.7589,
+      "v1_static_l0_cos": 0.2149,
+      "v1_static_l0_z": 1.81,
+      "v2_deep_ple_cos": 0.2007,
+      "v2_deep_ple_z": 1.67,
+      "v3_live_pert_cos": 0.4587,
+      "v3_live_pert_z": 1.8,
+      "primary_bsf_block": 124,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "S100A14",
+          "l0_cos": 0.563
+        },
+        {
+          "gene": "SPINT2",
+          "l0_cos": 0.467
+        },
+        {
+          "gene": "MZT2B",
+          "l0_cos": 0.4592
+        },
+        {
+          "gene": "SERINC2",
+          "l0_cos": 0.4478
+        },
+        {
+          "gene": "KLK11",
+          "l0_cos": 0.4414
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "IFNG",
+        "mean_z_shift": 1.55
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "Homoharringtonine",
+        "mean_z_shift": -1.47
+      },
+      "wetlab_validation_prediction": "Oligomycin A (1 uM) / Rotenone (500 nM) Seahorse OCR/ECAR + CRISPRi mitochondrial membrane potential (TMRE)",
+      "rank": 17
+    },
+    {
+      "gene": "C6ORF226",
+      "is_c_orf": true,
+      "assigned_pathway": "Antigen_Presentation",
+      "consensus_z_geomean": 1.7196,
+      "v1_static_l0_cos": 0.2058,
+      "v1_static_l0_z": 2.16,
+      "v2_deep_ple_cos": 0.0739,
+      "v2_deep_ple_z": 1.64,
+      "v3_live_pert_cos": 0.3639,
+      "v3_live_pert_z": 1.44,
+      "primary_bsf_block": 72,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "NUDT18",
+          "l0_cos": 0.4592
+        },
+        {
+          "gene": "YY2",
+          "l0_cos": 0.4409
+        },
+        {
+          "gene": "SP9",
+          "l0_cos": 0.4172
+        },
+        {
+          "gene": "GPR27",
+          "l0_cos": 0.4121
+        },
+        {
+          "gene": "MYZAP",
+          "l0_cos": 0.4072
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "Cycloheximide",
+        "mean_z_shift": 1.25
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "Nocodazole",
+        "mean_z_shift": -0.36
+      },
+      "wetlab_validation_prediction": "Vorinostat (2 uM) / IFNG HLA-A/B/C & HLA-DR surface flow cytometry under CRISPRi",
+      "rank": 18
+    },
+    {
+      "gene": "FAM72A",
+      "is_c_orf": false,
+      "assigned_pathway": "Cell_Cycle_Mitosis",
+      "consensus_z_geomean": 1.7085,
+      "v1_static_l0_cos": 0.1076,
+      "v1_static_l0_z": 2.04,
+      "v2_deep_ple_cos": -0.017,
+      "v2_deep_ple_z": 1.7,
+      "v3_live_pert_cos": 0.2967,
+      "v3_live_pert_z": 1.43,
+      "primary_bsf_block": 72,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "IDO2",
+          "l0_cos": 0.4927
+        },
+        {
+          "gene": "CDC20B",
+          "l0_cos": 0.4751
+        },
+        {
+          "gene": "SERINC4",
+          "l0_cos": 0.4617
+        },
+        {
+          "gene": "H2BC26",
+          "l0_cos": 0.4402
+        },
+        {
+          "gene": "H1-6",
+          "l0_cos": 0.4348
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "Thapsigargin",
+        "mean_z_shift": 0.93
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "LDN-193189",
+        "mean_z_shift": -0.78
+      },
+      "wetlab_validation_prediction": "Palbociclib (1 uM) / Nocodazole (500 nM) EdU/DAPI cell-cycle FACS under CRISPRi",
+      "rank": 19
+    },
+    {
+      "gene": "TMEM223",
+      "is_c_orf": false,
+      "assigned_pathway": "OXPHOS",
+      "consensus_z_geomean": 1.5192,
+      "v1_static_l0_cos": 0.148,
+      "v1_static_l0_z": 1.71,
+      "v2_deep_ple_cos": 0.1233,
+      "v2_deep_ple_z": 1.6,
+      "v3_live_pert_cos": 0.0652,
+      "v3_live_pert_z": 1.29,
+      "primary_bsf_block": 32,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "ADAL",
+          "l0_cos": 0.4285
+        },
+        {
+          "gene": "POLR2G",
+          "l0_cos": 0.4285
+        },
+        {
+          "gene": "URM1",
+          "l0_cos": 0.4102
+        },
+        {
+          "gene": "DCPS",
+          "l0_cos": 0.4041
+        },
+        {
+          "gene": "MRPL46",
+          "l0_cos": 0.3962
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "Trametinib",
+        "mean_z_shift": 0.58
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "Vorinostat",
+        "mean_z_shift": -0.86
+      },
+      "wetlab_validation_prediction": "Oligomycin A (1 uM) / Rotenone (500 nM) Seahorse OCR/ECAR + CRISPRi mitochondrial membrane potential (TMRE)",
+      "rank": 20
+    },
+    {
+      "gene": "TMEM123",
+      "is_c_orf": false,
+      "assigned_pathway": "Interferon_ISG",
+      "consensus_z_geomean": 1.3178,
+      "v1_static_l0_cos": 0.3257,
+      "v1_static_l0_z": 1.61,
+      "v2_deep_ple_cos": 0.3383,
+      "v2_deep_ple_z": 1.17,
+      "v3_live_pert_cos": 0.4431,
+      "v3_live_pert_z": 1.22,
+      "primary_bsf_block": 84,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "SMCHD1",
+          "l0_cos": 0.5298
+        },
+        {
+          "gene": "GNB1",
+          "l0_cos": 0.5273
+        },
+        {
+          "gene": "NCOA2",
+          "l0_cos": 0.5142
+        },
+        {
+          "gene": "LY6E",
+          "l0_cos": 0.5059
+        },
+        {
+          "gene": "DIAPH2",
+          "l0_cos": 0.5059
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "IFNA2",
+        "mean_z_shift": 1.13
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "Rotenone",
+        "mean_z_shift": -0.77
+      },
+      "wetlab_validation_prediction": "IFNG / IFNA2 (10 ng/mL, 24h) STAT1-pY701 & ISG15/OAS1 induction panel under CRISPRi",
+      "rank": 21
+    },
+    {
+      "gene": "FAM219A",
+      "is_c_orf": false,
+      "assigned_pathway": "Apoptosis",
+      "consensus_z_geomean": 1.2691,
+      "v1_static_l0_cos": 0.2511,
+      "v1_static_l0_z": 1.12,
+      "v2_deep_ple_cos": 0.3367,
+      "v2_deep_ple_z": 1.4,
+      "v3_live_pert_cos": 0.3043,
+      "v3_live_pert_z": 1.3,
+      "primary_bsf_block": 80,
+      "nearest_annotated_neighbors": [
+        {
+          "gene": "NFE2L1",
+          "l0_cos": 0.5537
+        },
+        {
+          "gene": "HSPA8",
+          "l0_cos": 0.5254
+        },
+        {
+          "gene": "RNF20",
+          "l0_cos": 0.5229
+        },
+        {
+          "gene": "EEF1A1",
+          "l0_cos": 0.5225
+        },
+        {
+          "gene": "YWHAG",
+          "l0_cos": 0.5093
+        }
+      ],
+      "top_live_up_perturbation": {
+        "perturbation": "Bafilomycin_A1",
+        "mean_z_shift": 1.1
+      },
+      "top_live_down_perturbation": {
+        "perturbation": "Homoharringtonine",
+        "mean_z_shift": -0.83
+      },
+      "wetlab_validation_prediction": "Venetoclax (1 uM) / Staurosporine (200 nM) Annexin-V / Caspase-3/7 kinetics under CRISPRi",
+      "rank": 22
+    }
+  ]
+}

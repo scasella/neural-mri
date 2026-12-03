@@ -1,0 +1,432 @@
+{
+  "module": "wave5_phase3_dark_proteome_v2_16pathways",
+  "seed": 42,
+  "elapsed_seconds": 0.602,
+  "zero_torch_verified": true,
+  "n_canonical_genes": 19881,
+  "n_pathways": 16,
+  "pathway_names": [
+    "Antigen_Presentation",
+    "Apoptosis",
+    "BMP_SMAD",
+    "Cell_Cycle_Mitosis",
+    "Chaperone_UPR",
+    "DNA_Repair",
+    "Ferroptosis_Redox",
+    "Interferon_ISG",
+    "Lysosome_Autophagy",
+    "MAPK_RTK",
+    "MMP_ADAM_ECM",
+    "Melanocyte_Pigmentation",
+    "OXPHOS",
+    "Proteasome",
+    "Ribosome",
+    "Spliceosome_RNA_Processing"
+  ],
+  "pathway_sizes": {
+    "Antigen_Presentation": 41,
+    "Apoptosis": 33,
+    "BMP_SMAD": 31,
+    "Cell_Cycle_Mitosis": 70,
+    "Chaperone_UPR": 100,
+    "DNA_Repair": 32,
+    "Ferroptosis_Redox": 32,
+    "Interferon_ISG": 64,
+    "Lysosome_Autophagy": 44,
+    "MAPK_RTK": 36,
+    "MMP_ADAM_ECM": 73,
+    "Melanocyte_Pigmentation": 10,
+    "OXPHOS": 103,
+    "Proteasome": 46,
+    "Ribosome": 87,
+    "Spliceosome_RNA_Processing": 38
+  },
+  "n_dark_broad": 675,
+  "n_dark_corf_only": 218,
+  "n_live_perturbation_conditions": 112,
+  "leace_audit": {
+    "v1_static_max_cov": 4.77e-16,
+    "v2_deep_ple_max_cov": 2.53e-16,
+    "v3_live_pert_max_cov": 1.88e-15
+  },
+  "nondark_view_biology_loo_acc": {
+    "v1_static_l0": 0.55,
+    "v2_deep_ple_l30_41": 0.294,
+    "v3_live_detexted_112cond": 0.1786,
+    "chance_16_pathways": 0.0625,
+    "n_reference_genes": 840
+  },
+  "dark_broad_convergence": {
+    "n_genes": 675,
+    "n_3way_unanimous": 16,
+    "v1_static_vs_v2_ple": {
+      "rate": 0.2267,
+      "null_mean": 0.1144,
+      "null_sd": 0.0105,
+      "fold_enrichment": 1.98,
+      "z_score": 10.74,
+      "strata_perm5k_p": 0.0002
+    },
+    "v1_static_vs_v3_live": {
+      "rate": 0.0889,
+      "null_mean": 0.0604,
+      "null_sd": 0.0087,
+      "fold_enrichment": 1.47,
+      "z_score": 3.26,
+      "strata_perm5k_p": 0.0014
+    },
+    "v2_ple_vs_v3_live": {
+      "rate": 0.0859,
+      "null_mean": 0.0662,
+      "null_sd": 0.0091,
+      "fold_enrichment": 1.3,
+      "z_score": 2.16,
+      "strata_perm5k_p": 0.0216
+    },
+    "three_way_unanimous": {
+      "rate": 0.0237,
+      "null_mean": 0.006,
+      "null_sd": 0.0029,
+      "fold_enrichment": 3.97,
+      "z_score": 6.14,
+      "strata_perm5k_p": 0.0002
+    }
+  },
+  "dark_corf_only_convergence": {
+    "n_genes": 218,
+    "n_3way_unanimous": 9,
+    "v1_static_vs_v2_ple": {
+      "rate": 0.2385,
+      "null_mean": 0.1262,
+      "null_sd": 0.0191,
+      "fold_enrichment": 1.89,
+      "z_score": 5.88,
+      "strata_perm5k_p": 0.0002
+    },
+    "v1_static_vs_v3_live": {
+      "rate": 0.1101,
+      "null_mean": 0.0722,
+      "null_sd": 0.0159,
+      "fold_enrichment": 1.52,
+      "z_score": 2.38,
+      "strata_perm5k_p": 0.0152
+    },
+    "v2_ple_vs_v3_live": {
+      "rate": 0.1376,
+      "null_mean": 0.0825,
+      "null_sd": 0.0167,
+      "fold_enrichment": 1.67,
+      "z_score": 3.31,
+      "strata_perm5k_p": 0.002
+    },
+    "three_way_unanimous": {
+      "rate": 0.0413,
+      "null_mean": 0.0082,
+      "null_sd": 0.006,
+      "fold_enrichment": 5.03,
+      "z_score": 5.55,
+      "strata_perm5k_p": 0.0002
+    }
+  },
+  "biological_parkinsons_controls": {
+    "permuted_reference_labels_v1_vs_v3_rate": 0.0622,
+    "permuted_reference_labels_3way_rate": 0.0104,
+    "matched_noncurated_real_3way_rate": 0.0207,
+    "matched_noncurated_shuffled_v3_3way_rate": 0.0178
+  },
+  "unanimous_pathway_counts": {
+    "Antigen_Presentation": 1,
+    "Apoptosis": 1,
+    "BMP_SMAD": 0,
+    "Cell_Cycle_Mitosis": 1,
+    "Chaperone_UPR": 0,
+    "DNA_Repair": 0,
+    "Ferroptosis_Redox": 0,
+    "Interferon_ISG": 4,
+    "Lysosome_Autophagy": 0,
+    "MAPK_RTK": 0,
+    "MMP_ADAM_ECM": 1,
+    "Melanocyte_Pigmentation": 3,
+    "OXPHOS": 5,
+    "Proteasome": 0,
+    "Ribosome": 0,
+    "Spliceosome_RNA_Processing": 0
+  },
+  "v1_to_v2_transition": {
+    "v1_n_unanimous_broad": 22,
+    "v2_n_unanimous_broad": 16,
+    "v1_n_unanimous_corf": 9,
+    "v2_n_unanimous_corf": 9,
+    "retained_in_both": 13,
+    "gained_in_v2": [
+      {
+        "gene": "C20ORF203",
+        "v2_pathway": "Melanocyte_Pigmentation"
+      },
+      {
+        "gene": "C2ORF15",
+        "v2_pathway": "Melanocyte_Pigmentation"
+      },
+      {
+        "gene": "C4ORF51",
+        "v2_pathway": "Melanocyte_Pigmentation"
+      }
+    ],
+    "dropped_from_v1": [
+      {
+        "gene": "C10ORF90",
+        "v1_pathway": "MMP_ADAM_ECM",
+        "v2_views": [
+          "Melanocyte_Pigmentation",
+          "MMP_ADAM_ECM",
+          "MMP_ADAM_ECM"
+        ]
+      },
+      {
+        "gene": "C19ORF85",
+        "v1_pathway": "OXPHOS",
+        "v2_views": [
+          "OXPHOS",
+          "OXPHOS",
+          "Spliceosome_RNA_Processing"
+        ]
+      },
+      {
+        "gene": "C5ORF60",
+        "v1_pathway": "OXPHOS",
+        "v2_views": [
+          "Melanocyte_Pigmentation",
+          "OXPHOS",
+          "OXPHOS"
+        ]
+      },
+      {
+        "gene": "FAM72A",
+        "v1_pathway": "Cell_Cycle_Mitosis",
+        "v2_views": [
+          "Cell_Cycle_Mitosis",
+          "Melanocyte_Pigmentation",
+          "Cell_Cycle_Mitosis"
+        ]
+      },
+      {
+        "gene": "TMEM106B",
+        "v1_pathway": "BMP_SMAD",
+        "v2_views": [
+          "BMP_SMAD",
+          "Lysosome_Autophagy",
+          "BMP_SMAD"
+        ]
+      },
+      {
+        "gene": "TMEM198",
+        "v1_pathway": "Ribosome",
+        "v2_views": [
+          "Melanocyte_Pigmentation",
+          "Ribosome",
+          "Ribosome"
+        ]
+      },
+      {
+        "gene": "TMEM205",
+        "v1_pathway": "OXPHOS",
+        "v2_views": [
+          "OXPHOS",
+          "OXPHOS",
+          "Lysosome_Autophagy"
+        ]
+      },
+      {
+        "gene": "TMEM223",
+        "v1_pathway": "OXPHOS",
+        "v2_views": [
+          "OXPHOS",
+          "Melanocyte_Pigmentation",
+          "OXPHOS"
+        ]
+      },
+      {
+        "gene": "TMEM38B",
+        "v1_pathway": "Lysosome_Melanocyte_GPNMB",
+        "v2_views": [
+          "Lysosome_Autophagy",
+          "OXPHOS",
+          "BMP_SMAD"
+        ]
+      }
+    ],
+    "reassigned_unanimous_in_v2": []
+  },
+  "v1_to_v2_spotlight_audit": [
+    {
+      "gene": "TMEM106B",
+      "v1_call": "BMP_SMAD",
+      "v2_v1_l0": "BMP_SMAD",
+      "v2_v2_ple": "Lysosome_Autophagy",
+      "v2_v3_live": "BMP_SMAD",
+      "v2_unanimous": false,
+      "v2_unanimous_pathway": null,
+      "v2_z_scores": [
+        1.9,
+        1.66,
+        2.36
+      ],
+      "resolution_note": "Split across views in 16-pw (BMP_SMAD / Lysosome_Autophagy / BMP_SMAD)"
+    },
+    {
+      "gene": "C9ORF78",
+      "v1_call": "OXPHOS",
+      "v2_v1_l0": "OXPHOS",
+      "v2_v2_ple": "OXPHOS",
+      "v2_v3_live": "OXPHOS",
+      "v2_unanimous": true,
+      "v2_unanimous_pathway": "OXPHOS",
+      "v2_z_scores": [
+        1.59,
+        1.91,
+        1.95
+      ],
+      "resolution_note": "Preserved identically in 16-pathway v2"
+    },
+    {
+      "gene": "C19ORF53",
+      "v1_call": "OXPHOS",
+      "v2_v1_l0": "OXPHOS",
+      "v2_v2_ple": "OXPHOS",
+      "v2_v3_live": "OXPHOS",
+      "v2_unanimous": true,
+      "v2_unanimous_pathway": "OXPHOS",
+      "v2_z_scores": [
+        2.69,
+        1.92,
+        1.73
+      ],
+      "resolution_note": "Preserved identically in 16-pathway v2"
+    },
+    {
+      "gene": "TMEM14C",
+      "v1_call": "OXPHOS",
+      "v2_v1_l0": "OXPHOS",
+      "v2_v2_ple": "OXPHOS",
+      "v2_v3_live": "OXPHOS",
+      "v2_unanimous": true,
+      "v2_unanimous_pathway": "OXPHOS",
+      "v2_z_scores": [
+        3.13,
+        2.07,
+        2.17
+      ],
+      "resolution_note": "Preserved identically in 16-pathway v2"
+    },
+    {
+      "gene": "TMEM223",
+      "v1_call": "OXPHOS",
+      "v2_v1_l0": "OXPHOS",
+      "v2_v2_ple": "Melanocyte_Pigmentation",
+      "v2_v3_live": "OXPHOS",
+      "v2_unanimous": false,
+      "v2_unanimous_pathway": null,
+      "v2_z_scores": [
+        1.66,
+        1.75,
+        1.32
+      ],
+      "resolution_note": "Split across views in 16-pw (OXPHOS / Melanocyte_Pigmentation / OXPHOS)"
+    },
+    {
+      "gene": "TMEM258",
+      "v1_call": "OXPHOS",
+      "v2_v1_l0": "OXPHOS",
+      "v2_v2_ple": "OXPHOS",
+      "v2_v3_live": "OXPHOS",
+      "v2_unanimous": true,
+      "v2_unanimous_pathway": "OXPHOS",
+      "v2_z_scores": [
+        3.23,
+        2.12,
+        2.07
+      ],
+      "resolution_note": "Preserved identically in 16-pathway v2"
+    },
+    {
+      "gene": "TMEM140",
+      "v1_call": "Interferon_ISG",
+      "v2_v1_l0": "Interferon_ISG",
+      "v2_v2_ple": "Interferon_ISG",
+      "v2_v3_live": "Interferon_ISG",
+      "v2_unanimous": true,
+      "v2_unanimous_pathway": "Interferon_ISG",
+      "v2_z_scores": [
+        2.38,
+        2.55,
+        2.11
+      ],
+      "resolution_note": "Preserved identically in 16-pathway v2"
+    },
+    {
+      "gene": "TMEM158",
+      "v1_call": "MMP_ADAM_ECM",
+      "v2_v1_l0": "MMP_ADAM_ECM",
+      "v2_v2_ple": "MMP_ADAM_ECM",
+      "v2_v3_live": "MMP_ADAM_ECM",
+      "v2_unanimous": true,
+      "v2_unanimous_pathway": "MMP_ADAM_ECM",
+      "v2_z_scores": [
+        2.85,
+        1.49,
+        1.82
+      ],
+      "resolution_note": "Preserved identically in 16-pathway v2"
+    },
+    {
+      "gene": "FAM72A",
+      "v1_call": "Cell_Cycle_Mitosis",
+      "v2_v1_l0": "Cell_Cycle_Mitosis",
+      "v2_v2_ple": "Melanocyte_Pigmentation",
+      "v2_v3_live": "Cell_Cycle_Mitosis",
+      "v2_unanimous": false,
+      "v2_unanimous_pathway": null,
+      "v2_z_scores": [
+        2.22,
+        1.86,
+        1.56
+      ],
+      "resolution_note": "Split across views in 16-pw (Cell_Cycle_Mitosis / Melanocyte_Pigmentation / Cell_Cycle_Mitosis)"
+    },
+    {
+      "gene": "C19ORF85",
+      "v1_call": "OXPHOS",
+      "v2_v1_l0": "OXPHOS",
+      "v2_v2_ple": "OXPHOS",
+      "v2_v3_live": "Spliceosome_RNA_Processing",
+      "v2_unanimous": false,
+      "v2_unanimous_pathway": null,
+      "v2_z_scores": [
+        1.42,
+        2.41,
+        1.82
+      ],
+      "resolution_note": "Split across views in 16-pw (OXPHOS / OXPHOS / Spliceosome_RNA_Processing)"
+    }
+  ],
+  "headlines": {
+    "n_pathways": 16,
+    "v1_loo_acc": 0.55,
+    "v2_loo_acc": 0.294,
+    "v3_loo_acc": 0.1786,
+    "dark_broad_3way_n": 16,
+    "dark_broad_3way_rate": 0.0237,
+    "dark_broad_3way_fold": 3.97,
+    "dark_broad_3way_z": 6.14,
+    "dark_broad_3way_p": 0.0002,
+    "dark_corf_3way_n": 9,
+    "dark_corf_3way_rate": 0.0413,
+    "dark_corf_3way_fold": 5.03,
+    "dark_corf_3way_z": 5.55,
+    "dark_corf_3way_p": 0.0002,
+    "parkinsons_perm_3way_rate": 0.0104,
+    "lysosome_autophagy_unanimous_n": 0,
+    "melanocyte_pigmentation_unanimous_n": 3,
+    "spliceosome_unanimous_n": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "module": "wave4_cellgemma_42layer_circuits_extract",
+  "seed": 42,
+  "elapsed_seconds": 19.25,
+  "snapshot_commit": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "n_layers": 42,
+  "n_kv_shared_layers": 18,
+  "n_rsa_genes": 2048,
+  "ple_leace_max_cov_across_42": 7.88e-16,
+  "npz_path": "/Users/scasella/Downloads/manifold-anna/artifacts/wave4_discovery/cellgemma_42layer_circuits.npz",
+  "npz_bytes": 11517787,
+  "npz_mb": 10.984,
+  "npz_sha256": "ed4b775795be7d06598900b29e24f64c136d0720d7ff238f2209160d0dbfee66",
+  "zero_torch_verified": true,
+  "free_disk_before_gib": 17.395,
+  "free_disk_after_gib": 17.357,
+  "archives_15_entry": true,
+  "archives_15_exit": true
+}

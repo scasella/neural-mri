@@ -1,0 +1,31 @@
+{
+  "module": "wave4_dark_proteome_harvest_provenance",
+  "model_repo_id": "google/cellgemma-e4b",
+  "model_commit": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "python_executable": "/Users/scasella/Downloads/manifold-anna/.venv_cellgemma/bin/python",
+  "elapsed_seconds": 1172.73,
+  "n_prompts": 120,
+  "detexted_zero_cell_text_verified": true,
+  "layers": [
+    23,
+    35
+  ],
+  "mps_alloc_gb": 9.3919,
+  "mps_driver_peak_gb": 11.5394,
+  "memory_report": {
+    "status": "complete",
+    "elapsed_seconds": 1170.352,
+    "start_rss_gb": 0.4323,
+    "peak_rss_gb": 1.4246,
+    "limit_rss_gb": 17.5,
+    "within_budget": true
+  },
+  "free_disk_start_gib": 17.335,
+  "free_disk_final_gib": 17.355,
+  "npz_path": "/Users/scasella/Downloads/manifold-anna/artifacts/wave4_discovery/dark_proteome_harvest.npz",
+  "npz_bytes": 8019856,
+  "npz_mb": 7.648,
+  "npz_sha256": "58145c397e5f27926d245414bba5f14047ed8c48d150151daed785ca67c7abf2",
+  "archives_15_entry": true,
+  "archives_15_exit": true
+}

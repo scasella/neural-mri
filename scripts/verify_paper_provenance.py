@@ -28,7 +28,11 @@ for p in (SRC, SCRIPTS):
 
 from build_synthesis_figures import build_metrics_manifest  # noqa: E402
 from neural_mri.observatory_hub import verify_all_9_archives  # noqa: E402
-from neural_mri.wave3_archives import verify_all_15_archives  # noqa: E402
+from neural_mri.wave3_archives import (  # noqa: E402
+    verify_all_15_archives,
+    verify_all_16_archives,
+    verify_all_17_archives,
+)
 
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 
@@ -350,6 +354,152 @@ def run_provenance_audit(full_hash: bool = True) -> dict[str, Any]:
         discrepancies.extend(_check_tokens("PAPER_MODEL_TO_RULE.md", paper_text, v3_checks))
         discrepancies.extend(_check_tokens("README.md", readme_text, v3_readme_checks))
 
+    # v4.0 Wave 4 Campaigns: Bivector Reasoning, 42-Layer CellGemma & Dark Proteome, 3-Species Periodic Table
+    v4_checks: list[tuple[str, str]] = []
+    v4_readme_checks: list[tuple[str, str]] = []
+    w4_fig_status: dict[str, Any] = {}
+    w4a_p = ROOT / "artifacts" / "wave4_discovery" / "bivector_reasoning_summary.json"
+    w4b_p = ROOT / "artifacts" / "wave4_discovery" / "cellgemma_ple_dark_atlas_summary.json"
+    w4c_p = ROOT / "artifacts" / "wave4_discovery" / "periodic_table_expansion_summary.json"
+    w4_report_path = ROOT / "RESULTS_WAVE4_STRUCTURAL_DISCOVERY.md"
+    w4_dark_path = ROOT / "DARK_PROTEOME_ENCYCLOPEDIA.md"
+    if all(p.is_file() for p in (w4a_p, w4b_p, w4c_p)):
+        w4a = json.loads(w4a_p.read_text(encoding="utf-8"))
+        w4b = json.loads(w4b_p.read_text(encoding="utf-8"))
+        w4c = json.loads(w4c_p.read_text(encoding="utf-8"))
+        a1 = w4a["track_a1_cmv_bivectors"]
+        a2 = w4a["track_a2_cot_bivectors"]
+        b1 = w4b["track_b1_42layer_circuits"]
+        b2 = w4b["track_b2_dark_proteome"]
+        c_st = w4c["corpus_v2_stats"]
+        c_rec = w4c["overdamped_recency_overwrite_audit"]["domains"]
+
+        v4_checks = [
+            ("v4.cmv_s7_r", f"{a1['s7_spherical_conservation']['mean_r_qg']:.4f}"),
+            ("v4.cmv_s7_z", f"+{a1['s7_spherical_conservation']['mean_r_z_score']:.2f}"),
+            ("v4.cmv_op0_z", f"+{a1['op0_fixed_endpoint_conservation']['mean_r_z_score']:.2f}"),
+            ("v4.cmv_lift_pp", f"{a1['persuasion_dissociation_and_trilinear_torque']['combined_vs_closing_all418']['lift_pp']:+.2f} pp"),
+            ("v4.cot_opt_cons", f"{a2['evaluation']['optima_combined_60pairs']['consensus']['win_rate'] * 100:.2f}%"),
+            ("v4.cot_park", f"{a2['evaluation']['parkinsons_verbose_vs_terse_60']['consensus']['win_rate'] * 100:.2f}%"),
+            ("v4.ple_jump", f"{b1['ple_crystallization']['jump_ratio_l23_24_vs_l21_22']:.2f}x"),
+            ("v4.mha_l22", f"{b1['mha_block_ising_transport']['peak_positive_r']:+.4f}"),
+            ("v4.mha_l40", f"{b1['mha_block_ising_transport']['min_r_forecast_regime']:+.4f}"),
+            ("v4.tor_cg_cond", f"{b1['clifford_torus_topk_null_audit']['cellgemma_gene_blocks']['n_surviving_cond_fdr05']}/128"),
+            ("v4.dark_broad", f"{b2['dark_broad_convergence']['n_3way_unanimous']}/{b2['dark_broad_convergence']['n_genes']}"),
+            ("v4.dark_fold", f"{b2['dark_broad_convergence']['three_way_unanimous']['fold_enrichment']:.2f}x"),
+            ("v4.dark_corf", f"{b2['dark_corf_only_convergence']['n_3way_unanimous']}/{b2['dark_corf_only_convergence']['n_genes']}"),
+            ("v4.wild2_n", f"N = {c_st['n_total']}"),
+            ("v4.wild2_post", f"{c_st['post_cutoff_fraction'] * 100:.2f}%"),
+            ("v4.p5_promoted", f"{w4c['elements_09_12_p_perp_5d']['n_promoted']}/4"),
+            ("v4.bio_recency", f"{c_rec['bio_ode']['recency_overwrite_pct']:.2f}%"),
+            ("v4.grid_hyst", f"{c_rec['grid_ode']['genuine_path_hysteresis_pct']:.2f}%"),
+        ]
+        v4_readme_checks = [
+            ("v4.cmv_s7_r", f"{a1['s7_spherical_conservation']['mean_r_qg']:.4f}"),
+            ("v4.cot_opt_cons", f"{a2['evaluation']['optima_combined_60pairs']['consensus']['win_rate'] * 100:.2f}%"),
+            ("v4.ple_jump", f"{b1['ple_crystallization']['jump_ratio_l23_24_vs_l21_22']:.2f}x"),
+            ("v4.dark_broad", f"{b2['dark_broad_convergence']['n_3way_unanimous']}/{b2['dark_broad_convergence']['n_genes']}"),
+            ("v4.wild2_n", f"N = {c_st['n_total']}"),
+            ("v4.p5_promoted", f"{w4c['elements_09_12_p_perp_5d']['n_promoted']}/4"),
+            ("v4.bio_recency", f"{c_rec['bio_ode']['recency_overwrite_pct']:.2f}%"),
+        ]
+        discrepancies.extend(_check_tokens("PAPER_MODEL_TO_RULE.md", paper_text, v4_checks))
+        discrepancies.extend(_check_tokens("README.md", readme_text, v4_readme_checks))
+        if w4_report_path.is_file():
+            w4_text = w4_report_path.read_text(encoding="utf-8")
+            discrepancies.extend(_check_tokens("RESULTS_WAVE4_STRUCTURAL_DISCOVERY.md", w4_text, v4_checks))
+
+        w4fig_dir = ROOT / "artifacts" / "wave4_discovery" / "figures"
+        for fname in (
+            "fig7_bivector_reasoning.svg",
+            "fig8_cellgemma_42layer_and_dark_genes.svg",
+            "fig9_multiset_elements_09_12.svg",
+        ):
+            fp = w4fig_dir / fname
+            if not fp.is_file():
+                discrepancies.append({"document": f"wave4_discovery/figures/{fname}", "error": "missing_svg"})
+                w4_fig_status[fname] = {"exists": False}
+                continue
+            raw = fp.read_text(encoding="utf-8")
+            n_bytes = len(raw.encode("utf-8"))
+            xml_ok = True
+            try:
+                ET.fromstring(raw)
+            except ET.ParseError as exc:
+                xml_ok = False
+                discrepancies.append({"document": f"wave4_discovery/figures/{fname}", "error": f"xml_parse_error: {exc}"})
+            if n_bytes <= 4096:
+                discrepancies.append({"document": f"wave4_discovery/figures/{fname}", "error": f"svg_too_small: {n_bytes}"})
+            w4_fig_status[fname] = {"exists": True, "bytes": n_bytes, "xml_valid": xml_ok}
+
+    # v5.0 Wave 5 Publication Hardening: Signed ODE Triad, Wild Free-Form CoT, 16-Pathway Dark v2 & fig10
+    v5_checks: list[tuple[str, str]] = []
+    v5_readme_checks: list[tuple[str, str]] = []
+    w5_fig_status: dict[str, Any] = {}
+    w5_ode_p = ROOT / "artifacts" / "wave5_publication" / "ode_primacy_recency_triad.json"
+    w5_cot_p = ROOT / "artifacts" / "wave5_publication" / "wild_cot_bivectors_summary.json"
+    w5_dark_p = ROOT / "artifacts" / "wave5_publication" / "dark_proteome_v2_summary.json"
+    w5_report_path = ROOT / "RESULTS_WAVE5_PUBLICATION_SUITE.md"
+    w5_dark_path = ROOT / "DARK_PROTEOME_ENCYCLOPEDIA_V2.md"
+    w5_proto_path = ROOT / "artifacts" / "wave5_publication" / "wetlab_assay_protocols.md"
+    if all(p.is_file() for p in (w5_ode_p, w5_cot_p, w5_dark_p)):
+        w5_ode = json.loads(w5_ode_p.read_text(encoding="utf-8"))
+        w5_cot = json.loads(w5_cot_p.read_text(encoding="utf-8"))
+        w5_dark = json.loads(w5_dark_p.read_text(encoding="utf-8"))
+        ho = w5_ode["headlines"]
+        hw = w5_cot["headlines"]
+        hd = w5_dark["headlines"]
+
+        v5_checks = [
+            ("v5.bio_recency", f"{ho['bio_ode_recency_pct']:.2f}%"),
+            ("v5.svc_inter", f"{ho['service_sim_interaction_pct']:.2f}%"),
+            ("v5.grid_recency", f"{ho['grid_ode_recency_pct']:.2f}%"),
+            ("v5.grid_primacy", f"{ho['grid_ode_primacy_pct']:.2f}%"),
+            ("v5.grid_inter", f"{ho['grid_ode_interaction_pct']:.2f}%"),
+            ("v5.w4_s17_3wt", f"{hw['w4_steps17_pure3_optima_wr'] * 100:.1f}%"),
+            ("v5.wild_s7_r", f"{hw['wild_optima_s7_mean_r']:.4f}"),
+            ("v5.wild_s7_z", f"{hw['wild_optima_s7_z']:+.2f}"),
+            ("v5.wild_op0_r", f"{hw['wild_optima_op0_mean_r']:.4f}"),
+            ("v5.wild_biv7_opt", f"{hw['wild_biv7_optima_cons_wr'] * 100:.1f}%"),
+            ("v5.wild_biv7_park", f"{hw['wild_biv7_park_wr'] * 100:.1f}%"),
+            ("v5.wild_tfidf_opt", f"{hw['wild_tfidf_optima_wr'] * 100:.1f}%"),
+            ("v5.wild_tfidf_park", f"{hw['wild_tfidf_park_wr'] * 100:.1f}%"),
+            ("v5.dark_v2_broad", f"{hd['dark_broad_3way_n']}/675"),
+            ("v5.dark_v2_broad_fold", f"{hd['dark_broad_3way_fold']:.2f}x"),
+            ("v5.dark_v2_corf", f"{hd['dark_corf_3way_n']}/218"),
+            ("v5.dark_v2_corf_fold", f"{hd['dark_corf_3way_fold']:.2f}x"),
+        ]
+        v5_readme_checks = [
+            ("v5.grid_primacy", f"{ho['grid_ode_primacy_pct']:.2f}%"),
+            ("v5.grid_recency", f"{ho['grid_ode_recency_pct']:.2f}%"),
+            ("v5.wild_s7_r", f"{hw['wild_optima_s7_mean_r']:.4f}"),
+            ("v5.wild_biv7_opt", f"{hw['wild_biv7_optima_cons_wr'] * 100:.1f}%"),
+            ("v5.dark_v2_corf", f"{hd['dark_corf_3way_n']}/218"),
+            ("v5.dark_v2_corf_fold", f"{hd['dark_corf_3way_fold']:.2f}x"),
+        ]
+        discrepancies.extend(_check_tokens("PAPER_MODEL_TO_RULE.md", paper_text, v5_checks))
+        discrepancies.extend(_check_tokens("README.md", readme_text, v5_readme_checks))
+        if w5_report_path.is_file():
+            w5_text = w5_report_path.read_text(encoding="utf-8")
+            discrepancies.extend(_check_tokens("RESULTS_WAVE5_PUBLICATION_SUITE.md", w5_text, v5_checks))
+
+        fig10_fp = ROOT / "artifacts" / "wave5_publication" / "figures" / "fig10_wild_cot_triad_and_dark_v2.svg"
+        if not fig10_fp.is_file():
+            discrepancies.append({"document": "wave5_publication/figures/fig10_wild_cot_triad_and_dark_v2.svg", "error": "missing_svg"})
+            w5_fig_status["fig10_wild_cot_triad_and_dark_v2.svg"] = {"exists": False}
+        else:
+            raw = fig10_fp.read_text(encoding="utf-8")
+            n_bytes = len(raw.encode("utf-8"))
+            xml_ok = True
+            try:
+                ET.fromstring(raw)
+            except ET.ParseError as exc:
+                xml_ok = False
+                discrepancies.append({"document": "wave5_publication/figures/fig10_wild_cot_triad_and_dark_v2.svg", "error": f"xml_parse_error: {exc}"})
+            if n_bytes <= 4096:
+                discrepancies.append({"document": "wave5_publication/figures/fig10_wild_cot_triad_and_dark_v2.svg", "error": f"svg_too_small: {n_bytes}"})
+            w5_fig_status["fig10_wild_cot_triad_and_dark_v2.svg"] = {"exists": True, "bytes": n_bytes, "xml_valid": xml_ok}
+
     # Audit relative markdown links & images
     broken_links = _audit_markdown_links(paper_path) + _audit_markdown_links(readme_path)
     if v11_report_path.is_file():
@@ -357,8 +507,20 @@ def run_provenance_audit(full_hash: bool = True) -> dict[str, Any]:
     wetlab_brief_path = ROOT / "WETLAB_NOMINATION_BRIEF_GPNMB_CART.md"
     if wetlab_brief_path.is_file():
         broken_links += _audit_markdown_links(wetlab_brief_path)
+    if w4_report_path.is_file():
+        broken_links += _audit_markdown_links(w4_report_path)
+    if w4_dark_path.is_file():
+        broken_links += _audit_markdown_links(w4_dark_path)
+    if w5_report_path.is_file():
+        broken_links += _audit_markdown_links(w5_report_path)
+    if w5_dark_path.is_file():
+        broken_links += _audit_markdown_links(w5_dark_path)
+    if w5_proto_path.is_file():
+        broken_links += _audit_markdown_links(w5_proto_path)
     archives = verify_all_9_archives(ROOT, full_hash=full_hash)
     archives_15 = verify_all_15_archives(ROOT, full_hash=full_hash)
+    archives_16 = verify_all_16_archives(ROOT, full_hash=full_hash)
+    archives_17 = verify_all_17_archives(ROOT, full_hash=full_hash)
 
     all_passed = (
         len(discrepancies) == 0
@@ -366,20 +528,28 @@ def run_provenance_audit(full_hash: bool = True) -> dict[str, Any]:
         and bool(archives["all_intact"])
         and bool(archives_15["all_intact"])
         and archives_15["manifests_verified"] == 15
+        and bool(archives_16["all_intact"])
+        and archives_16["manifests_verified"] == 16
+        and bool(archives_17["all_intact"])
+        and archives_17["manifests_verified"] == 17
     )
 
     return {
         "all_passed": all_passed,
-        "paper_checks_total": len(paper_checks) + (len(s5_checks) if paper_fig_status else 0) + len(v3_checks),
-        "readme_checks_total": len(readme_checks) + (len(s5_readme_checks) if paper_fig_status else 0) + len(v3_readme_checks),
+        "paper_checks_total": len(paper_checks) + (len(s5_checks) if paper_fig_status else 0) + len(v3_checks) + len(v4_checks) + len(v5_checks),
+        "readme_checks_total": len(readme_checks) + (len(s5_readme_checks) if paper_fig_status else 0) + len(v3_readme_checks) + len(v4_readme_checks) + len(v5_readme_checks),
         "n_discrepancies": len(discrepancies),
         "discrepancies": discrepancies,
         "n_broken_links": len(broken_links),
         "broken_links": broken_links,
         "svgs": svg_status,
         "paper_figures": paper_fig_status,
+        "wave4_figures": w4_fig_status,
+        "wave5_figures": w5_fig_status,
         "archives": archives,
         "archives_15": archives_15,
+        "archives_16": archives_16,
+        "archives_17": archives_17,
     }
 
 

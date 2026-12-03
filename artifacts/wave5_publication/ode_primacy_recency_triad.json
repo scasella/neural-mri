@@ -1,0 +1,176 @@
+{
+  "module": "wave5_phase1b_signed_ode_triad_audit",
+  "seed": 42,
+  "elapsed_seconds": 0.896,
+  "zero_torch_verified": true,
+  "n_episodes_total": 240,
+  "n_ordered_action_pairs_total": 3600,
+  "substeps_per_stage": 25,
+  "domains": {
+    "bio_ode": {
+      "n_episodes": 80,
+      "n_ordered_action_pairs": 1200,
+      "substeps_per_stage": 25,
+      "pearson_r_order_asym_vs_recency": -0.9702,
+      "pearson_r_ci95": [
+        -0.9732,
+        -0.968
+      ],
+      "recency_overwrite_share": 0.9413,
+      "recency_overwrite_pct": 94.13,
+      "cliff_primacy_share": 0.0,
+      "cliff_primacy_pct": 0.0,
+      "nonlinear_interaction_hysteresis_share": 0.0587,
+      "nonlinear_interaction_hysteresis_pct": 5.87,
+      "total_non_recency_path_dependence": 0.0587,
+      "total_non_recency_path_dependence_pct": 5.87,
+      "first_action_primacy_pair_win_frac": 0.0858,
+      "second_action_recency_pair_win_frac": 0.9142,
+      "mean_abs_order_asym": 6.7692,
+      "regime_classification": "OVERDAMPED_RECENCY_OVERWRITE",
+      "per_parameter_regime": {
+        "regime_0": {
+          "pearson_r": -0.8329,
+          "recency_pct": 69.38,
+          "primacy_pct": 0.0,
+          "interaction_pct": 30.62
+        },
+        "regime_1": {
+          "pearson_r": -0.9925,
+          "recency_pct": 98.51,
+          "primacy_pct": 0.0,
+          "interaction_pct": 1.49
+        },
+        "regime_2": {
+          "pearson_r": -0.9726,
+          "recency_pct": 94.59,
+          "primacy_pct": 0.0,
+          "interaction_pct": 5.41
+        },
+        "regime_3": {
+          "pearson_r": -0.9713,
+          "recency_pct": 94.34,
+          "primacy_pct": 0.0,
+          "interaction_pct": 5.66
+        }
+      }
+    },
+    "grid_ode": {
+      "n_episodes": 80,
+      "n_ordered_action_pairs": 1200,
+      "substeps_per_stage": 25,
+      "pearson_r_order_asym_vs_recency": 0.527,
+      "pearson_r_ci95": [
+        0.4357,
+        0.5795
+      ],
+      "recency_overwrite_share": 0.0,
+      "recency_overwrite_pct": 0.0,
+      "cliff_primacy_share": 0.2778,
+      "cliff_primacy_pct": 27.78,
+      "nonlinear_interaction_hysteresis_share": 0.7222,
+      "nonlinear_interaction_hysteresis_pct": 72.22,
+      "total_non_recency_path_dependence": 1.0,
+      "total_non_recency_path_dependence_pct": 100.0,
+      "first_action_primacy_pair_win_frac": 0.2283,
+      "second_action_recency_pair_win_frac": 0.7717,
+      "mean_abs_order_asym": 19.0394,
+      "regime_classification": "IRREVERSIBLE_CLIFF_PRIMACY",
+      "per_parameter_regime": {
+        "regime_0": {
+          "pearson_r": -0.9504,
+          "recency_pct": 90.33,
+          "primacy_pct": 0.0,
+          "interaction_pct": 9.67
+        },
+        "regime_1": {
+          "pearson_r": -0.6845,
+          "recency_pct": 46.85,
+          "primacy_pct": 0.0,
+          "interaction_pct": 53.15
+        },
+        "regime_2": {
+          "pearson_r": -0.9706,
+          "recency_pct": 94.2,
+          "primacy_pct": 0.0,
+          "interaction_pct": 5.8
+        },
+        "regime_3": {
+          "pearson_r": 0.6389,
+          "recency_pct": 0.0,
+          "primacy_pct": 40.82,
+          "interaction_pct": 59.18
+        }
+      }
+    },
+    "service_sim": {
+      "n_episodes": 80,
+      "n_ordered_action_pairs": 1200,
+      "substeps_per_stage": 25,
+      "pearson_r_order_asym_vs_recency": -0.6584,
+      "pearson_r_ci95": [
+        -0.7,
+        -0.612
+      ],
+      "recency_overwrite_share": 0.4335,
+      "recency_overwrite_pct": 43.35,
+      "cliff_primacy_share": 0.0,
+      "cliff_primacy_pct": 0.0,
+      "nonlinear_interaction_hysteresis_share": 0.5665,
+      "nonlinear_interaction_hysteresis_pct": 56.65,
+      "total_non_recency_path_dependence": 0.5665,
+      "total_non_recency_path_dependence_pct": 56.65,
+      "first_action_primacy_pair_win_frac": 0.2717,
+      "second_action_recency_pair_win_frac": 0.7283,
+      "mean_abs_order_asym": 7.2483,
+      "regime_classification": "MIXED_QUEUE_HYSTERESIS",
+      "per_parameter_regime": {
+        "regime_0": {
+          "pearson_r": -0.897,
+          "recency_pct": 80.45,
+          "primacy_pct": 0.0,
+          "interaction_pct": 19.55
+        },
+        "regime_1": {
+          "pearson_r": -0.7036,
+          "recency_pct": 49.51,
+          "primacy_pct": 0.0,
+          "interaction_pct": 50.49
+        },
+        "regime_2": {
+          "pearson_r": -0.6284,
+          "recency_pct": 39.49,
+          "primacy_pct": 0.0,
+          "interaction_pct": 60.51
+        },
+        "regime_3": {
+          "pearson_r": -0.5554,
+          "recency_pct": 30.85,
+          "primacy_pct": 0.0,
+          "interaction_pct": 69.15
+        }
+      }
+    }
+  },
+  "headlines": {
+    "bio_ode_r": -0.9702,
+    "bio_ode_recency_pct": 94.13,
+    "bio_ode_primacy_pct": 0.0,
+    "bio_ode_interaction_pct": 5.87,
+    "bio_ode_non_recency_pct": 5.87,
+    "bio_ode_regime": "OVERDAMPED_RECENCY_OVERWRITE",
+    "service_sim_r": -0.6584,
+    "service_sim_recency_pct": 43.35,
+    "service_sim_primacy_pct": 0.0,
+    "service_sim_interaction_pct": 56.65,
+    "service_sim_non_recency_pct": 56.65,
+    "service_sim_regime": "MIXED_QUEUE_HYSTERESIS",
+    "grid_ode_r": 0.527,
+    "grid_ode_recency_pct": 0.0,
+    "grid_ode_primacy_pct": 27.78,
+    "grid_ode_interaction_pct": 72.22,
+    "grid_ode_non_recency_pct": 100.0,
+    "grid_ode_regime": "IRREVERSIBLE_CLIFF_PRIMACY"
+  },
+  "scientific_takeaway": "Sign-gating corr(h, r_delta) resolves three distinct control regimes across 240 RK4 episodes (3,600 ordered action pairs): (1) bio_ode = OVERDAMPED_RECENCY_OVERWRITE (r=-0.9702: 94.13% recency, 0.00% primacy, 5.87% interaction); (2) service_sim = MIXED_QUEUE_HYSTERESIS (r=-0.6584: 43.35% recency, 0.00% primacy, 56.65% interaction); (3) grid_ode = IRREVERSIBLE_CLIFF_PRIMACY (r=+0.5270: 0.00% recency, 27.78% first-action primacy, 72.22% nonlinear cliff interaction, 100.00% total non-recency path dependence)."
+}

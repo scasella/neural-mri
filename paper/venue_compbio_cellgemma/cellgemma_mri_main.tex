@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+
+\input{../preamble}
+\input{../macros_metrics}
+
+\hypersetup{
+  pdftitle={Mechanistic MRI of a 42-Layer Transcriptomic Foundation Model: KV-Sharing Phase Transitions, De-Texted Pulmonary Safety Triage, and a 3-Way Human Dark-Proteome Atlas},
+  pdfauthor={Neural MRI Open-Science Research Release}
+}
+\fancyhead[L]{\footnotesize\textsc{Mechanistic MRI of a 42-Layer Transcriptomic Foundation Model (\code{CellGemma-E4B})}}
+
+\title{%
+  \vspace{-1.4em}
+  \Large\textbf{Mechanistic MRI of a 42-Layer Transcriptomic Foundation Model:\\
+  KV-Sharing Phase Transitions, De-Texted Pulmonary Safety Triage,\\
+  and a 3-Way Human Dark-Proteome Atlas}%
+}
+
+\author{%
+  \textbf{Neural MRI Open-Science Research Release}\\[2pt]
+  \footnotesize Executed End-to-End on Apple Silicon (M4 Pro, 24 GiB Unified Memory)\\
+  \footnotesize Target Model: Google DeepMind \code{google/cellgemma-e4b} (42 Layers, 19,881 Canonical HGNC Genes)\\
+  \footnotesize Artifact Checksums: \archSeventeenManifests/\archSeventeenManifests\ SHA-256 Manifests Intact (\archSeventeenFiles\ Locked Files)
+}
+
+\date{\small Standalone Computational Biology Manuscript --- Programmatically Verified Against Locked JSON Artifacts}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\input{sections/00_abstract}
+
+\vspace{0.4em}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{0.3em}
+
+\input{sections/01_introduction}
+\input{sections/02_static_manifold_and_42layer_circuits}
+\input{sections/03_falsification_and_detexting}
+\input{sections/04_scrna_gpnmb_triage}
+\input{sections/05_dark_proteome_v2}
+\input{sections/06_wetlab_protocols_and_discussion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

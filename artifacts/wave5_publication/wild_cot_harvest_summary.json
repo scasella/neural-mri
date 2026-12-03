@@ -1,0 +1,100 @@
+{
+  "module": "wave5_phase2a_wild_cot_rollout_harvest",
+  "seed": 42,
+  "elapsed_seconds": 243.64,
+  "max_new_tokens": 256,
+  "temperatures": [
+    0.6,
+    0.95
+  ],
+  "corpus_audit": {
+    "n_problems_total": 75,
+    "n_main_pairs": 56,
+    "n_main_same_generator_pairs": 21,
+    "main_same_generator_frac": 0.375,
+    "split_main_pairs": {
+      "discovery_train": 30,
+      "discovery_val": 5,
+      "optima": 21
+    },
+    "unpaired_problems": [
+      "alg_05",
+      "alg_06",
+      "nt_02",
+      "nt_06",
+      "nt_08",
+      "comb_01",
+      "comb_06",
+      "comb_07",
+      "prob_02",
+      "algo_01",
+      "phys_01",
+      "log_01",
+      "log_02",
+      "log_03",
+      "log_05",
+      "fin_01",
+      "sched_02",
+      "sched_08",
+      "sched_09"
+    ],
+    "gen_role_counts": {
+      "qwen_correct": 38,
+      "granite_incorrect": 53,
+      "granite_correct": 18,
+      "qwen_incorrect": 3
+    },
+    "main_mean_wc_ratio_pos_over_neg": 1.016,
+    "n_parkinsons_pairs": 58,
+    "n_parkinsons_same_generator_pairs": 57,
+    "parkinsons_mean_wc_ratio_verbose_over_terse": 1.5598,
+    "n_traces_total": 228,
+    "total_steps_packed": 1603,
+    "mean_steps_per_trace": 7.03,
+    "corpus_sha256": "598cbfe317a1f45d075a2d1ba25170fc3dbf80cafc794fb10f8709fc627bec89"
+  },
+  "models": {
+    "qwen": {
+      "model_key": "qwen",
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "hf_sha": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "target_layer": 20,
+      "n_layers_orig": 36,
+      "hidden_size": 2560,
+      "n_traces": 228,
+      "n_total_steps": 1603,
+      "max_seq_len": 395,
+      "elapsed_seconds": 138.49,
+      "npz_path": "/Users/scasella/Downloads/manifold-anna/artifacts/wave5_publication/wild_cot_states_qwen.npz",
+      "npz_bytes": 7132263,
+      "npz_mb": 6.802,
+      "npz_sha256": "994fe5b852f9e932c4171d545cbc12b139022d7435d9d2dfdf23537a2e85ce22",
+      "peak_rss_gb": 0.2449,
+      "free_disk_before_gib": 21.232,
+      "free_disk_after_gib": 19.22
+    },
+    "granite": {
+      "model_key": "granite",
+      "model_id": "ibm-granite/granite-3.1-2b-instruct",
+      "hf_sha": "bbc2aed595bd38bd770263dc3ab831db9794441d",
+      "target_layer": 22,
+      "n_layers_orig": 40,
+      "hidden_size": 2048,
+      "n_traces": 228,
+      "n_total_steps": 1603,
+      "max_seq_len": 410,
+      "elapsed_seconds": 91.24,
+      "npz_path": "/Users/scasella/Downloads/manifold-anna/artifacts/wave5_publication/wild_cot_states_granite.npz",
+      "npz_bytes": 5716566,
+      "npz_mb": 5.452,
+      "npz_sha256": "2d7e91baadce1772b1ae3a1c6f01c91b53f90ae8dd7af3408fbe682416b612f8",
+      "peak_rss_gb": 0.4794,
+      "free_disk_before_gib": 19.219,
+      "free_disk_after_gib": 19.236
+    }
+  },
+  "total_npz_mb": 12.254,
+  "free_disk_final_gib": 19.237,
+  "archives_16_entry": true,
+  "archives_16_exit": true
+}

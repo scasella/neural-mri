@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""End-to-End Verifier for the Publication-Grade LaTeX Preprint (Gates 1-5).
+"""End-to-End Verifier for the Wave 5 Three-Manuscript Publication Suite (Gates 1-5).
 
 Verifies:
-  Gate 1: 10/10 canonical SHA-256 archive manifests (982 locked files) intact
-  Gate 2: Pre-release Markdown cleanups (0 file:// URLs, v1.1 callout, README links)
-  Gate 3: Programmatic JSON-to-LaTeX macro parity (0 drift), 100% ASCII safety, BibTeX bijection
-  Gate 4: Clean pdflatex + bibtex compile (>=15 pages, 0 errors, 0 undef refs/cites, 0 overfull > 8pt)
-  Gate 5: Isolated standalone round-trip compile of paper/arxiv_submission.tar.gz
+  Gate 1: 10/10 (982), 15/15, 16/16, and 17/17 unified SHA-256 archive manifests intact pre & post
+  Gate 2: Repository Markdown cleanups (0 file:// URLs, v1.1 callout, README links to all 3 papers)
+  Gate 3: Programmatic JSON-to-LaTeX macro parity (0 drift), 100% ASCII safety across all 3 papers,
+          exact BibTeX bijection (0 unused / 0 undefined) and <= 250-word abstract on all 3 papers
+  Gate 4: Clean pdflatex + bibtex compile for Master Monograph + 2 standalone venue papers
+          (0 errors, 0 undef refs/cites, 0 BibTeX warnings, 0 overfull > 8pt, all 10 fig PDFs valid)
+  Gate 5: Isolated standalone /tmp round-trip compile of all 3 arXiv .tar.gz bundles
 """
 
 from __future__ import annotations
@@ -26,7 +28,11 @@ for _p in (ROOT / "scripts", ROOT / "src"):
 
 import build_paper_assets  # noqa: E402
 import package_arxiv  # noqa: E402
-from neural_mri.wave3_archives import verify_all_15_archives  # noqa: E402
+from neural_mri.wave3_archives import (  # noqa: E402
+    verify_all_15_archives,
+    verify_all_16_archives,
+    verify_all_17_archives,
+)
 
 PAPER_DIR = ROOT / "paper"
 
@@ -83,11 +89,12 @@ def verify_10_archives(root: Path = ROOT) -> dict[str, Any]:
 
 def verify_markdown_cleanups(root: Path = ROOT) -> dict[str, Any]:
     file_url_hits: dict[str, list[str]] = {}
-    for md in sorted(root.glob("*.md")):
+    md_files = sorted(list(root.glob("*.md")) + list((root / "artifacts" / "wave5_publication").glob("*.md")))
+    for md in md_files:
         txt = md.read_text(encoding="utf-8")
         hits = re.findall(r"file://[^\s)\]>]+", txt)
         if hits:
-            file_url_hits[md.name] = hits
+            file_url_hits[str(md.relative_to(root))] = hits
 
     enc_txt = (root / "ENCYCLOPEDIA_SYSTEM_MECHANICS.md").read_text(encoding="utf-8")
     has_v11_pointer = (
@@ -97,11 +104,17 @@ def verify_markdown_cleanups(root: Path = ROOT) -> dict[str, Any]:
     )
 
     readme_txt = (root / "README.md").read_text(encoding="utf-8")
-    has_readme_links = "paper/main.tex" in readme_txt and "paper/main.pdf" in readme_txt
+    has_readme_links = (
+        "paper/main.tex" in readme_txt
+        and "paper/main.pdf" in readme_txt
+        and "paper/venue_ml_geometry/ml_geometry_main.pdf" in readme_txt
+        and "paper/venue_compbio_cellgemma/cellgemma_mri_main.pdf" in readme_txt
+    )
 
     passed = (len(file_url_hits) == 0) and has_v11_pointer and has_readme_links
     return {
         "passed": passed,
+        "md_files_checked": len(md_files),
         "root_md_file_url_hits": file_url_hits,
         "encyclopedia_v1_1_pointer": has_v11_pointer,
         "readme_preprint_links": has_readme_links,
@@ -117,6 +130,17 @@ def parse_macros_tex(path: Path) -> dict[str, str]:
     return macros
 
 
+def _count_rendered_abstract_words(abs_path: Path, macros: dict[str, str]) -> int:
+    abs_txt = abs_path.read_text(encoding="ascii")
+    abs_txt = re.sub(r"\\begin\{abstract\}|\\end\{abstract\}", "", abs_txt)
+    for k, v in macros.items():
+        abs_txt = re.sub(rf"\\{k}\b", v, abs_txt)
+    abs_txt = re.sub(r"\\(?:code|emph|SO|textbf|mathrm|mathcal)\{([^}]*)\}", r"\1", abs_txt)
+    abs_txt = re.sub(r"\\times|\\to|\\mu|\\kappa|\\rho|\\Delta|\\,|\\ |\\chi", " ", abs_txt)
+    abs_txt = re.sub(r"[~$]", " ", abs_txt)
+    return len(abs_txt.split())
+
+
 def verify_macros_ascii_and_bibtex(root: Path = ROOT) -> dict[str, Any]:
     paper_dir = root / "paper"
     expected_macros = build_paper_assets.compute_metric_macros(root)
@@ -130,47 +154,52 @@ def verify_macros_ascii_and_bibtex(root: Path = ROOT) -> dict[str, Any]:
         if expected_macros[k] != actual_macros[k]
     }
 
-    # Check 100% ASCII across paper/**/*.tex and paper/references.bib
+    # Check 100% ASCII across ALL paper/**/*.tex and paper/**/references.bib
     non_ascii_files: dict[str, list[int]] = {}
-    tex_and_bib = sorted(list(paper_dir.glob("*.tex")) + list((paper_dir / "sections").glob("*.tex")) + [paper_dir / "references.bib"])
+    tex_and_bib = sorted(list(paper_dir.rglob("*.tex")) + list(paper_dir.rglob("references.bib")))
     for fp in tex_and_bib:
         raw = fp.read_bytes()
         bad_lines = [i + 1 for i, ln in enumerate(raw.splitlines()) if not ln.isascii()]
         if bad_lines:
             non_ascii_files[str(fp.relative_to(root))] = bad_lines
 
-    # BibTeX bijection
-    bib_txt = (paper_dir / "references.bib").read_text(encoding="ascii")
-    bib_keys = set(re.findall(r"@\w+\{([^,\s]+),", bib_txt))
-    cited_keys: set[str] = set()
-    for tf in list(paper_dir.glob("*.tex")) + list((paper_dir / "sections").glob("*.tex")):
-        txt = tf.read_text(encoding="ascii")
-        for m in re.finditer(r"\\cite[a-zA-Z]*\*?(?:\[[^\]]*\])*\{([^}]+)\}", txt):
-            for key in m.group(1).split(","):
-                k = key.strip()
-                if k:
-                    cited_keys.add(k)
-    unused_bib = sorted(bib_keys - cited_keys)
-    undefined_cites = sorted(cited_keys - bib_keys)
+    # Check BibTeX bijection & <= 250-word abstract independently for all 3 manuscripts
+    per_manuscript: dict[str, Any] = {}
+    all_ms_ok = True
+    for spec in package_arxiv.MANUSCRIPT_SPECS:
+        mdir: Path = spec["dir"]
+        key: str = spec["key"]
+        bib_txt = (mdir / "references.bib").read_text(encoding="ascii")
+        bib_keys = set(re.findall(r"@\w+\{([^,\s]+),", bib_txt))
+        cited_keys: set[str] = set()
+        for tf in list(mdir.glob("*.tex")) + list((mdir / "sections").glob("*.tex")):
+            txt = tf.read_text(encoding="ascii")
+            for m in re.finditer(r"\\cite[a-zA-Z]*\*?(?:\[[^\]]*\])*\{([^}]+)\}", txt):
+                for ck in m.group(1).split(","):
+                    ck_s = ck.strip()
+                    if ck_s:
+                        cited_keys.add(ck_s)
+        unused_bib = sorted(bib_keys - cited_keys)
+        undefined_cites = sorted(cited_keys - bib_keys)
+        abs_words = _count_rendered_abstract_words(mdir / "sections" / "00_abstract.tex", actual_macros)
+        ok_ms = (not unused_bib) and (not undefined_cites) and (abs_words <= 250)
+        if not ok_ms:
+            all_ms_ok = False
+        per_manuscript[key] = {
+            "passed": ok_ms,
+            "bib_entries": len(bib_keys),
+            "unused_bib_keys": unused_bib,
+            "undefined_cite_keys": undefined_cites,
+            "abstract_words": abs_words,
+        }
 
-    # Check rendered abstract word count <= 250
-    abs_txt = (paper_dir / "sections" / "00_abstract.tex").read_text(encoding="ascii")
-    abs_txt = re.sub(r"\\begin\{abstract\}|\\end\{abstract\}", "", abs_txt)
-    for k, v in actual_macros.items():
-        abs_txt = re.sub(rf"\\{k}\b", v, abs_txt)
-    abs_txt = re.sub(r"\\(?:code|emph|SO)\{([^}]*)\}", r"\1", abs_txt)
-    abs_txt = re.sub(r"\\times|\\to|\\mu|\\kappa|\\,|\\ ", " ", abs_txt)
-    abs_txt = re.sub(r"[~$]", " ", abs_txt)
-    abstract_words = len(abs_txt.split())
-
+    master_ms = per_manuscript["master_monograph"]
     passed = (
         not missing
         and not extra
         and not mismatches
         and not non_ascii_files
-        and not unused_bib
-        and not undefined_cites
-        and abstract_words <= 250
+        and all_ms_ok
     )
     return {
         "passed": passed,
@@ -179,31 +208,21 @@ def verify_macros_ascii_and_bibtex(root: Path = ROOT) -> dict[str, Any]:
         "macro_extra": extra,
         "macro_mismatches": mismatches,
         "non_ascii_files": non_ascii_files,
-        "bib_entries": len(bib_keys),
-        "unused_bib_keys": unused_bib,
-        "undefined_cite_keys": undefined_cites,
-        "abstract_words": abstract_words,
+        "bib_entries": master_ms["bib_entries"],
+        "unused_bib_keys": master_ms["unused_bib_keys"],
+        "undefined_cite_keys": master_ms["undefined_cite_keys"],
+        "abstract_words": master_ms["abstract_words"],
+        "per_manuscript": per_manuscript,
     }
 
 
-def verify_pdf_and_logs(root: Path = ROOT) -> dict[str, Any]:
-    paper_dir = root / "paper"
-    comp = package_arxiv.compile_paper(paper_dir)
-
-    pdf_path = paper_dir / "main.pdf"
+def _verify_single_pdf(mdir: Path, stem: str, min_pages: int, max_pages: int) -> dict[str, Any]:
+    comp = package_arxiv.compile_paper(mdir, stem=stem)
+    pdf_path = mdir / f"{stem}.pdf"
     pdf_valid = pdf_path.is_file() and pdf_path.read_bytes().startswith(b"%PDF-")
 
-    fig_checks: dict[str, dict[str, Any]] = {}
-    all_figs_valid = True
-    for fname in package_arxiv.FIGURE_FILES:
-        fp = paper_dir / "figures" / fname
-        ok = fp.is_file() and fp.stat().st_size > 10_000 and fp.read_bytes().startswith(b"%PDF-")
-        fig_checks[fname] = {"exists_and_pdf": ok, "bytes": fp.stat().st_size if fp.is_file() else 0}
-        if not ok:
-            all_figs_valid = False
-
-    log_txt = (paper_dir / "main.log").read_text(encoding="latin-1")
-    blg_txt = (paper_dir / "main.blg").read_text(encoding="latin-1")
+    log_txt = (mdir / f"{stem}.log").read_text(encoding="latin-1")
+    blg_txt = (mdir / f"{stem}.blg").read_text(encoding="latin-1")
 
     latex_errors = [ln for ln in log_txt.splitlines() if ln.startswith("! ")]
     undef_refs = re.findall(r"Reference `[^']+' on page \d+ undefined|There were undefined references", log_txt)
@@ -217,8 +236,7 @@ def verify_pdf_and_logs(root: Path = ROOT) -> dict[str, Any]:
 
     passed = (
         pdf_valid
-        and all_figs_valid
-        and comp["pages"] >= 15
+        and (min_pages <= comp["pages"] <= max_pages)
         and len(latex_errors) == 0
         and len(undef_refs) == 0
         and len(undef_cites) == 0
@@ -227,10 +245,10 @@ def verify_pdf_and_logs(root: Path = ROOT) -> dict[str, Any]:
     )
     return {
         "passed": passed,
+        "stem": stem,
         "pages": comp["pages"],
         "pdf_bytes": comp["pdf_bytes"],
         "pdf_valid_header": pdf_valid,
-        "figures": fig_checks,
         "latex_errors": latex_errors,
         "undefined_refs": undef_refs,
         "undefined_cites": undef_cites,
@@ -239,17 +257,67 @@ def verify_pdf_and_logs(root: Path = ROOT) -> dict[str, Any]:
     }
 
 
+def verify_pdf_and_logs(root: Path = ROOT) -> dict[str, Any]:
+    paper_dir = root / "paper"
+
+    fig_checks: dict[str, dict[str, Any]] = {}
+    all_figs_valid = True
+    for fname in package_arxiv.FIGURE_FILES:
+        fp = paper_dir / "figures" / fname
+        ok = fp.is_file() and fp.stat().st_size > 10_000 and fp.read_bytes().startswith(b"%PDF-")
+        fig_checks[fname] = {"exists_and_pdf": ok, "bytes": fp.stat().st_size if fp.is_file() else 0}
+        if not ok:
+            all_figs_valid = False
+
+    per_ms: dict[str, Any] = {}
+    all_ms_ok = True
+    for spec in package_arxiv.MANUSCRIPT_SPECS:
+        res = _verify_single_pdf(spec["dir"], spec["stem"], spec["min_pages"], spec["max_pages"])
+        per_ms[spec["key"]] = res
+        if not res["passed"]:
+            all_ms_ok = False
+
+    master = per_ms["master_monograph"]
+    return {
+        "passed": all_figs_valid and all_ms_ok,
+        "pages": master["pages"],
+        "pdf_bytes": master["pdf_bytes"],
+        "pdf_valid_header": master["pdf_valid_header"],
+        "figures": fig_checks,
+        "latex_errors": master["latex_errors"],
+        "undefined_refs": master["undefined_refs"],
+        "undefined_cites": master["undefined_cites"],
+        "bibtex_warnings_or_errors": master["bibtex_warnings_or_errors"],
+        "overfull_gt_8pt": master["overfull_gt_8pt"],
+        "per_manuscript": per_ms,
+    }
+
+
 def main() -> None:
     t0 = time.perf_counter()
     g1 = verify_10_archives(ROOT)
     g1_15 = verify_all_15_archives(ROOT, full_hash=True)
+    g1_16 = verify_all_16_archives(ROOT, full_hash=True)
+    g1_17 = verify_all_17_archives(ROOT, full_hash=True)
     g2 = verify_markdown_cleanups(ROOT)
     g3 = verify_macros_ascii_and_bibtex(ROOT)
     g4 = verify_pdf_and_logs(ROOT)
-    bnd = package_arxiv.build_arxiv_bundle(PAPER_DIR, PAPER_DIR / "arxiv_submission.tar.gz")
-    g5 = package_arxiv.roundtrip_compile_bundle(PAPER_DIR / "arxiv_submission.tar.gz")
+
+    g5_per_ms: dict[str, Any] = {}
+    g5_all_ok = True
+    for spec in package_arxiv.MANUSCRIPT_SPECS:
+        bnd = package_arxiv.build_arxiv_bundle(spec["dir"], spec["bundle"], stem=spec["stem"])
+        rt = package_arxiv.roundtrip_compile_bundle(spec["bundle"])
+        pages_match = rt["pages"] == g4["per_manuscript"][spec["key"]]["pages"]
+        ok = bool(rt["passed"] and pages_match)
+        if not ok:
+            g5_all_ok = False
+        g5_per_ms[spec["key"]] = {**rt, "bundle_bytes": bnd["bundle_bytes"], "members": bnd["members"], "pages_match_gate4": pages_match}
+
     g1_post = verify_10_archives(ROOT)
     g1_15_post = verify_all_15_archives(ROOT, full_hash=True)
+    g1_16_post = verify_all_16_archives(ROOT, full_hash=True)
+    g1_17_post = verify_all_17_archives(ROOT, full_hash=True)
 
     all_passed = bool(
         g1["all_intact"]
@@ -257,12 +325,18 @@ def main() -> None:
         and g1_15["all_intact"]
         and g1_15_post["all_intact"]
         and g1_15_post["manifests_verified"] == 15
+        and g1_16["all_intact"]
+        and g1_16_post["all_intact"]
+        and g1_16_post["manifests_verified"] == 16
+        and g1_17["all_intact"]
+        and g1_17_post["all_intact"]
+        and g1_17_post["manifests_verified"] == 17
         and g2["passed"]
         and g3["passed"]
         and g4["passed"]
-        and g5["passed"]
-        and g5["pages"] == g4["pages"]
+        and g5_all_ok
     )
+    master_g5 = g5_per_ms["master_monograph"]
     report = {
         "all_passed": all_passed,
         "elapsed_seconds": round(time.perf_counter() - t0, 2),
@@ -270,32 +344,34 @@ def main() -> None:
         "gate1_archives_post": {k: g1_post[k] for k in ("manifests_verified", "total_files", "all_intact", "failures")},
         "gate1_archives_15_pre": {k: g1_15[k] for k in ("manifests_verified", "total_files_verified", "all_intact", "errors")},
         "gate1_archives_15_post": {k: g1_15_post[k] for k in ("manifests_verified", "total_files_verified", "all_intact", "errors")},
+        "gate1_archives_16_pre": {k: g1_16[k] for k in ("manifests_verified", "total_files_verified", "all_intact", "errors")},
+        "gate1_archives_16_post": {k: g1_16_post[k] for k in ("manifests_verified", "total_files_verified", "all_intact", "errors")},
+        "gate1_archives_17_pre": {k: g1_17[k] for k in ("manifests_verified", "total_files_verified", "all_intact", "errors")},
+        "gate1_archives_17_post": {k: g1_17_post[k] for k in ("manifests_verified", "total_files_verified", "all_intact", "errors")},
         "gate2_markdown_cleanups": g2,
         "gate3_macros_ascii_bibtex": g3,
         "gate4_pdf_typography": g4,
-        "gate5_arxiv_roundtrip": {**g5, "bundle_bytes": bnd["bundle_bytes"], "members": bnd["members"]},
+        "gate5_arxiv_roundtrip": {**master_g5, "per_manuscript": g5_per_ms},
     }
     out_json = PAPER_DIR / "preprint_verification.json"
     out_json.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     print(
-        f"[verify_latex_preprint] Gate 1 (10/10 Legacy & 15/15 Unified Archives, "
-        f"{g1_15_post['total_files_verified']} files): "
-        f"{'PASS' if (g1_post['all_intact'] and g1_15_post['all_intact']) else 'FAIL'}"
+        f"[verify_latex_preprint] Gate 1 (10/10, 15/15, 16/16 & 17/17 Archives, "
+        f"{g1_17_post['total_files_verified']} files): "
+        f"{'PASS' if (g1_post['all_intact'] and g1_17_post['all_intact']) else 'FAIL'}"
     )
-    print(f"[verify_latex_preprint] Gate 2 (Markdown Cleanups):        {'PASS' if g2['passed'] else 'FAIL'}")
+    print(f"[verify_latex_preprint] Gate 2 (Markdown Cleanups): {'PASS' if g2['passed'] else 'FAIL'}")
     print(
-        f"[verify_latex_preprint] Gate 3 (Macros={g3['macro_count']}, ASCII, BibTeX={g3['bib_entries']}, Abs={g3['abstract_words']}w): "
+        f"[verify_latex_preprint] Gate 3 (Macros={g3['macro_count']}, 100% ASCII, 3-Paper BibTeX & Abs): "
         f"{'PASS' if g3['passed'] else 'FAIL'}"
     )
-    print(
-        f"[verify_latex_preprint] Gate 4 (PDF={g4['pages']}p, 0 err/undef/overfull>8pt): "
-        f"{'PASS' if g4['passed'] else 'FAIL'}"
-    )
-    print(
-        f"[verify_latex_preprint] Gate 5 (arXiv Bundle Round-Trip={g5['pages']}p, {bnd['bundle_bytes']:,}B): "
-        f"{'PASS' if g5['passed'] else 'FAIL'}"
-    )
+    for mk, mv in g4["per_manuscript"].items():
+        rtv = g5_per_ms[mk]
+        print(
+            f"[verify_latex_preprint]   {mk:24s}: Gate4={mv['pages']:2d}p ({'PASS' if mv['passed'] else 'FAIL'}) | "
+            f"Gate5 arXiv={rtv['pages']:2d}p, {rtv['bundle_bytes']:,}B ({'PASS' if rtv['passed'] else 'FAIL'})"
+        )
     print(f"[verify_latex_preprint] Overall: {'ALL PASSED' if all_passed else 'FAILED'} in {report['elapsed_seconds']}s -> {out_json}")
     if not all_passed:
         print(json.dumps(report, indent=2))

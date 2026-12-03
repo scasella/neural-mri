@@ -1,0 +1,59 @@
+\section{Closed-Loop Nonlinear Control and the Signed ODE Order-Asymmetry Triad}
+\label{sec:ml_closed_loop}
+
+\subsection{Executable 240-Episode RK4 Counter-Torque Tournament}
+
+To directly test why static text remedies failed on wild postmortems (\wildRemRealPct\%) while context-bilinear operators succeed, we evaluate five strictly observable-only controllers across \clNEpisodes\ coupled 16D nonlinear RK4 episodes spanning three physically distinct dynamical domains: \code{bio\_ode} (CAR-T receptor trafficking and alveolar safety), \code{grid\_ode} (3-bus swing equations with reactive-power voltage cliffs), and \code{service\_sim} (retry-storm microservice queue and lock cliffs). Observations pass through an anisotropic carrier cone ($\cos=0.966$) mirroring frozen transformer residuals.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Closed-Loop Counter-Torque Tournament across \clNEpisodes\ Coupled 16D Nonlinear RK4 Episodes (Pooled Unseen Held-Out Set, $N=60$).} Every policy receives noisy observations only.}
+  \label{tab:ml_closed_loop}
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}rrrr@{}}
+    \toprule
+    \textbf{Observable-Only Controller Policy} & \textbf{Top-1 Stab.} & \textbf{Backfire} & \textbf{AUROC} & \textbf{Wilcoxon vs.\ P5} \\
+    \midrule
+    P1: Static Precision / Block-Ising & \clPOneStabPct\% & \clPOneBFPct\% & \clPOneAUROC & $p=\clPFiveVsPOneWilcP$ \\
+    P2: Raw Context-Bilinear (No LEACE) & \clPTwoStabPct\% & \clPTwoBFPct\% & \clPTwoAUROC & $p=\clPFiveVsPTwoWilcP$ \\
+    P3: Context-Free Marginal Remedy & \clPThreeStabPct\% & \clPThreeBFPct\% & \clPThreeAUROC & $p=\clPFiveVsPThreeWilcP$ \\
+    P4: LEACE + Symmetric-Only Bilinear & \clPFourStabPct\% & \clPFourBFPct\% & \clPFourAUROC & --- \\
+    \textbf{P5: LEACE + Context-Bilinear ($M_{\mathrm{ctx}}$)} & \textbf{\clPFiveStabPct\%} & \textbf{\clPFiveBFPct\%} & \textbf{\clPFiveAUROC} & Reference \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Table~\ref{tab:ml_closed_loop} establishes three causal control laws: (1) static co-variation (\code{P1} Ising, \clPOneStabPct\% stabilization, \clPOneBFPct\% backfire) and context-free marginal rules (\code{P3}, \clPThreeStabPct\%) fail severely when intervention outcomes invert across regimes; (2) carrier erasure (\code{LEACE}) is operationally mandatory, lifting raw context-bilinear control from \clPTwoStabPct\% (\code{P2}) to \clPFiveStabPct\% (\code{P5}, \clPFiveBFPct\% backfire, AUROC \clPFiveAUROC); and (3) every domain passes both the isotropic skew permutation gate (\code{bio\_ode} \clBioSkewPct\%, \code{grid\_ode} \clGridSkewPct\%, \code{service\_sim} \clSvcSkewPct\%, all $p \le \clGridSkewP$) and \citet{michaud2026manifold}'s Fig.~37 reserve-cliff margin control (true margin $r=w-c$ strictly dominates both the demand-preserving permutation null and the nonsense sum control $w+c$ across 3/3 ODEs).
+
+Evaluating leave-one-domain-out (LODO) cross-ODE transfer reveals an actionable actuator-calibration law: unsupervised cross-domain Platonic geometry aligns at $r_{\mathrm{proc}}=0.44$--$0.50$, yet zero-shot actuator polarity lands near chance (\clLodoZeroPct\% at $k=0$) because each domain's physical actuators carry independent sign polarity. Calibrating strictly on $k=8$--$16$ local domain episodes lifts stabilization immediately to \clLodoEightPct\% ($k=8$), \clLodoSixteenPct\% ($k=16$), and \clLodoSixtyPct\% ($k=60$).
+
+\subsection{The Signed 3-Regime ODE Order-Asymmetry Triad (3,600 Action Pairs)}
+
+Auditing sequential action order $u \to v$ versus $v \to u$ across all 240 RK4 episodes (1,200 ordered action pairs per domain; 3,600 total) against single-action benefit difference $r_\Delta = \Delta\mathcal{L}(v)-\Delta\mathcal{L}(u)$ reveals a crucial sign-gating correction to Wave~4's raw $R^2$ analysis. Because pure last-action recency overwrite ($\mathcal{L}(X_{u\to v}) \approx \mathcal{L}(X_v)$) requires \emph{negative} correlation $r = \operatorname{corr}(h, r_\Delta) < 0$, squaring \code{grid\_ode}'s strongly \emph{positive} correlation ($r = \wFiveGridR > 0$) misattributed \wFiveGridPrimacyPct\% of its variance to recency overwrite when $r > 0$ physically proves the exact opposite: \emph{first-action cliff primacy}, where applying the stabilizing action $u$ first prevents irreversible rotor/voltage collapse!
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Signed 3-Regime ODE Order-Asymmetry Triad across 240 RK4 Episodes (3,600 Ordered Action Pairs).} Sign-gated variance shares partition 100\% of sequential order asymmetry into recency overwrite, first-action cliff primacy, and nonlinear interaction hysteresis.}
+  \label{tab:ml_ode_triad}
+  \scriptsize
+  \setlength{\tabcolsep}{3.6pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.95cm}rrrrr>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Domain} & $r(h,r_\Delta)$ & \textbf{Recency} & \textbf{Primacy} & \textbf{Interact.} & \textbf{Non-Rec.} & \textbf{Physical Control Regime} \\
+    \midrule
+    \code{bio\_ode} & \wFiveBioR & \textbf{\wFiveBioRecencyPct\%} & \wFiveBioPrimacyPct\% & \wFiveBioInterPct\% & \wFiveBioNonRecPct\% & Overdamped recency overwrite \\
+    \code{service\_sim} & \wFiveSvcR & \wFiveSvcRecencyPct\% & \wFiveSvcPrimacyPct\% & \textbf{\wFiveSvcInterPct\%} & \wFiveSvcNonRecPct\% & Mixed queue hysteresis \\
+    \code{grid\_ode} & \textbf{\wFiveGridR} & \textbf{\wFiveGridRecencyPct\%} & \textbf{\wFiveGridPrimacyPct\%} & \textbf{\wFiveGridInterPct\%} & \textbf{\wFiveGridNonRecPct\%} & Irreversible cliff primacy \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+As summarized in Table~\ref{tab:ml_ode_triad} and Figure~\ref{fig:ml_wave5}b, sign gating cleanly separates all three domains into distinct physical control regimes: overdamped \code{bio\_ode} exhibits \wFiveBioRecencyPct\% recency overwrite (only \wFiveBioNonRecPct\% non-recency); queue-limited \code{service\_sim} splits \wFiveSvcRecencyPct\% recency and \wFiveSvcInterPct\% nonlinear interaction hysteresis; and underdamped \code{grid\_ode} exhibits literally \textbf{\wFiveGridRecencyPct\% recency overwrite} and \textbf{\wFiveGridNonRecPct\% total non-recency path dependence} (\wFiveGridPrimacyPct\% first-action cliff primacy plus \wFiveGridInterPct\% nonlinear cliff interaction).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig10_wild_cot_triad_and_dark_v2.pdf}
+  \caption{\textbf{Wave 5 Synthesis: Wild Free-Form CoT Bivectors, Signed 3-Regime ODE Triad, and 16-Pathway Dark-Proteome v2.} (a)~Wild template-free CoT rollouts and Wave~4 Steps~1--7 prefix truncation vs.\ adversarial \code{TF-IDF} and Parkinson's specificity controls. (b)~Sign-gated variance decomposition across 3,600 RK4 action pairs cleanly separating overdamped recency (\code{bio\_ode}), queue hysteresis (\code{service\_sim}), and first-action cliff primacy (\code{grid\_ode}). (c)~Companion 16-pathway biological dark-proteome convergence detailed in our computational biology manuscript.}
+  \label{fig:ml_wave5}
+\end{figure}

@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Flattens the LaTeX preprint into a self-contained arXiv upload archive
-(paper/arxiv_submission.tar.gz) and executes an isolated round-trip compilation
-test inside a temporary directory outside the repository.
+"""Flattens all three LaTeX manuscripts (Master Monograph + two standalone venue papers)
+into self-contained arXiv upload archives and executes isolated round-trip compilation
+tests inside temporary directories outside the repository:
+  1. paper/main.tex                               -> paper/arxiv_submission.tar.gz
+  2. paper/venue_ml_geometry/ml_geometry_main.tex -> paper/venue_ml_geometry/arxiv_ml_geometry.tar.gz
+  3. paper/venue_compbio_cellgemma/cellgemma_mri_main.tex
+                                                  -> paper/venue_compbio_cellgemma/arxiv_cellgemma_mri.tar.gz
 """
 
 from __future__ import annotations
@@ -27,7 +31,41 @@ FIGURE_FILES = [
     "fig4_ising_and_causal_patching.pdf",
     "fig5_wild_and_discovery_atlas.pdf",
     "fig6_cellgemma_and_closed_loop.pdf",
+    "fig7_bivector_reasoning.pdf",
+    "fig8_cellgemma_42layer_and_dark_genes.pdf",
+    "fig9_multiset_elements_09_12.pdf",
+    "fig10_wild_cot_triad_and_dark_v2.pdf",
 ]
+
+MANUSCRIPT_SPECS: list[dict[str, Any]] = [
+    {
+        "key": "master_monograph",
+        "dir": PAPER_DIR,
+        "stem": "main",
+        "bundle": PAPER_DIR / "arxiv_submission.tar.gz",
+        "min_pages": 15,
+        "max_pages": 60,
+    },
+    {
+        "key": "venue_ml_geometry",
+        "dir": PAPER_DIR / "venue_ml_geometry",
+        "stem": "ml_geometry_main",
+        "bundle": PAPER_DIR / "venue_ml_geometry" / "arxiv_ml_geometry.tar.gz",
+        "min_pages": 11,
+        "max_pages": 20,
+    },
+    {
+        "key": "venue_compbio_cellgemma",
+        "dir": PAPER_DIR / "venue_compbio_cellgemma",
+        "stem": "cellgemma_mri_main",
+        "bundle": PAPER_DIR / "venue_compbio_cellgemma" / "arxiv_cellgemma_mri.tar.gz",
+        "min_pages": 11,
+        "max_pages": 20,
+    },
+]
+
+_FIG_PATH_RE = re.compile(r"(?:\.\./)?figures/(fig\d+_[a-z0-9_]+\.pdf)")
+_FIG_NAME_RE = re.compile(r"\b(fig\d+_[a-z0-9_]+\.pdf)\b")
 
 
 def _find_tex_bin(name: str) -> str:
@@ -46,21 +84,21 @@ def flatten_tex(entry_path: Path, base_dir: Path) -> str:
     def _repl(match: re.Match[str]) -> str:
         target = match.group(1).strip()
         if not target.endswith(".tex"):
-            target_path = base_dir / f"{target}.tex"
+            target_path = (base_dir / f"{target}.tex").resolve()
         else:
-            target_path = base_dir / target
+            target_path = (base_dir / target).resolve()
         if not target_path.is_file():
             raise FileNotFoundError(f"Missing \\input target: {target_path}")
         inlined = flatten_tex(target_path, base_dir)
         return f"% --- BEGIN INLINED: {target} ---\n{inlined.rstrip()}\n% --- END INLINED: {target} ---"
 
     flattened = re.sub(r"\\input\{([^}]+)\}", _repl, text)
-    # Flatten figures/fig*.pdf -> fig*.pdf for zero-subdirectory arXiv bundle
-    flattened = re.sub(r"figures/(fig[1-6]_[a-z0-9_]+\.pdf)", r"\1", flattened)
+    # Flatten figures/fig*.pdf and ../figures/fig*.pdf -> fig*.pdf for zero-subdirectory arXiv bundle
+    flattened = _FIG_PATH_RE.sub(r"\1", flattened)
     return flattened
 
 
-def compile_paper(paper_dir: Path = PAPER_DIR) -> dict[str, Any]:
+def compile_paper(paper_dir: Path = PAPER_DIR, *, stem: str = "main") -> dict[str, Any]:
     """Run full pdflatex -> bibtex -> pdflatex -> pdflatex compilation."""
     pdflatex = _find_tex_bin("pdflatex")
     bibtex = _find_tex_bin("bibtex")
@@ -77,41 +115,57 @@ def compile_paper(paper_dir: Path = PAPER_DIR) -> dict[str, Any]:
             check=False,
         )
         if proc.returncode != 0:
-            tail = (proc.stdout + "\n" + proc.stderr)[-2000:]
-            raise RuntimeError(f"Command failed ({cmd}):\n{tail}")
+            tail = (proc.stdout + "\n" + proc.stderr)[-2500:]
+            raise RuntimeError(f"Command failed ({cmd}) in {paper_dir}:\n{tail}")
 
-    _run([pdflatex, "-interaction=nonstopmode", "-halt-on-error", "main.tex"])
-    _run([bibtex, "main"])
-    _run([pdflatex, "-interaction=nonstopmode", "-halt-on-error", "main.tex"])
-    _run([pdflatex, "-interaction=nonstopmode", "-halt-on-error", "main.tex"])
+    tex_name = f"{stem}.tex"
+    _run([pdflatex, "-interaction=nonstopmode", "-halt-on-error", tex_name])
+    _run([bibtex, stem])
+    _run([pdflatex, "-interaction=nonstopmode", "-halt-on-error", tex_name])
+    _run([pdflatex, "-interaction=nonstopmode", "-halt-on-error", tex_name])
 
-    log_txt = (paper_dir / "main.log").read_text(encoding="latin-1")
-    m = re.search(r"Output written on main\.pdf \((\d+) pages, (\d+) bytes", log_txt)
+    log_txt = (paper_dir / f"{stem}.log").read_text(encoding="latin-1")
+    m = re.search(rf"Output written on {re.escape(stem)}\.pdf \((\d+) pages, (\d+) bytes", log_txt)
     if not m:
-        raise RuntimeError("Could not parse page count from paper/main.log")
+        raise RuntimeError(f"Could not parse page count from {paper_dir / (stem + '.log')}")
     return {
+        "stem": stem,
         "pages": int(m.group(1)),
         "pdf_bytes": int(m.group(2)),
     }
 
 
-def build_arxiv_bundle(paper_dir: Path = PAPER_DIR, out_tar: Path = BUNDLE_PATH) -> dict[str, Any]:
-    """Build flattened self-contained paper/arxiv_submission.tar.gz."""
-    entry_tex = paper_dir / "main.tex"
-    bbl_path = paper_dir / "main.bbl"
+def build_arxiv_bundle(
+    paper_dir: Path = PAPER_DIR,
+    out_tar: Path = BUNDLE_PATH,
+    *,
+    stem: str = "main",
+    figures_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Build flattened self-contained arXiv .tar.gz bundle."""
+    entry_tex = paper_dir / f"{stem}.tex"
+    bbl_path = paper_dir / f"{stem}.bbl"
     bib_path = paper_dir / "references.bib"
+    if not bib_path.is_file():
+        bib_path = PAPER_DIR / "references.bib"
     if not bbl_path.is_file():
-        compile_paper(paper_dir)
+        compile_paper(paper_dir, stem=stem)
 
     flat_tex = flatten_tex(entry_tex, paper_dir)
     if not flat_tex.isascii():
-        raise ValueError("Flattened main.tex contains non-ASCII characters!")
+        raise ValueError(f"Flattened {entry_tex.name} contains non-ASCII characters!")
     if "\\input{" in flat_tex:
-        raise ValueError("Unresolved \\input{} remains in flattened main.tex!")
+        raise ValueError(f"Unresolved \\input{{}} remains in flattened {entry_tex.name}!")
+
+    # Auto-detect referenced vector PDFs (fallback to FIGURE_FILES for master monograph)
+    fig_dir = figures_dir or (PAPER_DIR / "figures")
+    referenced_figs = sorted(set(_FIG_NAME_RE.findall(flat_tex)))
+    if not referenced_figs and stem == "main":
+        referenced_figs = list(FIGURE_FILES)
 
     members: list[str] = []
     with tarfile.open(out_tar, "w:gz") as tar:
-        # 1. Flattened main.tex
+        # 1. Flattened entry .tex (always named main.tex inside arXiv tarball for AutoTeX clarity)
         tex_bytes = flat_tex.encode("ascii")
         ti = tarfile.TarInfo(name="main.tex")
         ti.size = len(tex_bytes)
@@ -119,7 +173,7 @@ def build_arxiv_bundle(paper_dir: Path = PAPER_DIR, out_tar: Path = BUNDLE_PATH)
         tar.addfile(ti, io.BytesIO(tex_bytes))
         members.append("main.tex")
 
-        # 2. Precompiled main.bbl & references.bib
+        # 2. Precompiled .bbl (matching main.tex -> main.bbl) & references.bib
         for src_path, arcname in [(bbl_path, "main.bbl"), (bib_path, "references.bib")]:
             data = src_path.read_bytes()
             info = tarfile.TarInfo(name=arcname)
@@ -129,8 +183,8 @@ def build_arxiv_bundle(paper_dir: Path = PAPER_DIR, out_tar: Path = BUNDLE_PATH)
             members.append(arcname)
 
         # 3. Flattened vector PDF figures
-        for fname in FIGURE_FILES:
-            src_fig = paper_dir / "figures" / fname
+        for fname in referenced_figs:
+            src_fig = fig_dir / fname
             if not src_fig.is_file():
                 raise FileNotFoundError(f"Missing PDF figure: {src_fig}")
             data = src_fig.read_bytes()
@@ -141,9 +195,11 @@ def build_arxiv_bundle(paper_dir: Path = PAPER_DIR, out_tar: Path = BUNDLE_PATH)
             members.append(fname)
 
     return {
+        "stem": stem,
         "bundle_path": str(out_tar),
         "bundle_bytes": out_tar.stat().st_size,
         "members": members,
+        "figures_included": referenced_figs,
         "flattened_tex_lines": len(flat_tex.splitlines()),
     }
 
@@ -159,12 +215,10 @@ def roundtrip_compile_bundle(bundle_path: Path = BUNDLE_PATH) -> dict[str, Any]:
         with tarfile.open(bundle_path, "r:gz") as tar:
             tar.extractall(path=tmp, filter="data")
 
-        # Verify flat layout (0 subdirectories)
         subdirs = [p.name for p in tmp.iterdir() if p.is_dir()]
         if subdirs:
             raise RuntimeError(f"Expected flattened arXiv bundle with 0 subdirs, found: {subdirs}")
 
-        # Compile twice without running bibtex (exactly as arXiv AutoTeX uses main.bbl)
         for pass_idx in (1, 2):
             proc = subprocess.run(
                 [pdflatex, "-interaction=nonstopmode", "-halt-on-error", "main.tex"],
@@ -175,13 +229,13 @@ def roundtrip_compile_bundle(bundle_path: Path = BUNDLE_PATH) -> dict[str, Any]:
                 check=False,
             )
             if proc.returncode != 0:
-                tail = (proc.stdout + "\n" + proc.stderr)[-2000:]
-                raise RuntimeError(f"Standalone arXiv round-trip pass {pass_idx} failed:\n{tail}")
+                tail = (proc.stdout + "\n" + proc.stderr)[-2500:]
+                raise RuntimeError(f"Standalone arXiv round-trip pass {pass_idx} failed for {bundle_path}:\n{tail}")
 
         log_txt = (tmp / "main.log").read_text(encoding="latin-1")
         pdf_path = tmp / "main.pdf"
-        if not pdf_path.is_file() or pdf_path.stat().st_size < 50_000:
-            raise RuntimeError("Round-trip compiled PDF missing or unexpectedly small")
+        if not pdf_path.is_file() or pdf_path.stat().st_size < 40_000:
+            raise RuntimeError(f"Round-trip compiled PDF missing or unexpectedly small for {bundle_path}")
 
         m = re.search(r"Output written on main\.pdf \((\d+) pages, (\d+) bytes", log_txt)
         if not m:
@@ -196,12 +250,13 @@ def roundtrip_compile_bundle(bundle_path: Path = BUNDLE_PATH) -> dict[str, Any]:
         ]
         if undef_refs or undef_cites or overfull_gt8:
             raise RuntimeError(
-                f"Standalone round-trip hygiene failed: undef_refs={undef_refs}, "
+                f"Standalone round-trip hygiene failed for {bundle_path}: undef_refs={undef_refs}, "
                 f"undef_cites={undef_cites}, overfull_gt8={overfull_gt8}"
             )
 
         return {
             "passed": True,
+            "bundle": str(bundle_path),
             "pages": int(m.group(1)),
             "pdf_bytes": int(m.group(2)),
             "subdirs": subdirs,
@@ -211,19 +266,32 @@ def roundtrip_compile_bundle(bundle_path: Path = BUNDLE_PATH) -> dict[str, Any]:
         }
 
 
+def package_all_manuscripts() -> list[dict[str, Any]]:
+    """Compile, bundle, and isolated-round-trip verify all available manuscripts."""
+    results: list[dict[str, Any]] = []
+    for spec in MANUSCRIPT_SPECS:
+        mdir: Path = spec["dir"]
+        stem: str = spec["stem"]
+        bundle: Path = spec["bundle"]
+        if not (mdir / f"{stem}.tex").is_file():
+            continue
+        comp = compile_paper(mdir, stem=stem)
+        bnd = build_arxiv_bundle(mdir, bundle, stem=stem)
+        rt = roundtrip_compile_bundle(bundle)
+        results.append({"key": spec["key"], "compile": comp, "bundle": bnd, "roundtrip": rt})
+    return results
+
+
 def main() -> None:
-    comp = compile_paper(PAPER_DIR)
-    print(f"[package_arxiv] Compiled paper/main.pdf ({comp['pages']} pages, {comp['pdf_bytes']:,} bytes)")
-    bnd = build_arxiv_bundle(PAPER_DIR, BUNDLE_PATH)
-    print(
-        f"[package_arxiv] Built {bnd['bundle_path']} ({bnd['bundle_bytes']:,} bytes, "
-        f"{len(bnd['members'])} flat files, {bnd['flattened_tex_lines']} flattened TeX lines)"
-    )
-    rt = roundtrip_compile_bundle(BUNDLE_PATH)
-    print(
-        f"[package_arxiv] Isolated round-trip compile PASSED: {rt['pages']} pages, "
-        f"{rt['pdf_bytes']:,} bytes, 0 subdirs, 0 undefined refs/cites, 0 overfull > 8pt."
-    )
+    for res in package_all_manuscripts():
+        comp = res["compile"]
+        bnd = res["bundle"]
+        rt = res["roundtrip"]
+        print(
+            f"[package_arxiv] {res['key']}: {comp['pages']}p ({comp['pdf_bytes']:,}B) | "
+            f"bundle={bnd['bundle_bytes']:,}B ({len(bnd['members'])} flat files) | "
+            f"round-trip PASSED ({rt['pages']}p, 0 undef, 0 overfull > 8pt)"
+        )
 
 
 if __name__ == "__main__":

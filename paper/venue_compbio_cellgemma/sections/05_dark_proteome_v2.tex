@@ -1,0 +1,72 @@
+\section{Non-Circular 3-Way Human Dark-Proteome Atlas (14 $\to$ 16 Split Pathways)}
+\label{sec:bio_dark}
+
+\subsection{Three Independent \code{LEACE}-Cleaned Views of \code{CellGemma-E4B}}
+
+Hundreds of canonical human protein-coding genes carry placeholder nomenclature (\code{C*orf*}, \code{FAM*}, \code{TMEM*}, \code{KIAA*}) with sparse functional annotation. To test whether \code{CellGemma-E4B} encodes reproducible, non-circular functional biology for these dark genes (\wFourDarkBroadN\ \code{dark\_broad} genes including \wFourDarkCorfN\ strict \code{C*orf*} open reading frames), we intersect independent Top-1 pathway centroid calls across \emph{three physically disjoint representations} of the model, each independently \code{LEACE}-cleaned ($\max\text{cov} \le 1.88\times 10^{-15}$) of baseline empirical TPMs, Tahoe mean perturbation delta, mitochondrial/ribosomal flags, norm, and symbol length, with strictly \emph{zero dark genes inside any reference centroid}:
+\begin{enumerate}
+  \item \textbf{View 1 (Static L0 $Z_{\mathrm{sig}}$, 128D):} Deconfounded static gene embedding geometry.
+  \item \textbf{View 2 (Deep PLE Crystal, L30--L41, 256D):} Averaged Per-Layer Embedding table strictly above the L23$\to$L24 KV-sharing crystallization boundary.
+  \item \textbf{View 3 (Live Strictly De-Texted Perturbation Matrix, 112 Conditions):} Vehicle-subtracted conditional log-odds shift matrix harvested across 120 de-texted MPS prompts (4 scRNA-calibrated human contexts $\times$ 28 pathway-spanning drugs/knockdowns + 2 vehicles, \code{cell\_name == ""}).
+\end{enumerate}
+
+\subsection{Pathway Decoupling Refinement (14 $\to$ \wFiveDarkNPaths\ Pathways) and \code{TMEM106B} Resolution}
+
+Wave~4's initial 14-pathway atlas achieved \wFourDarkBroadHits/\wFourDarkBroadN\ (\wFourDarkBroadPct\%, \wFourDarkBroadFold$\times$, $z=+\wFourDarkBroadZ$, $p=\wFourDarkBroadP$) on \code{dark\_broad} and \wFourDarkCorfHits/\wFourDarkCorfN\ (\wFourDarkCorfPct\%, \wFourDarkCorfFold$\times$, $z=+\wFourDarkCorfZ$, $p=\wFourDarkCorfP$) on strict \code{C*orf*} frames against 5,000 16-strata norm-conditioned permutations \citep{michaud2026manifold}, while permuted-label controls collapsed to \wFourDarkParkPct\%. However, an adversarial pathway audit revealed two centroid-definition confounds: (1)~\code{Lysosome\_Melanocyte\_GPNMB} mixed ubiquitous endolysosomal V-ATPase/hydrolase genes with neural-crest melanocyte lineage markers (\code{MITF}, \code{PMEL}, \code{TYR}), causing canonical lysosomal regulator \code{TMEM106B} (despite its \#1 live perturbation shifts under \code{Torin-1} and \code{Bafilomycin\_A1}) to be misassigned unanimously to \code{BMP\_SMAD}; and (2)~the 14-pathway reference set omitted a dedicated \code{Spliceosome\_RNA\_Processing} centroid.
+
+In Wave~5, we refine the non-dark reference atlas from 14 to \textbf{\wFiveDarkNPaths\ strictly orthogonal pathways} (\wFiveDarkRefN\ curated reference genes, chance \wFiveDarkChancePct\%, zero GPU minutes required). Specifically, we decouple \code{Lysosome\_Autophagy} (V-ATPase subunits \code{ATP6V0*} and \code{ATP6V1*}, \code{LAMP1/2}, \code{CLCN3/7}, \code{NPC1/2}, \code{TFEB}, \code{ATG}) from \code{Melanocyte\_Pigmentation} (\code{MITF}, \code{PMEL}, \code{TYR}, \code{TYRP1}, \code{DCT}, \code{MLANA}, \code{GPR143}, \code{OCA2}, \code{SLC45A2}, \code{SOX10}), and add a dedicated \code{Spliceosome\_RNA\_Processing} centroid (\code{SF3A/B}, \code{U2AF1/2}, \code{SRSF1--7}, \code{SNRPA--G}, \code{PRPF*}, \code{DHX*}, \code{HNRNP*}). Non-dark leave-one-gene-out accuracy remains strong across all three views (\wFiveDarkLooVOnePct\% View~1, \wFiveDarkLooVTwoPct\% View~2, \wFiveDarkLooVThreePct\% View~3 vs.\ \wFiveDarkChancePct\% chance).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{3-Way Dark-Proteome Convergence Across v1 (14 Pathways) and v2 (\wFiveDarkNPaths\ Split Pathways, 5,000 Norm-Strata Permutations).} Decoupling \code{Lysosome\_Autophagy}, \code{Melanocyte\_Pigmentation}, and \code{Spliceosome\_RNA\_Processing} strengthens strict \code{C*orf*} enrichment from \wFourDarkCorfFold$\times$ to \wFiveDarkCorfFold$\times$ while holding permuted-label controls at \wFiveDarkParkPct\%.}
+  \label{tab:bio_dark_v2}
+  \footnotesize
+  \setlength{\tabcolsep}{4.0pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.15cm}rrrrr@{}}
+    \toprule
+    \textbf{Atlas Version \& Dark-Gene Cohort} & \textbf{Unanimous} & \textbf{Rate} & \textbf{Fold} & \textbf{$z$-Score} & \textbf{5k-Perm $p$} \\
+    \midrule
+    v1 (14-pw) \code{dark\_broad} ($N=\wFourDarkBroadN$) & \wFourDarkBroadHits/\wFourDarkBroadN & \wFourDarkBroadPct\% & \wFourDarkBroadFold$\times$ & $+\wFourDarkBroadZ$ & $\wFourDarkBroadP$ \\
+    v1 (14-pw) \code{C*orf*}-only ($N=\wFourDarkCorfN$) & \wFourDarkCorfHits/\wFourDarkCorfN & \wFourDarkCorfPct\% & \wFourDarkCorfFold$\times$ & $+\wFourDarkCorfZ$ & $\wFourDarkCorfP$ \\
+    \midrule
+    \textbf{v2 (\wFiveDarkNPaths-pw) \code{dark\_broad} ($N=\wFourDarkBroadN$)} & \textbf{\wFiveDarkBroadHits/\wFourDarkBroadN} & \textbf{\wFiveDarkBroadPct\%} & \textbf{\wFiveDarkBroadFold$\times$} & \textbf{$+\wFiveDarkBroadZ$} & $\mathbf{\wFiveDarkBroadP}$ \\
+    \textbf{v2 (\wFiveDarkNPaths-pw) \code{C*orf*}-only ($N=\wFourDarkCorfN$)} & \textbf{\wFiveDarkCorfHits/\wFourDarkCorfN} & \textbf{\wFiveDarkCorfPct\%} & \textbf{\wFiveDarkCorfFold$\times$} & \textbf{$+\wFiveDarkCorfZ$} & $\mathbf{\wFiveDarkCorfP}$ \\
+    Permuted-Label Parkinson's Control (v2) & --- & \wFiveDarkParkPct\% & --- & --- & Null floor \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Table~\ref{tab:bio_dark_v2} and Figure~\ref{fig:bio_wave5}c highlight four biological findings of the 16-pathway v2 split: (1)~strict \code{C*orf*} enrichment strengthens from \wFourDarkCorfFold$\times$ ($z=+\wFourDarkCorfZ$) to \textbf{\wFiveDarkCorfFold$\times$} (\wFiveDarkCorfHits/\wFourDarkCorfN, $z=+\wFiveDarkCorfZ$, $p=\wFiveDarkCorfP$) while \code{dark\_broad} retains \wFiveDarkBroadFold$\times$ (\wFiveDarkBroadHits/\wFourDarkBroadN, $z=+\wFiveDarkBroadZ$, $p=\wFiveDarkBroadP$); (2)~decoupling \code{Lysosome\_Autophagy} immediately flips \code{TMEM106B}'s deep PLE crystal (View~2) from \code{BMP\_SMAD} directly into \code{Lysosome\_Autophagy}, breaking the false v1 unanimity; (3)~blind positive controls \code{TMEM14C} (\code{OXPHOS}, inner-membrane heme transporter), \code{TMEM258} (\code{OXPHOS}), \code{TMEM140} (\code{Interferon\_ISG}, antiviral restriction factor), and \code{TMEM158} (\code{MMP\_ADAM\_ECM}) hold rock-solid 3-way unanimity alongside \wFiveDarkCorfHits\ uncharacterized \code{C*orf*} leads (\code{C19ORF53}, \code{C4ORF33}, \code{C17ORF58}, \code{C9ORF78}, \code{C6ORF226}, \code{C19ORF33}, plus \wFiveDarkMelHits\ new \code{Melanocyte\_Pigmentation} \code{C*orf*} hits: \code{C20ORF203}, \code{C4ORF51}, \code{C2ORF15}); and (4)~we candidly note boundary sensitivities---in 16-pathway v2, \code{C19ORF85} retains \code{OXPHOS} in Views~1--2 while shifting to \code{Spliceosome\_RNA\_Processing} in View~3, and spliceosomal \code{C9ORF78} still co-clusters with \code{OXPHOS} inside CellGemma's manifold, underscoring why all computational nominations require prospective CRISPRi falsification.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Selected 16-Pathway Dark-Proteome v2 Unanimous Nominations, Blind Positive Controls, and Candid Boundary Spotlights.} All pathway centroids are strictly dark-free; View~1 (L0 $Z_{\mathrm{sig}}$), View~2 (Deep PLE L30--L41), and View~3 (120 live de-texted perturbations) are independently \code{LEACE}-cleaned.}
+  \label{tab:bio_dark_spotlights}
+  \scriptsize
+  \setlength{\tabcolsep}{3.6pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Dark Gene} & \textbf{16-Pathway v2 Call} & \textbf{Tier / Status} & \textbf{Mechanistic Significance \& Experimental Check} \\
+    \midrule
+    \code{TMEM14C} & \code{OXPHOS} (3/3) & Blind pos.\ control & Known inner-mitochondrial heme/protoporphyrin transporter; benchmark anchor in Protocol~2A. \\
+    \code{TMEM258} & \code{OXPHOS} (3/3) & Blind pos.\ control & Endoplasmic-reticulum/mitochondrial stress homeostasis factor; unanimous across v1 and v2. \\
+    \code{TMEM140} & \code{Interferon\_ISG} (3/3) & Blind pos.\ control & Known antiviral restriction factor; serves as off-pathway specificity control in Protocol~2A. \\
+    \code{TMEM158} & \code{MMP\_ADAM\_ECM} (3/3) & Unanimous broad & Ras-induced extracellular matrix remodeling marker; stable across 14- and 16-pathway splits. \\
+    \midrule
+    \code{C19ORF53} & \code{OXPHOS} (3/3) & Lead \code{C*orf*} & Top uncharacterized \code{OXPHOS} nomination (Protocol~2A dual-guide CRISPRi Seahorse OCR). \\
+    \code{C19ORF33} & \code{OXPHOS} (3/3) & Lead \code{C*orf*} & Unanimous \code{OXPHOS} frame; paired with \code{C19ORF53} for glucose vs.\ galactose synthetic lethality. \\
+    \code{C4ORF33}, \code{C17ORF58}, \code{C6ORF226} & \code{Interferon\_\allowbreak ISG} / \code{Cell\_\allowbreak Cycle} / \code{Antigen\_\allowbreak Pres.} (3/3) & Unanimous \code{C*orf*} & Hold 3-way convergence after adding \code{Spliceosome\_\allowbreak RNA\_\allowbreak Processing} and splitting lysosome/melanocyte. \\
+    \code{C20ORF203}, \code{C4ORF51}, \code{C2ORF15} & \code{Melanocyte\_\allowbreak Pigmentation} (3/3) & New v2 \code{C*orf*} & Newly uncovered (\wFiveDarkMelHits\ frames) once \code{Melanocyte\_\allowbreak Pigmentation} is decoupled from \code{Lysosome\_\allowbreak Autophagy}. \\
+    \midrule
+    \code{TMEM106B} & V2 \code{Lysosome\_\allowbreak Autophagy} & Resolved v1 bias & Decoupling immediately resolves Deep PLE (View~2) from v1's false \code{BMP\_SMAD} call into \code{Lysosome\_\allowbreak Autophagy} (Protocol~2B). \\
+    \code{C19ORF85}, \code{C9ORF78} & V1/V2 \code{OXPHOS}; V3 split & Candid boundary & \code{C19ORF85} shifts to \code{Spliceosome} in View~3; \code{C9ORF78} co-clusters with \code{OXPHOS}, illustrating need for wet-lab CRISPRi. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig10_wild_cot_triad_and_dark_v2.pdf}
+  \caption{\textbf{Wave 5 Synthesis: 16-Pathway Split Dark-Proteome v2 and Signed \code{bio\_ode} Kinetics.} Panel~(c) quantifies 3-way convergence across all \wFiveDarkNPaths\ orthogonal pathways against 5,000 norm-strata permutations (strict \code{C*orf*} \wFiveDarkCorfFold$\times$, $p=\wFiveDarkCorfP$, \code{TMEM106B} deep PLE resolved to \code{Lysosome\_Autophagy}); Panel~(b) contrasts overdamped \code{bio\_ode} recency (\wFiveBioRecencyPct\%) against irreversible cliff primacy (\code{grid\_ode}); Panel~(a) summarizes the companion reasoning-bivector benchmark.}
+  \label{fig:bio_wave5}
+\end{figure}

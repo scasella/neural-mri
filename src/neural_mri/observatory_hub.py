@@ -30,7 +30,12 @@ from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
-from neural_mri.wave3_archives import verify_all_14_archives, verify_all_15_archives
+from neural_mri.wave3_archives import (
+    verify_all_14_archives,
+    verify_all_15_archives,
+    verify_all_16_archives,
+    verify_all_17_archives,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 STATIC_DIR = Path(__file__).resolve().parent / "server" / "static"
@@ -367,7 +372,13 @@ class CachedTelescopeRuntime:
 # ---------------------------------------------------------------------------
 
 
-def _render_hub_html(manifest: dict[str, Any], archive_info: dict[str, Any], mounted: list[str]) -> str:
+def _render_hub_html(
+    manifest: dict[str, Any],
+    archive_info: dict[str, Any],
+    mounted: list[str],
+    archive_info_16: dict[str, Any] | None = None,
+    archive_info_17: dict[str, Any] | None = None,
+) -> str:
     v23 = manifest.get("v23_mri", {})
     tel = manifest.get("concept_telescope", {})
     ast_m = manifest.get("distill_ast", {})
@@ -378,6 +389,20 @@ def _render_hub_html(manifest: dict[str, Any], archive_info: dict[str, Any], mou
         f"{archive_info['manifests_verified']}/{archive_info['manifests_total']} SHA-256 Archives Intact "
         f"({archive_info['files_verified']} files)"
     )
+    arch16_badge = ""
+    if archive_info_16 and archive_info_16.get("all_intact"):
+        a16_txt = (
+            f"{archive_info_16['manifests_verified']}/{archive_info_16['manifests_total']} SHA-256 Archives Intact "
+            f"({archive_info_16['total_files_verified']} files)"
+        )
+        arch16_badge = f'<span class="pill" id="archive16Badge" style="border-color:rgba(129,140,248,0.55);color:var(--indigo);background:rgba(129,140,248,0.14);">{escape(a16_txt)}</span>'
+    arch17_badge = ""
+    if archive_info_17 and archive_info_17.get("all_intact"):
+        a17_txt = (
+            f"{archive_info_17['manifests_verified']}/{archive_info_17['manifests_total']} SHA-256 Archives Intact "
+            f"({archive_info_17['total_files_verified']} files)"
+        )
+        arch17_badge = f'<span class="pill" id="archive17Badge" style="border-color:rgba(45,212,191,0.75);color:var(--teal);background:rgba(13,148,136,0.22);">{escape(a17_txt)}</span>'
 
     return f"""<!doctype html>
 <html lang="en">
@@ -475,8 +500,14 @@ def _render_hub_html(manifest: dict[str, Any], archive_info: dict[str, Any], mou
       <a class="nav-btn" href="/cellgemma" style="border-color:rgba(45,212,191,0.55);color:var(--teal);">CellGemma MRI</a>
       <a class="nav-btn" href="/wild-postmortems" style="border-color:rgba(251,191,36,0.45);color:var(--amber);">Wild Postmortems</a>
       <a class="nav-btn" href="/closed-loop-sim" style="border-color:rgba(129,140,248,0.55);color:var(--indigo);">Closed-Loop Sim</a>
+      <a class="nav-btn" href="/bivector-reasoning" style="border-color:rgba(96,165,250,0.55);color:var(--blue);">Bivector Lab</a>
+      <a class="nav-btn" href="/dark-proteome" style="border-color:rgba(45,212,191,0.55);color:var(--teal);">Dark Proteome</a>
+      <a class="nav-btn" href="/periodic-table-v4" style="border-color:rgba(251,191,36,0.55);color:var(--amber);">Elements 09–12</a>
+      <a class="nav-btn" href="/wave5-synthesis" style="border-color:rgba(45,212,191,0.75);color:var(--teal);">Wave 5 Suite</a>
       <span class="pill gpu" id="gpuBadge">0 GPU Weights Loaded</span>
       <span class="pill" id="archiveBadge">{escape(arch_status)}</span>
+      {arch16_badge}
+      {arch17_badge}
     </nav>
   </header>
 
@@ -585,6 +616,42 @@ def _render_hub_html(manifest: dict[str, Any], archive_info: dict[str, Any], mou
           <p>Executable RK4 tournament across bio_ode, grid_ode, and service_sim: P5 LEACE + M_ctx vs. Static Ising &amp; Context-Free baselines, isotropic skew null, Fig. 37 reserve cliffs &amp; LODO calibration.</p>
         </div>
         <div class="foot"><span>240 RK4 Episodes · 5 Policies · LODO Curve</span><span>Open →</span></div>
+      </a>
+    </section>
+
+    <h3 class="section-title">Wave 4 Structural Discovery Cockpits (Zero-GPU · 3 Species · Manifest #16)</h3>
+    <section class="cockpit-grid" id="wave4Grid">
+      <a class="cockpit-card" href="/bivector-reasoning" style="border-color:rgba(96,165,250,0.55);">
+        <div>
+          <h3>Campaign A · Exterior Bivector Reasoning Lab</h3>
+          <p>28-plane spherical Lévy-area conservation across 2,798 CMV trajectories (+38.9σ / +45.3σ vs conditional scramble nulls), Top-4 orbital debate cards, closing-state sufficiency clean null, and 7-wt CoT loop-closure transfer.</p>
+        </div>
+        <div class="foot"><span>CMV 28 Planes + CoT OPTIMA/Parkinson's</span><span>Open →</span></div>
+      </a>
+      <a class="cockpit-card" href="/dark-proteome" style="border-color:rgba(45,212,191,0.55);">
+        <div>
+          <h3>Campaign B · 42-Layer CellGemma &amp; Dark-Proteome Encyclopedia</h3>
+          <p>42×42 PLE crystallization (56.5× L23→L24 KV-sharing jump, L35 peak), 42-layer MHA Block-Ising Mantel flip, Top-K Clifford null trap (0/144 survive), and searchable 3-way unanimous human dark-proteome encyclopedia.</p>
+        </div>
+        <div class="foot"><span>42-Layer Phase Diagram · 22 Dark Leads</span><span>Open →</span></div>
+      </a>
+      <a class="cockpit-card" href="/periodic-table-v4" style="border-color:rgba(251,191,36,0.55);">
+        <div>
+          <h3>Campaign C · 3-Species Multiset Elements 09–12 &amp; Hysteresis</h3>
+          <p>Qwen3 × Granite × Gemma4 multiset CCA across Study 5 and expanded N=520 post-cutoff wild postmortems (sub-source R² &lt; 1e-10), continuous Elements 09–12, and overdamped recency-overwrite audit.</p>
+        </div>
+        <div class="foot"><span>3-Species Bridges · E09–E12 · 240 ODEs</span><span>Open →</span></div>
+      </a>
+    </section>
+
+    <h3 class="section-title">Wave 5 Publication Hardening &amp; Venue Two-Paper Suite (Zero-GPU · Manifest #17)</h3>
+    <section class="cockpit-grid" id="wave5Grid">
+      <a class="cockpit-card" href="/wave5-synthesis" style="border-color:rgba(45,212,191,0.75);">
+        <div>
+          <h3>Wave 5 Synthesis · Wild Free-Form CoT, Signed ODE Triad &amp; 16-Pathway Dark-Proteome v2</h3>
+          <p>Authentic template-free Qwen3 × Granite CoT rollouts vs. adversarial TF-IDF &amp; Wild Parkinson's, sign-gated 3-regime ODE primacy/recency triad, 16-pathway split Dark-Proteome v2, pre-registered wet-lab protocols, and two standalone venue manuscripts.</p>
+        </div>
+        <div class="foot"><span>Fig 10 · 17/17 Archives · 3 Compiled PDFs</span><span>Open →</span></div>
       </a>
     </section>
 
@@ -817,6 +884,301 @@ def _render_closed_loop_sim_html(tourney: dict[str, Any]) -> str:
 </main></body></html>"""
 
 
+def _render_bivector_reasoning_html(camp_a: dict[str, Any], cards: dict[str, Any]) -> str:
+    a1 = camp_a.get("track_a1_cmv_bivectors", {})
+    a2 = camp_a.get("track_a2_cot_bivectors", {})
+    s7 = a1.get("s7_spherical_conservation", {})
+    op0 = a1.get("op0_fixed_endpoint_conservation", {})
+    ev2 = a2.get("evaluation", {})
+    cmp = a1.get("persuasion_dissociation_and_trilinear_torque", {}).get("combined_vs_closing_all418", {})
+    plane_rows = "".join(
+        f"<tr><td class='mono'>{escape(str(c['plane_name']))}</td>"
+        f"<td class='mono'>{float(c['heldout_r_qg_s7']):.4f}</td>"
+        f"<td class='mono'>{float(c['heldout_r_qg_op0']):.4f}</td>"
+        f"<td><strong>+CW</strong> {escape(str(c['clockwise_exemplars'][0]['opening_snippet'])[:135])}...<br>"
+        f"<strong>−CCW</strong> {escape(str(c['counterclockwise_exemplars'][0]['opening_snippet'])[:135])}...</td></tr>"
+        for c in cards.get("top_4_plane_cards", [])[:4]
+    )
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bivector Reasoning Lab · Unified Hub</title>
+<style>
+  body {{ margin:0; font-family:'Inter',-apple-system,sans-serif; background:#0b1120; color:#f1f5f9; }}
+  header {{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:14px 24px; background:#111827; border-bottom:1px solid #24324a; }}
+  a.nav {{ color:#60a5fa; text-decoration:none; font-size:13px; font-weight:600; padding:6px 10px; border:1px solid #24324a; border-radius:7px; }}
+  main {{ max-width:1220px; margin:0 auto; padding:24px; }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:16px 0 22px; }}
+  .card {{ background:#162033; border:1px solid #24324a; border-radius:10px; padding:14px; }}
+  .card span {{ display:block; font-size:11px; color:#94a3b8; text-transform:uppercase; }}
+  .card b {{ display:block; font-size:20px; margin-top:4px; font-family:ui-monospace,monospace; color:#60a5fa; }}
+  .img-box {{ background:#fff; border-radius:10px; padding:12px; margin:18px 0; }}
+  .img-box img {{ width:100%; height:auto; display:block; }}
+  table {{ width:100%; border-collapse:collapse; background:#162033; border:1px solid #24324a; border-radius:10px; overflow:hidden; font-size:13px; }}
+  th, td {{ padding:10px 12px; border-bottom:1px solid #24324a; text-align:left; vertical-align:top; }}
+  th {{ background:#1c283e; color:#94a3b8; font-size:11px; text-transform:uppercase; }}
+  .mono {{ font-family:ui-monospace,monospace; color:#2dd4bf; font-weight:700; }}
+</style></head><body>
+<header>
+  <div><strong>Wave 4 Campaign A · Exterior Bivector Conservation &amp; CoT Loop-Closure Lab</strong></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a class="nav" href="/">← Unified Hub</a>
+    <a class="nav" href="/belief-kinematics">Belief Kinematics</a>
+    <a class="nav" href="/dark-proteome">Dark Proteome</a>
+    <a class="nav" href="/periodic-table-v4">Elements 09–12</a>
+  </div>
+</header>
+<main>
+  <p style="color:#94a3b8;">Gauge-invariant spherical Lévy-area bivectors across 2,798 CMV trajectories and 240+120 multi-step CoT traces (Qwen3-4B L20 × Granite-3.1-2B L22).</p>
+  <div class="grid">
+    <div class="card"><span>CMV S^7 Mean r_QG (z)</span><b>{float(s7.get('mean_r_qg', 0.0)):.4f} (+{float(s7.get('mean_r_z_score', 0.0)):.1f}σ)</b></div>
+    <div class="card"><span>OP0 Fixed-Endpoint (z)</span><b>{float(op0.get('mean_r_qg', 0.0)):.4f} (+{float(op0.get('mean_r_z_score', 0.0)):.1f}σ)</b></div>
+    <div class="card"><span>CMV Δ Dissociation Lift</span><b style="color:#fbbf24;">{float(cmp.get('lift_pp', 0.0)):+.2f} pp (p={float(cmp.get('p_mcnemar_two_sided', 1.0)):.2f})</b></div>
+    <div class="card"><span>CoT OPTIMA Cons / Park</span><b style="color:#34d399;">{float(ev2.get('optima_combined_60pairs', {}).get('consensus', {}).get('win_rate', 0.0))*100:.1f}% / {float(ev2.get('parkinsons_verbose_vs_terse_60', {}).get('consensus', {}).get('win_rate', 0.0))*100:.1f}%</b></div>
+  </div>
+  <div class="img-box"><img src="/api/bivector-reasoning/figure" alt="Figure 7: Exterior Bivector Conservation and CoT Loop-Closure Transfer" /></div>
+  <h3>Top-4 Conserved CMV Orbital Debate Planes (Matched-Chirality Exemplars)</h3>
+  <table><thead><tr><th>Plane</th><th>S^7 r_QG</th><th>OP0 r_QG</th><th>Opposite-Chirality Exemplars</th></tr></thead><tbody>{plane_rows}</tbody></table>
+</main></body></html>"""
+
+
+def _render_dark_proteome_html(camp_b: dict[str, Any], enc: dict[str, Any]) -> str:
+    b1 = camp_b.get("track_b1_42layer_circuits", {})
+    b2 = camp_b.get("track_b2_dark_proteome", {})
+    ple = b1.get("ple_crystallization", {})
+    mha = b1.get("mha_block_ising_transport", {})
+    tor = b1.get("clifford_torus_topk_null_audit", {})
+    cb = b2.get("dark_broad_convergence", {})
+    cc = b2.get("dark_corf_only_convergence", {})
+    entries = enc.get("entries", [])
+    rows_html = "".join(
+        f"<tr data-gene='{escape(str(e['gene']).lower())}' data-path='{escape(str(e['assigned_pathway']).lower())}' data-corf='{'yes' if e['is_c_orf'] else 'no'}'>"
+        f"<td class='mono'>{int(e['rank'])}</td>"
+        f"<td><strong>{escape(str(e['gene']))}</strong>{' <span class=\"tag\">C*orf*</span>' if e['is_c_orf'] else ''}</td>"
+        f"<td>{escape(str(e['assigned_pathway']))}</td>"
+        f"<td class='mono'>{float(e['consensus_z_geomean']):.3f}</td>"
+        f"<td class='mono'>{float(e['v1_static_l0_z']):.2f} / {float(e['v2_deep_ple_z']):.2f} / {float(e['v3_live_pert_z']):.2f}</td>"
+        f"<td class='mono'>B{int(e['primary_bsf_block'])}</td>"
+        f"<td>{escape(', '.join(n['gene'] for n in e['nearest_annotated_neighbors'][:3]))}</td>"
+        f"<td><small>{escape(str(e['wetlab_validation_prediction']))}</small></td></tr>"
+        for e in entries
+    )
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CellGemma 42-Layer &amp; Dark-Proteome Encyclopedia · Unified Hub</title>
+<style>
+  body {{ margin:0; font-family:'Inter',-apple-system,sans-serif; background:#0b1120; color:#f1f5f9; }}
+  header {{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:14px 24px; background:#111827; border-bottom:1px solid #24324a; }}
+  a.nav {{ color:#60a5fa; text-decoration:none; font-size:13px; font-weight:600; padding:6px 10px; border:1px solid #24324a; border-radius:7px; }}
+  main {{ max-width:1260px; margin:0 auto; padding:24px; }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:16px 0 22px; }}
+  .card {{ background:#162033; border:1px solid #24324a; border-radius:10px; padding:14px; }}
+  .card span {{ display:block; font-size:11px; color:#94a3b8; text-transform:uppercase; }}
+  .card b {{ display:block; font-size:19px; margin-top:4px; font-family:ui-monospace,monospace; color:#2dd4bf; }}
+  .img-box {{ background:#fff; border-radius:10px; padding:12px; margin:18px 0; }}
+  .img-box img {{ width:100%; height:auto; display:block; }}
+  input.filter {{ padding:8px 12px; border-radius:8px; border:1px solid #24324a; background:#162033; color:#f1f5f9; width:320px; margin-bottom:12px; }}
+  table {{ width:100%; border-collapse:collapse; background:#162033; border:1px solid #24324a; border-radius:10px; overflow:hidden; font-size:12.5px; }}
+  th, td {{ padding:9px 10px; border-bottom:1px solid #24324a; text-align:left; vertical-align:top; }}
+  th {{ background:#1c283e; color:#94a3b8; font-size:11px; text-transform:uppercase; }}
+  .mono {{ font-family:ui-monospace,monospace; color:#2dd4bf; font-weight:700; }}
+  .tag {{ background:#0d9488; color:#fff; font-size:10px; padding:2px 5px; border-radius:4px; margin-left:4px; }}
+</style></head><body>
+<header>
+  <div><strong>Wave 4 Campaign B · 42-Layer CellGemma Circuits &amp; 3-Way Dark-Proteome Encyclopedia</strong></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a class="nav" href="/">← Unified Hub</a>
+    <a class="nav" href="/cellgemma">CellGemma MRI</a>
+    <a class="nav" href="/bivector-reasoning">Bivector Lab</a>
+    <a class="nav" href="/periodic-table-v4">Elements 09–12</a>
+  </div>
+</header>
+<main>
+  <p style="color:#94a3b8;">Zero-download 42-layer PLE/MHA circuit phase diagram, Top-K Clifford Torus null audit, and non-circular 3-way unanimous Dark-Proteome Encyclopedia (120 strictly de-texted live MPS perturbations).</p>
+  <div class="grid">
+    <div class="card"><span>PLE L23→L24 Crystal Jump</span><b>{float(ple.get('jump_ratio_l23_24_vs_l21_22', 0.0)):.1f}× ({float(ple.get('adj_rsa_l23_to_l24', 0.0)):.3f})</b></div>
+    <div class="card"><span>MHA W_VO Peak vs Flip</span><b>L{int(mha.get('peak_positive_layer', 22))} ({float(mha.get('peak_positive_r', 0.0)):+.3f}) / L{int(mha.get('min_layer_forecast_regime', 40))} ({float(mha.get('min_r_forecast_regime', 0.0)):+.3f})</b></div>
+    <div class="card"><span>Clifford Top-K Cond Null</span><b style="color:#fbbf24;">{int(tor.get('qwen3_telescope_4b', {}).get('n_surviving_cond_fdr05', 0))}/16 Q3 · {int(tor.get('cellgemma_gene_blocks', {}).get('n_surviving_cond_fdr05', 0))}/128 CG</b></div>
+    <div class="card"><span>3-Way Dark Broad / C*orf*</span><b style="color:#34d399;">{int(cb.get('n_3way_unanimous', 0))}/{int(cb.get('n_genes', 675))} ({float(cb.get('three_way_unanimous', {}).get('fold_enrichment', 0.0)):.1f}×) · {int(cc.get('n_3way_unanimous', 0))}/{int(cc.get('n_genes', 218))}</b></div>
+  </div>
+  <div class="img-box"><img src="/api/dark-proteome/figure" alt="Figure 8: CellGemma 42-Layer Phase Diagram and 3-Way Dark-Proteome Convergence" /></div>
+  <h3>Searchable 3-Way Unanimous Dark-Proteome Catalog ({len(entries)} Entries)</h3>
+  <input class="filter" id="darkSearch" placeholder="Filter by gene (e.g. C19ORF, TMEM) or pathway..." oninput="filterDark()" />
+  <table id="darkTable"><thead><tr><th>#</th><th>Gene</th><th>Assigned Pathway</th><th>Geom z</th><th>V1 / V2 / V3 z</th><th>BSF</th><th>L0 Neighbors</th><th>Wet-Lab Validation Assay</th></tr></thead><tbody>{rows_html}</tbody></table>
+  <script>
+    function filterDark() {{
+      const q = document.getElementById('darkSearch').value.toLowerCase();
+      document.querySelectorAll('#darkTable tbody tr').forEach(tr => {{
+        const match = !q || tr.dataset.gene.includes(q) || tr.dataset.path.includes(q) || (q === 'corf' && tr.dataset.corf === 'yes');
+        tr.style.display = match ? '' : 'none';
+      }});
+    }}
+  </script>
+</main></body></html>"""
+
+
+def _render_periodic_table_v4_html(camp_c: dict[str, Any]) -> str:
+    stats = camp_c.get("corpus_v2_stats", {})
+    s5 = camp_c.get("study5_3species_quotient_anchor", {}).get("optima_128_evaluation", {})
+    p5 = camp_c.get("elements_09_12_p_perp_5d", {})
+    amb = camp_c.get("elements_09_12_ambient_nonmeadows", {})
+    rec = camp_c.get("overdamped_recency_overwrite_audit", {}).get("domains", {})
+    show = p5 if int(p5.get("n_promoted", 0)) >= int(amb.get("n_promoted", 0)) else amb
+    el_rows = "".join(
+        f"<tr><td class='mono'>{escape(str(e['element_code']))}</td>"
+        f"<td><strong>{'PROMOTED' if e['promoted'] else 'CANDIDATE/NULL'}</strong></td>"
+        f"<td class='mono'>{float(e['bridges']['q_vs_gr']['post_r']):.3f} / {float(e['bridges']['q_vs_ge']['post_r']):.3f} / {float(e['bridges']['gr_vs_ge']['post_r']):.3f}</td>"
+        f"<td class='mono'>{float(e['pole_industry_entropy']['mean']):.3f}</td>"
+        f"<td class='mono'>{float(e['post_subsource_r2_max']):.1e}</td>"
+        f"<td><small><strong>+</strong> {escape(str(e['positive_pole_exemplars'][0]['title'])[:90])}<br><strong>−</strong> {escape(str(e['negative_pole_exemplars'][0]['title'])[:90])}</small></td></tr>"
+        for e in show.get("elements", [])
+    )
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Periodic Table Wave 4 (Elements 09–12) · Unified Hub</title>
+<style>
+  body {{ margin:0; font-family:'Inter',-apple-system,sans-serif; background:#0b1120; color:#f1f5f9; }}
+  header {{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:14px 24px; background:#111827; border-bottom:1px solid #24324a; }}
+  a.nav {{ color:#60a5fa; text-decoration:none; font-size:13px; font-weight:600; padding:6px 10px; border:1px solid #24324a; border-radius:7px; }}
+  main {{ max-width:1240px; margin:0 auto; padding:24px; }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:16px 0 22px; }}
+  .card {{ background:#162033; border:1px solid #24324a; border-radius:10px; padding:14px; }}
+  .card span {{ display:block; font-size:11px; color:#94a3b8; text-transform:uppercase; }}
+  .card b {{ display:block; font-size:19px; margin-top:4px; font-family:ui-monospace,monospace; color:#fbbf24; }}
+  .img-box {{ background:#fff; border-radius:10px; padding:12px; margin:18px 0; }}
+  .img-box img {{ width:100%; height:auto; display:block; }}
+  table {{ width:100%; border-collapse:collapse; background:#162033; border:1px solid #24324a; border-radius:10px; overflow:hidden; font-size:12.5px; }}
+  th, td {{ padding:9px 11px; border-bottom:1px solid #24324a; text-align:left; vertical-align:top; }}
+  th {{ background:#1c283e; color:#94a3b8; font-size:11px; text-transform:uppercase; }}
+  .mono {{ font-family:ui-monospace,monospace; color:#2dd4bf; font-weight:700; }}
+</style></head><body>
+<header>
+  <div><strong>Wave 4 Campaign C · 3-Species Multiset Periodic Table Expansion (Elements 09–12) &amp; Hysteresis</strong></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a class="nav" href="/">← Unified Hub</a>
+    <a class="nav" href="/periodic-table">Periodic Table (v1.1)</a>
+    <a class="nav" href="/wild-postmortems">Wild v1</a>
+    <a class="nav" href="/closed-loop-sim">Closed-Loop Sim</a>
+  </div>
+</header>
+<main>
+  <p style="color:#94a3b8;">True 3-species multiset CCA (Qwen3-4B L20 × Granite-3.1-2B L22 × Gemma4/CellGemma-E4B L23) on N={int(stats.get('n_total', 520))} authentic public incidents ({int(stats.get('n_post_cutoff', 0))} post-cutoff) with 2-stage sub-source erasure (R² &lt; 1e-10).</p>
+  <div class="grid">
+    <div class="card"><span>Wild v2 Corpus (Post-Cutoff)</span><b>N={int(stats.get('n_total', 520))} ({float(stats.get('post_cutoff_fraction', 0.0))*100:.1f}%)</b></div>
+    <div class="card"><span>Study 5 3-Species Twin Top-1</span><b style="color:#34d399;">{float(s5.get('twin_noncs_to_optima_top1', 0.0))*100:.1f}% (Top-3 {float(s5.get('twin_noncs_to_optima_top3', 0.0))*100:.1f}%)</b></div>
+    <div class="card"><span>Promoted Elements (P5 / Amb)</span><b>{int(p5.get('n_promoted', 0))}/4 · {int(amb.get('n_promoted', 0))}/4</b></div>
+    <div class="card"><span>bio_ode Recency vs grid_ode Hyst</span><b style="color:#2dd4bf;">{float(rec.get('bio_ode', {}).get('recency_overwrite_pct', 0.0)):.1f}% / {float(rec.get('grid_ode', {}).get('genuine_path_hysteresis_pct', 0.0)):.1f}%</b></div>
+  </div>
+  <div class="img-box"><img src="/api/periodic-table/wave4/figure" alt="Figure 9: 3-Species Multiset Elements 09-12 and Overdamped Recency Audit" /></div>
+  <h3>Zero-Shot Post-Cutoff 3-Species Non-Meadows Extension Elements (E09–E12)</h3>
+  <table><thead><tr><th>Code</th><th>Status</th><th>Post-Cutoff r (Q↔Gr / Q↔Ge / Gr↔Ge)</th><th>4-Ind Entropy</th><th>Sub-Source R²</th><th>Opposite Pole Exemplars</th></tr></thead><tbody>{el_rows}</tbody></table>
+</main></body></html>"""
+
+
+def _render_wave5_synthesis_html(
+    wild_cot: dict[str, Any],
+    ode_triad: dict[str, Any],
+    dark_v2: dict[str, Any],
+    dark_enc: dict[str, Any],
+    manuscripts: list[dict[str, Any]],
+) -> str:
+    hw = wild_cot.get("headlines", {})
+    ho = ode_triad.get("headlines", {})
+    hd = dark_v2.get("headlines", {})
+    doms = ode_triad.get("domains", {})
+    spot = dark_v2.get("v1_to_v2_spotlight_audit", [])
+    entries = dark_enc.get("entries", [])
+
+    triad_rows = "".join(
+        f"<tr><td><b>{escape(d)}</b></td>"
+        f"<td>{float(v.get('pearson_r_order_asym_vs_recency', 0.0)):+.4f}</td>"
+        f"<td>{float(v.get('recency_overwrite_pct', 0.0)):.2f}%</td>"
+        f"<td>{float(v.get('cliff_primacy_pct', 0.0)):.2f}%</td>"
+        f"<td>{float(v.get('nonlinear_interaction_hysteresis_pct', 0.0)):.2f}%</td>"
+        f"<td><b>{float(v.get('total_non_recency_path_dependence_pct', 0.0)):.2f}%</b></td>"
+        f"<td><code>{escape(str(v.get('regime_classification', '')))}</code></td></tr>"
+        for d, v in doms.items()
+    )
+
+    spot_rows = "".join(
+        f"<tr><td><b>{escape(r['gene'])}</b></td>"
+        f"<td><code>{escape(str(r['v1_call']))}</code></td>"
+        f"<td><code>{escape(str(r['v2_v1_l0']))}</code></td>"
+        f"<td><code>{escape(str(r['v2_v2_ple']))}</code></td>"
+        f"<td><code>{escape(str(r['v2_v3_live']))}</code></td>"
+        f"<td>{'<b>YES</b>' if r.get('v2_unanimous') else 'Split'}</td>"
+        f"<td>{escape(str(r.get('resolution_note', '')))}</td></tr>"
+        for r in spot
+    )
+
+    dark_rows = "".join(
+        f"<tr><td>{int(e['rank'])}</td><td><b>{escape(e['gene'])}</b>{' *' if e.get('is_c_orf') else ''}</td>"
+        f"<td><code>{escape(e['assigned_pathway'])}</code></td>"
+        f"<td>{float(e['consensus_z_geomean']):.3f}</td>"
+        f"<td>{float(e['v1_static_l0_z']):.2f} / {float(e['v2_deep_ple_z']):.2f} / {float(e['v3_live_pert_z']):.2f}</td>"
+        f"<td>{escape(', '.join(nb['gene'] for nb in e.get('nearest_annotated_neighbors', [])[:3]))}</td></tr>"
+        for e in entries
+    )
+
+    paper_cards = "".join(
+        f"<div class='card'><span>{escape(m['venue'])}</span>"
+        f"<b style='font-size:15px;color:#2dd4bf;'>{escape(m['title'])}</b>"
+        f"<div style='font-size:12px;color:#94a3b8;margin-top:6px;'>"
+        f"PDF: <code>{escape(m['pdf_path'])}</code> ({m['pdf_kb']:.1f} KB) · "
+        f"arXiv: <code>{escape(m['tar_path'])}</code> ({m['tar_kb']:.1f} KB)</div></div>"
+        for m in manuscripts
+    )
+
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><title>Wave 5 Publication Synthesis · Neural MRI</title>
+<style>
+  body {{ margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:#0b1120; color:#f1f5f9; }}
+  header {{ padding:16px 24px; border-bottom:1px solid #24324a; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }}
+  a.nav {{ color:#93c5fd; text-decoration:none; font-size:13px; border:1px solid #24324a; padding:6px 10px; border-radius:7px; }}
+  main {{ max-width:1240px; margin:0 auto; padding:22px; }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:14px 0 22px; }}
+  .card {{ background:#162033; border:1px solid #24324a; border-radius:10px; padding:14px; }}
+  .card span {{ display:block; font-size:11px; color:#94a3b8; text-transform:uppercase; }}
+  .card b {{ display:block; font-size:20px; margin-top:4px; font-family:ui-monospace,monospace; }}
+  table {{ width:100%; border-collapse:collapse; background:#162033; border:1px solid #24324a; font-size:12.5px; margin-bottom:20px; }}
+  th,td {{ padding:8px 10px; border-bottom:1px solid #24324a; text-align:left; }}
+  th {{ background:#1c283e; color:#94a3b8; font-size:11px; text-transform:uppercase; }}
+  code {{ color:#fbbf24; font-family:ui-monospace,monospace; font-size:11.5px; }}
+  .img-box {{ background:#fff; border-radius:10px; padding:10px; margin:16px 0 22px; }}
+  .img-box img {{ width:100%; height:auto; display:block; }}
+</style></head><body>
+<header>
+  <div><strong>Wave 5 (v5.0) Publication Hardening · Wild Free-Form CoT, Signed ODE Triad &amp; 16-Pathway Dark-Proteome v2</strong></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a class="nav" href="/">← Unified Hub</a>
+    <a class="nav" href="/bivector-reasoning">Wave 4 Bivectors</a>
+    <a class="nav" href="/dark-proteome">Dark Proteome v1</a>
+    <a class="nav" href="/periodic-table-v4">Elements 09–12</a>
+  </div>
+</header>
+<main>
+  <p style="color:#94a3b8;">Zero-GPU Wave 5 publication synthesis locked under Manifest #17 (17/17 SHA-256 archives intact).</p>
+  <div class="grid">
+    <div class="card"><span>Wild CoT S⁷ Conservation (OPTIMA)</span><b style="color:#60a5fa;">r={float(hw.get('wild_optima_s7_mean_r', 0.0)):.3f} (z={float(hw.get('wild_optima_s7_z', 0.0)):+.1f})</b></div>
+    <div class="card"><span>Wild Biv-7 / Comb-8 vs TF-IDF</span><b style="color:#34d399;">{float(hw.get('wild_biv7_optima_cons_wr', 0.0))*100:.1f}% / {float(hw.get('wild_comb8_optima_cons_wr', 0.0))*100:.1f}% vs {float(hw.get('wild_tfidf_optima_wr', 0.0))*100:.1f}%</b></div>
+    <div class="card"><span>grid_ode Signed Triad</span><b style="color:#fbbf24;">{float(ho.get('grid_ode_recency_pct', 0.0)):.1f}% Rec / {float(ho.get('grid_ode_primacy_pct', 0.0)):.1f}% Prim / {float(ho.get('grid_ode_interaction_pct', 0.0)):.1f}% Int</b></div>
+    <div class="card"><span>16-Pathway Dark C*orf* 3-Way</span><b style="color:#2dd4bf;">{int(hd.get('dark_corf_3way_n', 0))}/218 ({float(hd.get('dark_corf_3way_fold', 0.0)):.2f}x, p={float(hd.get('dark_corf_3way_p', 1.0)):.1e})</b></div>
+  </div>
+  <div class="img-box"><img src="/api/wave5/figure" alt="Figure 10: Wild Free-Form CoT, Signed ODE Triad and 16-Pathway Dark-Proteome v2" /></div>
+
+  <h3>Three Compiled Publication Manuscripts (Master Monograph + Two Standalone Venue Papers)</h3>
+  <div class="grid">{paper_cards}</div>
+
+  <h3>Signed 3-Regime ODE Order-Asymmetry Triad (240 RK4 Episodes / 3,600 Action Pairs)</h3>
+  <table><thead><tr><th>Domain</th><th>r(h, r_delta)</th><th>Recency max(0,-r)²</th><th>Cliff Primacy max(0,+r)²</th><th>Interaction (1-r²)</th><th>Total Non-Recency</th><th>Regime</th></tr></thead><tbody>{triad_rows}</tbody></table>
+
+  <h3>16-Pathway Dark-Proteome v2: v1 → v2 De-Confounding Spotlight</h3>
+  <table><thead><tr><th>Gene</th><th>v1 (14-pw)</th><th>v2 V1 (L0)</th><th>v2 V2 (PLE)</th><th>v2 V3 (Live)</th><th>3-Way Unanimous</th><th>Resolution Note</th></tr></thead><tbody>{spot_rows}</tbody></table>
+
+  <h3>16-Pathway Dark-Proteome Encyclopedia v2 ({len(entries)} Unanimous Entries; * = C*orf*)</h3>
+  <table><thead><tr><th>Rank</th><th>Gene</th><th>Pathway (v2)</th><th>Geom-Mean z</th><th>V1 / V2 / V3 z</th><th>Nearest Annotated Neighbors</th></tr></thead><tbody>{dark_rows}</tbody></table>
+</main></body></html>"""
+
+
 # ---------------------------------------------------------------------------
 # FastAPI Hub Factory (Zero GPU / Zero Torch at Startup)
 # ---------------------------------------------------------------------------
@@ -831,6 +1193,16 @@ def create_unified_hub_app(verify_full_sha256: bool = False) -> FastAPI:
     manifest_path = SYNTH_DIR / "synthesis_metrics_manifest.json"
     manifest = _read_json(manifest_path) if manifest_path.is_file() else {}
     archive_info = verify_all_15_archives(ROOT, full_hash=verify_full_sha256)
+    archive_info_16 = (
+        verify_all_16_archives(ROOT, full_hash=verify_full_sha256)
+        if (ROOT / "artifacts" / "wave4_discovery" / "archive_wave4_discovery.sha256").is_file()
+        else None
+    )
+    archive_info_17 = (
+        verify_all_17_archives(ROOT, full_hash=verify_full_sha256)
+        if (ROOT / "artifacts" / "wave5_publication" / "archive_wave5_publication.sha256").is_file()
+        else None
+    )
     mounted_views: list[str] = ["/", "/mri-v23"]
 
     # 1. Mount Cached Zero-GPU Concept Telescope (/telescope + /api/telescope/* + /ws/telescope)
@@ -983,12 +1355,186 @@ def create_unified_hub_app(verify_full_sha256: bool = False) -> FastAPI:
             raise HTTPException(404, "Missing fig6_closed_loop_counter_torque.svg")
         return FileResponse(fp, media_type="image/svg+xml")
 
+    # 4f. Mount Wave 4 Structural Discovery Cockpits (Campaigns A, B, C — Zero GPU)
+    w4_dir = ROOT / "artifacts" / "wave4_discovery"
+    mounted_views.extend(["/bivector-reasoning", "/dark-proteome", "/periodic-table-v4"])
+
+    @app.get("/bivector-reasoning", response_class=HTMLResponse)
+    def bivector_reasoning_page():
+        sp = w4_dir / "bivector_reasoning_summary.json"
+        if not sp.is_file():
+            return HTMLResponse("<html><body><h2>Campaign A Pending</h2></body></html>")
+        cp = w4_dir / "bivector_plane_cards.json"
+        return HTMLResponse(_render_bivector_reasoning_html(_read_json(sp), _read_json(cp) if cp.is_file() else {}))
+
+    @app.get("/api/bivector-reasoning/summary")
+    def bivector_reasoning_summary():
+        sp = w4_dir / "bivector_reasoning_summary.json"
+        if not sp.is_file():
+            return {"available": False}
+        cp = w4_dir / "bivector_plane_cards.json"
+        return {
+            "available": True,
+            "summary": _read_json(sp),
+            "plane_cards": _read_json(cp) if cp.is_file() else None,
+        }
+
+    @app.get("/api/bivector-reasoning/figure")
+    def bivector_reasoning_figure():
+        fp = w4_dir / "figures" / "fig7_bivector_reasoning.svg"
+        if not fp.is_file():
+            raise HTTPException(404, "Missing fig7_bivector_reasoning.svg")
+        return FileResponse(fp, media_type="image/svg+xml")
+
+    @app.get("/dark-proteome", response_class=HTMLResponse)
+    def dark_proteome_page():
+        sp = w4_dir / "cellgemma_ple_dark_atlas_summary.json"
+        if not sp.is_file():
+            return HTMLResponse("<html><body><h2>Campaign B Pending</h2></body></html>")
+        ep = w4_dir / "dark_proteome_encyclopedia.json"
+        return HTMLResponse(_render_dark_proteome_html(_read_json(sp), _read_json(ep) if ep.is_file() else {}))
+
+    @app.get("/api/dark-proteome/summary")
+    def dark_proteome_summary():
+        sp = w4_dir / "cellgemma_ple_dark_atlas_summary.json"
+        if not sp.is_file():
+            return {"available": False}
+        return {"available": True, "summary": _read_json(sp)}
+
+    @app.get("/api/dark-proteome/encyclopedia")
+    def dark_proteome_encyclopedia():
+        ep = w4_dir / "dark_proteome_encyclopedia.json"
+        if not ep.is_file():
+            return {"available": False}
+        return {"available": True, "encyclopedia": _read_json(ep)}
+
+    @app.get("/api/dark-proteome/figure")
+    def dark_proteome_figure():
+        fp = w4_dir / "figures" / "fig8_cellgemma_42layer_and_dark_genes.svg"
+        if not fp.is_file():
+            raise HTTPException(404, "Missing fig8_cellgemma_42layer_and_dark_genes.svg")
+        return FileResponse(fp, media_type="image/svg+xml")
+
+    @app.get("/periodic-table-v4", response_class=HTMLResponse)
+    def periodic_table_v4_page():
+        sp = w4_dir / "periodic_table_expansion_summary.json"
+        if not sp.is_file():
+            return HTMLResponse("<html><body><h2>Campaign C Pending</h2></body></html>")
+        return HTMLResponse(_render_periodic_table_v4_html(_read_json(sp)))
+
+    @app.get("/api/periodic-table/wave4")
+    def periodic_table_wave4_summary():
+        sp = w4_dir / "periodic_table_expansion_summary.json"
+        if not sp.is_file():
+            return {"available": False}
+        return {"available": True, "summary": _read_json(sp)}
+
+    @app.get("/api/periodic-table/wave4/figure")
+    def periodic_table_wave4_figure():
+        fp = w4_dir / "figures" / "fig9_multiset_elements_09_12.svg"
+        if not fp.is_file():
+            raise HTTPException(404, "Missing fig9_multiset_elements_09_12.svg")
+        return FileResponse(fp, media_type="image/svg+xml")
+
+    # 4g. Mount Wave 5 Publication Synthesis & Venue Suite (/wave5-synthesis + /api/wave5/*)
+    w5_dir = ROOT / "artifacts" / "wave5_publication"
+    mounted_views.append("/wave5-synthesis")
+
+    def _wave5_manuscript_cards() -> list[dict[str, Any]]:
+        specs = [
+            (
+                "Unified v5.0 Master Monograph",
+                "Extracting Scientific Laws & Universal Dynamical Atlases from Frozen LLM Geometry",
+                "paper/main.pdf",
+                "paper/arxiv_submission.tar.gz",
+            ),
+            (
+                "Paper 1 · ML / Geometry / Control Venue",
+                "Platonic Geometry, Exterior Reasoning Bivectors, and Context-Bilinear Control Laws in Frozen Language Models",
+                "paper/venue_ml_geometry/ml_geometry_main.pdf",
+                "paper/venue_ml_geometry/arxiv_ml_geometry.tar.gz",
+            ),
+            (
+                "Paper 2 · Computational Biology Venue",
+                "Mechanistic MRI of a 42-Layer Transcriptomic Foundation Model: KV-Sharing Phase Transitions, De-Texted Pulmonary Safety Triage, and a 3-Way Human Dark-Proteome Atlas",
+                "paper/venue_compbio_cellgemma/cellgemma_mri_main.pdf",
+                "paper/venue_compbio_cellgemma/arxiv_cellgemma_mri.tar.gz",
+            ),
+        ]
+        cards = []
+        for venue, title, pdf_rel, tar_rel in specs:
+            pp = ROOT / pdf_rel
+            tp = ROOT / tar_rel
+            cards.append(
+                {
+                    "venue": venue,
+                    "title": title,
+                    "pdf_path": pdf_rel,
+                    "pdf_exists": pp.is_file(),
+                    "pdf_kb": round(pp.stat().st_size / 1024.0, 1) if pp.is_file() else 0.0,
+                    "tar_path": tar_rel,
+                    "tar_exists": tp.is_file(),
+                    "tar_kb": round(tp.stat().st_size / 1024.0, 1) if tp.is_file() else 0.0,
+                }
+            )
+        return cards
+
+    @app.get("/wave5-synthesis", response_class=HTMLResponse)
+    def wave5_synthesis_page():
+        wc_p = w5_dir / "wild_cot_bivectors_summary.json"
+        ot_p = w5_dir / "ode_primacy_recency_triad.json"
+        dv_p = w5_dir / "dark_proteome_v2_summary.json"
+        de_p = w5_dir / "dark_proteome_encyclopedia_v2.json"
+        if not (wc_p.is_file() and ot_p.is_file() and dv_p.is_file()):
+            return HTMLResponse("<html><body><h2>Wave 5 Synthesis Pending</h2><p>Run scripts/run_wave5_offline_suite.py</p></body></html>")
+        return HTMLResponse(
+            _render_wave5_synthesis_html(
+                _read_json(wc_p),
+                _read_json(ot_p),
+                _read_json(dv_p),
+                _read_json(de_p) if de_p.is_file() else {},
+                _wave5_manuscript_cards(),
+            )
+        )
+
+    @app.get("/api/wave5/summary")
+    def wave5_summary():
+        wc_p = w5_dir / "wild_cot_bivectors_summary.json"
+        ot_p = w5_dir / "ode_primacy_recency_triad.json"
+        dv_p = w5_dir / "dark_proteome_v2_summary.json"
+        de_p = w5_dir / "dark_proteome_encyclopedia_v2.json"
+        if not (ot_p.is_file() and dv_p.is_file()):
+            return {"available": False}
+        return {
+            "available": True,
+            "wild_cot": _read_json(wc_p) if wc_p.is_file() else None,
+            "ode_triad": _read_json(ot_p),
+            "dark_proteome_v2": _read_json(dv_p),
+            "dark_encyclopedia_v2": _read_json(de_p) if de_p.is_file() else None,
+            "manuscripts": _wave5_manuscript_cards(),
+        }
+
+    @app.get("/api/wave5/figure")
+    def wave5_figure():
+        fp = w5_dir / "figures" / "fig10_wild_cot_triad_and_dark_v2.svg"
+        if not fp.is_file():
+            raise HTTPException(404, "Missing fig10_wild_cot_triad_and_dark_v2.svg")
+        return FileResponse(fp, media_type="image/svg+xml")
+
     boot_seconds = round(time.perf_counter() - t_start, 4)
 
     # 5. Unified Landing Page, Figures & Cached v2.3 View
     @app.get("/", response_class=HTMLResponse)
     def hub_index():
-        return HTMLResponse(_render_hub_html(manifest, archive_info, mounted_views))
+        return HTMLResponse(
+            _render_hub_html(
+                manifest,
+                archive_info,
+                mounted_views,
+                archive_info_16=archive_info_16,
+                archive_info_17=archive_info_17,
+            )
+        )
 
     @app.get("/mri-v23", response_class=HTMLResponse)
     def mri_v23_page():
@@ -1025,6 +1571,8 @@ def create_unified_hub_app(verify_full_sha256: bool = False) -> FastAPI:
             "zero_transformers_at_startup": "transformers" not in sys.modules,
             "mounted_views": mounted_views,
             "archives": archive_info,
+            "archives_16": archive_info_16,
+            "archives_17": archive_info_17,
             "figures": sorted(p.name for p in FIG_DIR.glob("*.svg")) if FIG_DIR.is_dir() else [],
             "manifest": manifest,
         }
@@ -1037,6 +1585,8 @@ __all__ = [
     "verify_all_9_archives",
     "verify_all_14_archives",
     "verify_all_15_archives",
+    "verify_all_16_archives",
+    "verify_all_17_archives",
     "CachedTelescopeRuntime",
     "create_unified_hub_app",
 ]

@@ -1,0 +1,57 @@
+\section{Pre-Registered Bench-Ready Wet-Lab Protocols and Discussion}
+\label{sec:bio_protocols}
+
+Because every in-silico mechanistic prediction remains a hypothesis until tested in living human cells, we lock two complete, bench-executable falsification protocols in \code{artifacts/\allowbreak wave5\_\allowbreak publication/\allowbreak wetlab\_\allowbreak assay\_\allowbreak protocols.md} (Manifest~\#17) with pre-registered sample sizes, controls, and quantitative rejection criteria (summarized in Table~\ref{tab:bio_protocols}):
+
+\subsection{Protocol 1: \code{GPNMB} CAR-T Pulmonary Safety Shield Assay (96-Well Format)}
+
+\begin{itemize}
+  \item \textbf{Cell Systems:} \code{B-CPAP} (\code{BRAF V600E}, \code{EPHA2}-high) and \code{TPC-1} (\code{RET/PTC1}, \code{BCL2L1}-high) thyroid carcinoma lines paired with primary human alveolar type~II (\code{AT2}) pneumocytes (passage $\le 3$, \code{SFTPC+}/\code{LAMP3+}) and primary normal human thyrocytes (\code{TG+}/\code{TPO+}).
+  \item \textbf{Dosing Arms (24\,h \& 48\,h, $n=4$ biological replicates/arm, 0.1\% DMSO):} Vehicle (\code{DMSO}); single-agent \code{NVP-BHG712} (0.5 and 1.0\,$\mu$M), \code{Birinapant} (0.5\,$\mu$M), \code{Navitoclax} (0.5\,$\mu$M), and \code{A-1331852} (0.25\,$\mu$M); dual-drug combinations pairing \code{NVP-BHG712} with each pro-apoptotic sensitizer (\code{Birinapant}, \code{Navitoclax}, or \code{A-1331852}); and the falsified pulmonary hazard control \code{GS-9973} (1.0 and 2.5\,$\mu$M).
+  \item \textbf{Primary Readouts:} Live-cell surface \code{GPNMB} MFI (flow cytometry, $\ge 10{,}000$ live singlets/well), CellTiter-Glo + Annexin-V/7-AAD viability, \code{SFTPC}/\code{LAMP3} RT-qPCR lineage integrity, and secondary 2:1 E:T anti-\code{GPNMB} CAR-T cytolysis co-culture.
+  \item \textbf{Pre-Registered Pass / Falsification Gate:} Confirm shield if \code{NVP-BHG712} reduces primary \code{AT2} surface \code{GPNMB} MFI by $\ge 30\%$ at 48\,h (Holm--Sidak $p<0.01$) with $\ge 85\%$ \code{AT2} viability and $|\log_2\mathrm{FC}|<0.5$ on \code{SFTPC}/\code{LAMP3} while outperforming \code{GS-9973} ($p<0.01$) and preserving $\ge 80\%$ tumor cytolysis. Reject if \code{AT2} surface \code{GPNMB} drops $<15\%$, \code{AT2} viability falls $>25\%$, or \code{GS-9973} beats \code{NVP-BHG712}.
+\end{itemize}
+
+\subsection{Protocol 2: Dark-Proteome Mitochondrial and Lysosomal Dual-Guide CRISPRi Screen}
+
+\begin{itemize}
+  \item \textbf{Arm 2A (Mitochondrial \code{OXPHOS}):} Dual-guide \code{dCas9-KRAB} CRISPRi ($\ge 70\%$ RT-qPCR knockdown at Day~5, $n=4$ wells $\times$ 3 biological replicates in \code{A549}/\code{HEK293T}) targeting uncharacterized \code{OXPHOS} \code{C*orf*} leads (\code{C19ORF53}, \code{C19ORF85}, \code{C19ORF33}), blind-recovered positive controls (\code{TMEM14C}, \code{TMEM223}, plus \code{NDUFS8}), off-pathway dark control (\code{TMEM140}), and dual non-targeting guides (\code{NT\_Control\_KD}). Readouts: Seahorse XFe96 Mito Stress Test under \code{Oligomycin A} (1.0\,$\mu$M) and \code{Rotenone} (0.5\,$\mu$M), 72\,h glucose (25\,mM) vs.\ galactose (10\,mM) differential fitness, and \code{TMRE} (50\,nM) membrane potential.
+  \item \textbf{Arm 2B (Endolysosomal Flux):} Dual-guide CRISPRi of lysosomal leads (\code{TMEM106B}, \code{TMEM38B}) vs.\ \code{ATP6V1A}/\code{LAMP1} positive controls and \code{NT\_Control\_KD} under basal, \code{Bafilomycin A1} (50\,nM, 6\,h), and \code{Torin-1} (250\,nM, 16\,h), quantifying \code{LysoTracker Red} MFI, Magic Red cathepsin activity, and \code{LC3-II/I} + \code{SQSTM1} flux.
+  \item \textbf{Pre-Registered Pass / Falsification Gate:} Confirm an \code{OXPHOS} nomination if both sgRNAs reduce basal/ATP-linked OCR by $\ge 20\%$ or galactose/glucose fitness by $\ge 25\%$ (Dunnett $p<0.01$ vs.\ \code{NT\_Control\_KD}) concordant with \code{TMEM14C}/\code{TMEM223} while \code{TMEM140} stays within $\pm 10\%$; confirm Arm~2B if LysoTracker or LC3-II flux shifts $\ge 25\%$ ($p<0.01$). Classify any nomination shifting $<15\%$ despite $\ge 70\%$ knockdown as an in-silico manifold false positive.
+\end{itemize}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Pre-Registered Bench-Ready Wet-Lab Validation Matrix and Quantitative Falsification Gates.} Full standard operating details are locked in \code{artifacts/\allowbreak wave5\_\allowbreak publication/\allowbreak wetlab\_\allowbreak assay\_\allowbreak protocols.md} (Manifest~\#17).}
+  \label{tab:bio_protocols}
+  \scriptsize
+  \setlength{\tabcolsep}{3.6pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Protocol Arm} & \textbf{Cell System \& Perturbations} & \textbf{Primary Quantitative Readouts} & \textbf{Pre-Registered Confirm vs.\ Falsify Gate} \\
+    \midrule
+    \textbf{Protocol 1:} \code{GPNMB} CAR-T Lung Shield &
+      \code{B-CPAP}, \code{TPC-1}, primary human \code{AT2} \& thyrocytes; \code{NVP-BHG712} $\pm$ \code{Birinapant}/\allowbreak\code{Navitoclax}/\allowbreak\code{A-1331852} vs.\ \code{GS-9973} ($n=4$, 24/48\,h) &
+      Surface \code{GPNMB} flow MFI ($\ge 10^4$ singlets), CellTiter-Glo, \code{SFTPC}/\code{LAMP3} qPCR, 2:1 E:T CAR-T lysis &
+      Confirm: $\ge 30\%$ \code{AT2} MFI drop ($p<0.01$), $\ge 85\%$ viability, beats \code{GS-9973}, $\ge 80\%$ tumor lysis. Falsify: $<15\%$ drop or \code{GS-9973} wins. \\
+    \addlinespace[2pt]
+    \textbf{Protocol 2A:} Dark \code{OXPHOS} CRISPRi &
+      \code{A549}/\code{HEK293T} dual-guide \code{dCas9-KRAB} ($\ge 70\%$ KD): \code{C19ORF53}, \code{C19ORF85}, \code{C19ORF33} vs.\ \code{TMEM14C}/\code{NDUFS8} (+), \code{TMEM140} (off), \code{NT} &
+      Seahorse XFe96 Mito Stress OCR (\code{Oligomycin A}, \code{Rotenone}), 72\,h glucose vs.\ galactose survival, \code{TMRE} &
+      Confirm: both sgRNAs cut basal/ATP OCR $\ge 20\%$ or gal/glu fitness $\ge 25\%$ ($p<0.01$) while \code{TMEM140} stays within $\pm 10\%$. Falsify: $<15\%$ shift. \\
+    \addlinespace[2pt]
+    \textbf{Protocol 2B:} Lysosomal Flux CRISPRi &
+      Dual-guide CRISPRi of \code{TMEM106B}, \code{TMEM38B} vs.\ \code{ATP6V1A}/\code{LAMP1} (+) and \code{NT} under \code{Bafilomycin A1} (50\,nM) \& \code{Torin-1} (250\,nM) &
+      \code{LysoTracker Red} MFI, Magic Red cathepsin activity, \code{LC3-II/I} \& \code{SQSTM1} Western flux &
+      Confirm: $\ge 25\%$ shift in LysoTracker or LC3-II flux ($p<0.01$) matching positive controls. Falsify: $<15\%$ shift despite $\ge 70\%$ KD. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Discussion, Biological Limitations, and Reproducibility}
+
+Taken together, our mechanistic MRI of \code{google/cellgemma-e4b} demonstrates that rigorous biological interpretability requires pairing architectural circuit mapping with adversarial falsification. Gemma-4's L23$\to$L24 KV-sharing transition cleanly divides the 42-layer network into a coordinate-encoding lower half (peaking at L22--L23) and a crystallized forecast upper half (L24--L41, peaking at L35), while Top-K $\chi^2_4$-tail nulls, static-Ising flux checks, isotropic skew tests, and strict transcriptome de-texting strip away illusory claims before wet-lab resources are committed.
+
+\paragraph{Candid Biological Limitations.} Three operational boundaries govern translation of these findings. First, \code{CellGemma-E4B} predicts relative transcriptional differential expression rather than post-translational surface trafficking, proteolytic shedding kinetics, or systemic pharmacokinetics; consequently, surface \code{GPNMB} MFI and CAR-T cytolysis in Protocol~1 remain decisive experimental tests. Second, our 16-pathway dark-proteome refinement explicitly illustrates centroid-boundary sensitivity: while decoupling \code{Lysosome\_Autophagy} resolves \code{TMEM106B}'s deep PLE and boosts \code{C*orf*} enrichment to \wFiveDarkCorfFold$\times$, genes operating at pathway interfaces (\code{C19ORF85}, \code{C9ORF78}) can shift across views depending on reference granularity, reinforcing why computational nominations must be paired with prospective dual-guide CRISPRi falsification (Protocol~2). Third, single-checkpoint analysis of \code{CellGemma-E4B} cannot distinguish biology universal to all single-cell perturbation models from inductive biases specific to Tahoe-100M pretraining; extending this 3-view \code{LEACE} audit to future open-weight perturbation foundation models is an immediate priority.
+
+\paragraph{Reproducibility.} All offline analyses reproduce deterministically with zero PyTorch imports (\code{scripts/run\_wave4\_offline\_suite.py} in \wFourElapsedSec\,s; \code{scripts/run\_wave5\_offline\_suite.py} in \wFiveElapsedSec\,s, $\le$\wFivePeakRSS\,GB RSS), verified across \archSeventeenManifests/\archSeventeenManifests\ SHA-256 manifests (\archSeventeenFiles\ locked files) and browseable via the zero-GPU Observatory Hub (\code{/cellgemma}, \code{/dark-proteome}, \code{/wave5-synthesis}).

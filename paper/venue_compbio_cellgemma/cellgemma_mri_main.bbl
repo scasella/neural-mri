@@ -1,0 +1,105 @@
+\begin{thebibliography}{12}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Belrose et~al.(2023)Belrose, Schneider-Joseph, Ravfogel, Cotterell,
+  Raff, and Biderman]{belrose2023leace}
+Nora Belrose, David Schneider-Joseph, Shauli Ravfogel, Ryan Cotterell, Edward
+  Raff, and Stella Biderman.
+\newblock {LEACE}: Perfect linear concept erasure in closed form.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~36, 2023.
+
+\bibitem[Bricken et~al.(2023)Bricken, Templeton, Batson, Chen, Jermyn, Conerly,
+  Turner, Anil, Denison, Askell, Lasenby, Wu, Kravec, Schiefer, Maxwell,
+  Joseph, Hatfield-Dodds, Tamkin, Nguyen, McLean, Burke, Hume, Carter,
+  Henighan, and Olah]{bricken2023towards}
+Trenton Bricken, Adly Templeton, Joshua Batson, Brian Chen, Adam Jermyn, Tom
+  Conerly, Nick Turner, Cem Anil, Carson Denison, Amanda Askell, Robert
+  Lasenby, Yifan Wu, Shauna Kravec, Nicholas Schiefer, Tim Maxwell, Nicholas
+  Joseph, Zac Hatfield-Dodds, Alex Tamkin, Karina Nguyen, Brayden McLean,
+  Josiah~E. Burke, Tristan Hume, Shan Carter, Tom Henighan, and Christopher
+  Olah.
+\newblock Towards monosemanticity: Decomposing language models with dictionary
+  learning.
+\newblock \emph{Transformer Circuits Thread, Anthropic}, 2023.
+
+\bibitem[Engels et~al.(2025)Engels, Michaud, Liao, Gurnee, and
+  Tegmark]{engels2025not}
+Joshua Engels, Eric~J. Michaud, Isaac Liao, Wes Gurnee, and Max Tegmark.
+\newblock Not all language model features are one-dimensionally linear.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+
+\bibitem[Fel et~al.(2025)Fel, Lubana, Prince, Kowal, Boutin, Papadimitriou,
+  Wang, Wattenberg, Ba, and Konkle]{fel2025archetypal}
+Thomas Fel, Ekdeep~Singh Lubana, Jacob~S. Prince, Matthew Kowal, Victor Boutin,
+  Isabel Papadimitriou, Binxu Wang, Martin Wattenberg, Demba Ba, and Talia
+  Konkle.
+\newblock Archetypal {SAE}: Adaptive and stable dictionary learning for concept
+  extraction in large vision models.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning (ICML)}, 2025.
+
+\bibitem[Gao et~al.(2024)Gao, Dupr{\'e}~la Tour, Tillman, Goh, Troll, Radford,
+  Sutskever, Leike, and Wu]{gao2024scaling}
+Leo Gao, Tom Dupr{\'e}~la Tour, Henk Tillman, Gabriel Goh, Rajan Troll, Alec
+  Radford, Ilya Sutskever, Jan Leike, and Jeffrey Wu.
+\newblock Scaling and evaluating sparse autoencoders.
+\newblock \emph{arXiv preprint arXiv:2406.04093}, 2024.
+
+\bibitem[Kriegeskorte et~al.(2008)Kriegeskorte, Mur, and
+  Bandettini]{kriegeskorte2008representational}
+Nikolaus Kriegeskorte, Marieke Mur, and Peter~A. Bandettini.
+\newblock Representational similarity analysis --- connecting the branches of
+  systems neuroscience.
+\newblock \emph{Frontiers in Systems Neuroscience}, 2:\penalty0 4, 2008.
+
+\bibitem[Mantel(1967)]{mantel1967detection}
+Nathan Mantel.
+\newblock The detection of disease clustering and a generalized regression
+  approach.
+\newblock \emph{Cancer Research}, 27\penalty0 (2):\penalty0 209--220, 1967.
+
+\bibitem[Michaud et~al.(2026)Michaud, Ray, Chaudhari, and
+  Shai]{michaud2026manifold}
+Eric~J. Michaud, Kyle~J. Ray, Pratik Chaudhari, and Adam Shai.
+\newblock Coordinate-to-forecast representational geometry and conditional
+  nulls in transformers.
+\newblock Technical report, Simplex Research, December 2026.
+
+\bibitem[Otsuka et~al.(2026)Otsuka, Chijiwa, Okoshi, Fujiki, Takeuchi, and
+  Motomura]{otsuka2026slth}
+Hikari Otsuka, Daiki Chijiwa, Yasuyuki Okoshi, Daichi Fujiki, Susumu Takeuchi,
+  and Masato Motomura.
+\newblock The strong lottery ticket hypothesis for multi-head attention
+  mechanisms.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence (AAAI-26)}, pages 24639--24647, 2026.
+
+\bibitem[Shai et~al.(2026)Shai, Amdahl-Culleton, Christensen, Bigelow, Rosas,
+  Boyd, Alt, Ray, and Riechers]{shai2026factored}
+Adam Shai, Loren Amdahl-Culleton, Casper~L. Christensen, Henry~R. Bigelow,
+  Fernando~E. Rosas, Alexander~B. Boyd, Eric~A. Alt, Kyle~J. Ray, and Paul~M.
+  Riechers.
+\newblock Transformers learn factored representations.
+\newblock \emph{arXiv preprint arXiv:2602.02385}, 2026.
+
+\bibitem[Tuci et~al.(2026)Tuci, Korkmaz, {\c{S}}im{\c{s}}ekli, and
+  Birdal]{tuci2026edge}
+Mario Tuci, Caner Korkmaz, Umut {\c{S}}im{\c{s}}ekli, and Tolga Birdal.
+\newblock Generalization at the edge of stability.
+\newblock \emph{arXiv preprint arXiv:2604.19740}, 2026.
+
+\bibitem[Wang et~al.(2026)]{wang2026cellgemma}
+Yujie Wang et~al.
+\newblock Predicting transcriptional responses to diverse perturbations with
+  {CellGemma}.
+\newblock Technical report, Google DeepMind and University of Pennsylvania,
+  2026.
+\newblock Technical Report; model checkpoint \texttt{google/cellgemma-e4b}.
+
+\end{thebibliography}

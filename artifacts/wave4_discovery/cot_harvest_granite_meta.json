@@ -1,0 +1,19 @@
+{
+  "model_key": "granite",
+  "model_id": "ibm-granite/granite-3.1-2b-instruct",
+  "hf_sha": "bbc2aed595bd38bd770263dc3ab831db9794441d",
+  "target_layer": 22,
+  "n_layers_orig": 40,
+  "hidden_size": 2048,
+  "n_traces": 360,
+  "n_steps": 8,
+  "max_seq_len": 456,
+  "elapsed_seconds": 100.94,
+  "npz_path": "/Users/scasella/Downloads/manifold-anna/artifacts/wave4_discovery/cot_bivectors_granite.npz",
+  "npz_bytes": 10075439,
+  "npz_mb": 9.609,
+  "npz_sha256": "296fbc12278f26dc8f24985484470b74cb596dc8aa4ad60f64808306f2977663",
+  "peak_rss_gb": 10.2775,
+  "free_disk_before_gib": 17.367,
+  "free_disk_after_gib": 17.349
+}

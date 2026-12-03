@@ -1,0 +1,76 @@
+{
+  "module": "wave4_cot_bivector_harvest",
+  "seed": 42,
+  "elapsed_seconds": 109.5,
+  "corpus_audit": {
+    "path": "/Users/scasella/Downloads/manifold-anna/artifacts/wave4_discovery/cot_bivector_corpus.jsonl",
+    "n_main_problems": 80,
+    "n_main_traces": 240,
+    "n_parkinsons_pairs": 60,
+    "n_parkinsons_traces": 120,
+    "n_total_traces": 360,
+    "split_problem_counts": {
+      "discovery_train": 40,
+      "discovery_val": 10,
+      "optima": 30
+    },
+    "step_counts_observed": [
+      8
+    ],
+    "mean_rel_word_gap_pivot_vs_circular": 0.0328,
+    "max_rel_word_gap_pivot_vs_circular": 0.12,
+    "mean_rel_word_gap_pivot_vs_drift": 0.06,
+    "max_rel_word_gap_pivot_vs_drift": 0.1553,
+    "mean_words_by_mode": {
+      "productive_pivot": 187.9,
+      "circular_trap": 192.4,
+      "unclosed_drift": 199.7,
+      "circular_terse": 115.6,
+      "circular_verbose_polite": 206.1
+    }
+  },
+  "models": {
+    "qwen": {
+      "model_key": "qwen",
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "hf_sha": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "target_layer": 20,
+      "n_layers_orig": 36,
+      "hidden_size": 2560,
+      "n_traces": 360,
+      "n_steps": 8,
+      "max_seq_len": 384,
+      "elapsed_seconds": 190.8,
+      "npz_path": "/Users/scasella/Downloads/manifold-anna/artifacts/wave4_discovery/cot_bivectors_qwen.npz",
+      "npz_bytes": 12563891,
+      "npz_mb": 11.982,
+      "npz_sha256": "a98a348b55fd1841776ad92fade6df2167f773c3952885b49a72f9623d0b434e",
+      "peak_rss_gb": 4.4947,
+      "free_disk_before_gib": 17.367,
+      "free_disk_after_gib": 17.367
+    },
+    "granite": {
+      "model_key": "granite",
+      "model_id": "ibm-granite/granite-3.1-2b-instruct",
+      "hf_sha": "bbc2aed595bd38bd770263dc3ab831db9794441d",
+      "target_layer": 22,
+      "n_layers_orig": 40,
+      "hidden_size": 2048,
+      "n_traces": 360,
+      "n_steps": 8,
+      "max_seq_len": 456,
+      "elapsed_seconds": 100.94,
+      "npz_path": "/Users/scasella/Downloads/manifold-anna/artifacts/wave4_discovery/cot_bivectors_granite.npz",
+      "npz_bytes": 10075439,
+      "npz_mb": 9.609,
+      "npz_sha256": "296fbc12278f26dc8f24985484470b74cb596dc8aa4ad60f64808306f2977663",
+      "peak_rss_gb": 10.2775,
+      "free_disk_before_gib": 17.367,
+      "free_disk_after_gib": 17.349
+    }
+  },
+  "total_npz_mb": 21.591,
+  "free_disk_final_gib": 17.348,
+  "archives_15_entry": true,
+  "archives_15_exit": true
+}

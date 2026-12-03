@@ -1,0 +1,66 @@
+\section{Substrate-Dependent Compilation, Exterior Bivectors, and Wild Free-Form CoT}
+\label{sec:ml_bivectors}
+
+\subsection{Studies 1--4: Depth Emergence, Microsecond Compilers, and Platonic Coordinates}
+
+Carrier-adjusted layer sweeps on \code{Qwen3-4B} cleanly separate mid-network epistemic validity (Layer~\mriEpiPeakLayer, agreement \mriEpiPeak) from late somatotopy (Layer~\mriBodyPeakLayer, \mriBodyPeak; Figure~\ref{fig:ml_depth}a), while exposing a sharp free-text steering ceiling (\mriOpenSiteHits/\mriSiteCount\ open-site hits; \mriDetectorAUROC\ guard AUROC). Guided by this L\mriEpiPeakLayer\ microscope, our first four studies map the exact compilation boundary across substrates (Figure~\ref{fig:ml_depth}b):
+\begin{itemize}
+  \item \textbf{Regime I-A (Python AST, 25 OSS repos):} Onion-peeling L\mriEpiPeakLayer\ yields a \astNWeights-weight pure-stdlib \code{ast} scanner (\astLatencyUs\,$\mu$s/fn, \astSpeedupX$\times$ speedup) hitting \astOptRuleAUROC\ unseen OPTIMA AUROC (beating literature complexity \astOptLitAUROC\ by $+0.1048$, $p=\astOptPVsLit$, and even the single-pass frozen teacher \astOptTeacherAUROC) while slashing typed-refactor false positives \astParkFPRedX$\times$ (\astParkRuleAUROC\ vs.\ \astParkLitAUROC).
+  \item \textbf{Regime I-B (SWE-Gym Agent Traces, 11 repos):} Mid-network L\mriEpiPeakLayer\ exhibits a true Pleiades peak (\trajLTwentyAUROC\ vs.\ L16 \trajLSixteenAUROC, L24 \trajLTwentyFourAUROC) and an unsupervised $\kappa_1(x)$ stretch kink (\trajPeelOnePeakRatio$\times$ at $x^*=\trajPeelOneXStar$) that compiles into a \trajNWeights-weight stdlib guard (\trajLatencyUs\,$\mu$s/traj, \trajSpeedupX$\times$ speedup) reaching \trajOptRuleAUROC\ OPTIMA ($+\trajOptGainVsMedPP$\,pp vs.\ degenerate median $q_{50}=1.0$, $p=0.001$) with \trajParkFPElev\ debug-loop drift (\trajParkRuleAUROC\ vs.\ \trajParkHWAUROC).
+  \item \textbf{Regime II (CMV Persuasion Prose, 3,051 threads):} Pure stdlib regexes collapse at the semantic ceiling (\cmvRegexValPct\% Val, \cmvRegexAllPct\% All-\cmvNAllHeldout). Stopping one layer higher with closed-form \code{LEACE} + symmetrized within-OP CCA produces a \cmvPlatNWeights-weight Platonic law (\cmvPlatCompressX$\times$ compression) recovering \cmvTeacherRetAllPct\% of the 4,608-D teacher (\cmvPlatAllPct\% All-\cmvNAllHeldout; \cmvPlatValPct\% Val; \cmvPlatOptimaPct\% OPTIMA), transferring zero-shot Q$\to$G at \cmvQtoGPct\% ($+\cmvQtoGDiffPP$\,pp vs.\ Non-Platonic \cmvQtoGNonPlatPct\%, $p=\cmvQtoGPVal$) and G$\to$Q at \cmvGtoQPct\% with \cmvSharedSameSign/\cmvSharedTerms\ identical independent weight signs (Figure~\ref{fig:ml_platonic}).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_depth_and_substrates.pdf}
+  \caption{\textbf{Mid-Network Depth Emergence and Substrate-Dependent Compilation Taxonomy.} (a)~Carrier-adjusted sweeps peak sharply at L\mriEpiPeakLayer\ (\mriEpiPeak) for epistemic validity vs.\ L\mriBodyPeakLayer\ (\mriBodyPeak) for somatotopy. (b)~Compilation boundary across Regimes~I--III comparing baselines, distilled/Platonic rules, and 4,608-D black-box teachers.}
+  \label{fig:ml_depth}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_cross_species_transfer.pdf}
+  \caption{\textbf{Zero-Shot Cross-Species Transfer in Shared Platonic Coordinates (Study 4).} Closed-form \code{LEACE} + symmetrized within-OP CCA unlocks bilateral Q$\leftrightarrow$G transfer ($+\cmvQtoGDiffPP$\,pp over Non-Platonic) with \cmvSharedSameSign/\cmvSharedTerms\ independent sign agreement and neutral Parkinson's controls (\cmvPlatParkAPct\% / \cmvPlatParkBPct\%).}
+  \label{fig:ml_platonic}
+\end{figure}
+
+\subsection{CMV Exterior Bivectors: Non-Abelian Conservation and Closing-State Sufficiency}
+
+Computing all 28 signed spherical L\'{e}vy-area bivectors across Study~4's 2,798 CMV threads (21,805 sentences; 22-confound \code{LEACE} residual $\le 2.89\times 10^{-15}$, swap error $0.00$) demonstrates strong cross-species conservation of oriented path order on held-out multi-turn replies ($T \ge 4$; Figure~\ref{fig:ml_bivectors}a): $S^7$ angular bivectors average $r_{QG}=\wFourCmvSSevenR$ (top plane \wFourCmvSSevenTopR, $z=+\wFourCmvSSevenZ$ vs.\ 1,000 within-argument sentence-order scrambles, 28/28 planes $p<10^{-3}$), while OP-anchored bivectors average $r_{QG}=\wFourCmvOpZeroR$ (top \wFourCmvOpZeroTopR, $z=+\wFourCmvOpZeroZ$ vs.\ 1,000 fixed-endpoint increment scrambles preserving exact start and end states). Yet outcome testing yields a crisp functional dissociation (Figure~\ref{fig:ml_bivectors}b): unconditioned $S^7$ bivectors sit at chance (\wFourCmvUncondPct\% All-418), OP-conditioned trilinear torque hits \wFourCmvTrilinPct\%, and adding trilinear torque to the 10-weight closing-state law (\wFourCmvClosePct\%) yields \wFourCmvCombPct\% (\wFourCmvLiftPP\,pp, McNemar $p=\wFourCmvLiftP$)---a clean null confirming closing-state sufficiency for persuasion even though path ordering is strongly conserved.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig7_bivector_reasoning.pdf}
+  \caption{\textbf{Exterior Bivector Conservation and CoT Loop-Closure Transfer (Campaign A).} (a)~All 28 CMV bivector planes conserve across \code{Qwen3} and \code{Granite} far above both conditional scramble nulls. (b)~Persuasion dissociation clean null (\wFourCmvLiftPP\,pp, $p=\wFourCmvLiftP$). (c)~On Wave~4's controlled CoT benchmark, a \wFourCotWts-weight loop-closure law reaches \wFourCotOptConsPct\% OPTIMA while holding verbose-bullet Parkinson's bias at \wFourCotParkPct\%.}
+  \label{fig:ml_bivectors}
+\end{figure}
+
+\subsection{Adversarial Audit of Template CoT and Wild Free-Form Rollout Validation}
+
+In Wave~4's Track~A2 (80 problems across 10 disjoint domains $\times$ 3 length-matched topological modes plus 60 Parkinson's pairs), a \wFourCotWts-weight scale-invariant Bivector + Loop-Closure Law reached \wFourCotOptConsPct\% unseen OPTIMA (\wFourCotOptThreeWayPct\% 3-way; Q$\to$G \wFourCotQtoGPct\%, G$\to$Q \wFourCotGtoQPct\%) with neutral Parkinson's bias (\wFourCotParkPct\%, Figure~\ref{fig:ml_bivectors}c). However, adversarial lexical auditing reveals an essential caveat: because Wave~4 wrapped all 80 problems in fixed Step~1--8 English connective templates, a surface \code{TF-IDF} (1--2 gram) baseline reaches \wFourTfidfFullOptPct\% on Wave~4 OPTIMA---while collapsing catastrophically to \wFourTfidfFullParkPct\% false-positive bias on Wave~4's verbose-vs-terse Parkinson's pairs! Two Wave~5 audits directly test whether geometric bivectors survive removal of template connectives:
+
+\begin{enumerate}
+  \item \textbf{Wave 4 Steps 1--7 Prefix-Truncation Proof:} Deleting Step~8's literal closing sentence completely and refitting \code{LEACE}, symmetrized CCA, and a pure \emph{3-weight} $S^7$ bivector law strictly on Steps~1--7 retains strong cross-species conservation ($r_{QG}=\wFourStepsSevenR$, $z=+\wFourStepsSevenZ$), \wFourStepsSevenPureOptPct\% OPTIMA Consensus (Q$\to$G \wFourStepsSevenPureQtoGPct\%, G$\to$Q \wFourStepsSevenPureGtoQPct\%), and strictly neutral Parkinson's specificity (\wFourStepsSevenPureParkPct\%, Figure~\ref{fig:ml_wave5}a).
+  \item \textbf{Wild Template-Free LLM Rollout Benchmark (75 Verified Problems, 10 Disjoint Domains):} We sample authentic free-form multi-step rollouts directly from \code{Qwen3-4B} and \code{Granite-3.1-2B} across 75 quantitative, combinatorial, Bayesian, algorithmic, financial, geometric, and scheduling trap problems (zero Step-template instructions; completed rollouts with final \code{Answer:} spans stripped before harvesting; mean \wFiveWildMeanSteps\ steps/trace; \wFiveWildSameGenFracPct\% same-generator main pairs; \wFiveWildNTrain\ Train, \wFiveWildNVal\ Val, \wFiveWildNOptima\ unseen OPTIMA, plus \wFiveWildNPark\ Wild Parkinson's both-incorrect pairs). After zero-shot Study~4 CMV Peel-0 \code{LEACE} plus Discovery-Train 7-confound \code{LEACE} (length, steps, politeness, hedging, bullets, entropy, logprob; zero labels) and unlabeled symmetrized CCA ($0.00$ swap error), Table~\ref{tab:wild_cot_audit} reports the candid side-by-side results: exterior bivectors conserve across models on unseen template-free OPTIMA rollouts ($S^7$ mean $r_{QG}=\wFiveWildSSevenR$, top \wFiveWildSSevenTopR, $z=\wFiveWildSSevenZ$, $p=\wFiveWildSSevenP$; fixed-endpoint OP0 $r_{QG}=\wFiveWildOpZeroR$, top \wFiveWildOpZeroTopR, $z=\wFiveWildOpZeroZ$, $p=\wFiveWildOpZeroP$). On outcome prediction, adversarial \code{TF-IDF} (\wFiveWildTfidfOptPct\% OPTIMA) and surface confounds (\wFiveWildSurfOptPct\%) exploit cross-generator style---collapsing to \wFiveWildTfidfSameGenPct\% and \wFiveWildSurfSameGenPct\% on the \wFiveWildSameGenOptN\ strictly same-generator OPTIMA pairs and failing Wild Parkinson's (\wFiveWildTfidfParkPct\% and \wFiveWildSurfParkPct\%)---whereas our geometric laws retain Parkinson's neutrality (\wFiveWildBivParkPct\% Bivector-7, \wFiveWildCombParkPct\% Combined-8) and reach \wFiveWildBivSameGenPct\% on same-generator OPTIMA pairs while candidly recording a clean consensus outcome null on unconstrained free-form errors (\wFiveWildBivOptPct\% OPTIMA; \wFiveWildCombGtoQPct\% G$\to$Q zero-shot on Combined-8).
+\end{enumerate}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Wave 5 Authentic Template-Free Wild CoT Rollout Benchmark (Unseen OPTIMA $N=\wFiveWildNOptima$ \& Wild Parkinson's $N=\wFiveWildNPark$).} All erasers, CCA axes, and weights fit strictly on Discovery-Train ($N=\wFiveWildNTrain$, 5 disjoint domains) with final answer spans stripped.}
+  \label{tab:wild_cot_audit}
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.25cm}rrrr@{}}
+    \toprule
+    \textbf{Model / Baseline (Fit Strictly on Train)} & \textbf{OPTIMA Cons.} & \textbf{Q$\to$G 0-Shot} & \textbf{G$\to$Q 0-Shot} & \textbf{Wild Park.\ (Ideal 50\%)} \\
+    \midrule
+    Adversarial \code{TF-IDF} (1--2 gram linear) & \wFiveWildTfidfOptPct\% & --- & --- & \wFiveWildTfidfParkPct\% \\
+    Surface Confounds (len/steps/ent/logprob) & \wFiveWildSurfOptPct\% & --- & --- & \wFiveWildSurfParkPct\% \\
+    Endpoint-Only Platonic ($q_T$, 8-wt) & \wFiveWildEndOptPct\% & --- & --- & \wFiveWildEndParkPct\% \\
+    Bivector + Trajectory Loop (7-wt) & \wFiveWildBivOptPct\% & \wFiveWildBivQtoGPct\% & \wFiveWildBivGtoQPct\% & \wFiveWildBivParkPct\% \\
+    Endpoint + Bivector/Loop Combined (8-wt) & \wFiveWildCombOptPct\% & \wFiveWildCombQtoGPct\% & \wFiveWildCombGtoQPct\% & \wFiveWildCombParkPct\% \\
+    \midrule
+    \multicolumn{5}{@{}p{\textwidth}@{}}{\scriptsize \emph{Unseen wild OPTIMA conservation:} $S^7$ mean $r_{QG}=\wFiveWildSSevenR$ (top \wFiveWildSSevenTopR, $z=\wFiveWildSSevenZ$); OP0 $r_{QG}=\wFiveWildOpZeroR$ (top \wFiveWildOpZeroTopR, $z=\wFiveWildOpZeroZ$). \emph{Same-generator OPTIMA ($N=\wFiveWildSameGenOptN$):} TF-IDF \wFiveWildTfidfSameGenPct\%, Surface \wFiveWildSurfSameGenPct\%, Bivector-7 \wFiveWildBivSameGenPct\%, Combined-8 \wFiveWildCombSameGenPct\%. \emph{Paired OPTIMA (Bivector-7 vs.\ TF-IDF):} \wFiveWildBivVsTfidfPP\,pp (McNemar $p=\wFiveWildBivVsTfidfP$).} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

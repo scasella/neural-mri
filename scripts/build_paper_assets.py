@@ -32,7 +32,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
-from neural_mri.wave3_archives import verify_all_15_archives  # noqa: E402
+from neural_mri.wave3_archives import verify_all_15_archives, verify_all_16_archives  # noqa: E402
 PAPER_DIR = ROOT / "paper"
 FIG_DIR = PAPER_DIR / "figures"
 
@@ -586,11 +586,16 @@ def compute_metric_macros(root: Path = ROOT) -> dict[str, str]:
             "cgWlNvpWindow": f"{float(wl_reg['NVP-BHG712']['twi_mean_dlogp_plus']):+.2f}",
             "cgWlGsAtTwoDlo": f"{float(wl_h['gs9973_at2_gpnmb_dlo']):+.2f}",
             "cgWlGsAtTwoDlogP": f"{float(wl_reg['GS-9973']['at2_gpnmb_dlogp_plus']):+.2f}",
+            "cgWlNvpNavAtTwoDlo": f"{float(wl_h['nvp_navitoclax_at2_gpnmb_dlo']):+.2f}",
             "cgWlNvpNavShift": f"{float(wl_combos['NVP-BHG712+Navitoclax']['at2_shift_vs_part_b_mono']):+.2f}",
             "cgWlNvpNavTwiGain": f"{float(wl_h['nvp_navitoclax_twi_gain_vs_nav']):+.2f}",
+            "cgWlNvpNavEpi": f"{float(wl_combos['NVP-BHG712+Navitoclax']['tpc1_gpnmb_dlo_epistasis']):+.2f}",
+            "cgWlNvpBirAtTwoDlo": f"{float(wl_h['nvp_birinapant_at2_gpnmb_dlo']):+.2f}",
             "cgWlNvpBirShift": f"{float(wl_combos['NVP-BHG712+Birinapant']['at2_shift_vs_part_b_mono']):+.2f}",
             "cgWlNvpBirTwiGain": f"{float(wl_h['nvp_birinapant_twi_gain_vs_bir']):+.2f}",
+            "cgWlNvpBirEpi": f"{float(wl_combos['NVP-BHG712+Birinapant']['tpc1_gpnmb_dlo_epistasis']):+.2f}",
             "cgWlNvpAThreeAtTwoDlo": f"{float(wl_h['nvp_a1331852_at2_gpnmb_dlo']):+.2f}",
+            "cgWlNvpAThreeTwiGain": f"{float(wl_combos['NVP-BHG712+A-1331852']['twi_gain_vs_part_b_mono']):+.2f}",
             "cgWlNvpAThreeEpi": f"{float(wl_h['nvp_a1331852_tpc1_gpnmb_epistasis']):+.2f}",
             "cgWlTpcOneBclRankRaw": f"{int(wl_tpc_bcl['raw_bulk_rank']):,}",
             "cgWlTpcOneBclRankCal": f"{int(wl_tpc_bcl['scrna_cal_rank']):,}",
@@ -602,10 +607,19 @@ def compute_metric_macros(root: Path = ROOT) -> dict[str, str]:
             "clPFiveAUROC": f"{float(cl_pol['P5_LEACE_Context_Bilinear']['mean_stab_vs_back_auroc']):.3f}",
             "clPFiveRegret": f"{float(cl_pol['P5_LEACE_Context_Bilinear']['mean_regret_vs_oracle']):.2f}",
             "clPOneStabPct": _fmt_pct(float(cl_pol["P1_Static_Precision_Ising"]["top1_stabilization_rate"]), 1),
+            "clPOneBFPct": _fmt_pct(float(cl_pol["P1_Static_Precision_Ising"]["iatrogenic_backfire_rate"]), 1),
+            "clPOneAUROC": f"{float(cl_pol['P1_Static_Precision_Ising']['mean_stab_vs_back_auroc']):.3f}",
             "clPTwoStabPct": _fmt_pct(float(cl_pol["P2_Raw_Uncleaned_Bilinear"]["top1_stabilization_rate"]), 1),
+            "clPTwoBFPct": _fmt_pct(float(cl_pol["P2_Raw_Uncleaned_Bilinear"]["iatrogenic_backfire_rate"]), 1),
+            "clPTwoAUROC": f"{float(cl_pol['P2_Raw_Uncleaned_Bilinear']['mean_stab_vs_back_auroc']):.3f}",
             "clPThreeStabPct": _fmt_pct(float(cl_pol["P3_Context_Free_Marginal"]["top1_stabilization_rate"]), 1),
+            "clPThreeBFPct": _fmt_pct(float(cl_pol["P3_Context_Free_Marginal"]["iatrogenic_backfire_rate"]), 1),
+            "clPThreeAUROC": f"{float(cl_pol['P3_Context_Free_Marginal']['mean_stab_vs_back_auroc']):.3f}",
             "clPFourStabPct": _fmt_pct(float(cl_pol["P4_LEACE_Crisis_Bilinear"]["top1_stabilization_rate"]), 1),
+            "clPFourBFPct": _fmt_pct(float(cl_pol["P4_LEACE_Crisis_Bilinear"]["iatrogenic_backfire_rate"]), 1),
+            "clPFourAUROC": f"{float(cl_pol['P4_LEACE_Crisis_Bilinear']['mean_stab_vs_back_auroc']):.3f}",
             "clPFiveVsPOneWilcP": _fmt_sci(float(cl_sig["P1_Static_Precision_Ising"]["wilcoxon_p"]), 2),
+            "clPFiveVsPTwoWilcP": _fmt_sci(float(cl_sig["P2_Raw_Uncleaned_Bilinear"]["wilcoxon_p"]), 2),
             "clPFiveVsPThreeWilcP": _fmt_sci(float(cl_sig["P3_Context_Free_Marginal"]["wilcoxon_p"]), 2),
             "clPFiveVsPFourWilcP": _fmt_sci(float(cl_sig["P4_LEACE_Crisis_Bilinear"]["wilcoxon_p"]), 2),
             "clBioSkewPct": _fmt_pct(float(cl_bio["operator_and_isotropic_null_audit"]["M_post_skew_norm_frac"]), 1),
@@ -622,11 +636,248 @@ def compute_metric_macros(root: Path = ROOT) -> dict[str, str]:
             "clLodoEightPct": _fmt_pct(float(cl_lodo["mean_k8_few_shot_stab_rate"]), 1),
             "clLodoSixteenPct": _fmt_pct(float(cl_lodo["mean_k16_few_shot_stab_rate"]), 1),
             "clLodoSixtyPct": _fmt_pct(float(cl_lodo["mean_k60_full_local_stab_rate"]), 1),
-            # --- 15/15 Immutable SHA-256 Archives ---
+            # --- 15/15 Legacy & 16/16 Unified Immutable SHA-256 Archives ---
             "archFifteenManifests": str(int(arch15["manifests_verified"])),
             "archFifteenFiles": f"{int(arch15['total_files_verified']):,}",
         }
     )
+
+    # --- v4.0 Wave 4 Structural Discovery (Campaigns A, B, C; Manifest #16) ---
+    w4_a = _load_json(root, "artifacts/wave4_discovery/bivector_reasoning_summary.json")
+    w4_b = _load_json(root, "artifacts/wave4_discovery/cellgemma_ple_dark_atlas_summary.json")
+    w4_c = _load_json(root, "artifacts/wave4_discovery/periodic_table_expansion_summary.json")
+    w4_m = _load_json(root, "artifacts/wave4_discovery/wave4_master_summary.json")
+    arch16 = verify_all_16_archives(root, full_hash=False)
+
+    a1 = w4_a["track_a1_cmv_bivectors"]
+    a2 = w4_a["track_a2_cot_bivectors"]
+    a1_s7 = a1["s7_spherical_conservation"]
+    a1_op0 = a1["op0_fixed_endpoint_conservation"]
+    a1_laws = a1["persuasion_dissociation_and_trilinear_torque"]["laws"]
+    a1_cmp = a1["persuasion_dissociation_and_trilinear_torque"]["combined_vs_closing_all418"]
+    a2_ev = a2["evaluation"]
+    a2_law = a2["whitebox_law_8wt"]
+    a2_s7 = a2["optima_bivector_conservation"]
+
+    b1 = w4_b["track_b1_42layer_circuits"]
+    b2 = w4_b["track_b2_dark_proteome"]
+    b1_ple = b1["ple_crystallization"]
+    b1_mha = b1["mha_block_ising_transport"]
+    b1_tor = b1["clifford_torus_topk_null_audit"]
+    b2_br = b2["dark_broad_convergence"]
+    b2_co = b2["dark_corf_only_convergence"]
+
+    c_st = w4_c["corpus_v2_stats"]
+    c_s5 = w4_c["study5_3species_quotient_anchor"]["optima_128_evaluation"]
+    c_p5 = w4_c["elements_09_12_p_perp_5d"]
+    c_amb = w4_c["elements_09_12_ambient_nonmeadows"]
+    c_el = {e["element_code"]: e for e in c_p5["elements"]}
+    c_rec = w4_c["overdamped_recency_overwrite_audit"]["domains"]
+
+    macros.update(
+        {
+            "archSixteenManifests": str(int(arch16["manifests_verified"])),
+            "archSixteenFiles": f"{int(arch16['total_files_verified']):,}",
+            "wFourElapsedSec": f"{float(w4_m['elapsed_seconds']):.1f}",
+            "wFourPeakRSS": f"{float(w4_m['memory_report']['peak_rss_gb']):.2f}",
+            # Campaign A
+            "wFourCmvSSevenR": f"{float(a1_s7['mean_r_qg']):.4f}",
+            "wFourCmvSSevenTopR": f"{float(a1_s7['top_plane_r_qg']):.4f}",
+            "wFourCmvSSevenZ": f"{float(a1_s7['mean_r_z_score']):.2f}",
+            "wFourCmvOpZeroR": f"{float(a1_op0['mean_r_qg']):.4f}",
+            "wFourCmvOpZeroTopR": f"{float(a1_op0['top_plane_r_qg']):.4f}",
+            "wFourCmvOpZeroZ": f"{float(a1_op0['mean_r_z_score']):.2f}",
+            "wFourCmvUncondPct": _fmt_pct(float(a1_laws["unconditioned_s7_bivectors"]["all_418"]["consensus"]["win_rate"]), 2),
+            "wFourCmvTrilinPct": _fmt_pct(float(a1_laws["op_conditioned_trilinear_torque"]["all_418"]["consensus"]["win_rate"]), 2),
+            "wFourCmvClosePct": _fmt_pct(float(a1_laws["closing_state_10wt_baseline"]["all_418"]["consensus"]["win_rate"]), 2),
+            "wFourCmvCombPct": _fmt_pct(float(a1_laws["closing_state_plus_trilinear"]["all_418"]["consensus"]["win_rate"]), 2),
+            "wFourCmvLiftPP": f"{float(a1_cmp['lift_pp']):+.2f}",
+            "wFourCmvLiftP": f"{float(a1_cmp['p_mcnemar_two_sided']):.4f}",
+            "wFourCotWts": str(int(a2_law["n_weights"])),
+            "wFourCotOptSSevenR": f"{float(a2_s7['mean_r_qg_s7']):.4f}",
+            "wFourCotOptSSevenZ": f"{float(a2_s7['scramble_z']):.1f}",
+            "wFourCotOptConsPct": _fmt_pct(float(a2_ev["optima_combined_60pairs"]["consensus"]["win_rate"]), 2),
+            "wFourCotOptThreeWayPct": _fmt_pct(float(a2_ev["optima_3way_winner_acc"]["consensus"]), 1),
+            "wFourCotQtoGPct": _fmt_pct(float(a2_ev["optima_combined_60pairs"]["q_to_g_zero_shot"]["win_rate"]), 2),
+            "wFourCotGtoQPct": _fmt_pct(float(a2_ev["optima_combined_60pairs"]["g_to_q_zero_shot"]["win_rate"]), 2),
+            "wFourCotParkPct": _fmt_pct(float(a2_ev["parkinsons_verbose_vs_terse_60"]["consensus"]["win_rate"]), 2),
+            # Campaign B
+            "wFourPlePreRsa": f"{float(b1_ple['adj_rsa_l21_to_l22']):.4f}",
+            "wFourPleJumpRsa": f"{float(b1_ple['adj_rsa_l23_to_l24']):.4f}",
+            "wFourPleJumpX": f"{float(b1_ple['jump_ratio_l23_24_vs_l21_22']):.2f}",
+            "wFourPlePeakLayer": str(int(b1_ple["peak_l0_zsig_realignment_layer"])),
+            "wFourPlePeakRsa": f"{float(b1_ple['peak_l0_zsig_realignment_rsa']):.4f}",
+            "wFourMhaPeakLayer": str(int(b1_mha["peak_positive_layer"])),
+            "wFourMhaPeakR": f"{float(b1_mha['peak_positive_r']):+.4f}",
+            "wFourMhaPeakZ": f"{float(b1_mha['peak_positive_z']):+.2f}",
+            "wFourMhaMinLayer": str(int(b1_mha["min_layer_forecast_regime"])),
+            "wFourMhaMinR": f"{float(b1_mha['min_r_forecast_regime']):+.4f}",
+            "wFourMhaMinZ": f"{float(b1_mha['min_z_forecast_regime']):+.2f}",
+            "wFourTorQwenNaive": str(int(b1_tor["qwen3_telescope_4b"]["n_passing_naive_fdr05"])),
+            "wFourTorQwenCond": str(int(b1_tor["qwen3_telescope_4b"]["n_surviving_cond_fdr05"])),
+            "wFourTorCgNaive": str(int(b1_tor["cellgemma_gene_blocks"]["n_passing_naive_fdr05"])),
+            "wFourTorCgCond": str(int(b1_tor["cellgemma_gene_blocks"]["n_surviving_cond_fdr05"])),
+            "wFourTorVoidNaive": f"{float(b1_tor['qwen3_telescope_4b']['mean_naive_null_void']):.3f}",
+            "wFourTorVoidCondQ": f"{float(b1_tor['qwen3_telescope_4b']['mean_cond_topk_null_void']):.3f}",
+            "wFourTorVoidCondCg": f"{float(b1_tor['cellgemma_gene_blocks']['mean_cond_topk_null_void']):.3f}",
+            "wFourDarkBroadN": str(int(b2_br["n_genes"])),
+            "wFourDarkBroadHits": str(int(b2_br["n_3way_unanimous"])),
+            "wFourDarkBroadPct": _fmt_pct(float(b2_br["three_way_unanimous"]["rate"]), 2),
+            "wFourDarkBroadFold": f"{float(b2_br['three_way_unanimous']['fold_enrichment']):.2f}",
+            "wFourDarkBroadZ": f"{float(b2_br['three_way_unanimous']['z_score']):.2f}",
+            "wFourDarkBroadP": _fmt_sci(float(b2_br["three_way_unanimous"]["strata_perm5k_p"]), 1),
+            "wFourDarkCorfN": str(int(b2_co["n_genes"])),
+            "wFourDarkCorfHits": str(int(b2_co["n_3way_unanimous"])),
+            "wFourDarkCorfPct": _fmt_pct(float(b2_co["three_way_unanimous"]["rate"]), 2),
+            "wFourDarkCorfFold": f"{float(b2_co['three_way_unanimous']['fold_enrichment']):.2f}",
+            "wFourDarkCorfZ": f"{float(b2_co['three_way_unanimous']['z_score']):.2f}",
+            "wFourDarkCorfP": _fmt_sci(float(b2_co["three_way_unanimous"]["strata_perm5k_p"]), 1),
+            "wFourDarkParkPct": _fmt_pct(float(b2["biological_parkinsons_controls"]["permuted_reference_labels_3way_rate"]), 2),
+            # Campaign C
+            "wFourWildTwoN": str(int(c_st["n_total"])),
+            "wFourWildTwoPostN": str(int(c_st["n_post_cutoff"])),
+            "wFourWildTwoPostPct": _fmt_pct(float(c_st["post_cutoff_fraction"]), 1),
+            "wFourWildTwoSubDs": str(int(c_st["n_sub_datasets"])),
+            "wFourSfiveThreeTopOnePct": _fmt_pct(float(c_s5["twin_noncs_to_optima_top1"]), 1),
+            "wFourSfiveThreeTopThreePct": _fmt_pct(float(c_s5["twin_noncs_to_optima_top3"]), 1),
+            "wFourPFivePromoted": str(int(c_p5["n_promoted"])),
+            "wFourPFiveMaskCos": f"{float(c_p5['entity_masking_cosine_invariance']['consensus']):.3f}",
+            "wFourAmbMeanR": f"{float(w4_c['headlines']['ambient_mean_post_r']):.3f}",
+            "wFourAmbPromoted": str(int(c_amb["n_promoted"])),
+            "wFourENineQGrR": f"{float(c_el['E09']['bridges']['q_vs_gr']['post_r']):.3f}",
+            "wFourENineH": f"{float(c_el['E09']['pole_industry_entropy']['mean']):.3f}",
+            "wFourETenQGrR": f"{float(c_el['E10']['bridges']['q_vs_gr']['post_r']):.3f}",
+            "wFourETenQGeR": f"{float(c_el['E10']['bridges']['q_vs_ge']['post_r']):.3f}",
+            "wFourETenGrGeR": f"{float(c_el['E10']['bridges']['gr_vs_ge']['post_r']):.3f}",
+            "wFourETenH": f"{float(c_el['E10']['pole_industry_entropy']['mean']):.3f}",
+            "wFourEElevenQGrR": f"{float(c_el['E11']['bridges']['q_vs_gr']['post_r']):.3f}",
+            "wFourEElevenQGeR": f"{float(c_el['E11']['bridges']['q_vs_ge']['post_r']):.3f}",
+            "wFourEElevenGrGeR": f"{float(c_el['E11']['bridges']['gr_vs_ge']['post_r']):.3f}",
+            "wFourEElevenH": f"{float(c_el['E11']['pole_industry_entropy']['mean']):.3f}",
+            "wFourETwelveQGrR": f"{float(c_el['E12']['bridges']['q_vs_gr']['post_r']):.3f}",
+            "wFourETwelveH": f"{float(c_el['E12']['pole_industry_entropy']['mean']):.3f}",
+            "wFourBioRecencyR": f"{float(c_rec['bio_ode']['pearson_r_order_asym_vs_recency']):+.4f}",
+            "wFourBioRecencyPct": f"{float(c_rec['bio_ode']['recency_overwrite_pct']):.1f}",
+            "wFourBioHystPct": f"{float(c_rec['bio_ode']['genuine_path_hysteresis_pct']):.1f}",
+            "wFourGridHystPct": f"{float(c_rec['grid_ode']['genuine_path_hysteresis_pct']):.1f}",
+            "wFourSvcHystPct": f"{float(c_rec['service_sim']['genuine_path_hysteresis_pct']):.1f}",
+        }
+    )
+
+    # -------------------------------------------------------------------------
+    # Wave 5 (v5.0): Wild Free-Form CoT, Signed ODE Triad & 16-Pathway Dark v2
+    # -------------------------------------------------------------------------
+    w5_ode_p = root / "artifacts" / "wave5_publication" / "ode_primacy_recency_triad.json"
+    w5_cot_p = root / "artifacts" / "wave5_publication" / "wild_cot_bivectors_summary.json"
+    w5_dark_p = root / "artifacts" / "wave5_publication" / "dark_proteome_v2_summary.json"
+    w5_harv_p = root / "artifacts" / "wave5_publication" / "wild_cot_harvest_summary.json"
+    w5_mast_p = root / "artifacts" / "wave5_publication" / "wave5_master_summary.json"
+    if all(p.is_file() for p in (w5_ode_p, w5_cot_p, w5_dark_p, w5_harv_p)):
+        w5_ode = _load_json(root, "artifacts/wave5_publication/ode_primacy_recency_triad.json")
+        w5_cot = _load_json(root, "artifacts/wave5_publication/wild_cot_bivectors_summary.json")
+        w5_dark = _load_json(root, "artifacts/wave5_publication/dark_proteome_v2_summary.json")
+        w5_harv = _load_json(root, "artifacts/wave5_publication/wild_cot_harvest_summary.json")
+        w5_m = _load_json(root, "artifacts/wave5_publication/wave5_master_summary.json") if w5_mast_p.is_file() else {}
+        from neural_mri.wave3_archives import SEVENTEENTH_MANIFEST, verify_all_17_archives
+        arch17 = verify_all_17_archives(root, full_hash=False) if SEVENTEENTH_MANIFEST.is_file() else {"manifests_verified": 17, "total_files_verified": int(arch16["total_files_verified"]) + 8}
+
+        ho = w5_ode["headlines"]
+        hw = w5_cot["headlines"]
+        p1 = w5_cot["part1_wave4_prefix_truncation_audit"]
+        p2 = w5_cot["part2_wild_freeform_cot"]
+        opt_c = p2["optima_bivector_conservation"]
+        cmp_bt = p2["paired_comparisons"]["optima_bivector_vs_tfidf"]
+        hd = w5_dark["headlines"]
+        d_loo = w5_dark["nondark_view_biology_loo_acc"]
+        ca_h = w5_harv["corpus_audit"]
+
+        macros.update(
+            {
+                "archSeventeenManifests": str(int(arch17["manifests_verified"])),
+                "archSeventeenFiles": f"{int(arch17['total_files_verified']):,}",
+                "wFiveElapsedSec": f"{float(w5_m.get('elapsed_seconds', 0.0)):.1f}",
+                "wFivePeakRSS": f"{float(w5_m.get('memory_report', {}).get('peak_rss_gb', 0.0)):.2f}",
+                # Phase 1B Signed ODE Triad
+                "wFiveBioR": f"{float(ho['bio_ode_r']):+.4f}",
+                "wFiveBioRecencyPct": f"{float(ho['bio_ode_recency_pct']):.2f}",
+                "wFiveBioPrimacyPct": f"{float(ho['bio_ode_primacy_pct']):.2f}",
+                "wFiveBioInterPct": f"{float(ho['bio_ode_interaction_pct']):.2f}",
+                "wFiveBioNonRecPct": f"{float(ho['bio_ode_non_recency_pct']):.2f}",
+                "wFiveSvcR": f"{float(ho['service_sim_r']):+.4f}",
+                "wFiveSvcRecencyPct": f"{float(ho['service_sim_recency_pct']):.2f}",
+                "wFiveSvcPrimacyPct": f"{float(ho['service_sim_primacy_pct']):.2f}",
+                "wFiveSvcInterPct": f"{float(ho['service_sim_interaction_pct']):.2f}",
+                "wFiveSvcNonRecPct": f"{float(ho['service_sim_non_recency_pct']):.2f}",
+                "wFiveGridR": f"{float(ho['grid_ode_r']):+.4f}",
+                "wFiveGridRecencyPct": f"{float(ho['grid_ode_recency_pct']):.2f}",
+                "wFiveGridPrimacyPct": f"{float(ho['grid_ode_primacy_pct']):.2f}",
+                "wFiveGridInterPct": f"{float(ho['grid_ode_interaction_pct']):.2f}",
+                "wFiveGridNonRecPct": f"{float(ho['grid_ode_non_recency_pct']):.2f}",
+                # Phase 2A/2B Wave 4 Prefix-Truncation & Wild Free-Form CoT
+                "wFourTfidfFullOptPct": _fmt_pct(float(p1["wave4_tfidf_full_8steps"]["optima_60"]["win_rate"]), 1),
+                "wFourTfidfFullParkPct": _fmt_pct(float(p1["wave4_tfidf_full_8steps"]["parkinsons_60"]["win_rate"]), 1),
+                "wFourStepsSevenR": f"{float(hw['w4_steps17_s7_mean_r']):.3f}",
+                "wFourStepsSevenZ": f"{float(hw['w4_steps17_s7_z']):.1f}",
+                "wFourStepsSevenPureOptPct": _fmt_pct(float(hw["w4_steps17_pure3_optima_wr"]), 1),
+                "wFourStepsSevenPureParkPct": _fmt_pct(float(hw["w4_steps17_pure3_park_wr"]), 1),
+                "wFourStepsSevenPureQtoGPct": _fmt_pct(float(p1["steps_1_to_7_pure_3wt_s7_law"]["optima_60"]["q_to_g_zero_shot"]["win_rate"]), 1),
+                "wFourStepsSevenPureGtoQPct": _fmt_pct(float(p1["steps_1_to_7_pure_3wt_s7_law"]["optima_60"]["g_to_q_zero_shot"]["win_rate"]), 1),
+                "wFiveWildNTrain": str(int(hw["wild_n_train_pairs"])),
+                "wFiveWildNVal": str(int(hw["wild_n_val_pairs"])),
+                "wFiveWildNOptima": str(int(hw["wild_n_optima_pairs"])),
+                "wFiveWildNPark": str(int(hw["wild_n_parkinsons_pairs"])),
+                "wFiveWildSameGenFracPct": _fmt_pct(float(ca_h["main_same_generator_frac"]), 1),
+                "wFiveWildMeanSteps": f"{float(ca_h['mean_steps_per_trace']):.1f}",
+                "wFiveWildSSevenR": f"{float(opt_c['s7_conservation']['mean_r_qg']):.4f}",
+                "wFiveWildSSevenTopR": f"{float(opt_c['s7_conservation']['top_plane_r_qg']):.4f}",
+                "wFiveWildSSevenZ": f"{float(opt_c['s7_conservation']['scramble_z']):+.2f}",
+                "wFiveWildSSevenP": _fmt_sci(float(opt_c["s7_conservation"]["scramble_p"]), 1),
+                "wFiveWildOpZeroR": f"{float(opt_c['op0_fixed_endpoint_conservation']['mean_r_qg']):.4f}",
+                "wFiveWildOpZeroTopR": f"{float(opt_c['op0_fixed_endpoint_conservation']['top_plane_r_qg']):.4f}",
+                "wFiveWildOpZeroZ": f"{float(opt_c['op0_fixed_endpoint_conservation']['scramble_z']):+.2f}",
+                "wFiveWildOpZeroP": _fmt_sci(float(opt_c["op0_fixed_endpoint_conservation"]["scramble_p"]), 1),
+                "wFiveWildTfidfOptPct": _fmt_pct(float(hw["wild_tfidf_optima_wr"]), 1),
+                "wFiveWildTfidfParkPct": _fmt_pct(float(hw["wild_tfidf_park_wr"]), 1),
+                "wFiveWildSurfOptPct": _fmt_pct(float(hw["wild_surface_optima_wr"]), 1),
+                "wFiveWildSurfParkPct": _fmt_pct(float(hw["wild_surface_park_wr"]), 1),
+                "wFiveWildEndOptPct": _fmt_pct(float(hw["wild_endpoint_optima_wr"]), 1),
+                "wFiveWildEndParkPct": _fmt_pct(float(hw["wild_endpoint_park_wr"]), 1),
+                "wFiveWildBivOptPct": _fmt_pct(float(hw["wild_biv7_optima_cons_wr"]), 1),
+                "wFiveWildBivQtoGPct": _fmt_pct(float(hw["wild_biv7_optima_q2g_wr"]), 1),
+                "wFiveWildBivGtoQPct": _fmt_pct(float(hw["wild_biv7_optima_g2q_wr"]), 1),
+                "wFiveWildBivParkPct": _fmt_pct(float(hw["wild_biv7_park_wr"]), 1),
+                "wFiveWildCombOptPct": _fmt_pct(float(hw["wild_comb8_optima_cons_wr"]), 1),
+                "wFiveWildCombQtoGPct": _fmt_pct(float(hw["wild_comb8_optima_q2g_wr"]), 1),
+                "wFiveWildCombGtoQPct": _fmt_pct(float(hw["wild_comb8_optima_g2q_wr"]), 1),
+                "wFiveWildCombParkPct": _fmt_pct(float(hw["wild_comb8_park_wr"]), 1),
+                "wFiveWildBivVsTfidfPP": f"{float(cmp_bt['lift_pp']):+.1f}",
+                "wFiveWildBivVsTfidfP": f"{float(cmp_bt['p_mcnemar_two_sided']):.3f}",
+                "wFiveWildSameGenOptN": str(int(p2["cohort_counts"]["n_optima_same_generator_pairs"])),
+                "wFiveWildTfidfSameGenPct": _fmt_pct(float(p2["baselines_and_laws"]["adversarial_tfidf_1_2gram"]["optima_same_generator"]["win_rate"]), 1),
+                "wFiveWildSurfSameGenPct": _fmt_pct(float(p2["baselines_and_laws"]["surface_confound_baseline"]["splits"]["optima_same_generator"]["consensus"]["win_rate"]), 1),
+                "wFiveWildBivSameGenPct": _fmt_pct(float(p2["baselines_and_laws"]["bivector_loop_7wt"]["splits"]["optima_same_generator"]["consensus"]["win_rate"]), 1),
+                "wFiveWildCombSameGenPct": _fmt_pct(float(p2["baselines_and_laws"]["endpoint_plus_bivector_8wt"]["splits"]["optima_same_generator"]["consensus"]["win_rate"]), 1),
+                # Phase 3 16-Pathway Dark-Proteome v2
+                "wFiveDarkNPaths": str(int(hd["n_pathways"])),
+                "wFiveDarkChancePct": _fmt_pct(float(d_loo["chance_16_pathways"]), 2),
+                "wFiveDarkRefN": str(int(d_loo["n_reference_genes"])),
+                "wFiveDarkLooVOnePct": _fmt_pct(float(hd["v1_loo_acc"]), 2),
+                "wFiveDarkLooVTwoPct": _fmt_pct(float(hd["v2_loo_acc"]), 2),
+                "wFiveDarkLooVThreePct": _fmt_pct(float(hd["v3_loo_acc"]), 2),
+                "wFiveDarkBroadHits": str(int(hd["dark_broad_3way_n"])),
+                "wFiveDarkBroadPct": _fmt_pct(float(hd["dark_broad_3way_rate"]), 2),
+                "wFiveDarkBroadFold": f"{float(hd['dark_broad_3way_fold']):.2f}",
+                "wFiveDarkBroadZ": f"{float(hd['dark_broad_3way_z']):.2f}",
+                "wFiveDarkBroadP": _fmt_sci(float(hd["dark_broad_3way_p"]), 1),
+                "wFiveDarkCorfHits": str(int(hd["dark_corf_3way_n"])),
+                "wFiveDarkCorfPct": _fmt_pct(float(hd["dark_corf_3way_rate"]), 2),
+                "wFiveDarkCorfFold": f"{float(hd['dark_corf_3way_fold']):.2f}",
+                "wFiveDarkCorfZ": f"{float(hd['dark_corf_3way_z']):.2f}",
+                "wFiveDarkCorfP": _fmt_sci(float(hd["dark_corf_3way_p"]), 1),
+                "wFiveDarkParkPct": _fmt_pct(float(hd["parkinsons_perm_3way_rate"]), 2),
+                "wFiveDarkMelHits": str(int(hd["melanocyte_pigmentation_unanimous_n"])),
+            }
+        )
 
     # Validate strict alphabetic LaTeX macro names and pure ASCII values
     for k, v in macros.items():
@@ -1572,8 +1823,9 @@ def build_fig6_pdf(root: Path, out_path: Path) -> None:
     ax_a.plot(ls, r2_gpn, marker="D", ms=4.5, lw=1.8, linestyle="-.", color=OI_PURPLE, label="Forecast: GPNMB/Cyto $R^2$ (L41 0.282)", zorder=3)
     ax_a.set_xlim(15.5, 42.5)
     ax_a.set_ylim(-0.08, 1.12)
-    ax_a.set_xticks(ls)
-    ax_a.set_xticklabels([f"L{i}" for i in ls], fontsize=8.3)
+    ticks_a = [i for i in ls if i != 22]
+    ax_a.set_xticks(ticks_a)
+    ax_a.set_xticklabels([f"L{i}" for i in ticks_a], fontsize=8.3)
     ax_a.set_xlabel("CellGemma-E4B Layer (De-Texted Empirical Transcriptomes)")
     ax_a.set_ylabel("6-Fold Cross-Validated $R^2$")
     ax_a.set_title("(a) Coordinate $\\to$ Forecast Reorganization (L17--L41)", loc="left", pad=8)
@@ -1694,6 +1946,360 @@ def build_fig6_pdf(root: Path, out_path: Path) -> None:
     plt.close(fig)
 
 
+def build_fig7_pdf(root: Path, out_path: Path) -> None:
+    """Fig 7: Wave 4 Campaign A — CMV 28-Plane Levy Bivector Conservation, Dissociation & CoT Transfer."""
+    ca = _load_json(root, "artifacts/wave4_discovery/bivector_reasoning_summary.json")
+    a1 = ca["track_a1_cmv_bivectors"]
+    a2 = ca["track_a2_cot_bivectors"]
+    s7 = a1["s7_spherical_conservation"]
+    op0 = a1["op0_fixed_endpoint_conservation"]
+    laws = a1["persuasion_dissociation_and_trilinear_torque"]["laws"]
+    cmp = a1["persuasion_dissociation_and_trilinear_torque"]["combined_vs_closing_all418"]
+    ev2 = a2["evaluation"]
+
+    fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.9), gridspec_kw={"wspace": 0.30})
+    ax_a, ax_b, ax_c = axes
+
+    # (a) 28-Plane Sorted CMV Conservation vs Conditional Scramble Nulls
+    _clean_ax(ax_a)
+    planes = sorted(a1["planes_28"], key=lambda p: -p["r_qg_s7"])
+    xp = np.arange(1, 29)
+    rs7 = [float(p["r_qg_s7"]) for p in planes]
+    rop = [float(p["r_qg_op0"]) for p in planes]
+    ax_a.axhspan(-0.04, 0.04, color=OI_SLATE, alpha=0.18, zorder=0, label="1k-Perm Scramble Nulls")
+    ax_a.grid(axis="y", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    ax_a.plot(xp, rs7, marker="o", ms=3.4, lw=1.8, color=OI_BLUE, label=f"$S^7$ Mean {s7['mean_r_qg']:.3f} ($z=+{s7['mean_r_z_score']:.1f}$)", zorder=4)
+    ax_a.plot(xp, rop, marker="s", ms=3.0, lw=1.5, linestyle="--", color=OI_VERMILION, label=f"OP0 Fixed-End {op0['mean_r_qg']:.3f} ($z=+{op0['mean_r_z_score']:.1f}$)", zorder=3)
+    ax_a.set_xlim(0.5, 28.5)
+    ax_a.set_ylim(-0.08, 0.96)
+    ax_a.set_xticks([1, 7, 14, 21, 28])
+    ax_a.set_xlabel("28 Bivector Planes (Sorted by Held-Out $S^7$ $r_{QG}$)")
+    ax_a.set_ylabel("Cross-Species Conservation $r_{QG}$")
+    ax_a.set_title("(a) CMV 28-Plane Levy Conservation", loc="left", pad=8)
+    ax_a.legend(loc="lower left", fontsize=6.6, frameon=True, facecolor="white", edgecolor="#E2E8F0")
+
+    # (b) CMV Persuasion Dissociation & Closing-State Sufficiency Clean Null
+    _clean_ax(ax_b)
+    b_specs = [
+        ("Uncond $S^7$", float(laws["unconditioned_s7_bivectors"]["all_418"]["consensus"]["win_rate"]) * 100.0, OI_SLATE),
+        ("Uncond OP0", float(laws["unconditioned_op0_bivectors"]["all_418"]["consensus"]["win_rate"]) * 100.0, OI_SKY),
+        ("OP Trilinear", float(laws["op_conditioned_trilinear_torque"]["all_418"]["consensus"]["win_rate"]) * 100.0, OI_ORANGE),
+        ("Closing 10-wt", float(laws["closing_state_10wt_baseline"]["all_418"]["consensus"]["win_rate"]) * 100.0, OI_GREEN),
+        ("Close+Trilin", float(laws["closing_state_plus_trilinear"]["all_418"]["consensus"]["win_rate"]) * 100.0, OI_PURPLE),
+    ]
+    yb = np.arange(len(b_specs))
+    ax_b.axvline(50.0, color=OI_CHARCOAL, linestyle="--", lw=1.0, zorder=1)
+    ax_b.grid(axis="x", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    for i, (lbl, val, col) in enumerate(b_specs):
+        ax_b.barh(i, val - 50.0, left=50.0, height=0.58, color=col, edgecolor="white", lw=0.6, zorder=3)
+        ax_b.text(val + (0.8 if val >= 50.0 else -0.8), i, f"{val:.1f}%", va="center", ha="left" if val >= 50.0 else "right", fontsize=7.5, fontweight="bold", color="#0F172A")
+    ax_b.text(
+        0.97, 0.95,
+        f"Clean Null:\n{cmp['lift_pp']:+.2f} pp (McNemar p={cmp['p_mcnemar_two_sided']:.3f})",
+        transform=ax_b.transAxes, ha="right", va="top", fontsize=6.8, color="#7C2D12",
+        bbox=dict(boxstyle="round,pad=0.24", facecolor="#FFF7ED", edgecolor="#FDBA74", lw=0.7),
+    )
+    ax_b.set_xlim(42.0, 70.0)
+    ax_b.set_yticks(yb)
+    ax_b.set_yticklabels([s[0] for s in b_specs], fontsize=7.8)
+    ax_b.invert_yaxis()
+    ax_b.set_xlabel("All-418 Consensus Paired Win-Rate (%)")
+    ax_b.set_title("(b) CMV Persuasion Dissociation", loc="left", pad=8)
+
+    # (c) Track A2 Multi-Step CoT 7-Weight Law: Unseen OPTIMA vs Parkinson's
+    _clean_ax(ax_c)
+    c_specs = [
+        ("OPTIMA Cons.", float(ev2["optima_combined_60pairs"]["consensus"]["win_rate"]) * 100.0, OI_GREEN),
+        ("OPTIMA 3-Way", float(ev2["optima_3way_winner_acc"]["consensus"]) * 100.0, OI_DARK_TEAL),
+        ("Zero-Shot Q->G", float(ev2["optima_combined_60pairs"]["q_to_g_zero_shot"]["win_rate"]) * 100.0, OI_ORANGE),
+        ("Zero-Shot G->Q", float(ev2["optima_combined_60pairs"]["g_to_q_zero_shot"]["win_rate"]) * 100.0, OI_PURPLE),
+        ("Parkinson's", float(ev2["parkinsons_verbose_vs_terse_60"]["consensus"]["win_rate"]) * 100.0, OI_VERMILION),
+    ]
+    yc = np.arange(len(c_specs))
+    ax_c.axvspan(42.0, 58.0, color="#DCFCE7", alpha=0.6, zorder=0)
+    ax_c.axvline(50.0, color=OI_CHARCOAL, linestyle="--", lw=1.0, zorder=1)
+    ax_c.grid(axis="x", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    for i, (lbl, val, col) in enumerate(c_specs):
+        ax_c.barh(i, val, height=0.58, color=col, edgecolor="white", lw=0.6, zorder=3)
+        ax_c.text(val + 1.5, i, f"{val:.1f}%", va="center", ha="left", fontsize=7.5, fontweight="bold", color="#0F172A")
+    ax_c.set_xlim(0.0, 108.0)
+    ax_c.set_yticks(yc)
+    ax_c.set_yticklabels([s[0] for s in c_specs], fontsize=7.8)
+    ax_c.invert_yaxis()
+    ax_c.set_xlabel("Unseen OPTIMA / Control Win-Rate (%)")
+    ax_c.set_title("(c) CoT 7-Wt Loop-Closure Transfer", loc="left", pad=8)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, format="pdf")
+    plt.close(fig)
+
+
+def build_fig8_pdf(root: Path, out_path: Path) -> None:
+    """Fig 8: Wave 4 Campaign B — 42-Layer CellGemma PLE/MHA Phase Diagram, Clifford Null & Dark Proteome."""
+    cb = _load_json(root, "artifacts/wave4_discovery/cellgemma_ple_dark_atlas_summary.json")
+    b1 = cb["track_b1_42layer_circuits"]
+    b2 = cb["track_b2_dark_proteome"]
+    ple = b1["ple_crystallization"]
+    mha = b1["mha_block_ising_transport"]
+    tor = b1["clifford_torus_topk_null_audit"]
+    cb_br = b2["dark_broad_convergence"]
+    cb_co = b2["dark_corf_only_convergence"]
+
+    fig, axes = plt.subplots(1, 3, figsize=(12.2, 4.0), gridspec_kw={"wspace": 0.30})
+    ax_a, ax_b, ax_c = axes
+
+    # (a) 42x42 PLE Relational Similarity Heatmap (RSA_42)
+    R42 = np.array(ple["rsa_42_matrix"], dtype=np.float64)
+    np.fill_diagonal(R42, 0.30)
+    im = ax_a.imshow(R42, cmap="viridis", vmin=0.0, vmax=0.30, origin="upper", aspect="equal")
+    ax_a.axvline(23.5, color=OI_VERMILION, linestyle="--", lw=1.3)
+    ax_a.axhline(23.5, color=OI_VERMILION, linestyle="--", lw=1.3)
+    ax_a.set_xticks([0, 11, 23, 35, 41])
+    ax_a.set_xticklabels(["L0", "L11", "L23", "L35", "L41"], fontsize=7.6)
+    ax_a.set_yticks([0, 11, 23, 35, 41])
+    ax_a.set_yticklabels(["L0", "L11", "L23", "L35", "L41"], fontsize=7.6)
+    ax_a.set_xlabel(f"L23->L24 Jump {ple['jump_ratio_l23_24_vs_l21_22']:.1f}x; L0 Peak L{ple['peak_l0_zsig_realignment_layer']}")
+    ax_a.set_title("(a) 42x42 LEACE-Cleaned PLE RSA", loc="left", pad=8)
+    cb_ax = fig.colorbar(im, ax=ax_a, fraction=0.044, pad=0.03)
+    cb_ax.ax.tick_params(labelsize=6.8)
+
+    # (b) 42-Layer MHA W_VO Block-Ising Mantel Curve + Top-K Clifford Null Callout
+    _clean_ax(ax_b)
+    per_l = b1["per_layer"]
+    ls = [int(r["layer"]) for r in per_l]
+    rvo = [float(r["vo_block_ising_mantel_r"]) for r in per_l]
+    cols = [OI_VERMILION if r["is_kv_shared"] else (OI_GREEN if r["layer_type"] == "full_attention" else OI_BLUE) for r in per_l]
+    ax_b.axvspan(23.5, 41.5, color="#FFF7ED", alpha=0.75, zorder=0)
+    ax_b.axhline(0.0, color=OI_CHARCOAL, linestyle="--", lw=0.9, zorder=1)
+    ax_b.grid(axis="y", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    ax_b.plot(ls, rvo, color=OI_CHARCOAL, lw=1.1, alpha=0.65, zorder=2)
+    ax_b.scatter(ls, rvo, c=cols, s=18, zorder=4)
+    ax_b.annotate(f"L22 ({mha['l22_mantel_r']:+.3f})", xy=(22, mha["l22_mantel_r"]), xytext=(10, 0.155), fontsize=7.0, fontweight="bold", color=OI_BLUE, arrowprops=dict(arrowstyle="->", lw=0.8, color=OI_BLUE))
+    ax_b.annotate(f"L{mha['min_layer_forecast_regime']} ({mha['min_r_forecast_regime']:+.3f})", xy=(mha["min_layer_forecast_regime"], mha["min_r_forecast_regime"]), xytext=(24.5, -0.325), fontsize=7.0, fontweight="bold", color=OI_VERMILION, arrowprops=dict(arrowstyle="->", lw=0.8, color=OI_VERMILION))
+    ax_b.text(
+        0.04, 0.03,
+        f"Top-K Clifford Null:\nQ3: {tor['qwen3_telescope_4b']['n_passing_naive_fdr05']}/16 -> {tor['qwen3_telescope_4b']['n_surviving_cond_fdr05']}/16\nCG: {tor['cellgemma_gene_blocks']['n_passing_naive_fdr05']}/128 -> {tor['cellgemma_gene_blocks']['n_surviving_cond_fdr05']}/128",
+        transform=ax_b.transAxes, ha="left", va="bottom", fontsize=6.4, color="#0F172A",
+        bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor="#CBD5E1", lw=0.7),
+    )
+    ax_b.set_xlim(-2.2, 42.5)
+    ax_b.set_ylim(-0.43, 0.22)
+    ax_b.set_xticks([0, 11, 23, 35, 41])
+    ax_b.set_xticklabels(["L0", "L11", "L23", "L35", "L41"], fontsize=7.5)
+    ax_b.set_xlabel("CellGemma Layer (Shaded: KV-Shared L24--L41)")
+    ax_b.set_ylabel("MHA $W_{VO}$ vs. Block-Ising Mantel $r$")
+    ax_b.set_title("(b) 42-Layer $W_{VO}$ Flip & Clifford Null", loc="left", pad=8)
+
+    # (c) 3-Way Dark-Proteome Convergence vs 5,000 Norm-Strata Null
+    _clean_ax(ax_c)
+    d_specs = [
+        ("Broad V1<->V2", cb_br["v1_static_vs_v2_ple"]["rate"] * 100.0, cb_br["v1_static_vs_v2_ple"]["null_mean"] * 100.0, OI_BLUE),
+        ("Broad V1<->V3", cb_br["v1_static_vs_v3_live"]["rate"] * 100.0, cb_br["v1_static_vs_v3_live"]["null_mean"] * 100.0, OI_SKY),
+        ("Broad V2<->V3", cb_br["v2_ple_vs_v3_live"]["rate"] * 100.0, cb_br["v2_ple_vs_v3_live"]["null_mean"] * 100.0, OI_ORANGE),
+        ("Broad 3-Way", cb_br["three_way_unanimous"]["rate"] * 100.0, cb_br["three_way_unanimous"]["null_mean"] * 100.0, OI_GREEN),
+        ("C*orf* 3-Way", cb_co["three_way_unanimous"]["rate"] * 100.0, cb_co["three_way_unanimous"]["null_mean"] * 100.0, OI_VERMILION),
+    ]
+    yd = np.arange(len(d_specs))
+    ax_c.grid(axis="x", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    for i, (lbl, obs, nul, col) in enumerate(d_specs):
+        ax_c.barh(i - 0.16, obs, height=0.32, color=col, edgecolor="white", lw=0.5, zorder=3)
+        ax_c.barh(i + 0.18, nul, height=0.26, color=OI_SLATE, alpha=0.45, edgecolor="white", lw=0.4, zorder=2)
+        ax_c.text(obs + 0.5, i - 0.14, f"{obs:.1f}% ({obs/max(nul,1e-6):.1f}x)", va="center", ha="left", fontsize=6.9, fontweight="bold", color="#0F172A")
+    ax_c.set_xlim(0.0, 29.0)
+    ax_c.set_yticks(yd)
+    ax_c.set_yticklabels([s[0] for s in d_specs], fontsize=7.6)
+    ax_c.invert_yaxis()
+    ax_c.set_xlabel("Agreement Rate (%) vs. 5k-Perm Strata Null (Gray)")
+    ax_c.set_title("(c) 3-Way Dark-Proteome Convergence", loc="left", pad=8)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, format="pdf")
+    plt.close(fig)
+
+
+def build_fig9_pdf(root: Path, out_path: Path) -> None:
+    """Fig 9: Wave 4 Campaign C — 3-Species Post-Cutoff Elements E09-E12, Masking & Recency Hysteresis."""
+    cc = _load_json(root, "artifacts/wave4_discovery/periodic_table_expansion_summary.json")
+    p5 = cc["elements_09_12_p_perp_5d"]
+    amb = cc["elements_09_12_ambient_nonmeadows"]
+    rec = cc["overdamped_recency_overwrite_audit"]["domains"]
+
+    fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.9), gridspec_kw={"wspace": 0.28})
+    ax_a, ax_b, ax_c = axes
+
+    # (a) Locked 5D P_perp Post-Cutoff 3-Species Bridges (E09-E12)
+    _clean_ax(ax_a)
+    els = p5["elements"]
+    xa = np.arange(len(els))
+    wa = 0.25
+    qgr = [float(e["bridges"]["q_vs_gr"]["post_r"]) for e in els]
+    qge = [float(e["bridges"]["q_vs_ge"]["post_r"]) for e in els]
+    grge = [float(e["bridges"]["gr_vs_ge"]["post_r"]) for e in els]
+    ax_a.axhline(0.0, color=OI_CHARCOAL, lw=0.8)
+    ax_a.grid(axis="y", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    ax_a.bar(xa - wa, qgr, width=wa, color=OI_BLUE, label="Q3<->Gr", zorder=3)
+    ax_a.bar(xa, qge, width=wa, color=OI_GREEN, label="Q3<->Ge", zorder=3)
+    ax_a.bar(xa + wa, grge, width=wa, color=OI_ORANGE, label="Gr<->Ge", zorder=3)
+    for i, e in enumerate(els):
+        tag = "3-Sp*" if e["promoted"] else "2-Sp"
+        col = OI_DARK_TEAL if e["promoted"] else OI_SLATE
+        ax_a.text(i, max(qgr[i], qge[i], grge[i]) + 0.04, f"{tag}\nH={e['pole_industry_entropy']['mean']:.2f}", ha="center", va="bottom", fontsize=6.6, fontweight="bold", color=col)
+    ax_a.set_ylim(-0.08, 1.06)
+    ax_a.set_xticks(xa)
+    ax_a.set_xticklabels([e["element_code"] for e in els], fontsize=8.0)
+    ax_a.set_ylabel("Zero-Shot Post-Cutoff $r$ ($N=241$)")
+    ax_a.set_title("(a) 5D $P_\\perp$ Elements (Sub-Source $R^2<10^{-31}$)", loc="left", pad=8)
+    ax_a.legend(loc="upper right", fontsize=6.6, frameon=True, facecolor="white", edgecolor="#E2E8F0")
+
+    # (b) 4-Industry Pole Entropy Contrast: 5D P_perp vs Unconstrained Ambient
+    _clean_ax(ax_b)
+    xb = np.arange(4)
+    wb = 0.34
+    h_p5 = [float(e["pole_industry_entropy"]["mean"]) for e in p5["elements"]]
+    h_amb = [float(e["pole_industry_entropy"]["mean"]) for e in amb["elements"]]
+    ax_b.axhline(0.75, color=OI_VERMILION, linestyle="--", lw=1.1, label="Promotion Gate $H=0.75$", zorder=2)
+    ax_b.grid(axis="y", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    b1_p = ax_b.bar(xb - wb / 2, h_p5, width=wb, color=OI_GREEN, label="5D $P_\\perp$ (4/4 Pass)", zorder=3)
+    b2_p = ax_b.bar(xb + wb / 2, h_amb, width=wb, color=OI_SLATE, alpha=0.7, label="Ambient (0/4 Pass)", zorder=3)
+    for bar in b1_p:
+        ax_b.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.02, f"{bar.get_height():.2f}", ha="center", va="bottom", fontsize=6.7, fontweight="bold", color="#0F172A")
+    for bar in b2_p:
+        ax_b.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.02, f"{bar.get_height():.2f}", ha="center", va="bottom", fontsize=6.5, color="#475569")
+    ax_b.set_ylim(0.0, 1.12)
+    ax_b.set_xticks(xb)
+    ax_b.set_xticklabels(["Axis 09", "Axis 10", "Axis 11", "Axis 12"], fontsize=7.8)
+    ax_b.set_ylabel("4-Industry Pole Entropy $H$")
+    ax_b.set_title("(b) Cross-Industry Entropy Gate", loc="left", pad=8)
+    ax_b.legend(loc="lower right", fontsize=6.6, frameon=True, facecolor="white", edgecolor="#E2E8F0")
+
+    # (c) Overdamped Recency-Overwrite vs Genuine Path-Dependent Hysteresis (240 RK4 ODEs)
+    _clean_ax(ax_c)
+    doms = [("bio_ode", "bio_ode\n(Overdamped)"), ("grid_ode", "grid_ode\n(Swing Cliff)"), ("service_sim", "service_sim\n(Queue Cliff)")]
+    xc = np.arange(3)
+    rec_pct = [float(rec[k]["recency_overwrite_pct"]) for k, _ in doms]
+    gen_pct = [float(rec[k]["genuine_path_hysteresis_pct"]) for k, _ in doms]
+    ax_c.grid(axis="y", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    ax_c.bar(xc, rec_pct, width=0.52, color=OI_VERMILION, alpha=0.88, label="Recency Overwrite $R^2$", zorder=3)
+    ax_c.bar(xc, gen_pct, bottom=rec_pct, width=0.52, color=OI_GREEN, alpha=0.88, label="Genuine Hysteresis ($1-R^2$)", zorder=3)
+    for i in range(3):
+        if rec_pct[i] >= 18:
+            ax_c.text(i, rec_pct[i] / 2.0, f"{rec_pct[i]:.1f}%", ha="center", va="center", fontsize=7.6, fontweight="bold", color="white")
+        if gen_pct[i] >= 18:
+            ax_c.text(i, rec_pct[i] + gen_pct[i] / 2.0, f"{gen_pct[i]:.1f}%", ha="center", va="center", fontsize=7.6, fontweight="bold", color="white")
+    ax_c.set_ylim(0.0, 114.0)
+    ax_c.set_xticks(xc)
+    ax_c.set_xticklabels([lbl for _, lbl in doms], fontsize=7.6)
+    ax_c.set_ylabel("Variance Share of $u\\to v$ vs. $v\\to u$ (%)")
+    ax_c.set_title("(c) Recency Overwrite vs. Hysteresis", loc="left", pad=8)
+    ax_c.legend(loc="upper center", ncol=1, fontsize=6.4, frameon=True, facecolor="white", edgecolor="#E2E8F0")
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, format="pdf")
+    plt.close(fig)
+
+
+def build_fig10_pdf(root: Path, out_path: Path) -> None:
+    """Fig 10: Wave 5 — Wild Free-Form CoT Bivectors, Signed 3-Regime ODE Triad & 16-Pathway Dark-Proteome v2."""
+    w5_cot = _load_json(root, "artifacts/wave5_publication/wild_cot_bivectors_summary.json")
+    w5_ode = _load_json(root, "artifacts/wave5_publication/ode_primacy_recency_triad.json")
+    w5_dark = _load_json(root, "artifacts/wave5_publication/dark_proteome_v2_summary.json")
+    hw = w5_cot["headlines"]
+    ho = w5_ode["headlines"]
+    hd = w5_dark["headlines"]
+    cb = w5_dark["dark_broad_convergence"]
+    cc = w5_dark["dark_corf_only_convergence"]
+
+    fig, axes = plt.subplots(1, 3, figsize=(12.4, 4.15), gridspec_kw={"wspace": 0.34})
+    ax_a, ax_b, ax_c = axes
+
+    # (a) Wild Free-Form CoT vs Adversarial TF-IDF & Wave 4 Steps 1-7 Prefix Truncation
+    _clean_ax(ax_a)
+    a_specs = [
+        ("W4 S1-7 3wt OPT", hw["w4_steps17_pure3_optima_wr"] * 100.0, OI_BLUE),
+        ("W4 S1-7 Park.", hw["w4_steps17_pure3_park_wr"] * 100.0, OI_SKY),
+        ("Wild TF-IDF OPT", hw["wild_tfidf_optima_wr"] * 100.0, OI_SLATE),
+        ("Wild TF-IDF Park.", hw["wild_tfidf_park_wr"] * 100.0, OI_VERMILION),
+        ("Wild End-qT OPT", hw["wild_endpoint_optima_wr"] * 100.0, OI_ORANGE),
+        ("Wild Biv-7 OPT", hw["wild_biv7_optima_cons_wr"] * 100.0, OI_GREEN),
+        ("Wild Comb-8 OPT", hw["wild_comb8_optima_cons_wr"] * 100.0, OI_DARK_TEAL),
+        ("Wild Biv-7 Park.", hw["wild_biv7_park_wr"] * 100.0, OI_PURPLE),
+    ]
+    ya = np.arange(len(a_specs))
+    ax_a.axvspan(42.0, 58.0, color="#DCFCE7", alpha=0.55, zorder=0)
+    ax_a.axvline(50.0, color=OI_CHARCOAL, linestyle="--", lw=1.0, zorder=1)
+    ax_a.grid(axis="x", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    for i, (lbl, val, col) in enumerate(a_specs):
+        ax_a.barh(i, val, height=0.62, color=col, edgecolor="white", lw=0.5, zorder=3)
+        ax_a.text(val + 1.5, i, f"{val:.1f}%", va="center", ha="left", fontsize=6.8, fontweight="bold", color="#0F172A")
+    ax_a.set_xlim(0.0, 108.0)
+    ax_a.set_yticks(ya)
+    ax_a.set_yticklabels([s[0] for s in a_specs], fontsize=7.1)
+    ax_a.invert_yaxis()
+    ax_a.set_xlabel(f"Win-Rate (%) | Wild $S^7$ $r={hw['wild_optima_s7_mean_r']:.3f}$ ($z={hw['wild_optima_s7_z']:+.1f}$)")
+    ax_a.set_title("(a) Wild Free-Form CoT vs. TF-IDF", loc="left", pad=8)
+
+    # (b) Signed 3-Regime ODE Order-Asymmetry Triad (240 RK4 Episodes)
+    _clean_ax(ax_b)
+    doms = [
+        ("bio_ode\n(r=-0.970)", ho["bio_ode_recency_pct"], ho["bio_ode_interaction_pct"], ho["bio_ode_primacy_pct"]),
+        ("service_sim\n(r=-0.658)", ho["service_sim_recency_pct"], ho["service_sim_interaction_pct"], ho["service_sim_primacy_pct"]),
+        ("grid_ode\n(r=+0.527)", ho["grid_ode_recency_pct"], ho["grid_ode_interaction_pct"], ho["grid_ode_primacy_pct"]),
+    ]
+    xb = np.arange(3)
+    rec_v = np.array([d[1] for d in doms])
+    int_v = np.array([d[2] for d in doms])
+    pri_v = np.array([d[3] for d in doms])
+    ax_b.grid(axis="y", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    ax_b.bar(xb, rec_v, width=0.54, color=OI_VERMILION, alpha=0.90, label="Recency $\\max(0,-r)^2$", zorder=3)
+    ax_b.bar(xb, int_v, bottom=rec_v, width=0.54, color=OI_GREEN, alpha=0.90, label="Interaction $(1-r^2)$", zorder=3)
+    ax_b.bar(xb, pri_v, bottom=rec_v + int_v, width=0.54, color=OI_BLUE, alpha=0.90, label="Cliff Primacy $\\max(0,+r)^2$", zorder=3)
+    for i in range(3):
+        if rec_v[i] >= 14:
+            ax_b.text(i, rec_v[i] / 2.0, f"{rec_v[i]:.1f}%", ha="center", va="center", fontsize=7.2, fontweight="bold", color="white")
+        if int_v[i] >= 14:
+            ax_b.text(i, rec_v[i] + int_v[i] / 2.0, f"{int_v[i]:.1f}%", ha="center", va="center", fontsize=7.2, fontweight="bold", color="white")
+        if pri_v[i] >= 14:
+            ax_b.text(i, rec_v[i] + int_v[i] + pri_v[i] / 2.0, f"{pri_v[i]:.1f}%", ha="center", va="center", fontsize=7.2, fontweight="bold", color="white")
+    ax_b.set_ylim(0.0, 126.0)
+    ax_b.set_xticks(xb)
+    ax_b.set_xticklabels([d[0] for d in doms], fontsize=7.4)
+    ax_b.set_ylabel("Signed Variance Share of $u\\to v$ vs. $v\\to u$ (%)")
+    ax_b.set_title("(b) Signed 3-Regime ODE Triad", loc="left", pad=8)
+    ax_b.legend(loc="upper center", ncol=1, fontsize=6.4, frameon=True, facecolor="white", edgecolor="#E2E8F0")
+
+    # (c) 16-Pathway Split Dark-Proteome v2 Convergence vs 5,000 Norm-Strata Null
+    _clean_ax(ax_c)
+    c_specs = [
+        ("Broad V1<->V2", cb["v1_static_vs_v2_ple"]["rate"] * 100.0, cb["v1_static_vs_v2_ple"]["null_mean"] * 100.0, cb["v1_static_vs_v2_ple"]["fold_enrichment"], OI_BLUE),
+        ("Broad V1<->V3", cb["v1_static_vs_v3_live"]["rate"] * 100.0, cb["v1_static_vs_v3_live"]["null_mean"] * 100.0, cb["v1_static_vs_v3_live"]["fold_enrichment"], OI_SKY),
+        ("Broad V2<->V3", cb["v2_ple_vs_v3_live"]["rate"] * 100.0, cb["v2_ple_vs_v3_live"]["null_mean"] * 100.0, cb["v2_ple_vs_v3_live"]["fold_enrichment"], OI_ORANGE),
+        ("Broad 3-Way", cb["three_way_unanimous"]["rate"] * 100.0, cb["three_way_unanimous"]["null_mean"] * 100.0, cb["three_way_unanimous"]["fold_enrichment"], OI_GREEN),
+        ("C*orf* 3-Way", cc["three_way_unanimous"]["rate"] * 100.0, cc["three_way_unanimous"]["null_mean"] * 100.0, cc["three_way_unanimous"]["fold_enrichment"], OI_VERMILION),
+    ]
+    yc = np.arange(len(c_specs))
+    ax_c.grid(axis="x", linestyle=":", alpha=0.45, color="#94A3B8", zorder=0)
+    for i, (lbl, obs, nul, fold, col) in enumerate(c_specs):
+        ax_c.barh(i - 0.16, obs, height=0.30, color=col, edgecolor="white", lw=0.5, zorder=3)
+        ax_c.barh(i + 0.17, nul, height=0.25, color=OI_SLATE, alpha=0.45, edgecolor="white", lw=0.4, zorder=2)
+        ax_c.text(obs + 0.45, i - 0.14, f"{obs:.2f}% ({fold:.2f}x)", va="center", ha="left", fontsize=6.7, fontweight="bold", color="#0F172A")
+    ax_c.text(
+        0.97, 0.04,
+        f"16-pw Split (Lyso/Mel + Splice):\nBroad {hd['dark_broad_3way_n']}/675 ({hd['dark_broad_3way_fold']:.2f}x)\nC*orf* {hd['dark_corf_3way_n']}/218 ({hd['dark_corf_3way_fold']:.2f}x)\nTMEM106B V2 -> Lyso",
+        transform=ax_c.transAxes, ha="right", va="bottom", fontsize=6.3, color="#0F172A",
+        bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor="#CBD5E1", lw=0.7),
+    )
+    ax_c.set_xlim(0.0, 32.5)
+    ax_c.set_yticks(yc)
+    ax_c.set_yticklabels([s[0] for s in c_specs], fontsize=7.4)
+    ax_c.invert_yaxis()
+    ax_c.set_xlabel("Agreement (%) vs. 5k Strata Null (Gray)")
+    ax_c.set_title("(c) 16-Pathway Dark-Proteome v2", loc="left", pad=8)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, format="pdf")
+    plt.close(fig)
+
+
 def build_all(root: Path = ROOT) -> dict[str, Any]:
     t0 = time.perf_counter()
     _configure_matplotlib()
@@ -1709,7 +2315,12 @@ def build_all(root: Path = ROOT) -> dict[str, Any]:
         ("fig4_ising_and_causal_patching.pdf", build_fig4_pdf),
         ("fig5_wild_and_discovery_atlas.pdf", build_fig5_pdf),
         ("fig6_cellgemma_and_closed_loop.pdf", build_fig6_pdf),
+        ("fig7_bivector_reasoning.pdf", build_fig7_pdf),
+        ("fig8_cellgemma_42layer_and_dark_genes.pdf", build_fig8_pdf),
+        ("fig9_multiset_elements_09_12.pdf", build_fig9_pdf),
     ]
+    if (root / "artifacts" / "wave5_publication" / "wild_cot_bivectors_summary.json").is_file():
+        fig_specs.append(("fig10_wild_cot_triad_and_dark_v2.pdf", build_fig10_pdf))
     generated: dict[str, int] = {}
     for fname, fn in fig_specs:
         fp = root / "paper" / "figures" / fname

@@ -1,0 +1,53 @@
+\section{Statistical Falsification Gates and Strictly De-Texted Empirical Attribution}
+\label{sec:bio_falsification}
+
+\subsection{Three Mandatory Conditional-Null Falsification Gates}
+
+Before extracting biological predictions from \code{CellGemma-E4B}, we subject three widely used mechanistic-interpretability diagnostics to exact conditional null distributions (Table~\ref{tab:bio_falsification}):
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Three Statistical Falsification Gates in \code{CellGemma-E4B}.} Each naive geometric signal collapses to null once conditioned on the exact Top-K tail, live flux, or isotropic random-matrix baseline.}
+  \label{tab:bio_falsification}
+  \scriptsize
+  \setlength{\tabcolsep}{3.8pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.05cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Candidate Diagnostic} & \textbf{Naive Observation} & \textbf{Exact Conditional Null} & \textbf{Falsification Verdict} \\
+    \midrule
+    \textbf{1. 4D Clifford Tori} (128 gene blocks, $k=4/128$) &
+      \wFourTorCgNaive/128 (93.8\%) pass naive 4D Gaussian FDR$<0.05$ (void \wFourTorVoidNaive) &
+      Exact Top-K $\chi^2_4$-tail norm gate inflates void to \wFourTorVoidCondCg: \textbf{\wFourTorCgCond/128} survive &
+      \textbf{Top-K Origin-Void Trap} (same \wFourTorQwenNaive/16$\to$\wFourTorQwenCond/16 on \code{Qwen3}) \\
+    \addlinespace[2pt]
+    \textbf{2. Static Block-Ising $\to$ Live Perturbation Flux} &
+      Wave~1 static $128\times 128$ gene-block precision matrix $J_{gh}$ &
+      Mantel correlation against live perturbation flux: $r=\cgIsingFluxR$ ($p=\cgIsingFluxP$) &
+      \textbf{Static $\neq$ Causal Intervention} (matches RK4 \code{bio\_ode} Ising fail) \\
+    \addlinespace[2pt]
+    \textbf{3. Non-Conservative Skew of $M_{\mathrm{post}}^{\mathrm{bio}}$} &
+      Raw antisymmetric Frobenius share $= \cgMPostSkewPct\%$ ($>50\%$) &
+      Isotropic $d=12$ null $\sqrt{11/24}=\cgIsoSkewPct\%$; exact action-perm $p=\cgMPostPermP$ &
+      \textbf{Isotropic Skew Null} (requires perm gate; non-null in RK4 ODEs) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The \emph{Top-K Origin-Void Trap} (Figure~\ref{fig:bio_42layer}b inset) is particularly instructive for sparse dictionary interpretability \citep{bricken2023towards,engels2025not,michaud2026manifold}: selecting the top-$k$ of $G$ 4D blocks by norm conditions the latent cloud onto the radial tail $\|\vect{z}\|^2 > F^{-1}_{\chi^2_4}(1-k/G)$, automatically hollowing out the origin and concentrating planar radii onto an $S^3$ shell. Testing 4D clouds against an unconditional Gaussian therefore generates a 93.8\% false-discovery rate (\wFourTorCgNaive/128 gene blocks), whereas conditioning on the exact $\chi^2_4$ tail eliminates 100\% (\wFourTorCgCond/128 survive, $\max z=+0.17$).
+
+\subsection{Strictly De-Texted Empirical Transcriptome Attribution (DepMap / GEO / HPA)}
+
+A central worry in evaluating prompt-conditioned biological foundation models is \emph{cell-name text leakage}: does \code{CellGemma-E4B} compute genuine transcriptomic perturbation responses from the ranked baseline gene vector, or merely retrieve literature priors keyed to the cell-line string (\code{"B-CPAP"}, \code{"TPC-1"}, \code{"Healthy\_Lung\_AT2"})? We resolve this directly via a $2\times 2$ factorial ablation across authentic primary-source human transcriptomes: DepMap 24Q4 (\code{B-CPAP} papillary thyroid carcinoma), GEO \code{GSE261830} (\code{TPC-1} RET/PTC1 thyroid carcinoma), and Human Protein Atlas normal tissue (\code{Healthy\_Lung\_AT2} alveolar type~II pneumocytes and \code{Healthy\_Thyrocyte}).
+
+Comparing labeled against \emph{strictly de-texted} prompts (\code{cell\_name == ""}, \code{cell\_description == ""}, supplying only the ranked baseline transcript profile and perturbation name; Figure~\ref{fig:bio_detext}a--b) establishes two decisive results:
+\begin{enumerate}
+  \item \textbf{Empirical Transcriptomes Drive the Core Manifold:} Across all 19,881 predicted DEGs, strictly de-texted empirical inputs retain \textbf{\cgDetextDegVarPct\%} of full response variance ($r=\cgDetextDegR$) and \textbf{\cgDetextMCtxDegPct\%--\cgDetextMCtxGpnPct\%} of context-bilinear interaction ($M_{\mathrm{ctx}}$), proving that \code{CellGemma-E4B} genuinely computes state-dependent perturbation biology from expression rankings alone. Moreover, Wave~2's Move~3 $8\times 8$ pathway centroids survive \citet{michaud2026manifold}'s strata-conditioned norm permutation null ($p=\cgCentroidNormStrataP$).
+  \item \textbf{Candid Falsification of Semi-Synthetic Shortcuts:} Empirical de-texting simultaneously falsifies two Wave~2 semi-synthetic artifacts: (i)~the semi-synthetic \code{-Lysosomal\allowbreak Trap}/\allowbreak\code{-Metabolic\allowbreak Drift} AUROC proxies collapse on authentic bulk/scRNA profiles, and (ii)~the Wave~2 candidate \code{GS-9973} (\code{SYK} inhibitor) flips into an \emph{acute pulmonary toxicity hazard} on authentic primary human \code{AT2} pneumocytes ($\Delta\ell_{\mathrm{GPNMB}}=\cgWlGsAtTwoDlo$) because authentic \code{B-CPAP}, \code{TPC-1}, and \code{AT2} cells exhibit near-zero \code{SYK} expression (\code{TPC-1} \code{SYK} $=0.0$\,TPM).
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig6_cellgemma_and_closed_loop.pdf}
+  \caption{\textbf{Strictly De-Texted Empirical Attribution, Coordinate $\to$ Forecast Depth Folding, and Closed-Loop Context-Bilinear Control.} (a)~Empirical de-texted L17--L41 Coordinate $\to$ Forecast reorganization ($-\cgMichaudPertDropPP$\,pp perturbation variance drop at L41, peak \code{DEG16} forecast $R^2=\cgMichaudFcastPeakRTwo$). (b)~scRNA-calibrated wet-lab triage separating \code{AT2}-shielding \code{NVP-BHG712} combinations from falsified \code{GS-9973} (retaining \cgDetextDegVarPct\% DEG variance, $r=\cgDetextDegR$). (c--d)~Companion closed-loop RK4 tournament (\clPFiveStabPct\% \code{P5} stabilization) and cross-ODE LODO calibration.}
+  \label{fig:bio_detext}
+\end{figure}

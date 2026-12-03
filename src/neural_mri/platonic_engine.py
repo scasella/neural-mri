@@ -251,30 +251,37 @@ def fit_symmetrized_group_cca(
     mu_a = (0.5 * (Au + Av)).mean(axis=0, keepdims=True)
     mu_b = (0.5 * (Bu + Bv)).mean(axis=0, keepdims=True)
 
+    # Canonically oriented symmetric difference clouds (A_sym^T A_sym / (2n) == d^T d / n)
     dA, dB = _canonicalize_pair_diffs(Au, Av, Bu, Bv)
-    A_sym = np.vstack([dA, -dA])
-    B_sym = np.vstack([dB, -dB])
-    n_sym = A_sym.shape[0]
+    n_p = dA.shape[0]
 
-    # Thin SVD for top-n_pca subspace on each architecture
-    _, Sa, Vt_a = np.linalg.svd(A_sym, full_matrices=False)
-    _, Sb, Vt_b = np.linalg.svd(B_sym, full_matrices=False)
-    k_a = min(int(n_pca), len(Sa), Au.shape[1])
-    k_b = min(int(n_pca), len(Sb), Bu.shape[1])
-    Va = Vt_a[:k_a].T
-    Vb = Vt_b[:k_b].T
-    lam_a = (Sa[:k_a] ** 2) / max(1, n_sym)
-    lam_b = (Sb[:k_b] ** 2) / max(1, n_sym)
+    def _fast_whitener(D: np.ndarray, k_max: int) -> tuple[np.ndarray, int]:
+        n_r, d_c = D.shape
+        k = min(int(k_max), n_r, d_c)
+        if n_r < d_c:
+            evals, evecs = np.linalg.eigh(D @ D.T)
+            order = np.argsort(evals)[::-1][:k]
+            ev_top = np.maximum(evals[order], 0.0)
+            s_top = np.sqrt(ev_top)
+            U_top = evecs[:, order]
+            valid = s_top > 1e-12
+            V = np.zeros((d_c, k), dtype=np.float64)
+            if np.any(valid):
+                V[:, valid] = (D.T @ U_top[:, valid]) / s_top[valid][None, :]
+            lam = ev_top / max(1, n_r)
+        else:
+            _, S, Vt = np.linalg.svd(D, full_matrices=False)
+            V = Vt[:k].T
+            lam = (S[:k] ** 2) / max(1, n_r)
+        reg = float(ridge) * max(float(np.mean(lam)), 1e-12)
+        return V / np.sqrt(lam + reg)[None, :], k
 
-    # Scale-consistent ridge whitening
-    reg_a = float(ridge) * max(float(np.mean(lam_a)), 1e-12)
-    reg_b = float(ridge) * max(float(np.mean(lam_b)), 1e-12)
-    W_a = Va / np.sqrt(lam_a + reg_a)[None, :]
-    W_b = Vb / np.sqrt(lam_b + reg_b)[None, :]
+    W_a, k_a = _fast_whitener(dA, n_pca)
+    W_b, k_b = _fast_whitener(dB, n_pca)
 
-    Za = A_sym @ W_a
-    Zb = B_sym @ W_b
-    C_ab = (Za.T @ Zb) / max(1, n_sym)
+    Za = dA @ W_a
+    Zb = dB @ W_b
+    C_ab = (Za.T @ Zb) / max(1, n_p)
     U, sig, Vt = np.linalg.svd(C_ab, full_matrices=False)
 
     k_keep = min(int(max_modes), len(sig))
@@ -315,6 +322,279 @@ def fit_symmetrized_group_cca(
         n_pca_b=k_b,
         ridge=float(ridge),
     )
+
+
+# ---------------------------------------------------------------------------
+# 2B. Multiset (M >= 2) Symmetrized MAXVAR CCA (0.00e+00 Swap Invariant)
+# ---------------------------------------------------------------------------
+
+
+def _canonicalize_multiset_pair_diffs(
+    views_u: Sequence[np.ndarray],
+    views_v: Sequence[np.ndarray],
+) -> list[np.ndarray]:
+    """Canonically orient within-pair differences across M >= 2 views with 0.00e+00 swap invariance.
+
+    Determines each pair's deterministic sign from the first nonzero coordinate in view 0
+    (falling back sequentially to views 1 .. M-1) and applies that shared sign across all M
+    views simultaneously so swapping (u_i, v_i) across all M views yields bit-for-bit identical
+    rows in every view.
+    """
+    diffs = [0.5 * (u - v) for u, v in zip(views_u, views_v)]
+    n = diffs[0].shape[0]
+    signs = np.ones(n, dtype=np.float64)
+    for i in range(n):
+        for d_view in diffs:
+            nz = np.flatnonzero(d_view[i] != 0.0)
+            if nz.size > 0:
+                if d_view[i, nz[0]] < 0.0:
+                    signs[i] = -1.0
+                break
+    return [d * signs[:, None] for d in diffs]
+
+
+@dataclass
+class MultisetCCAResult:
+    """Unsupervised M-species symmetrized MAXVAR Regularized CCA alignment."""
+
+    axes: tuple[np.ndarray, ...]
+    means: tuple[np.ndarray, ...]
+    maxvar_eigenvalues: np.ndarray
+    pairwise_corrs: np.ndarray  # (n_modes, M, M)
+    mean_pairwise_corrs: np.ndarray  # (n_modes,)
+    n_views: int
+    n_modes: int
+    n_pca_per_view: tuple[int, ...]
+    ridge: float
+
+    def transform_view(self, view_idx: int, X: np.ndarray) -> np.ndarray:
+        """Project representations from view ``view_idx`` into the shared K-D canonical space."""
+        Xf = np.asarray(X, dtype=np.float64)
+        return (Xf - self.means[view_idx]) @ self.axes[view_idx]
+
+    def transform_all(self, views: Sequence[np.ndarray]) -> list[np.ndarray]:
+        """Project all M views into the shared K-D canonical space."""
+        if len(views) != self.n_views:
+            raise ValueError(f"Expected {self.n_views} views, got {len(views)}")
+        return [self.transform_view(m, X) for m, X in enumerate(views)]
+
+    def consensus(self, views: Sequence[np.ndarray]) -> np.ndarray:
+        """Compute the equal-weighted M-species consensus coordinates."""
+        proj = self.transform_all(views)
+        return np.mean(np.stack(proj, axis=0), axis=0)
+
+
+def fit_multiset_symmetrized_cca(
+    views_u: Sequence[np.ndarray],
+    views_v: Sequence[np.ndarray],
+    n_pca: int = 64,
+    ridge: float = 5e-2,
+    max_modes: int = 16,
+) -> MultisetCCAResult:
+    """Fit M >= 2 symmetrized MAXVAR Regularized CCA bitwise invariant to pair swaps.
+
+    Parameters
+    ----------
+    views_u, views_v:
+        Sequences of M >= 2 paired representation matrices ``[(N, d_1), ..., (N, d_M)]``.
+    n_pca:
+        Maximum PCA subspace dimension retained per view prior to ridge whitening.
+    ridge:
+        Scale-consistent ridge regularization factor relative to each view's mean PCA eigenvalue.
+    max_modes:
+        Maximum number of shared canonical coordinates extracted from the MAXVAR SVD.
+    """
+    if len(views_u) != len(views_v) or len(views_u) < 2:
+        raise ValueError(
+            f"views_u and views_v must be equal-length sequences with M >= 2 views, "
+            f"got {len(views_u)} and {len(views_v)}"
+        )
+
+    M = len(views_u)
+    Us = [np.asarray(u, dtype=np.float64) for u in views_u]
+    Vs = [np.asarray(v, dtype=np.float64) for v in views_v]
+    n = Us[0].shape[0]
+    for m in range(M):
+        if Us[m].ndim != 2 or Vs[m].ndim != 2 or Us[m].shape != Vs[m].shape or Us[m].shape[0] != n:
+            raise ValueError(
+                f"Incompatible shape at view {m}: u={Us[m].shape}, v={Vs[m].shape}, expected n={n}"
+            )
+
+    # Commutative pair midpoints -> literal 0.00e+00 bitwise invariance under u <-> v swaps
+    means = tuple((0.5 * (u + v)).mean(axis=0, keepdims=True) for u, v in zip(Us, Vs))
+
+    # Canonically oriented symmetric difference clouds (A_sym = [+d_canon; -d_canon] has
+    # identical second-moment spectrum A_sym^T A_sym / (2n) == d_canon^T d_canon / n)
+    diffs = _canonicalize_multiset_pair_diffs(Us, Vs)
+
+    W_list: list[np.ndarray] = []
+    Z_list: list[np.ndarray] = []
+    k_dims: list[int] = []
+    for m in range(M):
+        D = diffs[m]
+        d_m = D.shape[1]
+        k_m = min(int(n_pca), n, d_m)
+        if n < d_m:
+            # Fast exact Gram eigendecomposition (n x n) instead of wide (2n x d_m) SVD
+            G = D @ D.T
+            evals, evecs = np.linalg.eigh(G)
+            order = np.argsort(evals)[::-1][:k_m]
+            ev_top = np.maximum(evals[order], 0.0)
+            s_top = np.sqrt(ev_top)
+            U_top = evecs[:, order]
+            valid = s_top > 1e-12
+            V_m = np.zeros((d_m, k_m), dtype=np.float64)
+            if np.any(valid):
+                V_m[:, valid] = (D.T @ U_top[:, valid]) / s_top[valid][None, :]
+            lam_m = ev_top / max(1, n)
+        else:
+            _, S_m, Vt_m = np.linalg.svd(D, full_matrices=False)
+            V_m = Vt_m[:k_m].T
+            lam_m = (S_m[:k_m] ** 2) / max(1, n)
+        reg_m = float(ridge) * max(float(np.mean(lam_m)), 1e-12)
+        W_m = V_m / np.sqrt(lam_m + reg_m)[None, :]
+        Z_m = D @ W_m
+        W_list.append(W_m)
+        Z_list.append(Z_m)
+        k_dims.append(k_m)
+
+    # Exact ridge-regularized MAXVAR via thin SVD of concatenated whitened matrix [Z_1, ..., Z_M]
+    Z_cat = np.hstack(Z_list)
+    _, s_cat, Vt_cat = np.linalg.svd(Z_cat / math.sqrt(max(1, n)), full_matrices=False)
+
+    k_keep = min(int(max_modes), len(s_cat), min(k_dims))
+    maxvar_evals = (s_cat[:k_keep] ** 2).astype(np.float64)
+
+    # Slice view-specific canonical projection blocks back into ambient spaces
+    axes_list: list[np.ndarray] = []
+    col_off = 0
+    for m in range(M):
+        k_m = k_dims[m]
+        U_m = Vt_cat[:k_keep, col_off : col_off + k_m].T  # (k_m, k_keep)
+        axes_list.append((W_list[m] @ U_m).copy())
+        col_off += k_m
+
+    # Standardize each canonical mode to unit per-model RMS on d_canon, align view signs to view 0,
+    # and anchor overall mode sign deterministically on view 0's largest-magnitude loading.
+    pairwise_corrs = np.zeros((k_keep, M, M), dtype=np.float64)
+    mean_pw = np.zeros(k_keep, dtype=np.float64)
+
+    for k in range(k_keep):
+        projs: list[np.ndarray] = []
+        for m in range(M):
+            pm = diffs[m] @ axes_list[m][:, k]
+            rms_m = float(np.sqrt(np.mean(pm * pm) + 1e-12))
+            axes_list[m][:, k] /= rms_m
+            projs.append(pm / rms_m)
+
+        # Align views 1..M-1 positively with view 0 on the canonical difference cloud
+        p0 = projs[0]
+        n0 = max(float(np.linalg.norm(p0)), 1e-12)
+        for m in range(1, M):
+            nm = max(float(np.linalg.norm(projs[m])), 1e-12)
+            r0m = float(np.dot(p0, projs[m]) / (n0 * nm))
+            if r0m < 0.0:
+                axes_list[m][:, k] = -axes_list[m][:, k]
+                projs[m] = -projs[m]
+
+        # Deterministic sign anchor on view 0's largest-magnitude coordinate loading
+        idx_max = int(np.argmax(np.abs(axes_list[0][:, k])))
+        if axes_list[0][idx_max, k] < 0.0:
+            for m in range(M):
+                axes_list[m][:, k] = -axes_list[m][:, k]
+                projs[m] = -projs[m]
+
+        # Record exact pairwise canonical correlations across all M views
+        off_vals: list[float] = []
+        for i in range(M):
+            pairwise_corrs[k, i, i] = 1.0
+            ni = max(float(np.linalg.norm(projs[i])), 1e-12)
+            for j in range(i + 1, M):
+                nj = max(float(np.linalg.norm(projs[j])), 1e-12)
+                rij = float(np.dot(projs[i], projs[j]) / (ni * nj))
+                pairwise_corrs[k, i, j] = rij
+                pairwise_corrs[k, j, i] = rij
+                off_vals.append(rij)
+        mean_pw[k] = float(np.mean(off_vals)) if off_vals else 0.0
+
+    return MultisetCCAResult(
+        axes=tuple(axes_list),
+        means=means,
+        maxvar_eigenvalues=maxvar_evals,
+        pairwise_corrs=pairwise_corrs,
+        mean_pairwise_corrs=mean_pw,
+        n_views=M,
+        n_modes=k_keep,
+        n_pca_per_view=tuple(k_dims),
+        ridge=float(ridge),
+    )
+
+
+# ---------------------------------------------------------------------------
+# 2C. Exact Spherical & Unnormalized Lévy-Area Exterior Bivectors (2-Forms)
+# ---------------------------------------------------------------------------
+
+
+def levy_bivector_pairs(k: int) -> list[tuple[int, int]]:
+    """Return canonical upper-triangular plane indices (a, b) with 0 <= a < b < k."""
+    if k < 2:
+        raise ValueError(f"Exterior bivectors require dimension k >= 2, got {k}")
+    return [(a, b) for a in range(k) for b in range(a + 1, k)]
+
+
+def levy_bivector_plane_names(axis_names: Sequence[str]) -> list[str]:
+    """Return canonical plane names ``a^b`` matching ``compute_spherical_levy_bivectors`` columns."""
+    k = len(axis_names)
+    return [f"{axis_names[a]}^{axis_names[b]}" for a, b in levy_bivector_pairs(k)]
+
+
+def compute_spherical_levy_bivectors(
+    paths: Sequence[np.ndarray] | np.ndarray,
+    *,
+    normalize_unit_sphere: bool = True,
+) -> np.ndarray:
+    """Compute exact upper-triangular Lévy-area exterior 2-form Omega in R^{N x C(K, 2)}.
+
+    For each trajectory ``Q_i`` of shape ``(T_i, K)``, optionally row-normalized onto the unit
+    sphere ``S^{K-1}`` (leaving exact zero rows untouched), evaluates:
+
+        Omega_{i,(a,b)} = (1 / (2 * max(T_i - 1, 1))) *
+                          sum_{t=0}^{T_i - 2} (u_{t,a} u_{t+1,b} - u_{t,b} u_{t+1,a})
+
+    for all ``0 <= a < b < K``. Satisfies collinear 1D annihilation (``Omega == 0``) and
+    exact time-reversal antisymmetry (``Omega(U[::-1]) == -Omega(U)``) to ``< 1e-15``.
+    """
+    path_list = [np.asarray(p, dtype=np.float64) for p in paths]
+    n = len(path_list)
+    if n == 0:
+        raise ValueError("paths must contain at least one trajectory")
+    if path_list[0].ndim != 2:
+        raise ValueError(f"Each trajectory must be 2D (T_i, K), got shape {path_list[0].shape}")
+    k = int(path_list[0].shape[1])
+    if k < 2:
+        raise ValueError(f"Trajectory dimension K must be >= 2, got {k}")
+
+    tri_i, tri_j = np.triu_indices(k, k=1)
+    n_planes = len(tri_i)
+    omega = np.zeros((n, n_planes), dtype=np.float64)
+
+    for idx, q in enumerate(path_list):
+        if q.ndim != 2 or q.shape[1] != k:
+            raise ValueError(f"Trajectory {idx} has shape {q.shape}, expected (*, {k})")
+        T = int(q.shape[0])
+        if T < 2:
+            continue
+        if normalize_unit_sphere:
+            norms = np.linalg.norm(q, axis=1, keepdims=True)
+            u = np.where(norms > 1e-12, q / np.where(norms > 1e-12, norms, 1.0), 0.0)
+        else:
+            u = q
+        u_curr = u[:-1]
+        u_next = u[1:]
+        cross = (u_curr[:, tri_i] * u_next[:, tri_j]) - (u_curr[:, tri_j] * u_next[:, tri_i])
+        omega[idx] = 0.5 * np.sum(cross, axis=0) / float(max(T - 1, 1))
+
+    return omega
 
 
 # ---------------------------------------------------------------------------
@@ -928,6 +1208,11 @@ __all__ = [
     "leace_erase",
     "SymmetrizedCCAResult",
     "fit_symmetrized_group_cca",
+    "MultisetCCAResult",
+    "fit_multiset_symmetrized_cca",
+    "levy_bivector_pairs",
+    "levy_bivector_plane_names",
+    "compute_spherical_levy_bivectors",
     "ProcrustesBlockAlignment",
     "align_procrustes_blocks",
     "SparseAntisymmetricLaw",

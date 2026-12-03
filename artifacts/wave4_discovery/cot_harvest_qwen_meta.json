@@ -1,0 +1,19 @@
+{
+  "model_key": "qwen",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "hf_sha": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "target_layer": 20,
+  "n_layers_orig": 36,
+  "hidden_size": 2560,
+  "n_traces": 360,
+  "n_steps": 8,
+  "max_seq_len": 384,
+  "elapsed_seconds": 190.8,
+  "npz_path": "/Users/scasella/Downloads/manifold-anna/artifacts/wave4_discovery/cot_bivectors_qwen.npz",
+  "npz_bytes": 12563891,
+  "npz_mb": 11.982,
+  "npz_sha256": "a98a348b55fd1841776ad92fade6df2167f773c3952885b49a72f9623d0b434e",
+  "peak_rss_gb": 4.4947,
+  "free_disk_before_gib": 17.367,
+  "free_disk_after_gib": 17.367
+}

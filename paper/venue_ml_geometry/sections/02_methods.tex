@@ -1,0 +1,42 @@
+\section{Unified Geometric Methodology and Conditional-Null Gates}
+\label{sec:ml_methods}
+
+All cross-architecture analyses run strictly zero-GPU in \code{src/neural\_mri/platonic\_engine.py} atop frozen mid-network residual activations extracted at ${\sim}55\%$ depth: \code{Qwen/Qwen3-4B-Instruct-2507} Layer~20/36 ($d=2560$, \citealt{qwen2025technical}), \code{ibm-granite/granite-3.1-2b-instruct} Layer~22/40 ($d=2048$, \citealt{granite2024team}), and \code{google/cellgemma-e4b} Layer~23/42 ($d=2560$, \citealt{wang2026cellgemma}). Every transformation---erasure, canonical alignment, rotation, and sparse weight fitting---is estimated strictly on \code{Discovery-Train} with zero exposure to validation, unseen \code{OPTIMA}, post-cutoff, or \code{Parkinson's} specificity controls.
+
+\subsection{Closed-Form QR LEACE and $M$-Species Bitwise Swap-Invariant CCA}
+
+Raw transformer residual streams sit inside narrow anisotropic cones (cosine ${\approx}0.96$--$0.995$) dominated by length, formatting, politeness, and source-format carriers. Let $X_{\mathrm{tr}} \in \R^{n\times d}$ be training activations and $C_{\mathrm{tr}} \in \R^{n\times k}$ standardized nuisance covariates. Forming the empirical cross-covariance $\Sigma_{XC} = \frac{1}{n}(X_{\mathrm{tr}}-\bar{X}_{\mathrm{tr}})^\top C_{\mathrm{tr}}$ and computing an orthonormal thin-QR basis $Q \in \R^{d\times r}$ for $\operatorname{col}(\Sigma_{XC})$ yields the exact orthogonal concept eraser \citep{belrose2023leace}:
+\begin{equation}
+  P_{\perp} = I_d - Q Q^\top, \qquad \tilde{X} = X P_{\perp}, \qquad \norm{\Cov(\tilde{X}_{\mathrm{tr}}, C_{\mathrm{tr}})}_{\infty} < 10^{-14}.
+\end{equation}
+For paired multi-species alignment across $M \ge 2$ model families with within-group pairs $(u_i, v_i)$ (e.g., two replies to the same debate OP, two failure narratives in the same domain, or two rollouts on the same reasoning problem), we cancel static topic/problem offsets while enforcing literal \emph{bitwise label blindness}:
+
+\begin{proposition}[$M$-Species Bitwise Swap-Invariant MAXVAR CCA]
+Define canonically oriented within-pair differences $\vect{d}_i^{(m)} = s_i \cdot \tfrac{1}{2}(\tilde{\vect{x}}_{u_i}^{(m)} - \tilde{\vect{x}}_{v_i}^{(m)})$ where $s_i \in \{+1,-1\}$ is chosen deterministically from the first nonzero coordinate of view~0 (falling back sequentially to views $1,\dots,M-1$). Computing regularized PCA whiteners $W_m = V_m (\Lambda_m + \lambda_m I)^{-1/2}$ on $D^{(m)}$ and taking the top-$K$ left singular vectors of the horizontally concatenated whitened block $[D^{(1)}W_1, \dots, D^{(M)}W_M]$ yields canonical projections $A_m$ that are bit-for-bit invariant ($0.00$ max absolute difference) under any subset of $u_i \leftrightarrow v_i$ pair swaps.
+\end{proposition}
+
+Because every $(u_i,v_i)$ swap leaves the centered pair midpoint $\tfrac{1}{2}(u_i+v_i)$ and the canonically oriented cloud $\{\pm \vect{d}_i^{(m)}\}$ bit-identical in IEEE-754 arithmetic, zero outcome labels can leak into the shared Platonic coordinate system. For $M=2$ this reduces identically to symmetrized within-group regularized CCA \citep{hotelling1936relations}; for $M=3$ (\code{Qwen3} $\times$ \code{Granite} $\times$ \code{Gemma-4}) it enables simultaneous multiset alignment verified at $0.00$ swap error.
+
+\subsection{4D Grassmannian Block-Sparse Featurizers and Spherical L\'{e}vy-Area Bivectors}
+
+Scalar 1D sparse autoencoders \citep{bricken2023towards,gao2024scaling} tile circular and multi-dimensional features into fragmented bimodal arcs \citep{engels2025not,michaud2026manifold,fel2025archetypal}. Our 4D \code{GrassmannianBSF} encodes $\tilde{\vect{x}} \in \R^d$ into $G$ orthogonal 4D subspaces ($k$ active blocks by block norm $\|\vect{z}_g\|_2$), preserving smooth $\SO(4)$ geodesic arcs and cutting off-manifold drift by $-\telWheelRedPct\%$ on \code{Qwen3} (\code{Concept Telescope}).
+
+To measure \emph{oriented path history} across multi-step reasoning trajectories $\{\vect{q}_t\}_{t=1}^T \subset \R^K$ inside a shared $K=8$ Platonic space, we normalize each step onto the unit hypersphere $\vect{u}_t = \vect{q}_t / \|\vect{q}_t\|_2 \in S^7$ (or prepend the problem origin $\vect{q}_0=\vect{0}$ unnormalized) and compute the signed exterior L\'{e}vy-area bivector across all $\binom{8}{2}=28$ planes:
+\begin{equation}
+  \Omega_{ij}(\gamma) = \frac{1}{2(T-1)} \sum_{t=1}^{T-1} \left( u_{t,i} u_{t+1,j} - u_{t,j} u_{t+1,i} \right) \in \Lambda^2(\R^8).
+\end{equation}
+By construction, $\Omega(\gamma)$ vanishes identically ($<10^{-15}$) on any 1D collinear back-and-forth oscillation (such as a circular reasoning trap), reverses sign exactly under time reversal $\Omega(\gamma^{\mathrm{rev}})=-\Omega(\gamma)$, and transforms covariantly under shared $\Orth(8)$ basis rotations.
+
+\subsection{Context-Bilinear Control ($M_{\mathrm{ctx}}$) and Three Conditional-Null Gates}
+
+In state-dependent control (Study~5, wild postmortems, and RK4 ODEs), an intervention action $\vect{a}_u$ succeeds only when it delivers negative counter-torque matched to the current crisis state $\vect{q}_t$:
+\begin{equation}
+  s_{\mathrm{ctx}}(\vect{q}_t, \vect{a}_u) = \vect{q}_t^\top M_{\mathrm{ctx}} \vect{a}_u, \qquad
+  M_{\mathrm{ctx}} = M_{\mathrm{sym}} + M_{\mathrm{skew}},
+\end{equation}
+where zero additive bias guarantees immunity to context-free placebo varnish (Study~5 \code{v1.1}). Crucially, evaluating geometric structures requires three conditional null gates that prevent false discoveries:
+\begin{enumerate}
+  \item \textbf{Top-K $\chi^2_4$-Tail Origin-Void Gate (Clifford Torus Audit):} Selecting the top-$k$ of $G$ 4D blocks by norm truncates an isotropic 4D Gaussian onto the conditional tail $\|\vect{z}\|^2 \sim \chi^2_4 \mid \chi^2_4 > F^{-1}(1-k/G)$, which mechanically hollows out the origin ($q_{10}/q_{50}$ jumps from \wFourTorVoidNaive\ to \wFourTorVoidCondQ--\wFourTorVoidCondCg) and inflates dual-plane ring concentration $S_{\mathrm{ring}} = \max_{Q\in\Orth(4)}\sqrt{(1-\mathrm{CV}(r_1))(1-\mathrm{CV}(r_2))}$ onto an $S^3$ shell. Testing 4D clouds against an unconditional Gaussian null falsely flags \wFourTorQwenNaive/16 \code{Qwen3} and \wFourTorCgNaive/128 \code{CellGemma} blocks at BH-FDR $<0.05$; conditioning on the exact $\chi^2_4$-tail null reduces survival to \textbf{\wFourTorQwenCond/16 \code{Qwen3} and \wFourTorCgCond/128 \code{CellGemma}}.
+  \item \textbf{Isotropic Random-Matrix Skew Gate:} Any unstructured $d\times d$ random matrix has expected Frobenius skew share $\sqrt{(d-1)/(2d)}$ (e.g., $67.70\%$ at $d=12$). Claiming non-conservative curl requires beating exact action-label permutation nulls, not 50\%.
+  \item \textbf{Sign-Gated Sequential Order-Asymmetry Triad:} Given sequential loss asymmetry $h = \mathcal{L}(X_{u\to v}) - \mathcal{L}(X_{v\to u})$ and single-action benefit margin $r_\Delta = \Delta\mathcal{L}(v)-\Delta\mathcal{L}(u)$, pure last-action recency overwrite requires $r = \operatorname{corr}(h, r_\Delta) < 0$, whereas first-action cliff primacy produces $r > 0$. Squaring $r$ without sign gating conflates opposite physical regimes; exact sign-gated shares are $\max(0,-r)^2$ (recency), $\max(0,+r)^2$ (cliff primacy), and $1-r^2$ (nonlinear interaction hysteresis).
+\end{enumerate}

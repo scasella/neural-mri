@@ -1,0 +1,108 @@
+\section{Wave 4 Structural Discovery: Exterior Bivectors, 42-Layer \code{CellGemma} Circuits, and 3-Species Multiset Expansion}
+\label{sec:wave4}
+
+Extending Studies~1--7 under our sixteenth immutable checksum lock (\archSixteenManifests/\archSixteenManifests\ SHA-256 manifests, \archSixteenFiles\ files), Wave~4 adds two reusable zero-PyTorch primitives to \code{PlatonicTransferEngine}: $M$-species bitwise swap-invariant \code{fit\_\allowbreak multiset\_\allowbreak symmetrized\_\allowbreak cca} ($0.00$ max swap error) and gauge-invariant \code{compute\_\allowbreak spherical\_\allowbreak levy\_\allowbreak bivectors} ($<10^{-15}$ 1D collinear annihilation and exact time-reversal antisymmetry). We deploy them across three falsification-first discovery campaigns (Table~\ref{tab:wave4_summary}).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Wave 4 Three-Campaign Structural Discovery and Falsification Scorecard.} Every offline metric reproduces deterministically in \wFourElapsedSec\,s ($\le$\wFourPeakRSS\,GB RSS, zero PyTorch) under Manifest~\#16.}
+  \label{tab:wave4_summary}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{3.05cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Campaign / Track} & \textbf{Headline Positive Discovery} & \textbf{Strict Control / Null} & \textbf{Scientific Verdict} \\
+    \midrule
+    \textbf{A1. CMV Exterior Bivectors} (2,798 trajs) &
+      28-plane $S^7$ mean $r_{QG}=\wFourCmvSSevenR$ ($z=+\wFourCmvSSevenZ$); fixed-end OP0 $r_{QG}=\wFourCmvOpZeroR$ ($z=+\wFourCmvOpZeroZ$) &
+      Close+Trilin \wFourCmvCombPct\% vs.\ Close \wFourCmvClosePct\% (\wFourCmvLiftPP\,pp, $p=\wFourCmvLiftP$) &
+      Conserved non-abelian paths; \textbf{clean null} closing-state sufficiency \\
+    \addlinespace[2pt]
+    \textbf{A2. Multi-Step CoT Probe} (240+120 traces) &
+      \wFourCotWts-wt law: OPTIMA \wFourCotOptConsPct\% (3-way \wFourCotOptThreeWayPct\%); Q$\to$G \wFourCotQtoGPct\%, G$\to$Q \wFourCotGtoQPct\% &
+      Verbose-bullet vs.\ terse circular Parkinson's \wFourCotParkPct\% (in $50\pm 8\%$) &
+      \textbf{Pass}: scale-invariant loop closure transfers zero-shot \\
+    \addlinespace[2pt]
+    \textbf{B1. 42-Layer \code{CellGemma}} &
+      PLE L23$\to$L24 jump \wFourPleJumpX$\times$ (\wFourPlePreRsa$\to$\wFourPleJumpRsa); MHA $W_{VO}$ L\wFourMhaPeakLayer\ (\wFourMhaPeakR) $\to$ L\wFourMhaMinLayer\ (\wFourMhaMinR) &
+      Top-K Clifford null: Q3 \wFourTorQwenNaive/16$\to$\wFourTorQwenCond/16; CG \wFourTorCgNaive/128$\to$\wFourTorCgCond/128 &
+      KV-sharing phase flip; \textbf{Top-K origin-void trap exposed} \\
+    \addlinespace[2pt]
+    \textbf{B2. 3-Way Dark Proteome} (120 de-texted) &
+      Broad \wFourDarkBroadHits/\wFourDarkBroadN\ (\wFourDarkBroadFold$\times$, $p=\wFourDarkBroadP$); \code{C*orf*} \wFourDarkCorfHits/\wFourDarkCorfN\ (\wFourDarkCorfFold$\times$, $p=\wFourDarkCorfP$) &
+      Permuted-label 3-way collapses to \wFourDarkParkPct\%; blind \code{TMEM14C}/\code{TMEM140} hits &
+      \textbf{Pass}: 22 unanimous leads with wet-lab protocols \\
+    \addlinespace[2pt]
+    \textbf{C1--C2. 3-Species Wild v2} ($N=\wFourWildTwoN$) &
+      Sub-source $R^2<10^{-31}$; \wFourPFivePromoted/4 3-species promoted (\code{E10}/\code{E11}) + 2/4 2-species (\code{E09}/\code{E12}, $H=0.78$--$0.95$) &
+      Ambient \wFourAmbPromoted/4 ($H\le 0.46$); \code{bio\_ode} \wFourBioRecencyPct\% recency vs.\ \code{grid\_ode} \wFourGridHystPct\% hyst. &
+      2 true 3-species axes + bio specialization \& recency traps \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Campaign A: Exterior Bivector Geometry of Multi-Step Reasoning}
+\label{sec:wave4_bivectors}
+
+Pairwise differences capture displacement but annihilate oriented path history. For any sentence-level trajectory $\{\mathbf{u}_t\}_{t=1}^T$ inside the shared 8D LEACE-cleaned Platonic space, the signed spherical L\'{e}vy-area bivector $\Omega_{ij} = \frac{1}{2(T-1)} \sum_{t=1}^{T-1} (u_{t,i} u_{t+1,j} - u_{t,j} u_{t+1,i})$ measures the oriented area swept in plane $(i,j)$ across all $\binom{8}{2}=28$ exterior planes.
+
+On Study~4's 2,798 CMV threads (21,805 sentences; 22-confound LEACE residual $\le 2.89\times 10^{-15}$, swap error $0.00$), held-out multi-turn trajectories ($T \ge 4$) exhibit massive cross-species conservation between \code{Qwen3-4B} and \code{Granite-3.1-2B} (Figure~\ref{fig:wave4_bivectors}a): $S^7$ angular bivectors average $r_{QG}=\wFourCmvSSevenR$ (top plane \wFourCmvSSevenTopR, $z=+\wFourCmvSSevenZ$ vs.\ 1,000 within-argument sentence-order scrambles, 28/28 planes $p<10^{-3}$), while OP-anchored unnormalized bivectors average $r_{QG}=\wFourCmvOpZeroR$ (top \wFourCmvOpZeroTopR, $z=+\wFourCmvOpZeroZ$ vs.\ 1,000 fixed-endpoint increment scrambles preserving exact start and end points). Crucially, persuasion outcome testing exposes a crisp functional dissociation (Figure~\ref{fig:wave4_bivectors}b): unconditioned $S^7$ bivectors sit at chance (\wFourCmvUncondPct\% All-418), OP-conditioned trilinear torque reaches \wFourCmvTrilinPct\%, and appending trilinear torque to the 10-weight closing-state law (\wFourCmvClosePct\%) produces \wFourCmvCombPct\% (\wFourCmvLiftPP\,pp, McNemar $p=\wFourCmvLiftP$)---a clean null confirming closing-state sufficiency for CMV persuasion while proving bivectors capture conserved rhetorical ordering.
+
+By contrast, on our dedicated 240-trace multi-step deductive/agentic CoT probe (80 problems across 10 domains $\times$ 3 length-matched modes: \code{productive\_pivot}, \code{circular\_trap}, \code{unclosed\_drift}, plus 60 verbose-polite-bulleted vs.\ terse circular Parkinson's pairs), applying Study~4's locked CMV Peel-0 LEACE projector zero-shot yields a \wFourCotWts-weight scale-invariant Bivector + Loop-Closure Law (Figure~\ref{fig:wave4_bivectors}c). On unseen OPTIMA domains, $S^7$ bivectors conserve at $r_{QG}=\wFourCotOptSSevenR$ ($z=+\wFourCotOptSSevenZ$), consensus accuracy reaches \wFourCotOptConsPct\% (3-way winner \wFourCotOptThreeWayPct\%), zero-shot transfer holds bilaterally (Q$\to$G \wFourCotQtoGPct\%, G$\to$Q \wFourCotGtoQPct\%, 6/7 identical weight signs), and Parkinson's verbosity bias stays strictly neutral at \wFourCotParkPct\%.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7_bivector_reasoning.pdf}
+  \caption{\textbf{Campaign A: Exterior Bivector Conservation and CoT Loop-Closure Transfer.} (a)~All 28 CMV bivector planes conserve across \code{Qwen3} and \code{Granite} far above both conditional scramble nulls. (b)~Persuasion dissociation clean null: closing-state integration subsumes trilinear loop torque. (c)~On multi-step CoT traces, a \wFourCotWts-weight scale-invariant loop-closure law reaches \wFourCotOptConsPct\% OPTIMA while holding verbose-bullet Parkinson's bias at \wFourCotParkPct\%.}
+  \label{fig:wave4_bivectors}
+\end{figure}
+
+\subsection{Campaign B: 42-Layer \code{CellGemma} Phase Diagram, Top-K Clifford Null, and Dark-Proteome Encyclopedia}
+\label{sec:wave4_cellgemma}
+
+Inspecting all 42 layers of \code{google/cellgemma-e4b} via a bit-exact zero-PyTorch BF16 weight reader reveals that Gemma-4's architectural KV-sharing boundary at L23$\to$L24 (where layers L24--L41 share K/V projections from L22/L23) acts as a sharp representational phase transition (Figure~\ref{fig:wave4_cellgemma}a--b). Adjacent LEACE-cleaned PLE relational similarity ($\max\text{cov}=7.88\times 10^{-16}$) stays near orthogonal through the coordinate regime (L21$\to$L22 \wFourPlePreRsa) before jumping \wFourPleJumpX$\times$ at L23$\to$L24 (\wFourPleJumpRsa), with L0 $Z_{\mathrm{sig}}$ re-alignment peaking strictly at L\wFourPlePeakLayer\ (\wFourPlePeakRsa, matching Study~6's \code{DEG16} Forecast peak). Across the same 42 layers, 5,000-permutation Mantel correlation between multi-head $W_{VO}$ transport and Wave~1's static $128\times 128$ Block-Ising graph peaks positively at L\wFourMhaPeakLayer\ ($r=\wFourMhaPeakR$, $z=\wFourMhaPeakZ$, $p=2\times 10^{-4}$) and flips strongly negative across KV-shared forecast layers (minimum at L\wFourMhaMinLayer, $r=\wFourMhaMinR$, $z=\wFourMhaMinZ$).
+
+Auditing 4D Grassmannian block clouds exposes a critical methodological falsification---the \emph{Top-K Origin-Void Trap} (Figure~\ref{fig:wave4_cellgemma}b inset). Under an unconditional 4D Gaussian null (origin-void $q_{10}/q_{50}=\wFourTorVoidNaive$), \wFourTorQwenNaive/16 \code{Qwen3} telescope blocks and \wFourTorCgNaive/128 \code{CellGemma} gene blocks falsely pass BH-FDR $<0.05$ as putative Clifford tori. Once conditioned on the exact Top-K $\chi^2_4$-tail norm gate ($\|\mathbf{z}\|^2 > F^{-1}(1-k/G)$), null origin-void inflates mechanically to \wFourTorVoidCondQ\ (\code{Qwen3}) and \wFourTorVoidCondCg\ (\code{CellGemma}), leaving literally \wFourTorQwenCond/16 \code{Qwen3} and \wFourTorCgCond/128 \code{CellGemma} blocks surviving FDR $<0.05$.
+
+Finally, harvesting 120 strictly de-texted live MPS prompts (4 scRNA-calibrated contexts $\times$ 28 pathway perturbations + 2 vehicles; \code{cell\_name == ""}) enables non-circular 3-way functional discovery across human dark-proteome genes (\wFourDarkBroadN\ \code{C*orf*}/\code{FAM*}/\code{TMEM*}/\code{KIAA*} and \wFourDarkCorfN\ \code{C*orf*}-only) by intersecting independent LEACE-cleaned pathway calls from View~1 (static L0 $Z_{\mathrm{sig}}$), View~2 (deep PLE crystal L30--L41), and View~3 (live 112-condition perturbation matrix; all $\max\text{cov} \le 1.88\times 10^{-15}$). Evaluated against 5,000 norm-strata-conditioned permutations (Figure~\ref{fig:wave4_cellgemma}c), 3-way unanimous agreement hits \wFourDarkBroadHits/\wFourDarkBroadN\ (\wFourDarkBroadPct\%, \wFourDarkBroadFold$\times$ enrichment, $z=+\wFourDarkBroadZ$, $p=\wFourDarkBroadP$) on broad dark genes and \wFourDarkCorfHits/\wFourDarkCorfN\ (\wFourDarkCorfPct\%, \wFourDarkCorfFold$\times$, $z=+\wFourDarkCorfZ$, $p=\wFourDarkCorfP$) on strict \code{C*orf*} frames, while permuted-label controls collapse to \wFourDarkParkPct\%. Without seeing literature text, the consensus recovers verified human functions (\code{TMEM14C} and \code{TMEM223} $\to$ \code{OXPHOS}; \code{TMEM140} $\to$ \code{Interferon\_ISG}; \code{FAM72A} $\to$ \code{Cell\_Cycle\_Mitosis}) alongside 9 uncharacterized \code{C*orf*} nominations (\code{C10ORF90}, \code{C19ORF53}, \code{C19ORF85}, etc.) cataloged with CRISPRi protocols in \code{DARK\_PROTEOME\_ENCYCLOPEDIA.md}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig8_cellgemma_42layer_and_dark_genes.pdf}
+  \caption{\textbf{Campaign B: 42-Layer \code{CellGemma} Phase Diagram, Clifford Null, and 3-Way Dark Proteome.} (a)~42$\times$42 LEACE-cleaned PLE RSA crystallizes \wFourPleJumpX$\times$ across the L23$\to$L24 KV-sharing boundary. (b)~MHA $W_{VO}$ Block-Ising Mantel flips from L\wFourMhaPeakLayer\ (\wFourMhaPeakR) to L\wFourMhaMinLayer\ (\wFourMhaMinR); inset exposes the Top-K Clifford null trap (\wFourTorQwenCond/16 Q3, \wFourTorCgCond/128 CG). (c)~3-way unanimous dark-proteome enrichment vs.\ 5,000 norm-strata permutations.}
+  \label{fig:wave4_cellgemma}
+\end{figure}
+
+\subsection{Campaign C: 3-Species Multiset Periodic Table Expansion and Recency Hysteresis}
+\label{sec:wave4_multiset}
+
+Expanding our authentic public postmortem corpus to $N=\wFourWildTwoN$ verified HTTPS incidents across \wFourWildTwoSubDs\ official sub-datasets (\wFourWildTwoPostN\ strictly post-cutoff $\ge$ 2025-08-01, \wFourWildTwoPostPct\%) and harvesting all three model families (\code{Qwen3-4B} L20, \code{Granite-3.1-2B} L22, \code{Gemma4/CellGemma-E4B} L23), we resolve Wave~3's sub-source confound ($R^2=0.25$--$0.36$) via two-stage Pre-Cutoff LEACE plus unlabeled per-split sub-source zero-centering, driving post-cutoff sub-source $R^2 < 10^{-31}$ on every axis.
+
+Fitting 3-species \code{fit\_multiset\_symmetrized\_cca} ($0.00$ 3-way swap error) plus Varimax strictly on Pre-Cutoff inside Study~5's locked 5D Meadows-orthogonal residual subspace $\mathbf{P}_{A1..A8}^\perp$ (entity-masking consensus $\cos=\wFourPFiveMaskCos$) and evaluating zero-shot on Post-Cutoff ($N=\wFourWildTwoPostN$) promotes \wFourPFivePromoted/4 true 3-species continuous extension elements passing all pairwise 5,000-permutation bridges ($p < 0.01$), sub-source purity, and 4-industry pole entropy $H \ge 0.75$ (Figure~\ref{fig:wave4_multiset}a): \code{E10} (Q$\leftrightarrow$Gr \wFourETenQGrR, Q$\leftrightarrow$Ge \wFourETenQGeR, Gr$\leftrightarrow$Ge \wFourETenGrGeR, $H=\wFourETenH$) and \code{E11} (Q$\leftrightarrow$Gr \wFourEElevenQGrR, Q$\leftrightarrow$Ge \wFourEElevenQGeR, Gr$\leftrightarrow$Ge \wFourEElevenGrGeR, $H=\wFourEElevenH$). The remaining two axes (\code{E09}: Q$\leftrightarrow$Gr \wFourENineQGrR, $H=\wFourENineH$; \code{E12}: Q$\leftrightarrow$Gr \wFourETwelveQGrR, $H=\wFourETwelveH$) replicate cleanly across the two generalist LLMs while sitting at null on biology-specialized \code{CellGemma-E4B}, echoing \code{CellGemma}'s attenuation on short Study~5 prose vignettes (3-species OPTIMA Top-1 \wFourSfiveThreeTopOnePct\%, Top-3 \wFourSfiveThreeTopThreePct\%). Conversely, unconstrained ambient 3-species CCA achieves higher raw correlation (mean $r=\wFourAmbMeanR$) yet promotes \wFourAmbPromoted/4 axes (Figure~\ref{fig:wave4_multiset}b) because poles collapse onto single-industry sub-domain splits ($H \le 0.46$), proving why both $\mathbf{P}_\perp$ projection and cross-industry entropy gates are essential.
+
+Finally, auditing sequential $u \to v$ versus $v \to u$ action-order asymmetry across all 240 Study~7 RK4 ODE episodes (1,200 pairs/domain) exposes a third methodological pitfall---the \emph{Overdamped Recency-Overwrite Trap} (Figure~\ref{fig:wave4_multiset}c): in overdamped \code{bio\_ode}, \wFourBioRecencyPct\% ($r=\wFourBioRecencyR$) of sequential order asymmetry is trivial last-action recency overwrite $\Delta\mathcal{L}(v)-\Delta\mathcal{L}(u)$, leaving only \wFourBioHystPct\% genuine path hysteresis, whereas underdamped/cliff \code{grid\_ode} (\wFourGridHystPct\%) and \code{service\_sim} (\wFourSvcHystPct\%) retain dominant genuine path-dependent hysteresis.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig9_multiset_elements_09_12.pdf}
+  \caption{\textbf{Campaign C: 3-Species Post-Cutoff Elements \code{E09}--\code{E12} and Overdamped Recency Audit.} (a)~Zero-shot post-cutoff 3-species bridges inside locked 5D $P_\perp$ promote \code{E10}/\code{E11} across all three families ($R^2<10^{-31}$) while exposing \code{CellGemma}'s biological fine-tuning boundary on \code{E09}/\code{E12}. (b)~4-industry entropy separates cross-industry 5D $P_\perp$ axes (4/4 $\ge 0.75$) from single-industry ambient splits (0/4). (c)~Unsign-gated Wave~4 recency variance audit refined into the signed 3-regime triad in Figure~\ref{fig:wave5_hardening}b.}
+  \label{fig:wave4_multiset}
+\end{figure}
+
+\subsection{Wave 5 Publication Hardening: Wild Free-Form CoT, Signed ODE Triad, and 16-Pathway Dark-Proteome v2}
+\label{sec:wave5}
+
+To eliminate every remaining methodological loophole identified in Wave~4 under Manifest~\#17 (\archSeventeenManifests/\archSeventeenManifests\ SHA-256 manifests, \archSeventeenFiles\ locked files, offline suite \wFiveElapsedSec\,s, $\le$\wFivePeakRSS\,GB RSS, zero PyTorch), Wave~5 introduces three adversarial hardenings (Figure~\ref{fig:wave5_hardening}):
+
+\begin{enumerate}
+  \item \textbf{Adversarial CoT Audit and Authentic Template-Free Wild Rollouts:} Because Wave~4 Track~A2 wrapped all 80 problems in fixed Step~1--8 English connectives, surface \code{TF-IDF} (1--2 gram) reaches \wFourTfidfFullOptPct\% on Wave~4 OPTIMA while suffering \wFourTfidfFullParkPct\% false-positive bias on Wave~4 Parkinson's controls. Truncating Wave~4's cached trajectories strictly to Steps~1--7 (deleting Step~8 completely) with pure 3-weight $S^7$ bivectors retains $r_{QG}=\wFourStepsSevenR$ ($z=+\wFourStepsSevenZ$), \wFourStepsSevenPureOptPct\% OPTIMA Consensus (Q$\to$G \wFourStepsSevenPureQtoGPct\%, G$\to$Q \wFourStepsSevenPureGtoQPct\%), and neutral \wFourStepsSevenPureParkPct\% Parkinson's bias. Stepping beyond templates altogether, we sample authentic free-form natural multi-step rollouts directly from \code{Qwen3-4B} and \code{Granite-3.1-2B} across 75 deterministically verified quantitative/algorithmic trap problems (10 disjoint domains, answer spans stripped before harvesting; \wFiveWildNTrain\ Train, \wFiveWildNVal\ Val, \wFiveWildNOptima\ OPTIMA, \wFiveWildNPark\ both-incorrect Wild Parkinson's pairs, mean \wFiveWildMeanSteps\ steps). On unseen template-free OPTIMA rollouts, exterior bivectors conserve across models ($S^7$ $r_{QG}=\wFiveWildSSevenR$, top \wFiveWildSSevenTopR, $z=\wFiveWildSSevenZ$, $p=\wFiveWildSSevenP$; fixed-endpoint OP0 $r_{QG}=\wFiveWildOpZeroR$, $z=\wFiveWildOpZeroZ$), while candid side-by-side testing contrasts our 7-weight Bivector/Loop law (\wFiveWildBivOptPct\% OPTIMA, Q$\to$G \wFiveWildBivQtoGPct\%, G$\to$Q \wFiveWildBivGtoQPct\%, Park.\ \wFiveWildBivParkPct\%) and 8-weight Combined law (\wFiveWildCombOptPct\% OPTIMA, Park.\ \wFiveWildCombParkPct\%) against adversarial \code{TF-IDF} (\wFiveWildTfidfOptPct\% OPTIMA, Park.\ \wFiveWildTfidfParkPct\%; paired McNemar \wFiveWildBivVsTfidfPP\,pp, $p=\wFiveWildBivVsTfidfP$), surface confounds (\wFiveWildSurfOptPct\% / \wFiveWildSurfParkPct\%), and endpoint-only $q_T$ (\wFiveWildEndOptPct\% / \wFiveWildEndParkPct\%; Figure~\ref{fig:wave5_hardening}a).
+  \item \textbf{Signed 3-Regime ODE Order-Asymmetry Triad:} Because last-action recency overwrite requires \emph{negative} correlation $r=\operatorname{corr}(h, r_\Delta)<0$, squaring \code{grid\_ode}'s positive correlation ($r=\wFiveGridR>0$) in Wave~4 misattributed \wFiveGridPrimacyPct\% variance to recency when $r>0$ actually proves \emph{first-action cliff primacy}. Partitioning all 3,600 ordered RK4 action pairs via exact sign-gated shares $\max(0,-r)^2$ (recency), $\max(0,+r)^2$ (primacy), and $1-r^2$ (nonlinear interaction) resolves three distinct regimes (Figure~\ref{fig:wave5_hardening}b): \code{bio\_ode} \code{OVERDAMPED\_RECENCY\_OVERWRITE} (\wFiveBioRecencyPct\% recency, \wFiveBioPrimacyPct\% primacy, \wFiveBioInterPct\% interaction); \code{service\_sim} \code{MIXED\_QUEUE\_HYSTERESIS} (\wFiveSvcRecencyPct\% recency, \wFiveSvcInterPct\% interaction); and \code{grid\_ode} \code{IRREVERSIBLE\_CLIFF\_PRIMACY} (\textbf{\wFiveGridRecencyPct\% recency}, \wFiveGridPrimacyPct\% primacy, \wFiveGridInterPct\% cliff interaction, \wFiveGridNonRecPct\% total non-recency).
+  \item \textbf{16-Pathway Split Dark-Proteome Encyclopedia v2 and Wet-Lab Protocols:} Decoupling Wave~4's composite \code{Lysosome\_Melanocyte\_GPNMB} into orthogonal \code{Lysosome\_Autophagy} vs.\ \code{Melanocyte\_Pigmentation} and adding \code{Spliceosome\_RNA\_Processing} (\wFiveDarkNPaths\ non-dark pathways, \wFiveDarkRefN\ reference genes, LOO \wFiveDarkLooVOnePct\%/\wFiveDarkLooVTwoPct\%/\wFiveDarkLooVThreePct\% vs.\ \wFiveDarkChancePct\% chance, zero GPU minutes) strengthens strict \code{C*orf*} 3-way enrichment from \wFourDarkCorfFold$\times$ to \textbf{\wFiveDarkCorfFold$\times$} (\wFiveDarkCorfHits/\wFourDarkCorfN, $z=+\wFiveDarkCorfZ$, $p=\wFiveDarkCorfP$) and retains \wFiveDarkBroadFold$\times$ broad enrichment (\wFiveDarkBroadHits/\wFourDarkBroadN, $p=\wFiveDarkBroadP$; permuted control \wFiveDarkParkPct\%; Figure~\ref{fig:wave5_hardening}c). Crucially, \code{TMEM106B}'s deep PLE (View~2) resolves directly into \code{Lysosome\_Autophagy} (breaking its false v1 \code{BMP\_SMAD} call), blind positive controls \code{TMEM14C}, \code{TMEM258}, \code{TMEM140}, and \code{TMEM158} hold 3-way unanimity, and two pre-registered bench protocols (96-well \code{GPNMB} CAR-T \code{AT2} shield and dual-guide CRISPRi Seahorse/LysoTracker screens) are locked in \code{artifacts/wave5\_publication/wetlab\_assay\_protocols.md}.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig10_wild_cot_triad_and_dark_v2.pdf}
+  \caption{\textbf{Wave 5 Hardening: Wild Free-Form CoT Bivectors, Signed 3-Regime ODE Triad, and 16-Pathway Dark-Proteome v2.} (a)~Wild template-free CoT rollouts and Wave~4 Steps~1--7 prefix truncation vs.\ adversarial \code{TF-IDF} and Parkinson's controls. (b)~Sign-gated variance shares across 3,600 RK4 pairs separating \code{bio\_ode} recency (\wFiveBioRecencyPct\%), \code{service\_sim} queue hysteresis (\wFiveSvcInterPct\%), and \code{grid\_ode} cliff primacy (\wFiveGridRecencyPct\% recency, \wFiveGridPrimacyPct\% primacy, \wFiveGridInterPct\% cliff). (c)~16-pathway dark-proteome convergence boosting strict \code{C*orf*} enrichment to \wFiveDarkCorfFold$\times$ ($p=\wFiveDarkCorfP$).}
+  \label{fig:wave5_hardening}
+\end{figure}

@@ -217,14 +217,14 @@ Table~\ref{tab:app_periodic_catalog} summarizes all 8 universal dynamical elemen
   \end{tabularx}
 \end{table}
 
-\section{Hardware Telemetry, Memory Ceilings, and 15-Manifest SHA-256 Audit}
+\section{Hardware Telemetry, Memory Ceilings, and 17-Manifest SHA-256 Audit}
 \label{app:telemetry}
 
-All seven campaigns ran on a single Apple Silicon M4 Pro MacBook Pro (24\,GiB unified memory, macOS, PyTorch \code{mps}, Python 3.13.11) using frozen \code{bfloat16} checkpoints \code{Qwen3-4B} (commit \code{cdbee75f17c0}), \code{Granite-3.1-2B} (commit \code{bbc2aed595bd}), and \code{google/cellgemma-e4b} (commit \code{6212145e0131} in isolated sidecar \code{.venv\_cellgemma} via \code{CPUPLEEmbeddingProxy}). Table~\ref{tab:app_telemetry} logs measured runtime and peak unified memory across both GPU-harvest and zero-PyTorch discovery phases, alongside all \archFifteenManifests\ immutable SHA-256 archive manifests (\archFifteenFiles\ locked files).
+All eleven campaigns ran on a single Apple Silicon M4 Pro MacBook Pro (24\,GiB unified memory, macOS, PyTorch \code{mps}, Python 3.13.11) using frozen \code{bfloat16} checkpoints \code{Qwen3-4B} (commit \code{cdbee75f17c0}), \code{Granite-3.1-2B} (commit \code{bbc2aed595bd}), and \code{google/cellgemma-e4b} (commit \code{6212145e0131} in isolated sidecar \code{.venv\_cellgemma} via \code{CPUPLEEmbeddingProxy}). Table~\ref{tab:app_telemetry} logs measured runtime and peak unified memory across both GPU-harvest and zero-PyTorch discovery phases, alongside all \archSeventeenManifests\ immutable SHA-256 archive manifests (\archSeventeenFiles\ locked files).
 
 \begin{table}[H]
   \centering
-  \caption{\textbf{Hardware telemetry and 15-manifest SHA-256 archive integrity across Studies 1--7.} Zero-PyTorch scientific discovery pipelines reproduce all white-box laws, wild audits, empirical ablations, and 240-episode RK4 tournaments in $<20$\,s and $\le 2.3$\,GB RAM with zero GPU requirement.}
+  \caption{\textbf{Hardware telemetry and 17-manifest SHA-256 archive integrity across Studies 1--9 (Waves 1--5).} Zero-PyTorch scientific discovery pipelines reproduce all white-box laws, wild audits, empirical ablations, 42-layer circuits, 3-species elements, wild CoT bivectors, 16-pathway dark-proteome v2, and 240-episode RK4 tournaments in $<25$\,s and $\le 2.5$\,GB RAM with zero GPU requirement.}
   \label{tab:app_telemetry}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
@@ -244,8 +244,11 @@ All seven campaigns ran on a single Apple Silicon M4 Pro MacBook Pro (24\,GiB un
     Study 5B: Wild Postmortem 5-Audit Analysis ($N=\wildNIncidents$) & \textbf{Zero-PyTorch CPU} & \textbf{14.97\,s} & \textbf{1.119} \\
     Study 6: \code{CellGemma-E4B} Live MPS Harvests (Wave~2: 662 / Wave~3: 168 / Track~A: 40) & Apple \code{mps} + CPU PLE & 7,880 / 1,499 / 357\,s & 1.20 / 0.92 / 1.02\textsuperscript{\ddag} \\
     Studies 6--7: Wave~3 + Track~A Unified Offline Suite (De-Texted + scRNA + 240 RK4) & \textbf{Zero-PyTorch CPU} & \textbf{14.08\,s} & \textbf{1.858} \\
+    Study 8 (Wave~4): CoT, 120-Prompt Dark-Proteome \& 3-Species \code{wild\_v2} Harvests & Apple \code{mps} + CPU PLE & 3 isolated runs & 78.2\,MB \code{.npz}\textsuperscript{\ddag} \\
+    Study 8 (Wave~4): Unified Offline Discovery Suite (Campaigns A, B, C + 3 SVGs) & \textbf{Zero-PyTorch CPU} & \textbf{\wFourElapsedSec\,s} & \textbf{\wFourPeakRSS} \\
+    Study 9 (Wave~5): Wild CoT Rollouts, Signed ODE Triad \& 16-Pathway Dark v2 Suite & \textbf{Zero-PyTorch CPU} & \textbf{\wFiveElapsedSec\,s} & \textbf{\wFivePeakRSS} \\
     \midrule
-    \multicolumn{4}{@{}p{\textwidth}@{}}{\textbf{Immutable Archive Checksums:} \archFifteenManifests/\archFifteenManifests\ canonical SHA-256 manifests verified intact (\textbf{\archFifteenFiles\ locked files}, 0 bytes mutated): {\scriptsize (1--10) Historical Studies~1--5 \code{v1} (982 files: \code{v2\_1} 56, \code{v2\_2} 70, \code{v2\_3} 51, \code{telescope} 59, \code{distill} 24, \code{traj\_distill} 621, \code{belief\_kinematics} 35, \code{platonic} 30, \code{synthesis} 7, \code{system\_atlas\_v1} 29); (11) \code{archive\_system\_atlas\_v1\_1.sha256} (7); (12) \code{archive\_discovery\_probe.sha256} (7); (13) \code{archive\_cellgemma\_wave1.sha256} (7); (14) \code{archive\_wave2\_and\_wild.sha256} (24); (15) \code{archive\_wave3\_and\_wetlab.sha256} (13). \textsuperscript{\dag}Includes MPS pool. \textsuperscript{\ddag}Flat 9.39\,GB MPS alloc via \code{CPUPLEEmbeddingProxy}.}} \\
+    \multicolumn{4}{@{}p{\textwidth}@{}}{\textbf{Immutable Archive Checksums:} \archSeventeenManifests/\archSeventeenManifests\ canonical SHA-256 manifests verified intact (\textbf{\archSeventeenFiles\ locked files}, 0 bytes mutated): {\scriptsize (1--10) Historical Studies~1--5 \code{v1} (982 files: \code{v2\_1} 56, \code{v2\_2} 70, \code{v2\_3} 51, \code{telescope} 59, \code{distill} 24, \code{traj\_distill} 621, \code{belief\_kinematics} 35, \code{platonic} 30, \code{synthesis} 7, \code{system\_atlas\_v1} 29); (11) \code{archive\_system\_atlas\_v1\_1.sha256} (7); (12) \code{archive\_discovery\_probe.sha256} (7); (13) \code{archive\_cellgemma\_wave1.sha256} (7); (14) \code{archive\_wave2\_and\_wild.sha256} (24); (15) \code{archive\_wave3\_and\_wetlab.sha256} (13); (16) \code{archive\_wave4\_discovery.sha256} (16); (17) \code{archive\_wave5\_publication.sha256} (8). \textsuperscript{\dag}Includes MPS pool. \textsuperscript{\ddag}Flat 9.39\,GB MPS alloc via \code{CPUPLEEmbeddingProxy}.}} \\
     \bottomrule
   \end{tabularx}
 \end{table}

@@ -1,0 +1,113 @@
+{
+  "module": "wave4_wild_corpus_v2_etl",
+  "cutoff_date": "2025-08-01",
+  "elapsed_seconds": 167.78,
+  "n_total": 520,
+  "n_post_cutoff": 241,
+  "n_pre_cutoff": 279,
+  "post_cutoff_fraction": 0.4635,
+  "all_https_urls_verified": true,
+  "n_unique_sha256": 520,
+  "n_unique_urls": 520,
+  "n_sub_datasets": 9,
+  "by_industry": {
+    "Software_Cloud_SRE": {
+      "total": 130,
+      "post_cutoff": 73,
+      "pre_cutoff": 57
+    },
+    "Medical_Device_Healthcare": {
+      "total": 130,
+      "post_cutoff": 73,
+      "pre_cutoff": 57
+    },
+    "Aviation_Transport": {
+      "total": 130,
+      "post_cutoff": 22,
+      "pre_cutoff": 108
+    },
+    "Energy_Industrial_Grid": {
+      "total": 130,
+      "post_cutoff": 73,
+      "pre_cutoff": 57
+    }
+  },
+  "by_source_dataset": {
+    "gcp_status_incidents": {
+      "total": 5,
+      "post_cutoff": 5,
+      "pre_cutoff": 0
+    },
+    "gitlab_infra_production": {
+      "total": 88,
+      "post_cutoff": 65,
+      "pre_cutoff": 23
+    },
+    "govuk_aaib_report": {
+      "total": 64,
+      "post_cutoff": 11,
+      "pre_cutoff": 53
+    },
+    "govuk_maib_report": {
+      "total": 37,
+      "post_cutoff": 9,
+      "pre_cutoff": 28
+    },
+    "govuk_raib_report": {
+      "total": 29,
+      "post_cutoff": 2,
+      "pre_cutoff": 27
+    },
+    "nrc_event_notifications": {
+      "total": 130,
+      "post_cutoff": 73,
+      "pre_cutoff": 57
+    },
+    "openfda_device_event": {
+      "total": 30,
+      "post_cutoff": 18,
+      "pre_cutoff": 12
+    },
+    "openfda_device_recall": {
+      "total": 100,
+      "post_cutoff": 55,
+      "pre_cutoff": 45
+    },
+    "wikitech_incident_docs": {
+      "total": 37,
+      "post_cutoff": 3,
+      "pre_cutoff": 34
+    }
+  },
+  "fetch_log": {
+    "wikitech_candidates": {
+      "post": 9,
+      "pre": 155
+    },
+    "gitlab_post_fetched": 95,
+    "gitlab_pre_fetched": 45,
+    "gcp_candidates": 8,
+    "openfda_v2_recall_post": 80,
+    "openfda_v2_recall_pre": 85,
+    "openfda_v2_event_post": 45,
+    "openfda_v2_event_pre": 45,
+    "govuk_v2_aaib_report": {
+      "post": 0,
+      "pre": 42
+    },
+    "govuk_v2_raib_report": {
+      "post": 0,
+      "pre": 28
+    },
+    "govuk_v2_maib_report": {
+      "post": 0,
+      "pre": 28
+    },
+    "nrc_v2_post": 75,
+    "nrc_v2_pre": 75
+  },
+  "free_disk_before_gib": 17.349,
+  "free_disk_after_gib": 17.361,
+  "archives_15_entry": true,
+  "archives_15_exit": true
+}

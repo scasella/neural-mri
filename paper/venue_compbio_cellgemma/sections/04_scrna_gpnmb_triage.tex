@@ -1,0 +1,31 @@
+\section{scRNA-Calibrated \code{GPNMB} CAR-T Pulmonary Safety Triage}
+\label{sec:bio_gpnmb}
+
+\subsection{Unsupervised 3-Class Macro-Biotype Quantile Transfer ($\rho = 1.000000$)}
+
+Bulk poly-A RNA-seq (DepMap / GEO / GTEx) systematically over-represents mitochondrial (\code{MT-*}) and cytosolic ribosomal (\code{RPSA}, \code{RPS*}, \code{RPL*}, \code{RPLP*}, excluding S6 kinases) transcripts relative to Parse Evercode Tahoe scRNA-seq (CellGemma's native pretraining scale, where only 9 \code{MT-*} and ${\sim}38$ ribosomal subunits occupy the top-1,000 ranks vs.\ ${\sim}92$ in bulk). To eliminate this assay mismatch with \emph{zero target-gene circularity}, we partition all 19,881 canonical genes strictly into three macro-biotype classes (\code{mitochondrial}, \code{cytosolic\_ribosomal}, and all $>19{,}400$ \code{protein\_coding\_other} genes) and map each class's positive empirical $\log(1+\mathrm{TPM})$ strictly monotonically onto that class's empirical marginal quantile distribution in Tahoe controls. Across all $>19{,}400$ non-mitochondrial, non-ribosomal protein-coding genes, Spearman rank correlation is programmatically verified to equal literally $\rho = 1.000000$ (zero manual boosts to \code{GPNMB}, \code{EPHA2}, \code{BCL2L1}, or \code{SYK}).
+
+\subsection{Pulmonary-Shielding \code{NVP-BHG712} Combinations vs.\ Falsified \code{GS-9973}}
+
+Harvesting 40 strictly de-texted live MPS prompts (4 scRNA-calibrated human contexts: \code{B-CPAP}, \code{TPC-1}, \code{Healthy\_Lung\_AT2}, \code{Healthy\_Thyrocyte} $\times$ 8 regimens + 2 vehicles; raw-bulk vs.\ scRNA-calibrated DEG alignment $r=\cgWlRawVsScrnaDegR$, \code{GPNMB} $\Delta\ell$ alignment $r=\cgWlRawVsScrnaGpnR$) isolates a sharp, biologically coherent therapeutic-window triage (Table~\ref{tab:bio_wetlab}):
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Strictly De-Texted scRNA-Calibrated \code{GPNMB} CAR-T Safety Triage (\code{cell\_name == ""}, $\rho=1.000000$).} \code{NVP-BHG712} (\code{EPHA2} inhibitor) selectively shields primary human \code{AT2} pneumocytes and rescues pro-apoptotic sensitizer windows, whereas \code{GS-9973} is falsified as a lung hazard.}
+  \label{tab:bio_wetlab}
+  \footnotesize
+  \setlength{\tabcolsep}{4.0pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.45cm}rrr>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{De-Texted scRNA Regimen} & \textbf{Primary \code{AT2} $\Delta\ell_{\mathrm{GPNMB}}$} & \textbf{$\Delta\mathrm{TWI}$ Gain vs.\ Partner} & \textbf{\code{TPC-1} Epistasis} & \textbf{Mechanistic Triage Verdict} \\
+    \midrule
+    \textbf{\code{NVP-BHG712} (mono)} & \textbf{\cgWlNvpAtTwoDlo} & Reference shield & --- & Selective \code{AT2} shield ($\Delta\log P(+)=\cgWlNvpAtTwoDlogP$) \\
+    \textbf{\code{NVP-BHG712} + \code{Navitoclax}} & \cgWlNvpNavAtTwoDlo & \textbf{\cgWlNvpNavTwiGain} & \cgWlNvpNavEpi & \textbf{Lead H1a}: slashes \code{AT2} surge (\cgWlNvpNavShift\ vs.\ mono) \\
+    \textbf{\code{NVP-BHG712} + \code{A-1331852}} & \textbf{\cgWlNvpAThreeAtTwoDlo} & \cgWlNvpAThreeTwiGain & \textbf{\cgWlNvpAThreeEpi} & \textbf{Lead H1b}: platelet-sparing, non-antagonistic \\
+    \textbf{\code{NVP-BHG712} + \code{Birinapant}} & \cgWlNvpBirAtTwoDlo & \textbf{\cgWlNvpBirTwiGain} & \cgWlNvpBirEpi & \textbf{Lead H2}: strong \code{AT2} shield + SMAC lysis \\
+    \code{GS-9973} (\code{SYK} inh.) & \textbf{\cgWlGsAtTwoDlo} & Hazard control & --- & \textbf{Falsified}: acute \code{AT2} hazard (\code{SYK} absent) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Overdamped Sequential Kinetics in \code{bio\_ode}.} In our companion 16D nonlinear CAR-T receptor-trafficking ODE simulator (\code{bio\_ode}, 80 episodes, 1,200 ordered action pairs), context-bilinear control (\code{P5}) reaches high single-stage stabilization while our Wave~5 signed sequential order-asymmetry triad (Figure~\ref{fig:bio_wave5}b) reveals that \code{bio\_ode} operates in an \code{OVERDAMPED\_RECENCY\_OVERWRITE} regime ($r=\wFiveBioR$: \textbf{\wFiveBioRecencyPct\%} last-action recency overwrite, \wFiveBioPrimacyPct\% primacy, \wFiveBioInterPct\% nonlinear interaction hysteresis)---contrasting sharply with irreversible swing-cliff dynamics in \code{grid\_ode} (\wFiveGridRecencyPct\% recency, \wFiveGridPrimacyPct\% cliff primacy, \wFiveGridInterPct\% cliff interaction). Translationally, this predicts that maintaining \code{NVP-BHG712} exposure \emph{concurrently} with or immediately preceding CAR-T infusion is critical in overdamped trafficking dynamics rather than relying on transient priming pulses.
