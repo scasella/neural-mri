@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neural MRI v6.0 — Interactive Platonic Geometry &amp; CellGemma Observatory</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="hero-title">
+          <h1>Neural MRI v6.0 — Platonic Geometry &amp; CellGemma Observatory</h1>
+          <p>Zero-backend interactive science portal by <strong>Stephen Casella</strong> spanning frozen <code>Qwen3-4B</code> (L20), <code>Granite-3.1-2B</code> (L22), and Google DeepMind <code>CellGemma-E4B</code> (42 layers, 19,881 HGNC genes).</p>
+        </div>
+        <div class="badges">
+          <span class="badge ok" id="archive-badge">19/19 SHA-256 Archives Intact (1,082 Files)</span>
+          <a class="badge" href="https://github.com/scasella/neural-mri" target="_blank" rel="noopener">GitHub Repository</a>
+          <span class="badge">Zero-PyTorch SDK: platonic_mri v6.0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Observatory Sections">
+    <div class="wrap tabs-nav" role="tablist">
+      <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">1. Overview &amp; Papers</button>
+      <button class="tab-btn" data-tab="gates" role="tab" aria-selected="false">2. 5 Conditional-Null Gates</button>
+      <button class="tab-btn" data-tab="cellgemma" role="tab" aria-selected="false">3. CellGemma, Dark Proteome &amp; Bench Kit</button>
+      <button class="tab-btn" data-tab="search-cot" role="tab" aria-selected="false">4. Exterior Bivectors &amp; Search CoT</button>
+      <button class="tab-btn" data-tab="periodic" role="tab" aria-selected="false">5. Periodic Table (E01-E12) &amp; RK4 ODEs</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- TAB 1: OVERVIEW & COMPILATION MATRIX -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="kpi-strip">
+        <div class="kpi teal"><div class="val">19 / 19</div><div class="lbl">Immutable SHA-256 Manifests (1,082 files)</div></div>
+        <div class="kpi"><div class="val">158-163 &mu;s</div><div class="lbl">Zero-AI Pure-Stdlib AST &amp; SWE Rules</div></div>
+        <div class="kpi orange"><div class="val">56.48&times;</div><div class="lbl">CellGemma L23&rarr;L24 PLE Crystal Jump</div></div>
+        <div class="kpi teal"><div class="val">72.2%</div><div class="lbl">Same-Gen Search CoT &tau;=0.50 (Both-Comp.)</div></div>
+        <div class="kpi vermilion"><div class="val">93.3%</div><div class="lbl">LEACE+M_ctx RK4 Control (vs 60% Ising)</div></div>
+      </div>
+
+      <div class="card">
+        <h2>Publication Suite — One-Click PDF Downloads</h2>
+        <p style="margin:0 0 8px;color:var(--muted);">Every figure and metric across all three manuscripts is programmatically verified against locked JSON artifacts with 0 hardcoded drift.</p>
+        <div class="btn-row">
+          <a class="btn" href="./papers/ml_geometry_main.pdf" target="_blank">Download ML / Geometry Conference Paper (PDF)</a>
+          <a class="btn" href="./papers/cellgemma_mri_main.pdf" target="_blank">Download CompBio CellGemma Paper (PDF)</a>
+          <a class="btn secondary" href="./papers/main.pdf" target="_blank">Download 45p Master Monograph (PDF)</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Substrate-Dependent Compilation Decision Matrix</h2>
+        <div class="table-scroll">
+          <table class="data-table" id="decision-matrix-table">
+            <thead><tr><th>Substrate &amp; Regime</th><th>Recommended Pipeline</th><th>Runtime Footprint</th><th>Verified Outcome &amp; Specificity</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Standalone Zero-PyTorch <code>platonic_mri</code> Quickstart</h2>
+          <button class="copy-btn" data-copy="quickstart-code">Copy</button>
+          <p style="margin:0 0 6px;color:var(--muted);">Core package installs with only <code>numpy</code>, <code>scipy</code>, <code>scikit-learn</code>, and <code>pyyaml</code> (zero PyTorch).</p>
+          <pre class="code-box" id="quickstart-code">pip install neural-mri   # zero-PyTorch core (platonic_mri + 5 gates)
+python -m platonic_mri selftest
+
+# Call LEACE, swap-invariant CCA, and all 5 conditional-null gates:
+import platonic_mri
+from platonic_mri import gates
+
+le = platonic_mri.leace_erase(X_train, C_confounds)
+g1 = gates.audit_gate1_topk_clifford_torus(Z_4d, k_active=4, n_total_blocks=128)
+g4 = gates.audit_gate4_trans_chromosomal_gls(X_chronos, chroms)
+g5 = gates.audit_gate5_brownian_bivector_scaling(paths)</pre>
+        </div>
+        <div class="card">
+          <h2>Overview Figure: Depth Emergence &amp; Compilation Substrates</h2>
+          <div class="fig-frame">
+            <img src="./figures/fig1_depth_and_substrates.svg" alt="Depth emergence and compilation taxonomy" />
+            <div class="fig-caption"><strong>Fig. 1.</strong> Mid-network epistemic peak (L20) vs. somatotopy (L33) and substrate-dependent compilation taxonomy across Regimes I--III.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 5 CONDITIONAL-NULL AUDIT GATES -->
+    <section id="tab-gates" class="tab-panel">
+      <div class="card">
+        <h2>Five Mandatory Conditional-Null Statistical Falsification Gates</h2>
+        <p style="margin:0;color:var(--muted);">Each gate exposes a major false-discovery trap in geometric interpretability or functional genomics and ships as an executable function in <code>platonic_mri.gates</code>.</p>
+      </div>
+      <div id="gates-container"></div>
+    </section>
+
+    <!-- TAB 3: CELLGEMMA, DARK PROTEOME V2 & BENCH KIT -->
+    <section id="tab-cellgemma" class="tab-panel">
+      <div class="card">
+        <h2>CellGemma-E4B Figures: 42-Layer Phase Diagram, 16-Pathway Dark v2 &amp; Wave 6A Validation</h2>
+        <div class="controls-row">
+          <label for="bio-fig-select"><strong>Select Figure:</strong></label>
+          <select id="bio-fig-select">
+            <option value="./figures/fig8_cellgemma_42layer_and_dark_genes.svg">Fig. 8 — 42-Layer PLE Crystal, MHA W_VO Flip &amp; Top-K Clifford Null</option>
+            <option value="./figures/fig10_wild_cot_triad_and_dark_v2.svg">Fig. 10 — 16-Pathway Dark-Proteome v2 &amp; Signed ODE Triad</option>
+            <option value="./figures/fig11_orthogonal_crispr_and_bench_kit.svg">Fig. 11 — Wave 6A DepMap/HPA/STRING Validation, Gate #4 &amp; GRCh38 Kit</option>
+            <option value="./figures/fig5_empirical_detexted_ablation.svg">Fig. 5 — Strictly De-Texted Empirical Attribution (DepMap/GEO/HPA)</option>
+          </select>
+        </div>
+        <div class="fig-frame">
+          <img id="bio-fig-img" src="./figures/fig8_cellgemma_42layer_and_dark_genes.svg" alt="CellGemma publication figure" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Prospective Orthogonal Audit of All 20 Frozen Dark-Proteome v2 Leads (DepMap 24Q4, HPA, STRING v12)</h2>
+        <div class="controls-row">
+          <input type="search" id="dark-search" placeholder="Search gene, pathway, chr, IF, PPI..." />
+          <select id="dark-tier-filter">
+            <option value="ALL">All Tiers (20 genes)</option>
+            <option value="TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED">Tier 1: Genetic / Physical Confirmed (3)</option>
+            <option value="TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION">Tier 2: Lineage / Extrinsic Co-Expression (6)</option>
+            <option value="TIER_3_DIVERGENT_MODALITY_RESOLVED">Tier 3: Divergent Modality Resolved (5)</option>
+            <option value="TIER_4_ORTHOGONAL_CLEAN_NULL">Tier 4: Orthogonal Clean Null (6)</option>
+          </select>
+          <span id="dark-count" style="color:var(--muted);font-size:0.83rem;"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="dark-table">
+            <thead>
+              <tr>
+                <th>Gene</th><th>Chr</th><th>Frozen v2 Call</th><th>Cohort</th>
+                <th>CellGemma z</th><th>Trans-Chronos z (Top-1)</th><th>DepMap Expr z</th>
+                <th>HPA scRNA z (Top CT)</th><th>HPA IF / STRING PPI</th><th>Orthogonal Tier</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Turnkey Ensembl GRCh38 Wet-Lab Reagent &amp; Plate Kit (CRO CSV Downloads)</h2>
+        <div class="btn-row">
+          <a class="btn" href="./bench_kit/protocol2_crispri_sgrna_oligos.csv" download>Download 38 dCas9-KRAB sgRNAs (CSV)</a>
+          <a class="btn" href="./bench_kit/protocols_1_2_rt_qpcr_primers.csv" download>Download 34 RT-qPCR Primer Pairs (CSV)</a>
+          <a class="btn secondary" href="./bench_kit/protocol1_gpnmb_flow_96well_map.csv" download>Protocol 1 96-Well Map (CSV)</a>
+          <a class="btn secondary" href="./bench_kit/protocol2a_seahorse_xfe96_map.csv" download>Protocol 2A Seahorse Map (CSV)</a>
+          <a class="btn secondary" href="./bench_kit/protocol2b_lysotracker_96well_map.csv" download>Protocol 2B LysoTracker Map (CSV)</a>
+        </div>
+        <div class="controls-row" style="margin-top:12px;">
+          <select id="kit-table-select">
+            <option value="sgrna">38 GRCh38 dCas9-KRAB CRISPRi sgRNA Oligos</option>
+            <option value="qpcr">34 GRCh38 Exon-Junction RT-qPCR Primer Pairs</option>
+          </select>
+          <input type="search" id="kit-search" placeholder="Filter reagent by gene, arm, sequence..." />
+          <span id="kit-count" style="color:var(--muted);font-size:0.83rem;"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="kit-table"><thead></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EXTERIOR BIVECTORS & 100% WITHIN-MODEL SEARCH COT -->
+    <section id="tab-search-cot" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Fig. 12 — Wave 6B Within-Model Search CoT &amp; Early-Abort Control</h2>
+          <div class="fig-frame">
+            <img src="./figures/fig12_within_model_search_and_abort_control.svg" alt="Wave 6B search CoT and early-abort control" />
+          </div>
+        </div>
+        <div class="card">
+          <h2>Fig. 7 — Wave 4 CMV 28-Plane Bivectors &amp; CoT Loop-Closure</h2>
+          <div class="fig-frame">
+            <img src="./figures/fig7_bivector_reasoning.svg" alt="Wave 4 CMV exterior bivectors" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Causal Online Prefix Early-Abort Pareto Across Horizon &tau; (33 Unseen OPTIMA Pools)</h2>
+        <div class="controls-row">
+          <label for="tau-select"><strong>Prefix Horizon &tau;:</strong></label>
+          <select id="tau-select">
+            <option value="tau_025">&tau; = 0.25 (Early 25% prefix)</option>
+            <option value="tau_050" selected>&tau; = 0.50 (Mid-Search 50% prefix — Optimal)</option>
+            <option value="tau_075">&tau; = 0.75 (Late 75% prefix)</option>
+            <option value="tau_100">&tau; = 1.00 (Full completed trace)</option>
+          </select>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="pareto-table">
+            <thead><tr><th>Causal Online Policy</th><th>Assay 3A Top-1 Solve</th><th>Survivor Majority</th><th>Within-Pool AUROC</th><th>Tokens Saved</th><th>Assay 3B Iso-Compute (2&times;)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Unseen OPTIMA Multi-Rollout Pool Inspector (Real Qwen3 &amp; Granite Search Prefixes)</h2>
+        <div class="controls-row">
+          <label for="pool-select"><strong>Select OPTIMA Pool:</strong></label>
+          <select id="pool-select"></select>
+          <span id="pool-meta" style="color:var(--muted);font-size:0.83rem;"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="pool-table">
+            <thead><tr><th>Trace ID</th><th>Outcome</th><th>Ans</th><th>Steps (Prefix &tau;=0.50)</th><th>Tokens (Prefix)</th><th>P5 Bivector</th><th>P2 Conf.</th><th>Opening Search Prefix Snippet</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PERIODIC TABLE (E01-E12), WILD POSTMORTEMS & CLOSED-LOOP RK4 -->
+    <section id="tab-periodic" class="tab-panel">
+      <div class="card">
+        <h2>System-Mechanics, Post-Cutoff Wild Postmortems &amp; Closed-Loop Figures</h2>
+        <div class="controls-row">
+          <label for="pt-fig-select"><strong>Select Figure:</strong></label>
+          <select id="pt-fig-select">
+            <option value="./figures/fig3_periodic_table_and_counter_torque.svg">Fig. 3 — Periodic Table (E01-E08) &amp; v1.1 Varnish-Free Bilinear Counter-Torque</option>
+            <option value="./figures/fig9_multiset_elements_09_12.svg">Fig. 9 — 3-Species Post-Cutoff Elements (E09-E12) &amp; Entropy Gate</option>
+            <option value="./figures/fig6_closed_loop_counter_torque.svg">Fig. 6 — 240-Episode Nonlinear RK4 Counter-Torque Tournament</option>
+            <option value="./figures/fig_wild_postmortems.svg">Wild Postmortems — N=280 Temporal Anti-Memorization &amp; Wild Isotopes</option>
+            <option value="./figures/fig2_cross_species_transfer.svg">Fig. 2 — Study 4 Zero-Shot Cross-Species Platonic Transfer</option>
+          </select>
+        </div>
+        <div class="fig-frame">
+          <img id="pt-fig-img" src="./figures/fig3_periodic_table_and_counter_torque.svg" alt="Periodic table figure" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>12-Element System-Mechanics Catalog (E01-E08 Meadows Quotient + E09-E12 3-Species Post-Cutoff)</h2>
+        <div class="controls-row">
+          <input type="search" id="el-search" placeholder="Search element E01-E12, archetype, pole..." />
+          <span id="el-count" style="color:var(--muted);font-size:0.83rem;"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="elements-table">
+            <thead><tr><th>Code</th><th>Element / Axis</th><th>Family</th><th>Status</th><th>Cross-Species Metrics</th><th>Mechanistic Summary / Poles</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>240-Episode Coupled 16D RK4 Tournament (Pooled Unseen N=60)</h2>
+          <table class="data-table" id="rk4-table">
+            <thead><tr><th>Observable-Only Policy</th><th>Top-1 Stab.</th><th>Backfire</th><th>AUROC</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2>Signed 3-Regime ODE Triad (3,600 Action Pairs) &amp; LODO Budget</h2>
+          <div id="ode-triad-summary"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Neural MRI <code>v6.0</code> Static Observatory &middot; Stephen Casella &middot; MIT License &middot;
+      Regenerate locally via <code>.venv/bin/python scripts/export_static_observatory.py</code> &middot;
+      Serve offline via <code>python3 -m http.server -d docs 8080</code>.
+    </div>
+  </footer>
+
+  <script src="./data/observatory_bundle.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

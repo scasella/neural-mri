@@ -1,0 +1,1981 @@
+{
+  "module": "wave6a_phase2_orthogonal_crispr_validation_summary",
+  "seed": 42,
+  "zero_torch_verified": true,
+  "strict_trans_chromosomal_enforced": true,
+  "data_coverage": {
+    "n_canonical_genes": 19881,
+    "n_chronos_measured_genes": 17786,
+    "n_chronos_cell_lines": 1178,
+    "n_expr_panel_genes": 1473,
+    "n_hpa_if_genes": 13543,
+    "n_hpa_sc_genes": 19791,
+    "hpa_sc_n_cell_types": 155,
+    "n_string_exp_undirected_edges": 584442,
+    "fetch_cache_mb": 26.257
+  },
+  "conditional_null_gate4_synteny": {
+    "gate_name": "Conditional_Null_Gate_4_Cis_Chromosomal_Synteny_Trap",
+    "full_genome_depmap_raw": {
+      "n_measured_valid_chr_genes": 17784,
+      "n_measured_chr19_genes": 1306,
+      "genome_wide": {
+        "cis_chr": {
+          "n_pairs": 8415446,
+          "mean_r": 0.001749,
+          "std_r": 0.067389,
+          "mean_abs_r": 0.051914,
+          "frac_abs_gt_015": 0.031962,
+          "frac_pos_gt_015": 0.019666,
+          "frac_abs_gt_020": 0.0078,
+          "frac_pos_gt_020": 0.005646
+        },
+        "cis_arm": {
+          "n_pairs": 4785432,
+          "mean_r": 0.002062,
+          "std_r": 0.071204,
+          "mean_abs_r": 0.054938,
+          "frac_abs_gt_015": 0.04025,
+          "frac_pos_gt_015": 0.025358,
+          "frac_abs_gt_020": 0.010386,
+          "frac_pos_gt_020": 0.0077
+        },
+        "trans_chr": {
+          "n_pairs": 149710990,
+          "mean_r": 0.001381,
+          "std_r": 0.061244,
+          "mean_abs_r": 0.047337,
+          "frac_abs_gt_015": 0.019885,
+          "frac_pos_gt_015": 0.011418,
+          "frac_abs_gt_020": 0.004024,
+          "frac_pos_gt_020": 0.002685
+        },
+        "delta_r_cis_minus_trans": 0.000368,
+        "delta_r_arm_minus_trans": 0.000681,
+        "inflation_abs_gt_015_cis_over_trans": 1.607,
+        "inflation_pos_gt_015_cis_over_trans": 1.722,
+        "inflation_pos_gt_015_arm_over_trans": 2.221,
+        "inflation_abs_gt_020_cis_over_trans": 1.938
+      },
+      "chr19": {
+        "cis_chr19": {
+          "n_pairs": 852165,
+          "mean_r": 0.001225,
+          "std_r": 0.066683,
+          "mean_abs_r": 0.051305,
+          "frac_abs_gt_015": 0.031056,
+          "frac_pos_gt_015": 0.019492,
+          "frac_abs_gt_020": 0.007963,
+          "frac_pos_gt_020": 0.005948
+        },
+        "cis_arm_19pq": {
+          "n_pairs": 433152,
+          "mean_r": 0.001725,
+          "std_r": 0.071756,
+          "mean_abs_r": 0.055351,
+          "frac_abs_gt_015": 0.041888,
+          "frac_pos_gt_015": 0.02681,
+          "frac_abs_gt_020": 0.011407,
+          "frac_pos_gt_020": 0.008648
+        },
+        "trans_chr19_vs_other": {
+          "n_pairs": 21520268,
+          "mean_r": 0.001076,
+          "std_r": 0.060644,
+          "mean_abs_r": 0.046866,
+          "frac_abs_gt_015": 0.019305,
+          "frac_pos_gt_015": 0.011031,
+          "frac_abs_gt_020": 0.003914,
+          "frac_pos_gt_020": 0.002638
+        },
+        "delta_r_cis_minus_trans": 0.000149,
+        "delta_r_arm_minus_trans": 0.000649,
+        "inflation_abs_gt_015_cis_over_trans": 1.609,
+        "inflation_pos_gt_015_cis_over_trans": 1.767,
+        "inflation_pos_gt_015_arm_over_trans": 2.43,
+        "inflation_abs_gt_020_cis_over_trans": 2.034
+      }
+    },
+    "full_genome_depmap_gls": {
+      "n_measured_valid_chr_genes": 17784,
+      "n_measured_chr19_genes": 1306,
+      "genome_wide": {
+        "cis_chr": {
+          "n_pairs": 8415446,
+          "mean_r": 0.001131,
+          "std_r": 0.032923,
+          "mean_abs_r": 0.025669,
+          "frac_abs_gt_015": 0.000638,
+          "frac_pos_gt_015": 0.000632,
+          "frac_abs_gt_020": 0.000131,
+          "frac_pos_gt_020": 0.00013
+        },
+        "cis_arm": {
+          "n_pairs": 4785432,
+          "mean_r": 0.001691,
+          "std_r": 0.035329,
+          "mean_abs_r": 0.027411,
+          "frac_abs_gt_015": 0.001088,
+          "frac_pos_gt_015": 0.00108,
+          "frac_abs_gt_020": 0.000215,
+          "frac_pos_gt_020": 0.000214
+        },
+        "trans_chr": {
+          "n_pairs": 149710990,
+          "mean_r": 0.000368,
+          "std_r": 0.029277,
+          "mean_abs_r": 0.023259,
+          "frac_abs_gt_015": 3.7e-05,
+          "frac_pos_gt_015": 3.5e-05,
+          "frac_abs_gt_020": 1.7e-05,
+          "frac_pos_gt_020": 1.7e-05
+        },
+        "delta_r_cis_minus_trans": 0.000763,
+        "delta_r_arm_minus_trans": 0.001323,
+        "inflation_abs_gt_015_cis_over_trans": 17.243,
+        "inflation_pos_gt_015_cis_over_trans": 18.057,
+        "inflation_pos_gt_015_arm_over_trans": 30.857,
+        "inflation_abs_gt_020_cis_over_trans": 7.706
+      },
+      "chr19": {
+        "cis_chr19": {
+          "n_pairs": 852165,
+          "mean_r": 0.000963,
+          "std_r": 0.033348,
+          "mean_abs_r": 0.025978,
+          "frac_abs_gt_015": 0.000665,
+          "frac_pos_gt_015": 0.000662,
+          "frac_abs_gt_020": 9.9e-05,
+          "frac_pos_gt_020": 9.7e-05
+        },
+        "cis_arm_19pq": {
+          "n_pairs": 433152,
+          "mean_r": 0.001734,
+          "std_r": 0.036769,
+          "mean_abs_r": 0.028515,
+          "frac_abs_gt_015": 0.001281,
+          "frac_pos_gt_015": 0.001274,
+          "frac_abs_gt_020": 0.000178,
+          "frac_pos_gt_020": 0.000175
+        },
+        "trans_chr19_vs_other": {
+          "n_pairs": 21520268,
+          "mean_r": 0.000287,
+          "std_r": 0.029236,
+          "mean_abs_r": 0.023243,
+          "frac_abs_gt_015": 2.4e-05,
+          "frac_pos_gt_015": 2.3e-05,
+          "frac_abs_gt_020": 1.1e-05,
+          "frac_pos_gt_020": 1.1e-05
+        },
+        "delta_r_cis_minus_trans": 0.000676,
+        "delta_r_arm_minus_trans": 0.001447,
+        "inflation_abs_gt_015_cis_over_trans": 27.708,
+        "inflation_pos_gt_015_cis_over_trans": 28.783,
+        "inflation_pos_gt_015_arm_over_trans": 55.391,
+        "inflation_abs_gt_020_cis_over_trans": 9.0
+      }
+    },
+    "trans_batch_noise_reduction_chr19_x": 804.4,
+    "trans_batch_noise_reduction_genome_x": 537.4,
+    "live_offline_audit": {
+      "live_offline_chr19_raw": {
+        "n_chr19_genes": 1306,
+        "n_cis_pairs": 852165,
+        "n_trans_pairs": 1665150,
+        "cis_mean_r": 0.001225,
+        "arm_mean_r": 0.001725,
+        "trans_mean_r": 0.001151,
+        "delta_r_cis_minus_trans": 7.4e-05,
+        "delta_r_arm_minus_trans": 0.000574,
+        "cis_frac_abs_gt_015": 0.031054,
+        "trans_frac_abs_gt_015": 0.01973,
+        "inflation_abs_gt_015": 1.574,
+        "cis_frac_pos_gt_015": 0.019489,
+        "trans_frac_pos_gt_015": 0.011454,
+        "inflation_pos_gt_015": 1.702,
+        "inflation_arm_pos_gt_015": 2.34
+      },
+      "live_offline_chr19_gls": {
+        "n_chr19_genes": 1306,
+        "n_cis_pairs": 852165,
+        "n_trans_pairs": 1665150,
+        "cis_mean_r": 0.000963,
+        "arm_mean_r": 0.001734,
+        "trans_mean_r": 0.000299,
+        "delta_r_cis_minus_trans": 0.000664,
+        "delta_r_arm_minus_trans": 0.001435,
+        "cis_frac_abs_gt_015": 0.000665,
+        "trans_frac_abs_gt_015": 6.2e-05,
+        "inflation_abs_gt_015": 10.757,
+        "cis_frac_pos_gt_015": 0.000662,
+        "trans_frac_pos_gt_015": 6e-05,
+        "inflation_pos_gt_015": 11.021,
+        "inflation_arm_pos_gt_015": 21.22
+      },
+      "loo_ref_comparison": {
+        "raw_cis_included_top1": 0.4331,
+        "raw_trans_only_top1": 0.3987,
+        "gls_cis_included_top1": 0.4624,
+        "gls_trans_only_top1": 0.3987,
+        "gls_cis_leakage_inflation_pp": 6.37,
+        "raw_cis_leakage_inflation_pp": 3.44,
+        "gls_lift_over_raw_trans_pp": 0.0,
+        "per_pathway_gls_lift_over_raw_trans_pp": {
+          "Antigen_Presentation": 17.95,
+          "Apoptosis": 15.15,
+          "BMP_SMAD": 6.67,
+          "Cell_Cycle_Mitosis": 16.92,
+          "Chaperone_UPR": -7.37,
+          "DNA_Repair": -12.5,
+          "Ferroptosis_Redox": -6.45,
+          "Interferon_ISG": 0.0,
+          "Lysosome_Autophagy": 9.3,
+          "MAPK_RTK": 2.78,
+          "MMP_ADAM_ECM": -5.72,
+          "Melanocyte_Pigmentation": -10.0,
+          "OXPHOS": -1.17,
+          "Proteasome": -4.35,
+          "Ribosome": -2.9,
+          "Spliceosome_RNA_Processing": -18.92
+        }
+      },
+      "chr19_dark_spotlights_cis_audit": {
+        "C19ORF53": {
+          "measured": true,
+          "chr_arm": "19p",
+          "raw_top20_cis_chr19_count": 0,
+          "trans_gls_top20_cis_chr19_count": 0,
+          "raw_top5_genes": [
+            "METAP1(4)",
+            "ZNF593(1)",
+            "TLN1(9)",
+            "NOP56(20)",
+            "DDX21(10)"
+          ],
+          "trans_gls_top5_genes": [
+            "METAP1(4)",
+            "ZNF593(1)",
+            "DAB2(5)",
+            "SLC26A6(3)",
+            "TTLL7(1)"
+          ]
+        },
+        "C19ORF85": {
+          "measured": false
+        },
+        "C19ORF33": {
+          "measured": true,
+          "chr_arm": "19q",
+          "raw_top20_cis_chr19_count": 2,
+          "trans_gls_top20_cis_chr19_count": 0,
+          "raw_top5_genes": [
+            "TOLLIP(11)",
+            "DIPK1C(18)",
+            "ZNRF2(7)",
+            "SMCP(1)",
+            "FBXO27(19)"
+          ],
+          "trans_gls_top5_genes": [
+            "TOLLIP(11)",
+            "ALAS2(X)",
+            "ZNF286A(17)",
+            "DIPK1C(18)",
+            "STPG1(1)"
+          ]
+        }
+      }
+    },
+    "strict_trans_chromosomal_enforced": true
+  },
+  "chemical_to_genetic_bridge": {
+    "depmap_chronos_gls_trans_loo": {
+      "enforce_trans_chromosomal": true,
+      "n_evaluated_memberships": 785,
+      "chance_top1": 0.0625,
+      "chance_top3": 0.1875,
+      "overall_top1_acc": 0.3987,
+      "overall_top3_acc": 0.5414,
+      "cell_autonomous_essential": {
+        "n_pathways": 9,
+        "pathways": [
+          "OXPHOS",
+          "Spliceosome_RNA_Processing",
+          "Ribosome",
+          "Cell_Cycle_Mitosis",
+          "Proteasome",
+          "Chaperone_UPR",
+          "DNA_Repair",
+          "Lysosome_Autophagy",
+          "Apoptosis"
+        ],
+        "n_evaluated": 505,
+        "top1_acc": 0.5248,
+        "top3_acc": 0.6693
+      },
+      "extrinsic_lineage_signaling": {
+        "n_pathways": 7,
+        "pathways": [
+          "Interferon_ISG",
+          "Antigen_Presentation",
+          "Melanocyte_Pigmentation",
+          "MMP_ADAM_ECM",
+          "BMP_SMAD",
+          "MAPK_RTK",
+          "Ferroptosis_Redox"
+        ],
+        "n_evaluated": 280,
+        "top1_acc": 0.1714,
+        "top3_acc": 0.3107
+      },
+      "per_pathway": {
+        "Antigen_Presentation": {
+          "n_measured": 39,
+          "top1_acc": 0.2308,
+          "top3_acc": 0.3333,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Apoptosis": {
+          "n_measured": 33,
+          "top1_acc": 0.3333,
+          "top3_acc": 0.4242,
+          "category": "cell_autonomous_essential"
+        },
+        "BMP_SMAD": {
+          "n_measured": 30,
+          "top1_acc": 0.3667,
+          "top3_acc": 0.4667,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Cell_Cycle_Mitosis": {
+          "n_measured": 65,
+          "top1_acc": 0.4769,
+          "top3_acc": 0.6615,
+          "category": "cell_autonomous_essential"
+        },
+        "Chaperone_UPR": {
+          "n_measured": 95,
+          "top1_acc": 0.1895,
+          "top3_acc": 0.3895,
+          "category": "cell_autonomous_essential"
+        },
+        "DNA_Repair": {
+          "n_measured": 32,
+          "top1_acc": 0.4688,
+          "top3_acc": 0.6875,
+          "category": "cell_autonomous_essential"
+        },
+        "Ferroptosis_Redox": {
+          "n_measured": 31,
+          "top1_acc": 0.2258,
+          "top3_acc": 0.2581,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Interferon_ISG": {
+          "n_measured": 64,
+          "top1_acc": 0.125,
+          "top3_acc": 0.3594,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Lysosome_Autophagy": {
+          "n_measured": 43,
+          "top1_acc": 0.4186,
+          "top3_acc": 0.5349,
+          "category": "cell_autonomous_essential"
+        },
+        "MAPK_RTK": {
+          "n_measured": 36,
+          "top1_acc": 0.25,
+          "top3_acc": 0.3611,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "MMP_ADAM_ECM": {
+          "n_measured": 70,
+          "top1_acc": 0.0571,
+          "top3_acc": 0.2,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Melanocyte_Pigmentation": {
+          "n_measured": 10,
+          "top1_acc": 0.0,
+          "top3_acc": 0.2,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "OXPHOS": {
+          "n_measured": 85,
+          "top1_acc": 0.8118,
+          "top3_acc": 0.8588,
+          "category": "cell_autonomous_essential"
+        },
+        "Proteasome": {
+          "n_measured": 46,
+          "top1_acc": 0.6087,
+          "top3_acc": 0.7174,
+          "category": "cell_autonomous_essential"
+        },
+        "Ribosome": {
+          "n_measured": 69,
+          "top1_acc": 0.8261,
+          "top3_acc": 0.913,
+          "category": "cell_autonomous_essential"
+        },
+        "Spliceosome_RNA_Processing": {
+          "n_measured": 37,
+          "top1_acc": 0.4865,
+          "top3_acc": 0.8108,
+          "category": "cell_autonomous_essential"
+        }
+      }
+    },
+    "depmap_expr_gls_trans_loo": {
+      "enforce_trans_chromosomal": true,
+      "n_evaluated_memberships": 835,
+      "chance_top1": 0.0625,
+      "chance_top3": 0.1875,
+      "overall_top1_acc": 0.6419,
+      "overall_top3_acc": 0.794,
+      "cell_autonomous_essential": {
+        "n_pathways": 9,
+        "pathways": [
+          "OXPHOS",
+          "Spliceosome_RNA_Processing",
+          "Ribosome",
+          "Cell_Cycle_Mitosis",
+          "Proteasome",
+          "Chaperone_UPR",
+          "DNA_Repair",
+          "Lysosome_Autophagy",
+          "Apoptosis"
+        ],
+        "n_evaluated": 550,
+        "top1_acc": 0.6745,
+        "top3_acc": 0.8145
+      },
+      "extrinsic_lineage_signaling": {
+        "n_pathways": 7,
+        "pathways": [
+          "Interferon_ISG",
+          "Antigen_Presentation",
+          "Melanocyte_Pigmentation",
+          "MMP_ADAM_ECM",
+          "BMP_SMAD",
+          "MAPK_RTK",
+          "Ferroptosis_Redox"
+        ],
+        "n_evaluated": 285,
+        "top1_acc": 0.5789,
+        "top3_acc": 0.7544
+      },
+      "per_pathway": {
+        "Antigen_Presentation": {
+          "n_measured": 39,
+          "top1_acc": 0.7949,
+          "top3_acc": 0.8974,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Apoptosis": {
+          "n_measured": 33,
+          "top1_acc": 0.303,
+          "top3_acc": 0.4848,
+          "category": "cell_autonomous_essential"
+        },
+        "BMP_SMAD": {
+          "n_measured": 31,
+          "top1_acc": 0.5161,
+          "top3_acc": 0.6452,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Cell_Cycle_Mitosis": {
+          "n_measured": 70,
+          "top1_acc": 0.5429,
+          "top3_acc": 0.7429,
+          "category": "cell_autonomous_essential"
+        },
+        "Chaperone_UPR": {
+          "n_measured": 99,
+          "top1_acc": 0.4646,
+          "top3_acc": 0.6465,
+          "category": "cell_autonomous_essential"
+        },
+        "DNA_Repair": {
+          "n_measured": 32,
+          "top1_acc": 0.4688,
+          "top3_acc": 0.875,
+          "category": "cell_autonomous_essential"
+        },
+        "Ferroptosis_Redox": {
+          "n_measured": 32,
+          "top1_acc": 0.6562,
+          "top3_acc": 0.8125,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Interferon_ISG": {
+          "n_measured": 64,
+          "top1_acc": 0.6562,
+          "top3_acc": 0.7656,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Lysosome_Autophagy": {
+          "n_measured": 43,
+          "top1_acc": 0.5116,
+          "top3_acc": 0.7907,
+          "category": "cell_autonomous_essential"
+        },
+        "MAPK_RTK": {
+          "n_measured": 36,
+          "top1_acc": 0.4444,
+          "top3_acc": 0.5833,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "MMP_ADAM_ECM": {
+          "n_measured": 73,
+          "top1_acc": 0.3973,
+          "top3_acc": 0.7397,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Melanocyte_Pigmentation": {
+          "n_measured": 10,
+          "top1_acc": 1.0,
+          "top3_acc": 1.0,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "OXPHOS": {
+          "n_measured": 103,
+          "top1_acc": 0.8641,
+          "top3_acc": 0.9126,
+          "category": "cell_autonomous_essential"
+        },
+        "Proteasome": {
+          "n_measured": 46,
+          "top1_acc": 0.7826,
+          "top3_acc": 0.8696,
+          "category": "cell_autonomous_essential"
+        },
+        "Ribosome": {
+          "n_measured": 86,
+          "top1_acc": 0.9535,
+          "top3_acc": 0.9535,
+          "category": "cell_autonomous_essential"
+        },
+        "Spliceosome_RNA_Processing": {
+          "n_measured": 38,
+          "top1_acc": 0.8684,
+          "top3_acc": 1.0,
+          "category": "cell_autonomous_essential"
+        }
+      }
+    },
+    "hpa_primary_sc_trans_loo": {
+      "enforce_trans_chromosomal": true,
+      "n_evaluated_memberships": 833,
+      "chance_top1": 0.0625,
+      "chance_top3": 0.1875,
+      "overall_top1_acc": 0.5174,
+      "overall_top3_acc": 0.7227,
+      "cell_autonomous_essential": {
+        "n_pathways": 9,
+        "pathways": [
+          "OXPHOS",
+          "Spliceosome_RNA_Processing",
+          "Ribosome",
+          "Cell_Cycle_Mitosis",
+          "Proteasome",
+          "Chaperone_UPR",
+          "DNA_Repair",
+          "Lysosome_Autophagy",
+          "Apoptosis"
+        ],
+        "n_evaluated": 548,
+        "top1_acc": 0.5529,
+        "top3_acc": 0.7372
+      },
+      "extrinsic_lineage_signaling": {
+        "n_pathways": 7,
+        "pathways": [
+          "Interferon_ISG",
+          "Antigen_Presentation",
+          "Melanocyte_Pigmentation",
+          "MMP_ADAM_ECM",
+          "BMP_SMAD",
+          "MAPK_RTK",
+          "Ferroptosis_Redox"
+        ],
+        "n_evaluated": 285,
+        "top1_acc": 0.4491,
+        "top3_acc": 0.6947
+      },
+      "per_pathway": {
+        "Antigen_Presentation": {
+          "n_measured": 39,
+          "top1_acc": 0.5897,
+          "top3_acc": 0.8718,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Apoptosis": {
+          "n_measured": 33,
+          "top1_acc": 0.5455,
+          "top3_acc": 0.7879,
+          "category": "cell_autonomous_essential"
+        },
+        "BMP_SMAD": {
+          "n_measured": 31,
+          "top1_acc": 0.5161,
+          "top3_acc": 0.7097,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Cell_Cycle_Mitosis": {
+          "n_measured": 68,
+          "top1_acc": 0.7059,
+          "top3_acc": 0.7941,
+          "category": "cell_autonomous_essential"
+        },
+        "Chaperone_UPR": {
+          "n_measured": 99,
+          "top1_acc": 0.1818,
+          "top3_acc": 0.404,
+          "category": "cell_autonomous_essential"
+        },
+        "DNA_Repair": {
+          "n_measured": 32,
+          "top1_acc": 0.3438,
+          "top3_acc": 0.75,
+          "category": "cell_autonomous_essential"
+        },
+        "Ferroptosis_Redox": {
+          "n_measured": 32,
+          "top1_acc": 0.2188,
+          "top3_acc": 0.6875,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Interferon_ISG": {
+          "n_measured": 64,
+          "top1_acc": 0.4375,
+          "top3_acc": 0.7031,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Lysosome_Autophagy": {
+          "n_measured": 43,
+          "top1_acc": 0.4186,
+          "top3_acc": 0.6977,
+          "category": "cell_autonomous_essential"
+        },
+        "MAPK_RTK": {
+          "n_measured": 36,
+          "top1_acc": 0.1944,
+          "top3_acc": 0.4444,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "MMP_ADAM_ECM": {
+          "n_measured": 73,
+          "top1_acc": 0.5342,
+          "top3_acc": 0.6849,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Melanocyte_Pigmentation": {
+          "n_measured": 10,
+          "top1_acc": 0.8,
+          "top3_acc": 0.9,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "OXPHOS": {
+          "n_measured": 102,
+          "top1_acc": 0.7745,
+          "top3_acc": 0.8725,
+          "category": "cell_autonomous_essential"
+        },
+        "Proteasome": {
+          "n_measured": 46,
+          "top1_acc": 0.4348,
+          "top3_acc": 0.7391,
+          "category": "cell_autonomous_essential"
+        },
+        "Ribosome": {
+          "n_measured": 87,
+          "top1_acc": 0.931,
+          "top3_acc": 0.9655,
+          "category": "cell_autonomous_essential"
+        },
+        "Spliceosome_RNA_Processing": {
+          "n_measured": 38,
+          "top1_acc": 0.2632,
+          "top3_acc": 0.6053,
+          "category": "cell_autonomous_essential"
+        }
+      }
+    },
+    "combined_transcriptomic_trans_loo": {
+      "enforce_trans_chromosomal": true,
+      "n_evaluated_memberships": 832,
+      "chance_top1": 0.0625,
+      "chance_top3": 0.1875,
+      "overall_top1_acc": 0.5745,
+      "overall_top3_acc": 0.7608,
+      "cell_autonomous_essential": {
+        "n_pathways": 9,
+        "pathways": [
+          "OXPHOS",
+          "Spliceosome_RNA_Processing",
+          "Ribosome",
+          "Cell_Cycle_Mitosis",
+          "Proteasome",
+          "Chaperone_UPR",
+          "DNA_Repair",
+          "Lysosome_Autophagy",
+          "Apoptosis"
+        ],
+        "n_evaluated": 547,
+        "top1_acc": 0.6179,
+        "top3_acc": 0.7806
+      },
+      "extrinsic_lineage_signaling": {
+        "n_pathways": 7,
+        "pathways": [
+          "Interferon_ISG",
+          "Antigen_Presentation",
+          "Melanocyte_Pigmentation",
+          "MMP_ADAM_ECM",
+          "BMP_SMAD",
+          "MAPK_RTK",
+          "Ferroptosis_Redox"
+        ],
+        "n_evaluated": 285,
+        "top1_acc": 0.4912,
+        "top3_acc": 0.7228
+      },
+      "per_pathway": {
+        "Antigen_Presentation": {
+          "n_measured": 39,
+          "top1_acc": 0.6154,
+          "top3_acc": 0.8718,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Apoptosis": {
+          "n_measured": 33,
+          "top1_acc": 0.6061,
+          "top3_acc": 0.7879,
+          "category": "cell_autonomous_essential"
+        },
+        "BMP_SMAD": {
+          "n_measured": 31,
+          "top1_acc": 0.4839,
+          "top3_acc": 0.7097,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Cell_Cycle_Mitosis": {
+          "n_measured": 68,
+          "top1_acc": 0.7353,
+          "top3_acc": 0.7941,
+          "category": "cell_autonomous_essential"
+        },
+        "Chaperone_UPR": {
+          "n_measured": 99,
+          "top1_acc": 0.2424,
+          "top3_acc": 0.5253,
+          "category": "cell_autonomous_essential"
+        },
+        "DNA_Repair": {
+          "n_measured": 32,
+          "top1_acc": 0.3438,
+          "top3_acc": 0.7812,
+          "category": "cell_autonomous_essential"
+        },
+        "Ferroptosis_Redox": {
+          "n_measured": 32,
+          "top1_acc": 0.3125,
+          "top3_acc": 0.7188,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Interferon_ISG": {
+          "n_measured": 64,
+          "top1_acc": 0.5156,
+          "top3_acc": 0.7656,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Lysosome_Autophagy": {
+          "n_measured": 43,
+          "top1_acc": 0.5349,
+          "top3_acc": 0.7209,
+          "category": "cell_autonomous_essential"
+        },
+        "MAPK_RTK": {
+          "n_measured": 36,
+          "top1_acc": 0.25,
+          "top3_acc": 0.4722,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "MMP_ADAM_ECM": {
+          "n_measured": 73,
+          "top1_acc": 0.5479,
+          "top3_acc": 0.6986,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "Melanocyte_Pigmentation": {
+          "n_measured": 10,
+          "top1_acc": 0.9,
+          "top3_acc": 1.0,
+          "category": "extrinsic_lineage_signaling"
+        },
+        "OXPHOS": {
+          "n_measured": 102,
+          "top1_acc": 0.8333,
+          "top3_acc": 0.8824,
+          "category": "cell_autonomous_essential"
+        },
+        "Proteasome": {
+          "n_measured": 46,
+          "top1_acc": 0.6304,
+          "top3_acc": 0.7609,
+          "category": "cell_autonomous_essential"
+        },
+        "Ribosome": {
+          "n_measured": 86,
+          "top1_acc": 0.9419,
+          "top3_acc": 0.9767,
+          "category": "cell_autonomous_essential"
+        },
+        "Spliceosome_RNA_Processing": {
+          "n_measured": 38,
+          "top1_acc": 0.3947,
+          "top3_acc": 0.7895,
+          "category": "cell_autonomous_essential"
+        }
+      }
+    },
+    "mantel_cellgemma_v3_vs_chronos_gls_trans": {
+      "n_genes": 775,
+      "n_trans_pairs": 284891,
+      "n_cis_pairs_excluded": 15034,
+      "mantel_r": 0.004,
+      "null_mean": -0.0,
+      "null_sd": 0.0019,
+      "z_score": 2.11,
+      "perm5k_p": 0.017397,
+      "n_perm": 5000
+    },
+    "mantel_cellgemma_v3_vs_chronos_gls_cell_autonomous_trans": {
+      "n_genes": 502,
+      "n_trans_pairs": 119473,
+      "n_cis_pairs_excluded": 6278,
+      "mantel_r": 0.0107,
+      "null_mean": -0.0,
+      "null_sd": 0.0029,
+      "z_score": 3.66,
+      "perm5k_p": 0.00039992,
+      "n_perm": 5000
+    },
+    "mantel_cellgemma_v1_vs_chronos_gls_trans": {
+      "n_genes": 775,
+      "n_trans_pairs": 284891,
+      "n_cis_pairs_excluded": 15034,
+      "mantel_r": 0.0494,
+      "null_mean": 0.0,
+      "null_sd": 0.0022,
+      "z_score": 22.27,
+      "perm5k_p": 0.00019996,
+      "n_perm": 5000
+    },
+    "string_v12_trans_experimental_ppi_bridge": {
+      "n_ref_with_any_trans_exp_ppi": 830,
+      "n_ref_with_pathway_trans_exp_ppi": 796,
+      "top1_recovery_given_ref_ppi": 0.7889,
+      "top3_recovery_given_ref_ppi": 0.8995
+    },
+    "hpa_subcellular_if_enrichment": {
+      "OXPHOS": {
+        "organelle_locs": [
+          "mitochondria"
+        ],
+        "n_pw_if_measured": 62,
+        "n_pw_matching_organelle": 61,
+        "pw_match_rate": 0.9839,
+        "bg_match_rate": 0.0796,
+        "fold_enrichment": 12.36,
+        "fisher_p": 2.7139e-65
+      },
+      "Lysosome_Autophagy": {
+        "organelle_locs": [
+          "lysosomes",
+          "endosomes",
+          "vesicles"
+        ],
+        "n_pw_if_measured": 25,
+        "n_pw_matching_organelle": 15,
+        "pw_match_rate": 0.6,
+        "bg_match_rate": 0.1778,
+        "fold_enrichment": 3.37,
+        "fisher_p": 3.0928e-06
+      },
+      "Spliceosome_RNA_Processing": {
+        "organelle_locs": [
+          "nuclear speckles"
+        ],
+        "n_pw_if_measured": 35,
+        "n_pw_matching_organelle": 13,
+        "pw_match_rate": 0.3714,
+        "bg_match_rate": 0.037,
+        "fold_enrichment": 10.03,
+        "fisher_p": 1.9819e-10
+      },
+      "Cell_Cycle_Mitosis": {
+        "organelle_locs": [
+          "mitotic spindle",
+          "centrosome",
+          "midbody",
+          "cytokinetic bridge"
+        ],
+        "n_pw_if_measured": 57,
+        "n_pw_matching_organelle": 15,
+        "pw_match_rate": 0.2632,
+        "bg_match_rate": 0.0611,
+        "fold_enrichment": 4.31,
+        "fisher_p": 1.2832e-06
+      },
+      "Ribosome": {
+        "organelle_locs": [
+          "nucleoli",
+          "nucleoli fibrillar center",
+          "nucleoli rim"
+        ],
+        "n_pw_if_measured": 73,
+        "n_pw_matching_organelle": 31,
+        "pw_match_rate": 0.4247,
+        "bg_match_rate": 0.1083,
+        "fold_enrichment": 3.92,
+        "fisher_p": 5.5878e-12
+      }
+    },
+    "hpa_valid_if_genes_total": 12755
+  },
+  "dark_proteome_audit_overview": {
+    "n_audited_total": 20,
+    "tier_counts_all_20": {
+      "TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED": 3,
+      "TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION": 6,
+      "TIER_3_DIVERGENT_MODALITY_RESOLVED": 5,
+      "TIER_4_ORTHOGONAL_CLEAN_NULL": 6
+    },
+    "tier_counts_unanimous_16": {
+      "TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED": 1,
+      "TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION": 5,
+      "TIER_3_DIVERGENT_MODALITY_RESOLVED": 5,
+      "TIER_4_ORTHOGONAL_CLEAN_NULL": 5
+    },
+    "tier_counts_boundary_4": {
+      "TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED": 2,
+      "TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION": 1,
+      "TIER_3_DIVERGENT_MODALITY_RESOLVED": 0,
+      "TIER_4_ORTHOGONAL_CLEAN_NULL": 1
+    },
+    "cohort_enrichment": {
+      "dark_broad": {
+        "n_unanimous_measured": 16,
+        "n_non_unanimous_measured": 636,
+        "unanimous_mean_max_orth_z": 3.4866,
+        "non_unanimous_mean_max_orth_z": 2.7867,
+        "unanimous_frac_ge_1p96": 0.5625,
+        "non_unanimous_frac_ge_1p96": 0.5597,
+        "unanimous_mean_chronos_z": -0.4143,
+        "non_unanimous_mean_chronos_z": 0.0581,
+        "mwu_p": 0.17638,
+        "perm5k_p": 0.16837
+      },
+      "dark_corf": {
+        "n_unanimous_measured": 9,
+        "n_non_unanimous_measured": 208,
+        "unanimous_mean_max_orth_z": 3.0881,
+        "non_unanimous_mean_max_orth_z": 2.4133,
+        "unanimous_frac_ge_1p96": 0.5556,
+        "non_unanimous_frac_ge_1p96": 0.4952,
+        "unanimous_mean_chronos_z": -0.524,
+        "non_unanimous_mean_chronos_z": 0.1211,
+        "mwu_p": 0.31661,
+        "perm5k_p": 0.22056
+      }
+    },
+    "tier1_genes": [
+      "TMEM258",
+      "TMEM106B",
+      "TMEM223"
+    ],
+    "tier2_genes": [
+      "TMEM140",
+      "C20ORF203",
+      "TMEM158",
+      "C4ORF33",
+      "C19ORF33",
+      "FAM72A"
+    ],
+    "tier3_genes": [
+      {
+        "gene": "C19ORF53",
+        "v2_nominated": "OXPHOS",
+        "external_resolved": "Ribosome"
+      },
+      {
+        "gene": "FAM177B",
+        "v2_nominated": "Interferon_ISG",
+        "external_resolved": "OXPHOS"
+      },
+      {
+        "gene": "C4ORF51",
+        "v2_nominated": "Melanocyte_Pigmentation",
+        "external_resolved": "Antigen_Presentation"
+      },
+      {
+        "gene": "C9ORF78",
+        "v2_nominated": "OXPHOS",
+        "external_resolved": "Spliceosome_RNA_Processing"
+      },
+      {
+        "gene": "C6ORF226",
+        "v2_nominated": "Antigen_Presentation",
+        "external_resolved": "Apoptosis"
+      }
+    ],
+    "tier4_genes": [
+      "TMEM14C",
+      "C17ORF58",
+      "C2ORF15",
+      "TMEM123",
+      "FAM219A",
+      "C19ORF85"
+    ]
+  },
+  "protocol1_depmap_genetic_dependency": {
+    "n_thyroid_lines": 11,
+    "n_lung_lines": 126,
+    "n_other_solid_lines": 906,
+    "n_pan_cancer_lines": 1178,
+    "spotlight_lines_found": [
+      "B-CPAP",
+      "FTC-133",
+      "IHH-4"
+    ],
+    "per_gene": {
+      "BCL2L1": {
+        "gene": "BCL2L1",
+        "role": "Navitoclax / A-1331852 target (anti-apoptotic Bcl-xL)",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": -1.0604,
+          "median": -0.9096,
+          "q10": -1.8831,
+          "frac_lt_neg0p5": 0.8463
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": -1.2948,
+          "median": -1.178,
+          "q10": -2.3328,
+          "frac_lt_neg0p5": 0.9091
+        },
+        "lung": {
+          "n": 126,
+          "mean": -1.1211,
+          "median": -0.9429,
+          "q10": -1.9772,
+          "frac_lt_neg0p5": 0.9206
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": -1.0726,
+          "median": -0.9337,
+          "q10": -1.8464,
+          "frac_lt_neg0p5": 0.8521
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": -1.5106,
+          "FTC-133": -2.3328,
+          "IHH-4": -0.1854
+        }
+      },
+      "BIRC2": {
+        "gene": "BIRC2",
+        "role": "Birinapant target (cIAP1)",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": -0.1705,
+          "median": -0.1367,
+          "q10": -0.4466,
+          "frac_lt_neg0p5": 0.0764
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": -0.2546,
+          "median": -0.2607,
+          "q10": -0.561,
+          "frac_lt_neg0p5": 0.1818
+        },
+        "lung": {
+          "n": 126,
+          "mean": -0.1316,
+          "median": -0.1117,
+          "q10": -0.3695,
+          "frac_lt_neg0p5": 0.0317
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": -0.1786,
+          "median": -0.146,
+          "q10": -0.4643,
+          "frac_lt_neg0p5": 0.0828
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": -0.2607,
+          "FTC-133": -0.561,
+          "IHH-4": -0.0658
+        }
+      },
+      "BIRC3": {
+        "gene": "BIRC3",
+        "role": "Birinapant target (cIAP2)",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": 0.0232,
+          "median": 0.0246,
+          "q10": -0.1062,
+          "frac_lt_neg0p5": 0.0025
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": 0.0364,
+          "median": 0.0415,
+          "q10": -0.0331,
+          "frac_lt_neg0p5": 0.0
+        },
+        "lung": {
+          "n": 126,
+          "mean": 0.0387,
+          "median": 0.0267,
+          "q10": -0.0918,
+          "frac_lt_neg0p5": 0.0
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": 0.0211,
+          "median": 0.0234,
+          "q10": -0.108,
+          "frac_lt_neg0p5": 0.0022
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": 0.0339,
+          "FTC-133": 0.0648,
+          "IHH-4": 0.0415
+        }
+      },
+      "EPHA2": {
+        "gene": "EPHA2",
+        "role": "NVP-BHG712 target (RTK pulmonary shield)",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": -0.0175,
+          "median": -0.0361,
+          "q10": -0.1981,
+          "frac_lt_neg0p5": 0.0008
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": -0.0519,
+          "median": -0.0473,
+          "q10": -0.1644,
+          "frac_lt_neg0p5": 0.0
+        },
+        "lung": {
+          "n": 126,
+          "mean": -0.0681,
+          "median": -0.0831,
+          "q10": -0.2188,
+          "frac_lt_neg0p5": 0.0
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": 0.0109,
+          "median": -0.0144,
+          "q10": -0.1643,
+          "frac_lt_neg0p5": 0.0
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": -0.1339,
+          "FTC-133": 0.0381,
+          "IHH-4": -0.267
+        }
+      },
+      "BRAF": {
+        "gene": "BRAF",
+        "role": "B-CPAP/IHH-4 BRAF-V600E driver control",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": -0.1081,
+          "median": -0.0309,
+          "q10": -0.3562,
+          "frac_lt_neg0p5": 0.0713
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": -0.4897,
+          "median": -0.2048,
+          "q10": -1.2362,
+          "frac_lt_neg0p5": 0.4545
+        },
+        "lung": {
+          "n": 126,
+          "mean": -0.001,
+          "median": -0.001,
+          "q10": -0.1822,
+          "frac_lt_neg0p5": 0.0
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": -0.1281,
+          "median": -0.035,
+          "q10": -0.4175,
+          "frac_lt_neg0p5": 0.0861
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": -1.0418,
+          "FTC-133": -0.0171,
+          "IHH-4": -0.9105
+        }
+      },
+      "RET": {
+        "gene": "RET",
+        "role": "TPC-1 RET/PTC1 driver reference",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": -0.0967,
+          "median": -0.0921,
+          "q10": -0.2371,
+          "frac_lt_neg0p5": 0.0008
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": -0.0892,
+          "median": -0.062,
+          "q10": -0.1972,
+          "frac_lt_neg0p5": 0.0
+        },
+        "lung": {
+          "n": 126,
+          "mean": -0.1046,
+          "median": -0.0926,
+          "q10": -0.2755,
+          "frac_lt_neg0p5": 0.0
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": -0.0941,
+          "median": -0.0906,
+          "q10": -0.23,
+          "frac_lt_neg0p5": 0.0
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": -0.1005,
+          "FTC-133": -0.1972,
+          "IHH-4": -0.0177
+        }
+      },
+      "SYK": {
+        "gene": "SYK",
+        "role": "Falsified GS-9973 target (expected non-essential Chronos ~ 0)",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": -0.0162,
+          "median": -0.0003,
+          "q10": -0.1449,
+          "frac_lt_neg0p5": 0.017
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": 0.0046,
+          "median": 0.0048,
+          "q10": -0.0193,
+          "frac_lt_neg0p5": 0.0
+        },
+        "lung": {
+          "n": 126,
+          "mean": 0.0164,
+          "median": 0.0204,
+          "q10": -0.1072,
+          "frac_lt_neg0p5": 0.0
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": 0.0029,
+          "median": 0.0015,
+          "q10": -0.1219,
+          "frac_lt_neg0p5": 0.0
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": 0.0048,
+          "FTC-133": -0.0193,
+          "IHH-4": 0.0394
+        }
+      },
+      "GPNMB": {
+        "gene": "GPNMB",
+        "role": "CAR-T surface target antigen",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": -0.0052,
+          "median": -0.0026,
+          "q10": -0.1109,
+          "frac_lt_neg0p5": 0.0
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": 0.0052,
+          "median": 0.0118,
+          "q10": -0.0705,
+          "frac_lt_neg0p5": 0.0
+        },
+        "lung": {
+          "n": 126,
+          "mean": -0.0113,
+          "median": -0.0058,
+          "q10": -0.0933,
+          "frac_lt_neg0p5": 0.0
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": -0.0049,
+          "median": -0.0029,
+          "q10": -0.1122,
+          "frac_lt_neg0p5": 0.0
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": 0.0171,
+          "FTC-133": 0.0028,
+          "IHH-4": 0.0545
+        }
+      },
+      "MCL1": {
+        "gene": "MCL1",
+        "role": "Lineage / pathway marker",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": -0.7977,
+          "median": -0.6764,
+          "q10": -1.4566,
+          "frac_lt_neg0p5": 0.7071
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": -0.6779,
+          "median": -0.5748,
+          "q10": -0.9662,
+          "frac_lt_neg0p5": 0.7273
+        },
+        "lung": {
+          "n": 126,
+          "mean": -0.748,
+          "median": -0.673,
+          "q10": -1.2771,
+          "frac_lt_neg0p5": 0.7302
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": -0.7739,
+          "median": -0.6507,
+          "q10": -1.4163,
+          "frac_lt_neg0p5": 0.6887
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": -0.4704,
+          "FTC-133": -0.5748,
+          "IHH-4": -0.6822
+        }
+      },
+      "BCL2": {
+        "gene": "BCL2",
+        "role": "Lineage / pathway marker",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": -0.0367,
+          "median": -0.0045,
+          "q10": -0.1838,
+          "frac_lt_neg0p5": 0.028
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": -0.015,
+          "median": -0.0279,
+          "q10": -0.0681,
+          "frac_lt_neg0p5": 0.0
+        },
+        "lung": {
+          "n": 126,
+          "mean": -0.0302,
+          "median": -0.0084,
+          "q10": -0.2175,
+          "frac_lt_neg0p5": 0.0
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": -0.0057,
+          "median": 0.0057,
+          "q10": -0.1272,
+          "frac_lt_neg0p5": 0.0099
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": -0.0844,
+          "FTC-133": 0.0016,
+          "IHH-4": 0.0458
+        }
+      },
+      "XIAP": {
+        "gene": "XIAP",
+        "role": "Lineage / pathway marker",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": -0.0239,
+          "median": -0.0098,
+          "q10": -0.164,
+          "frac_lt_neg0p5": 0.0085
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": -0.0568,
+          "median": -0.0681,
+          "q10": -0.1307,
+          "frac_lt_neg0p5": 0.0
+        },
+        "lung": {
+          "n": 126,
+          "mean": -0.0133,
+          "median": 0.0003,
+          "q10": -0.1337,
+          "frac_lt_neg0p5": 0.0
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": -0.0203,
+          "median": -0.0086,
+          "q10": -0.1641,
+          "frac_lt_neg0p5": 0.0055
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": -0.0338,
+          "FTC-133": -0.0681,
+          "IHH-4": -0.0093
+        }
+      },
+      "ADAM10": {
+        "gene": "ADAM10",
+        "role": "Lineage / pathway marker",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": 0.0043,
+          "median": 0.0065,
+          "q10": -0.1686,
+          "frac_lt_neg0p5": 0.0042
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": 0.0971,
+          "median": 0.1083,
+          "q10": -0.0182,
+          "frac_lt_neg0p5": 0.0
+        },
+        "lung": {
+          "n": 126,
+          "mean": -0.0026,
+          "median": 0.0116,
+          "q10": -0.1934,
+          "frac_lt_neg0p5": 0.0
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": 0.0098,
+          "median": 0.0072,
+          "q10": -0.1599,
+          "frac_lt_neg0p5": 0.0055
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": -0.012,
+          "FTC-133": -0.0118,
+          "IHH-4": 0.1107
+        }
+      },
+      "ADAM17": {
+        "gene": "ADAM17",
+        "role": "Lineage / pathway marker",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": 0.0255,
+          "median": 0.0261,
+          "q10": -0.1186,
+          "frac_lt_neg0p5": 0.0076
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": 0.07,
+          "median": 0.0424,
+          "q10": -0.0122,
+          "frac_lt_neg0p5": 0.0
+        },
+        "lung": {
+          "n": 126,
+          "mean": 0.0303,
+          "median": 0.0281,
+          "q10": -0.0855,
+          "frac_lt_neg0p5": 0.0
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": 0.0262,
+          "median": 0.0298,
+          "q10": -0.1215,
+          "frac_lt_neg0p5": 0.0099
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": -0.0122,
+          "FTC-133": 0.0494,
+          "IHH-4": 0.0424
+        }
+      },
+      "MITF": {
+        "gene": "MITF",
+        "role": "Lineage / pathway marker",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": -0.1076,
+          "median": -0.0899,
+          "q10": -0.2465,
+          "frac_lt_neg0p5": 0.0306
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": -0.0793,
+          "median": -0.1058,
+          "q10": -0.1498,
+          "frac_lt_neg0p5": 0.0
+        },
+        "lung": {
+          "n": 126,
+          "mean": -0.0832,
+          "median": -0.0893,
+          "q10": -0.2064,
+          "frac_lt_neg0p5": 0.0
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": -0.1193,
+          "median": -0.0943,
+          "q10": -0.2655,
+          "frac_lt_neg0p5": 0.0397
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": -0.1058,
+          "FTC-133": -0.117,
+          "IHH-4": 0.1146
+        }
+      },
+      "PAX8": {
+        "gene": "PAX8",
+        "role": "Lineage / pathway marker",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": -0.205,
+          "median": -0.1341,
+          "q10": -0.3133,
+          "frac_lt_neg0p5": 0.0722
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": -0.2583,
+          "median": -0.1648,
+          "q10": -0.4962,
+          "frac_lt_neg0p5": 0.0909
+        },
+        "lung": {
+          "n": 126,
+          "mean": -0.14,
+          "median": -0.1208,
+          "q10": -0.2583,
+          "frac_lt_neg0p5": 0.0079
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": -0.2251,
+          "median": -0.1346,
+          "q10": -0.4164,
+          "frac_lt_neg0p5": 0.0916
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": -0.4962,
+          "FTC-133": -0.5806,
+          "IHH-4": -0.1289
+        }
+      },
+      "SFTPC": {
+        "gene": "SFTPC",
+        "role": "Lineage / pathway marker",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": 0.0092,
+          "median": 0.0128,
+          "q10": -0.1197,
+          "frac_lt_neg0p5": 0.0008
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": 0.0529,
+          "median": 0.0719,
+          "q10": -0.0431,
+          "frac_lt_neg0p5": 0.0
+        },
+        "lung": {
+          "n": 126,
+          "mean": 0.0067,
+          "median": 0.0067,
+          "q10": -0.1019,
+          "frac_lt_neg0p5": 0.0
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": 0.0074,
+          "median": 0.0124,
+          "q10": -0.1233,
+          "frac_lt_neg0p5": 0.0011
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": -0.0431,
+          "FTC-133": -0.0641,
+          "IHH-4": 0.0719
+        }
+      },
+      "LAMP3": {
+        "gene": "LAMP3",
+        "role": "Lineage / pathway marker",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": -0.0084,
+          "median": -0.0048,
+          "q10": -0.1368,
+          "frac_lt_neg0p5": 0.0008
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": -0.0465,
+          "median": 0.0006,
+          "q10": -0.1317,
+          "frac_lt_neg0p5": 0.0
+        },
+        "lung": {
+          "n": 126,
+          "mean": 0.0061,
+          "median": 0.0136,
+          "q10": -0.1239,
+          "frac_lt_neg0p5": 0.0079
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": -0.0061,
+          "median": -0.0038,
+          "q10": -0.131,
+          "frac_lt_neg0p5": 0.0
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": -0.1315,
+          "FTC-133": 0.015,
+          "IHH-4": -0.095
+        }
+      },
+      "AGER": {
+        "gene": "AGER",
+        "role": "Lineage / pathway marker",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": 0.0652,
+          "median": 0.0653,
+          "q10": -0.0478,
+          "frac_lt_neg0p5": 0.0
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": 0.0699,
+          "median": 0.0823,
+          "q10": 0.0081,
+          "frac_lt_neg0p5": 0.0
+        },
+        "lung": {
+          "n": 126,
+          "mean": 0.0727,
+          "median": 0.0627,
+          "q10": -0.0199,
+          "frac_lt_neg0p5": 0.0
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": 0.0641,
+          "median": 0.0667,
+          "q10": -0.051,
+          "frac_lt_neg0p5": 0.0
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": 0.0081,
+          "FTC-133": 0.1618,
+          "IHH-4": 0.0195
+        }
+      },
+      "TG": {
+        "gene": "TG",
+        "role": "Lineage / pathway marker",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": 0.0327,
+          "median": 0.032,
+          "q10": -0.0844,
+          "frac_lt_neg0p5": 0.0
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": 0.0488,
+          "median": 0.0311,
+          "q10": -0.0099,
+          "frac_lt_neg0p5": 0.0
+        },
+        "lung": {
+          "n": 126,
+          "mean": 0.0274,
+          "median": 0.0295,
+          "q10": -0.075,
+          "frac_lt_neg0p5": 0.0
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": 0.0343,
+          "median": 0.0357,
+          "q10": -0.0815,
+          "frac_lt_neg0p5": 0.0
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": 0.0546,
+          "FTC-133": 0.0837,
+          "IHH-4": 0.0545
+        }
+      },
+      "TPO": {
+        "gene": "TPO",
+        "role": "Lineage / pathway marker",
+        "pan_cancer": {
+          "n": 1178,
+          "mean": 0.0314,
+          "median": 0.0294,
+          "q10": -0.0892,
+          "frac_lt_neg0p5": 0.0
+        },
+        "thyroid": {
+          "n": 11,
+          "mean": 0.0228,
+          "median": -0.0111,
+          "q10": -0.0335,
+          "frac_lt_neg0p5": 0.0
+        },
+        "lung": {
+          "n": 126,
+          "mean": 0.0262,
+          "median": 0.029,
+          "q10": -0.1008,
+          "frac_lt_neg0p5": 0.0
+        },
+        "other_solid": {
+          "n": 906,
+          "mean": 0.0325,
+          "median": 0.0286,
+          "q10": -0.082,
+          "frac_lt_neg0p5": 0.0
+        },
+        "spotlight_thyroid_lines": {
+          "B-CPAP": 0.0441,
+          "FTC-133": 0.0707,
+          "IHH-4": -0.0513
+        }
+      }
+    },
+    "thyroid_lines_detail": [
+      {
+        "cell_line_name": "CAL-62",
+        "rrid": "CVCL_1112",
+        "subtype": "Anaplastic Thyroid Cancer",
+        "BCL2L1": -1.1472,
+        "EPHA2": -0.002,
+        "BIRC2": 0.0655,
+        "BRAF": 0.0063,
+        "SYK": 0.0396
+      },
+      {
+        "cell_line_name": "BHT-101",
+        "rrid": "CVCL_1085",
+        "subtype": "Anaplastic Thyroid Cancer",
+        "BCL2L1": -1.5357,
+        "EPHA2": 0.0483,
+        "BIRC2": -0.0822,
+        "BRAF": -1.2362,
+        "SYK": 0.0472
+      },
+      {
+        "cell_line_name": "B-CPAP",
+        "rrid": "CVCL_0153",
+        "subtype": "Poorly Differentiated Thyroid Cancer",
+        "BCL2L1": -1.5106,
+        "EPHA2": -0.1339,
+        "BIRC2": -0.2607,
+        "BRAF": -1.0418,
+        "SYK": 0.0048
+      },
+      {
+        "cell_line_name": "TT2609-C02",
+        "rrid": "CVCL_2218",
+        "subtype": "Follicular Thyroid Cancer",
+        "BCL2L1": -0.6529,
+        "EPHA2": -0.0731,
+        "BIRC2": -0.2624,
+        "BRAF": -0.0825,
+        "SYK": 0.0104
+      },
+      {
+        "cell_line_name": "FTC-133",
+        "rrid": "CVCL_1219",
+        "subtype": "Follicular Thyroid Cancer",
+        "BCL2L1": -2.3328,
+        "EPHA2": 0.0381,
+        "BIRC2": -0.561,
+        "BRAF": -0.0171,
+        "SYK": -0.0193
+      },
+      {
+        "cell_line_name": "8305C",
+        "rrid": "CVCL_1053",
+        "subtype": "Anaplastic Thyroid Cancer",
+        "BCL2L1": -0.6333,
+        "EPHA2": -0.0473,
+        "BIRC2": -0.0726,
+        "BRAF": -1.4773,
+        "SYK": -0.1299
+      },
+      {
+        "cell_line_name": "8505C",
+        "rrid": "CVCL_1054",
+        "subtype": "Anaplastic Thyroid Cancer",
+        "BCL2L1": -1.3734,
+        "EPHA2": 0.1233,
+        "BIRC2": -0.8421,
+        "BRAF": -0.5436,
+        "SYK": 0.0011
+      },
+      {
+        "cell_line_name": "MB-1",
+        "rrid": "CVCL_2109",
+        "subtype": "Anaplastic Thyroid Cancer",
+        "BCL2L1": -2.5263,
+        "EPHA2": -0.069,
+        "BIRC2": -0.3607,
+        "BRAF": -0.0333,
+        "SYK": 0.0705
+      },
+      {
+        "cell_line_name": "ASH-3",
+        "rrid": "CVCL_2856",
+        "subtype": "Anaplastic Thyroid Cancer",
+        "BCL2L1": -1.178,
+        "EPHA2": -0.1644,
+        "BIRC2": -0.3028,
+        "BRAF": 0.1539,
+        "SYK": 0.0016
+      },
+      {
+        "cell_line_name": "IHH-4",
+        "rrid": "CVCL_2960",
+        "subtype": "Papillary Thyroid Cancer",
+        "BCL2L1": -0.1854,
+        "EPHA2": -0.267,
+        "BIRC2": -0.0658,
+        "BRAF": -0.9105,
+        "SYK": 0.0394
+      },
+      {
+        "cell_line_name": "HOTHC",
+        "rrid": "CVCL_8708",
+        "subtype": "Anaplastic Thyroid Cancer",
+        "BCL2L1": -1.1677,
+        "EPHA2": -0.0241,
+        "BIRC2": -0.0552,
+        "BRAF": -0.2048,
+        "SYK": -0.015
+      }
+    ],
+    "statistical_contrasts": {
+      "bcl2l1_vs_syk_in_thyroid_mwu_p": 4.0758e-05,
+      "bcl2l1_thyroid_vs_lung_mwu_p": 0.14697,
+      "bcl2l1_thyroid_vs_pan_mwu_p": 0.09996,
+      "bcl2l1_thyroid_mean": -1.2948,
+      "bcl2l1_lung_mean": -1.1211,
+      "bcl2l1_thyroid_essential_frac": 0.9091,
+      "syk_thyroid_mean": 0.0046,
+      "syk_thyroid_essential_frac": 0.0,
+      "syk_lung_mean": 0.0164,
+      "epha2_thyroid_mean": -0.0519,
+      "birc2_thyroid_mean": -0.2546,
+      "braf_bcpap_chronos": -1.0418,
+      "bcl2l1_bcpap_chronos": -1.5106,
+      "bcl2l1_ftc133_chronos": -2.3328,
+      "bcl2l1_ihh4_chronos": -0.1854
+    }
+  },
+  "headlines": {
+    "gate4_chr19_raw_abs15_inflation": 1.609,
+    "gate4_chr19_gls_abs15_inflation": 27.708,
+    "gate4_chr19_raw_pos15_inflation": 1.767,
+    "gate4_chr19_gls_pos15_inflation": 28.783,
+    "gate4_chr19_gls_arm_pos15_inflation": 55.391,
+    "gate4_genome_raw_abs15_inflation": 1.607,
+    "gate4_genome_gls_abs15_inflation": 17.243,
+    "gate4_trans_batch_reduction_chr19_x": 804.4,
+    "gate4_trans_batch_reduction_genome_x": 537.4,
+    "gate4_gls_cis_leakage_pp": 6.37,
+    "gate4_gls_cis_included_top1": 0.4624,
+    "gate4_gls_trans_loo_lift_pp": 0.0,
+    "chronos_gls_trans_loo_top1": 0.3987,
+    "chronos_gls_trans_loo_top3": 0.5414,
+    "chronos_auto_essential_top1": 0.5248,
+    "chronos_auto_essential_top3": 0.6693,
+    "chronos_extrinsic_lineage_top1": 0.1714,
+    "chronos_extrinsic_lineage_top3": 0.3107,
+    "expr_gls_trans_loo_top1": 0.6419,
+    "expr_extrinsic_lineage_top1": 0.5789,
+    "hpa_sc_trans_loo_top1": 0.5174,
+    "hpa_sc_extrinsic_lineage_top1": 0.4491,
+    "combined_tx_trans_loo_top1": 0.5745,
+    "combined_tx_extrinsic_top1": 0.4912,
+    "string_trans_top1_given_ppi": 0.7889,
+    "mantel_v3_chronos_r": 0.004,
+    "mantel_v3_chronos_z": 2.11,
+    "mantel_v3_chronos_p": 0.017397,
+    "mantel_v3_auto_chronos_r": 0.0107,
+    "mantel_v3_auto_chronos_z": 3.66,
+    "mantel_v1_chronos_r": 0.0494,
+    "mantel_v1_chronos_z": 22.27,
+    "mantel_v1_chronos_p": 0.00019996,
+    "n_tier1_all20": 3,
+    "n_tier2_all20": 6,
+    "n_tier3_all20": 5,
+    "n_tier4_all20": 6,
+    "n_tier1_unam16": 1,
+    "n_tier2_unam16": 5,
+    "n_tier3_unam16": 5,
+    "n_tier4_unam16": 5,
+    "cohort_broad_mwu_p": 0.17638,
+    "cohort_broad_unam_z": 3.4866,
+    "cohort_broad_nonunam_z": 2.7867,
+    "p1_n_thyroid_lines": 11,
+    "p1_bcl2l1_thyroid_mean": -1.2948,
+    "p1_bcl2l1_thyroid_ess_frac": 0.9091,
+    "p1_bcl2l1_lung_mean": -1.1211,
+    "p1_syk_thyroid_mean": 0.0046,
+    "p1_syk_thyroid_ess_frac": 0.0,
+    "p1_bcl2l1_vs_syk_thy_p": 4.0758e-05,
+    "p1_epha2_thyroid_mean": -0.0519,
+    "p1_birc2_thyroid_mean": -0.2546
+  }
+}

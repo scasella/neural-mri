@@ -1,7 +1,7 @@
-"""Unified 14/14, 15/15, and 16/16 Immutable SHA-256 Archive Manifest Verifier (Zero-GPU / Pure Stdlib).
+"""Unified 14/14 through 19/19 Immutable SHA-256 Archive Manifest Verifier (Zero-GPU / Pure Stdlib).
 
 Covers the entire Neural MRI research arc without breaking any backward-compatible
-9/10/11/12/14/15-archive verifiers:
+9/10/11/12/14/15/16/17/18-archive verifiers:
   - 1..9  : Historical studies (v2.1 through synthesis_release)
   - 10    : system_atlas v1 (archive_system_atlas_v1.sha256)
   - 11    : system_atlas v1.1 (archive_system_atlas_v1_1.sha256)
@@ -15,6 +15,12 @@ Covers the entire Neural MRI research arc without breaking any backward-compatib
   - 17    : Wave 5 Publication Hardening, Wild Free-Form CoT Rollouts,
             16-Pathway Dark-Proteome v2 & Wet-Lab Protocols
             (archive_wave5_publication.sha256)
+  - 18    : Wave 6A Orthogonal Human Genetic, Transcriptomic & Subcellular Validation
+            + Turnkey GRCh38 Wet-Lab Reagent & Automated Gate Kit
+            (archive_wave6_bio_validation.sha256)
+  - 19    : Wave 6B 100% Within-Model Search/Backtracking CoT Topology, Conditional-Null
+            Gate #5 & Causal Online Prefix Early-Abort Compute Control
+            (archive_wave6_search_cot.sha256)
 """
 
 from __future__ import annotations
@@ -28,10 +34,14 @@ ROOT = Path(__file__).resolve().parents[2]
 WAVE3_OUT_DIR = ROOT / "artifacts" / "wave3_validation"
 WAVE4_OUT_DIR = ROOT / "artifacts" / "wave4_discovery"
 WAVE5_OUT_DIR = ROOT / "artifacts" / "wave5_publication"
+WAVE6A_OUT_DIR = ROOT / "artifacts" / "wave6_bio_validation"
+WAVE6B_OUT_DIR = ROOT / "artifacts" / "wave6_search_cot"
 FOURTEENTH_MANIFEST = WAVE3_OUT_DIR / "archive_wave2_and_wild.sha256"
 FIFTEENTH_MANIFEST = WAVE3_OUT_DIR / "archive_wave3_and_wetlab.sha256"
 SIXTEENTH_MANIFEST = WAVE4_OUT_DIR / "archive_wave4_discovery.sha256"
 SEVENTEENTH_MANIFEST = WAVE5_OUT_DIR / "archive_wave5_publication.sha256"
+EIGHTEENTH_MANIFEST = WAVE6A_OUT_DIR / "archive_wave6_bio_validation.sha256"
+NINETEENTH_MANIFEST = WAVE6B_OUT_DIR / "archive_wave6_search_cot.sha256"
 
 ALL_14_ARCHIVE_MANIFESTS: tuple[str, ...] = (
     "artifacts/primary_4b_v2_1/archive_before.sha256",
@@ -63,6 +73,16 @@ ALL_16_ARCHIVE_MANIFESTS: tuple[str, ...] = (
 ALL_17_ARCHIVE_MANIFESTS: tuple[str, ...] = (
     *ALL_16_ARCHIVE_MANIFESTS,
     "artifacts/wave5_publication/archive_wave5_publication.sha256",
+)
+
+ALL_18_ARCHIVE_MANIFESTS: tuple[str, ...] = (
+    *ALL_17_ARCHIVE_MANIFESTS,
+    "artifacts/wave6_bio_validation/archive_wave6_bio_validation.sha256",
+)
+
+ALL_19_ARCHIVE_MANIFESTS: tuple[str, ...] = (
+    *ALL_18_ARCHIVE_MANIFESTS,
+    "artifacts/wave6_search_cot/archive_wave6_search_cot.sha256",
 )
 
 MANIFEST_14_LOCKED_FILES: tuple[str, ...] = (
@@ -151,6 +171,37 @@ MANIFEST_17_LOCKED_FILES: tuple[str, ...] = (
     "artifacts/wave5_publication/figures/fig10_wild_cot_triad_and_dark_v2.svg",
 )
 
+MANIFEST_18_LOCKED_FILES: tuple[str, ...] = (
+    # Phase 1: Orthogonal Human Functional Genomics Fetch Provenance & Ensembl GRCh38 Sequences
+    "artifacts/wave6_bio_validation/orthogonal_fetch_provenance.json",
+    "artifacts/wave6_bio_validation/wetlab_grch38_sequences.json",
+    # Phase 2: Conditional-Null Gate #4, Chemical-to-Genetic Bridge & Prospective 20-Gene Audit
+    "artifacts/wave6_bio_validation/orthogonal_crispr_validation_summary.json",
+    "artifacts/wave6_bio_validation/dark_proteome_orthogonal_audit.json",
+    # Phase 3: Turnkey GRCh38 Wet-Lab Reagent Tables, Randomized 96-Well Plate Maps & Gate Summary
+    "artifacts/wave6_bio_validation/bench_execution_kit/protocol2_crispri_sgrna_oligos.csv",
+    "artifacts/wave6_bio_validation/bench_execution_kit/protocols_1_2_rt_qpcr_primers.csv",
+    "artifacts/wave6_bio_validation/bench_execution_kit/protocol1_gpnmb_flow_96well_map.csv",
+    "artifacts/wave6_bio_validation/bench_execution_kit/protocol2a_seahorse_xfe96_map.csv",
+    "artifacts/wave6_bio_validation/bench_execution_kit/protocol2b_lysotracker_96well_map.csv",
+    "artifacts/wave6_bio_validation/bench_execution_kit/bench_execution_kit_summary.json",
+    # Phase 4: Wave 6A Publication Vector Figure (fig11 SVG) & Root Markdown Report
+    "artifacts/wave6_bio_validation/figures/fig11_orthogonal_crispr_and_bench_kit.svg",
+    "RESULTS_WAVE6A_ORTHOGONAL_BIO_VALIDATION.md",
+)
+
+MANIFEST_19_LOCKED_FILES: tuple[str, ...] = (
+    # Phase 2: 100% Within-Model Search CoT Rollouts, Candidate Pools & Harvest Summary
+    "artifacts/wave6_search_cot/search_cot_rollouts.jsonl",
+    "artifacts/wave6_search_cot/search_cot_pools.json",
+    "artifacts/wave6_search_cot/search_cot_harvest_summary.json",
+    # Phase 3: Conditional-Null Gate #5, 100% Within-Model Topology & Online Early-Abort Summary
+    "artifacts/wave6_search_cot/search_cot_control_summary.json",
+    # Phase 4: Wave 6B Publication Vector Figure (fig12 SVG) & Root Markdown Report
+    "artifacts/wave6_search_cot/figures/fig12_within_model_search_and_abort_control.svg",
+    "RESULTS_WAVE6B_SEARCH_COT_CONTROL.md",
+)
+
 
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
@@ -231,6 +282,46 @@ def ensure_17th_manifest(
             fp = root / rel
             if not fp.is_file():
                 raise FileNotFoundError(f"Missing file for Manifest #17: {fp}")
+            lines.append(f"{sha256_file(fp)}  {rel}")
+        mp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return mp
+
+
+def ensure_18th_manifest(
+    root: Path = ROOT,
+    manifest_path: Path | None = None,
+    *,
+    force: bool = False,
+) -> Path:
+    """Create Manifest #18 (if absent or force=True) locking all tracked Wave 6A outputs."""
+    mp = manifest_path or (root / "artifacts" / "wave6_bio_validation" / "archive_wave6_bio_validation.sha256")
+    if force or not mp.exists():
+        mp.parent.mkdir(parents=True, exist_ok=True)
+        lines: list[str] = []
+        for rel in MANIFEST_18_LOCKED_FILES:
+            fp = root / rel
+            if not fp.is_file():
+                raise FileNotFoundError(f"Missing file for Manifest #18: {fp}")
+            lines.append(f"{sha256_file(fp)}  {rel}")
+        mp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return mp
+
+
+def ensure_19th_manifest(
+    root: Path = ROOT,
+    manifest_path: Path | None = None,
+    *,
+    force: bool = False,
+) -> Path:
+    """Create Manifest #19 (if absent or force=True) locking all tracked Wave 6B outputs."""
+    mp = manifest_path or (root / "artifacts" / "wave6_search_cot" / "archive_wave6_search_cot.sha256")
+    if force or not mp.exists():
+        mp.parent.mkdir(parents=True, exist_ok=True)
+        lines: list[str] = []
+        for rel in MANIFEST_19_LOCKED_FILES:
+            fp = root / rel
+            if not fp.is_file():
+                raise FileNotFoundError(f"Missing file for Manifest #19: {fp}")
             lines.append(f"{sha256_file(fp)}  {rel}")
         mp.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return mp
@@ -337,29 +428,59 @@ def verify_all_17_archives(
     return _verify_manifests(ALL_17_ARCHIVE_MANIFESTS, root=root, full_hash=full_hash)
 
 
+def verify_all_18_archives(
+    root: Path = ROOT,
+    *,
+    full_hash: bool = True,
+) -> dict[str, Any]:
+    """Verify all 18 SHA-256 archive manifests including Wave 6A Manifest #18."""
+    return _verify_manifests(ALL_18_ARCHIVE_MANIFESTS, root=root, full_hash=full_hash)
+
+
+def verify_all_19_archives(
+    root: Path = ROOT,
+    *,
+    full_hash: bool = True,
+) -> dict[str, Any]:
+    """Verify all 19 SHA-256 archive manifests including Wave 6B Manifest #19."""
+    return _verify_manifests(ALL_19_ARCHIVE_MANIFESTS, root=root, full_hash=full_hash)
+
+
 __all__ = [
     "ALL_14_ARCHIVE_MANIFESTS",
     "ALL_15_ARCHIVE_MANIFESTS",
     "ALL_16_ARCHIVE_MANIFESTS",
     "ALL_17_ARCHIVE_MANIFESTS",
+    "ALL_18_ARCHIVE_MANIFESTS",
+    "ALL_19_ARCHIVE_MANIFESTS",
+    "EIGHTEENTH_MANIFEST",
     "FIFTEENTH_MANIFEST",
     "FOURTEENTH_MANIFEST",
     "MANIFEST_14_LOCKED_FILES",
     "MANIFEST_15_LOCKED_FILES",
     "MANIFEST_16_LOCKED_FILES",
     "MANIFEST_17_LOCKED_FILES",
+    "MANIFEST_18_LOCKED_FILES",
+    "MANIFEST_19_LOCKED_FILES",
+    "NINETEENTH_MANIFEST",
     "SEVENTEENTH_MANIFEST",
     "SIXTEENTH_MANIFEST",
     "WAVE3_OUT_DIR",
     "WAVE4_OUT_DIR",
     "WAVE5_OUT_DIR",
+    "WAVE6A_OUT_DIR",
+    "WAVE6B_OUT_DIR",
     "ensure_14th_manifest",
     "ensure_15th_manifest",
     "ensure_16th_manifest",
     "ensure_17th_manifest",
+    "ensure_18th_manifest",
+    "ensure_19th_manifest",
     "sha256_file",
     "verify_all_14_archives",
     "verify_all_15_archives",
     "verify_all_16_archives",
     "verify_all_17_archives",
+    "verify_all_18_archives",
+    "verify_all_19_archives",
 ]

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="480" viewBox="0 0 1280 480">
+<style>
+  .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .sub { font: 400 12px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+  .panel-title { font: 700 13.5px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .lbl { font: 500 10.5px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #334155; }
+  .val { font: 700 10.5px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .tiny { font: 500 9.2px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+</style>
+<rect x="0" y="0" width="1280" height="480" fill="#FFFFFF" />
+<text x="24" y="30" class="title">Figure 9: 3-Species Multiset Periodic Table Expansion (Elements 09-12) &amp; Recency-Overwrite Audit</text>
+<text x="24" y="48" class="sub">Wild Corpus v2 N=520 (241 strictly Post-Cutoff &gt;= 2025-08-01) | Qwen3 x Granite x Gemma4 | Study 5 3-Species Top-1=49.2% | Promoted (5D P_perp)=2/4 (sub-source R^2 &lt; 1e-10)</text>
+<rect x="20" y="64" width="440" height="396" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="34" y="86" class="panel-title">A. Post-Cutoff 3-Species Bridges (5D P_perp, E09-E12)</text>
+<line x1="72" y1="336.0" x2="442" y2="336.0" stroke="#E2E8F0" stroke-width="1" />
+<text x="66" y="339.5" text-anchor="end" class="tiny">0.00</text>
+<line x1="72" y1="280.0" x2="442" y2="280.0" stroke="#E2E8F0" stroke-width="1" />
+<text x="66" y="283.5" text-anchor="end" class="tiny">0.25</text>
+<line x1="72" y1="224.0" x2="442" y2="224.0" stroke="#E2E8F0" stroke-width="1" />
+<text x="66" y="227.5" text-anchor="end" class="tiny">0.50</text>
+<line x1="72" y1="168.0" x2="442" y2="168.0" stroke="#E2E8F0" stroke-width="1" />
+<text x="66" y="171.5" text-anchor="end" class="tiny">0.75</text>
+<line x1="72" y1="112.0" x2="442" y2="112.0" stroke="#E2E8F0" stroke-width="1" />
+<text x="66" y="115.5" text-anchor="end" class="tiny">1.00</text>
+<rect x="85.0" y="150.1" width="21.3" height="185.9" rx="2" fill="#0072B2" />
+<text x="95.6" y="146.1" text-anchor="middle" class="tiny">0.83</text>
+<rect x="109.2" y="324.2" width="21.3" height="11.8" rx="2" fill="#009E73" />
+<text x="119.9" y="320.2" text-anchor="middle" class="tiny">0.05</text>
+<rect x="133.5" y="324.4" width="21.3" height="11.6" rx="2" fill="#E69F00" />
+<text x="144.1" y="320.4" text-anchor="middle" class="tiny">0.05</text>
+<text x="116.9" y="351" text-anchor="middle" class="val">E09</text>
+<text x="116.9" y="364" text-anchor="middle" class="tiny" fill="#D55E00">NULL (H=0.95)</text>
+<rect x="177.4" y="188.2" width="21.3" height="147.8" rx="2" fill="#0072B2" />
+<text x="188.1" y="184.2" text-anchor="middle" class="tiny">0.66</text>
+<rect x="201.7" y="246.0" width="21.3" height="90.0" rx="2" fill="#009E73" />
+<text x="212.4" y="242.0" text-anchor="middle" class="tiny">0.40</text>
+<rect x="226.0" y="275.4" width="21.3" height="60.6" rx="2" fill="#E69F00" />
+<text x="236.6" y="271.4" text-anchor="middle" class="tiny">0.27</text>
+<text x="209.4" y="351" text-anchor="middle" class="val">E10</text>
+<text x="209.4" y="364" text-anchor="middle" class="tiny" fill="#009E73">PROMOTED (H=0.78)</text>
+<rect x="269.9" y="193.4" width="21.3" height="142.6" rx="2" fill="#0072B2" />
+<text x="280.6" y="189.4" text-anchor="middle" class="tiny">0.64</text>
+<rect x="294.2" y="294.5" width="21.3" height="41.5" rx="2" fill="#009E73" />
+<text x="304.9" y="290.5" text-anchor="middle" class="tiny">0.19</text>
+<rect x="318.5" y="292.1" width="21.3" height="43.9" rx="2" fill="#E69F00" />
+<text x="329.1" y="288.1" text-anchor="middle" class="tiny">0.20</text>
+<text x="301.9" y="351" text-anchor="middle" class="val">E11</text>
+<text x="301.9" y="364" text-anchor="middle" class="tiny" fill="#009E73">PROMOTED (H=0.85)</text>
+<rect x="362.4" y="192.0" width="21.3" height="144.0" rx="2" fill="#0072B2" />
+<text x="373.1" y="188.0" text-anchor="middle" class="tiny">0.64</text>
+<rect x="386.7" y="336.0" width="21.3" height="0.0" rx="2" fill="#009E73" />
+<text x="397.4" y="332.0" text-anchor="middle" class="tiny">0.00</text>
+<rect x="411.0" y="320.2" width="21.3" height="15.8" rx="2" fill="#E69F00" />
+<text x="421.6" y="316.2" text-anchor="middle" class="tiny">0.07</text>
+<text x="394.4" y="351" text-anchor="middle" class="val">E12</text>
+<text x="394.4" y="364" text-anchor="middle" class="tiny" fill="#D55E00">NULL (H=0.92)</text>
+<rect x="36" y="382" width="408" height="64" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+<rect x="48" y="396" width="11" height="11" rx="2" fill="#0072B2" />
+<text x="64" y="406" class="lbl">Q&lt;-&gt;Gr</text>
+<rect x="178" y="396" width="11" height="11" rx="2" fill="#009E73" />
+<text x="194" y="406" class="lbl">Q&lt;-&gt;Ge</text>
+<rect x="308" y="396" width="11" height="11" rx="2" fill="#E69F00" />
+<text x="324" y="406" class="lbl">Gr&lt;-&gt;Ge</text>
+<text x="48" y="426" class="tiny">All 4 axes verified post_subsource_r2 &lt; 1e-10 (max=7.7e-32).</text>
+<text x="48" y="439" class="tiny">3-Species Study 5 Non-CS->OPTIMA Twin Top-1=49.2%, Top-3=74.2%.</text>
+<rect x="474" y="64" width="380" height="396" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="488" y="86" class="panel-title">B. Cutoff Stability &amp; Entity-Masking Invariance</text>
+<line x1="610.0" y1="112" x2="610.0" y2="362" stroke="#E2E8F0" stroke-width="1" />
+<text x="610.0" y="376" text-anchor="middle" class="tiny">0.00</text>
+<line x1="665.5" y1="112" x2="665.5" y2="362" stroke="#E2E8F0" stroke-width="1" />
+<text x="665.5" y="376" text-anchor="middle" class="tiny">0.25</text>
+<line x1="721.0" y1="112" x2="721.0" y2="362" stroke="#E2E8F0" stroke-width="1" />
+<text x="721.0" y="376" text-anchor="middle" class="tiny">0.50</text>
+<line x1="776.5" y1="112" x2="776.5" y2="362" stroke="#E2E8F0" stroke-width="1" />
+<text x="776.5" y="376" text-anchor="middle" class="tiny">0.75</text>
+<line x1="832.0" y1="112" x2="832.0" y2="362" stroke="#E2E8F0" stroke-width="1" />
+<text x="832.0" y="376" text-anchor="middle" class="tiny">1.00</text>
+<text x="604" y="130.0" text-anchor="end" class="lbl">12D Q&lt;-&gt;Gr (Pre / Post)</text>
+<rect x="610" y="118.0" width="145.7" height="8" rx="2" fill="#0072B2" opacity="0.45" />
+<rect x="610" y="127.0" width="153.6" height="9" rx="2" fill="#0072B2" />
+<text x="767.6" y="132.0" class="tiny">0.66/0.69</text>
+<text x="604" y="165.71428571428572" text-anchor="end" class="lbl">12D Q&lt;-&gt;Ge (Pre / Post)</text>
+<rect x="610" y="153.71428571428572" width="2.0" height="8" rx="2" fill="#009E73" opacity="0.45" />
+<rect x="610" y="162.71428571428572" width="2.0" height="9" rx="2" fill="#009E73" />
+<text x="616.0" y="167.71428571428572" class="tiny">-0.03/-0.05</text>
+<text x="604" y="201.42857142857144" text-anchor="end" class="lbl">12D Gr&lt;-&gt;Ge (Pre / Post)</text>
+<rect x="610" y="189.42857142857144" width="2.0" height="8" rx="2" fill="#E69F00" opacity="0.45" />
+<rect x="610" y="198.42857142857144" width="2.0" height="9" rx="2" fill="#E69F00" />
+<text x="616.0" y="203.42857142857144" class="tiny">0.01/-0.02</text>
+<text x="604" y="237.14285714285714" text-anchor="end" class="lbl">Mask Cos: Qwen3</text>
+<rect x="610" y="227.14285714285714" width="197.5" height="14" rx="3" fill="#56B4E9" />
+<text x="811.5" y="238.14285714285714" class="val">0.889</text>
+<text x="604" y="272.8571428571429" text-anchor="end" class="lbl">Mask Cos: Granite</text>
+<rect x="610" y="262.8571428571429" width="193.0" height="14" rx="3" fill="#CC79A7" />
+<text x="807.0" y="273.8571428571429" class="val">0.869</text>
+<text x="604" y="308.57142857142856" text-anchor="end" class="lbl">Mask Cos: Gemma4</text>
+<rect x="610" y="298.57142857142856" width="178.7" height="14" rx="3" fill="#D55E00" />
+<text x="792.7" y="309.57142857142856" class="val">0.805</text>
+<text x="604" y="344.2857142857143" text-anchor="end" class="lbl">Mask Cos: Consensus</text>
+<rect x="610" y="334.2857142857143" width="198.5" height="14" rx="3" fill="#1E293B" />
+<text x="812.5" y="345.2857142857143" class="val">0.894</text>
+<rect x="488" y="382" width="352" height="64" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+<text x="498" y="402" class="val">Zero Cutoff Drop &amp; Strong Masking Invariance</text>
+<text x="498" y="420" class="tiny">Top bar = Pre-Cutoff (&lt;2025-08-01); bottom = Post-Cutoff (&gt;=2025-08-01).</text>
+<text x="498" y="437" class="tiny">Brand/date stripping preserves consensus residual geometry (cos=0.894).</text>
+<rect x="868" y="64" width="392" height="396" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="882" y="86" class="panel-title">C. Overdamped Recency Trap vs Genuine Hysteresis</text>
+<line x1="916" y1="338.0" x2="1236" y2="338.0" stroke="#E2E8F0" stroke-width="1" />
+<text x="910" y="341.5" text-anchor="end" class="tiny">0%</text>
+<line x1="916" y1="283.0" x2="1236" y2="283.0" stroke="#E2E8F0" stroke-width="1" />
+<text x="910" y="286.5" text-anchor="end" class="tiny">25%</text>
+<line x1="916" y1="228.0" x2="1236" y2="228.0" stroke="#E2E8F0" stroke-width="1" />
+<text x="910" y="231.5" text-anchor="end" class="tiny">50%</text>
+<line x1="916" y1="173.0" x2="1236" y2="173.0" stroke="#E2E8F0" stroke-width="1" />
+<text x="910" y="176.5" text-anchor="end" class="tiny">75%</text>
+<line x1="916" y1="118.0" x2="1236" y2="118.0" stroke="#E2E8F0" stroke-width="1" />
+<text x="910" y="121.5" text-anchor="end" class="tiny">100%</text>
+<rect x="941.6" y="130.9" width="55.5" height="207.1" fill="#D55E00" opacity="0.88" />
+<rect x="941.6" y="118.0" width="55.5" height="12.9" fill="#009E73" opacity="0.88" />
+<text x="969.3" y="238.5" text-anchor="middle" class="val" fill="#FFFFFF">94.1%</text>
+<text x="969.3" y="354" text-anchor="middle" class="val">bio_ode</text>
+<text x="969.3" y="368" text-anchor="middle" class="tiny">r=-0.970</text>
+<rect x="1048.3" y="276.9" width="55.5" height="61.1" fill="#D55E00" opacity="0.88" />
+<rect x="1048.3" y="118.0" width="55.5" height="158.9" fill="#009E73" opacity="0.88" />
+<text x="1076.0" y="311.4" text-anchor="middle" class="val" fill="#FFFFFF">27.8%</text>
+<text x="1076.0" y="201.4" text-anchor="middle" class="val" fill="#FFFFFF">72.2%</text>
+<text x="1076.0" y="354" text-anchor="middle" class="val">grid_ode</text>
+<text x="1076.0" y="368" text-anchor="middle" class="tiny">r=+0.527</text>
+<rect x="1154.9" y="242.6" width="55.5" height="95.4" fill="#D55E00" opacity="0.88" />
+<rect x="1154.9" y="118.0" width="55.5" height="124.6" fill="#009E73" opacity="0.88" />
+<text x="1182.7" y="294.3" text-anchor="middle" class="val" fill="#FFFFFF">43.4%</text>
+<text x="1182.7" y="184.3" text-anchor="middle" class="val" fill="#FFFFFF">56.6%</text>
+<text x="1182.7" y="354" text-anchor="middle" class="val">service_sim</text>
+<text x="1182.7" y="368" text-anchor="middle" class="tiny">r=-0.658</text>
+<rect x="884" y="382" width="360" height="64" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+<rect x="894" y="396" width="11" height="11" rx="2" fill="#D55E00" />
+<text x="910" y="406" class="lbl">Recency Overwrite R^2 (dL(v)-dL(u))</text>
+<rect x="894" y="414" width="11" height="11" rx="2" fill="#009E73" />
+<text x="910" y="424" class="lbl">Genuine Path-Dependent Hysteresis (1 - R^2)</text>
+<text x="894" y="439" class="tiny">240 RK4 episodes (1,200 u-&gt;v vs v-&gt;u pairs/domain, seed=42).</text>
+</svg>

@@ -1,38 +1,88 @@
-\documentclass[11pt]{article}
+\documentclass[10pt]{article}
+
+\newif\ifanonymous
+\ifdefined\MakeAnonymous
+  \anonymoustrue
+\else
+  \anonymousfalse
+\fi
 
 \input{../preamble}
 \input{../macros_metrics}
 
-\hypersetup{
-  pdftitle={Platonic Geometry, Exterior Reasoning Bivectors, and Context-Bilinear Control Laws in Frozen Language Models},
-  pdfauthor={Neural MRI Open-Science Research Release}
-}
-\fancyhead[L]{\footnotesize\textsc{Platonic Geometry, Exterior Bivectors, and Context-Bilinear Control in Frozen LLMs}}
+% Official NeurIPS single-column conference page geometry (5.5 in x 9.0 in, 10pt)
+\geometry{letterpaper, textwidth=5.5in, textheight=9.0in, centering, headheight=13pt, footskip=22pt}
+\linespread{1.0}
+\captionsetup{font=footnotesize, labelfont={bf,color=slateink}, textfont=normalfont, skip=4pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-1.5ex \@plus -0.4ex \@minus -.2ex}%
+  {0.8ex \@plus .2ex}%
+  {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.1ex \@plus -0.3ex \@minus -.2ex}%
+  {0.5ex \@plus .15ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {0.6ex \@plus 0.2ex \@minus 0.1ex}%
+  {-0.8em}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+\ifanonymous
+  \hypersetup{
+    pdftitle={Platonic Geometry, Exterior Reasoning Bivectors, and Context-Bilinear Control Laws in Frozen Language Models},
+    pdfauthor={Anonymous Author(s)}
+  }
+  \fancyhead[L]{\footnotesize\textsc{Anonymous Submission --- Under Double-Blind Review}}
+\else
+  \hypersetup{
+    pdftitle={Platonic Geometry, Exterior Reasoning Bivectors, and Context-Bilinear Control Laws in Frozen Language Models},
+    pdfauthor={Stephen Casella}
+  }
+  \fancyhead[L]{\footnotesize\textsc{Platonic Geometry, Exterior Bivectors, and Context-Bilinear Control in Frozen LLMs}}
+\fi
 
 \title{%
-  \vspace{-1.4em}
-  \Large\textbf{Platonic Geometry, Exterior Reasoning Bivectors, and\\
+  \vspace{-2.0em}
+  \large\textbf{Platonic Geometry, Exterior Reasoning Bivectors, and\\
   Context-Bilinear Control Laws in Frozen Language Models}%
 }
 
+\ifanonymous
 \author{%
-  \textbf{Neural MRI Open-Science Research Release}\\[2pt]
-  \footnotesize Executed End-to-End on Apple Silicon (M4 Pro, 24 GiB Unified Memory)\\
-  \footnotesize Backbones: \code{Qwen3-4B-Instruct-2507} (L20) $\times$ \code{Granite-3.1-2B-Instruct} (L22) $\times$ \code{CellGemma-E4B} (L23)\\
-  \footnotesize Artifact Checksums: \archSeventeenManifests/\archSeventeenManifests\ SHA-256 Manifests Intact (\archSeventeenFiles\ Locked Files)
+  \textbf{Anonymous Author(s)}\\[2pt]
+  \footnotesize Affiliation Withheld for Double-Blind Review\\
+  \footnotesize Code, \code{platonic\_mri} Toolkit \& Interactive Observatory: [anonymized repository supplied in supplementary material]\\
+  \footnotesize Checksums: \archNineteenManifests/\archNineteenManifests\ SHA-256 Manifests Intact (\archNineteenFiles\ Locked Files)
 }
+\else
+\author{%
+  \textbf{Stephen Casella}\\[2pt]
+  \footnotesize Code \& \code{platonic\_mri} Toolkit: \url{https://github.com/scasella/neural-mri}\\
+  \footnotesize Interactive Observatory: \url{https://scasella.github.io/neural-mri/}\\
+  \footnotesize Checksums: \archNineteenManifests/\archNineteenManifests\ SHA-256 Manifests Intact (\archNineteenFiles\ Locked Files)
+}
+\fi
 
-\date{\small Standalone ML / Geometry / Control Manuscript --- Programmatically Verified Against Locked JSON Artifacts}
+\date{\vspace{-1.6em}}
 
 \begin{document}
 \maketitle
 \thispagestyle{plain}
+\vspace{-1.0em}
 
 \input{sections/00_abstract}
 
-\vspace{0.4em}
+\vspace{0.2em}
 \noindent\rule{\textwidth}{0.4pt}
-\vspace{0.3em}
+\vspace{0.15em}
 
 \input{sections/01_introduction}
 \input{sections/02_methods}
@@ -40,8 +90,23 @@
 \input{sections/04_periodic_table_and_wild_v2}
 \input{sections/05_closed_loop_and_ode_triad}
 \input{sections/06_discussion_and_gates}
+\label{sec:end_of_main_body}
+
+\section*{Impact and Reproducibility Statement}
+\ifanonymous
+All code, locked JSON summaries, zero-PyTorch offline pipelines, and the standalone \code{platonic\_mri} 5-gate audit library are supplied in [anonymized repository and interactive observatory supplied in supplementary material]. Every empirical figure and numeric macro in this manuscript compiles programmatically from \archNineteenManifests/\archNineteenManifests\ immutable SHA-256 manifests (\archNineteenFiles\ verified files) on CPU with zero PyTorch imports in seconds. This work studies representation-level diagnostics and falsification discipline in frozen open-weight language models and poses no novel misuse risks beyond standard model auditing.
+\else
+All code, locked JSON summaries, zero-PyTorch offline pipelines, and the standalone \code{platonic\_mri} 5-gate audit library are publicly available at \url{https://github.com/scasella/neural-mri} with a zero-backend interactive Observatory at \url{https://scasella.github.io/neural-mri/}. Every empirical figure and numeric macro compiles programmatically from \archNineteenManifests/\archNineteenManifests\ immutable SHA-256 manifests (\archNineteenFiles\ verified files) on CPU with zero PyTorch imports in seconds. This work advances falsification-first mechanistic interpretability and compute-saving prefix diagnostics without introducing novel misuse vectors.
+\fi
 
 \bibliographystyle{plainnat}
 \bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/07_appendix_a_proofs_and_regime1}
+\input{sections/08_appendix_b_cot_extended}
+\input{sections/09_appendix_c_wild_and_ode}
+\input{sections/10_appendix_d_neurips_checklist}
 
 \end{document}

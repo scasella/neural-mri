@@ -1,4 +1,4 @@
-\begin{thebibliography}{12}
+\begin{thebibliography}{15}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -51,6 +51,15 @@ Leo Gao, Tom Dupr{\'e}~la Tour, Henk Tillman, Gabriel Goh, Rajan Troll, Alec
 \newblock Scaling and evaluating sparse autoencoders.
 \newblock \emph{arXiv preprint arXiv:2406.04093}, 2024.
 
+\bibitem[Horlbeck et~al.(2016)Horlbeck, Gilbert, Villalta, Adamson, Pak, Chen,
+  Fields, Park, Corn, Kampmann, and Weissman]{horlbeck2016compact}
+Max~A. Horlbeck, Luke~A. Gilbert, Jacqueline~E. Villalta, Britt Adamson,
+  Ryan~A. Pak, Yuwen Chen, Alexander~P. Fields, Chong~Y. Park, Jacob~E. Corn,
+  Martin Kampmann, and Jonathan~S. Weissman.
+\newblock Compact and highly active next-generation libraries for
+  {CRISPR}-mediated gene repression and activation.
+\newblock \emph{eLife}, 5:\penalty0 e19760, 2016.
+
 \bibitem[Kriegeskorte et~al.(2008)Kriegeskorte, Mur, and
   Bandettini]{kriegeskorte2008representational}
 Nikolaus Kriegeskorte, Marieke Mur, and Peter~A. Bandettini.
@@ -80,6 +89,13 @@ Hikari Otsuka, Daiki Chijiwa, Yasuyuki Okoshi, Daichi Fujiki, Susumu Takeuchi,
 \newblock In \emph{Proceedings of the AAAI Conference on Artificial
   Intelligence (AAAI-26)}, pages 24639--24647, 2026.
 
+\bibitem[SantaLucia(1998)]{santalucia1998unified}
+John SantaLucia.
+\newblock A unified view of polymer, dumbbell, and oligonucleotide {DNA}
+  nearest-neighbor thermodynamics.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 95\penalty0
+  (4):\penalty0 1460--1465, 1998.
+
 \bibitem[Shai et~al.(2026)Shai, Amdahl-Culleton, Christensen, Bigelow, Rosas,
   Boyd, Alt, Ray, and Riechers]{shai2026factored}
 Adam Shai, Loren Amdahl-Culleton, Casper~L. Christensen, Henry~R. Bigelow,
@@ -93,6 +109,17 @@ Adam Shai, Loren Amdahl-Culleton, Casper~L. Christensen, Henry~R. Bigelow,
 Mario Tuci, Caner Korkmaz, Umut {\c{S}}im{\c{s}}ekli, and Tolga Birdal.
 \newblock Generalization at the edge of stability.
 \newblock \emph{arXiv preprint arXiv:2604.19740}, 2026.
+
+\bibitem[Wainberg et~al.(2021)Wainberg, Kamber, Balsubramani, Meyers,
+  Sinnott-Armstrong, Hornburg, Jiang, Chan, Jian, Gu, Shcherbina, Dubreuil,
+  Spees, Meuleman, Snyder, Bassik, and Kundaje]{wainberg2021covarying}
+Michael Wainberg, Roarke~A. Kamber, Akshay Balsubramani, Robin~M. Meyers, Nasa
+  Sinnott-Armstrong, Daniel Hornburg, Lihua Jiang, Joanne Chan, Ruiqi Jian,
+  Mingxin Gu, Anna Shcherbina, Marie~M. Dubreuil, Kaitlyn Spees, Wouter
+  Meuleman, Michael~P. Snyder, Michael~C. Bassik, and Anshul Kundaje.
+\newblock A genome-wide atlas of co-essential modules assigns function to
+  uncharacterized genes.
+\newblock \emph{Nature Genetics}, 53\penalty0 (5):\penalty0 679--689, 2021.
 
 \bibitem[Wang et~al.(2026)]{wang2026cellgemma}
 Yujie Wang et~al.

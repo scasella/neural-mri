@@ -32,6 +32,8 @@ from neural_mri.wave3_archives import (  # noqa: E402
     verify_all_15_archives,
     verify_all_16_archives,
     verify_all_17_archives,
+    verify_all_18_archives,
+    verify_all_19_archives,
 )
 
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
@@ -500,6 +502,119 @@ def run_provenance_audit(full_hash: bool = True) -> dict[str, Any]:
                 discrepancies.append({"document": "wave5_publication/figures/fig10_wild_cot_triad_and_dark_v2.svg", "error": f"svg_too_small: {n_bytes}"})
             w5_fig_status["fig10_wild_cot_triad_and_dark_v2.svg"] = {"exists": True, "bytes": n_bytes, "xml_valid": xml_ok}
 
+    # v5.1 Wave 6A Orthogonal Human Genetic, Transcriptomic & Subcellular Validation + Turnkey Wet-Lab Kit
+    v6a_checks: list[tuple[str, str]] = []
+    v6a_readme_checks: list[tuple[str, str]] = []
+    w6a_fig_status: dict[str, Any] = {}
+    w6a_sum_p = ROOT / "artifacts" / "wave6_bio_validation" / "orthogonal_crispr_validation_summary.json"
+    w6a_aud_p = ROOT / "artifacts" / "wave6_bio_validation" / "dark_proteome_orthogonal_audit.json"
+    w6a_kit_p = ROOT / "artifacts" / "wave6_bio_validation" / "bench_execution_kit" / "bench_execution_kit_summary.json"
+    w6a_report_path = ROOT / "RESULTS_WAVE6A_ORTHOGONAL_BIO_VALIDATION.md"
+    if all(p.is_file() for p in (w6a_sum_p, w6a_aud_p, w6a_kit_p)):
+        w6a_s = json.loads(w6a_sum_p.read_text(encoding="utf-8"))
+        w6a_b = json.loads(w6a_kit_p.read_text(encoding="utf-8"))
+        hl6 = w6a_s["headlines"]
+        v6a_checks = [
+            ("v6a.gate4_chr19_gls", f"{hl6['gate4_chr19_gls_abs15_inflation']:.2f}x"),
+            ("v6a.gate4_cis_leak_pp", f"{hl6['gate4_gls_cis_leakage_pp']:+.2f} pp"),
+            ("v6a.chronos_auto_top1", f"{hl6['chronos_auto_essential_top1'] * 100:.2f}%"),
+            ("v6a.chronos_extr_top1", f"{hl6['chronos_extrinsic_lineage_top1'] * 100:.2f}%"),
+            ("v6a.comb_tx_extr_top1", f"{hl6['combined_tx_extrinsic_top1'] * 100:.2f}%"),
+            ("v6a.string_top1", f"{hl6['string_trans_top1_given_ppi'] * 100:.2f}%"),
+            ("v6a.mantel_v3_r", f"{hl6['mantel_v3_chronos_r']:.4f}"),
+            ("v6a.p1_bcl2l1_thy", f"{hl6['p1_bcl2l1_thyroid_mean']:+.3f}"),
+            ("v6a.p1_syk_thy", f"{hl6['p1_syk_thyroid_mean']:+.3f}"),
+            ("v6a.sgrna_n", f"`{w6a_b['sgrna_kit']['n_oligos_total']}`"),
+            ("v6a.qpcr_n", f"`{w6a_b['rt_qpcr_kit']['n_primer_pairs']}`"),
+        ]
+        v6a_readme_checks = [
+            ("v6a.gate4_chr19_gls", f"{hl6['gate4_chr19_gls_abs15_inflation']:.2f}x"),
+            ("v6a.chronos_auto_top1", f"{hl6['chronos_auto_essential_top1'] * 100:.2f}%"),
+            ("v6a.p1_bcl2l1_thy", f"{hl6['p1_bcl2l1_thyroid_mean']:+.3f}"),
+            ("v6a.p1_syk_thy", f"{hl6['p1_syk_thyroid_mean']:+.3f}"),
+            ("v6a.report_link", "RESULTS_WAVE6A_ORTHOGONAL_BIO_VALIDATION.md"),
+        ]
+        discrepancies.extend(_check_tokens("README.md", readme_text, v6a_readme_checks))
+        if w6a_report_path.is_file():
+            w6a_text = w6a_report_path.read_text(encoding="utf-8")
+            discrepancies.extend(_check_tokens("RESULTS_WAVE6A_ORTHOGONAL_BIO_VALIDATION.md", w6a_text, v6a_checks))
+            if "file://" in w6a_text:
+                discrepancies.append({"document": "RESULTS_WAVE6A_ORTHOGONAL_BIO_VALIDATION.md", "error": "contains_file_url"})
+
+        fig11_fp = ROOT / "artifacts" / "wave6_bio_validation" / "figures" / "fig11_orthogonal_crispr_and_bench_kit.svg"
+        if not fig11_fp.is_file():
+            discrepancies.append({"document": "wave6_bio_validation/figures/fig11_orthogonal_crispr_and_bench_kit.svg", "error": "missing_svg"})
+            w6a_fig_status["fig11_orthogonal_crispr_and_bench_kit.svg"] = {"exists": False}
+        else:
+            raw = fig11_fp.read_text(encoding="utf-8")
+            n_bytes = len(raw.encode("utf-8"))
+            xml_ok = True
+            try:
+                ET.fromstring(raw)
+            except ET.ParseError as exc:
+                xml_ok = False
+                discrepancies.append({"document": "wave6_bio_validation/figures/fig11_orthogonal_crispr_and_bench_kit.svg", "error": f"xml_parse_error: {exc}"})
+            if n_bytes <= 4096:
+                discrepancies.append({"document": "wave6_bio_validation/figures/fig11_orthogonal_crispr_and_bench_kit.svg", "error": f"svg_too_small: {n_bytes}"})
+            w6a_fig_status["fig11_orthogonal_crispr_and_bench_kit.svg"] = {"exists": True, "bytes": n_bytes, "xml_valid": xml_ok}
+
+    # v5.2 Wave 6B 100% Within-Model Search CoT, Conditional-Null Gate #5 & Causal Online Early-Abort Control
+    v6b_checks: list[tuple[str, str]] = []
+    v6b_readme_checks: list[tuple[str, str]] = []
+    w6b_fig_status: dict[str, Any] = {}
+    w6b_sum_p = ROOT / "artifacts" / "wave6_search_cot" / "search_cot_control_summary.json"
+    w6b_harv_p = ROOT / "artifacts" / "wave6_search_cot" / "search_cot_harvest_summary.json"
+    w6b_report_path = ROOT / "RESULTS_WAVE6B_SEARCH_COT_CONTROL.md"
+    if w6b_sum_p.is_file() and w6b_harv_p.is_file():
+        w6b_s = json.loads(w6b_sum_p.read_text(encoding="utf-8"))
+        hl6b = w6b_s["headlines"]
+        g5 = w6b_s["part1_conditional_null_gate5"]
+        v6b_checks = [
+            ("v6b.s7_r", f"{hl6b['optima_s7_mean_r']:.4f}"),
+            ("v6b.s7_z", f"{hl6b['optima_s7_z']:+.2f}"),
+            ("v6b.op0_r", f"{hl6b['optima_op0_mean_r']:.4f}"),
+            ("v6b.gate5_raw_park", f"{g5['full_trace']['raw_allpairs_parkinsons']['win_rate'] * 100:.1f}%"),
+            ("v6b.gate5_naive_park", f"{g5['full_trace']['naive_1_over_m_s7_parkinsons']['win_rate'] * 100:.1f}%"),
+            ("v6b.gate5_clean_park", f"{g5['prefix_tau_050']['brownian_leace_parkinsons']['win_rate'] * 100:.1f}%"),
+            ("v6b.tfidf_opt", f"{hl6b['tfidf_optima_wr'] * 100:.1f}%"),
+            ("v6b.topo50_opt", f"{hl6b['topo50_optima_cons_wr'] * 100:.1f}%"),
+            ("v6b.topo50_bc", f"{hl6b['topo50_optima_bc_wr'] * 100:.1f}%"),
+            ("v6b.topo50_park", f"{hl6b['topo50_park_wr'] * 100:.1f}%"),
+            ("v6b.abort_save", f"{hl6b['abort50_tokens_saved_pct']:.2f}%"),
+            ("v6b.iso_p5", f"{hl6b['iso_p5_solve'] * 100:.1f}%"),
+            ("v6b.iso_q2g", f"{hl6b['iso_p5_q2g_solve'] * 100:.1f}%"),
+        ]
+        v6b_readme_checks = [
+            ("v6b.s7_r", f"{hl6b['optima_s7_mean_r']:.4f}"),
+            ("v6b.topo50_opt", f"{hl6b['topo50_optima_cons_wr'] * 100:.1f}%"),
+            ("v6b.topo50_bc", f"{hl6b['topo50_optima_bc_wr'] * 100:.1f}%"),
+            ("v6b.tfidf_opt", f"{hl6b['tfidf_optima_wr'] * 100:.1f}%"),
+            ("v6b.report_link", "RESULTS_WAVE6B_SEARCH_COT_CONTROL.md"),
+        ]
+        discrepancies.extend(_check_tokens("README.md", readme_text, v6b_readme_checks))
+        if w6b_report_path.is_file():
+            w6b_text = w6b_report_path.read_text(encoding="utf-8")
+            discrepancies.extend(_check_tokens("RESULTS_WAVE6B_SEARCH_COT_CONTROL.md", w6b_text, v6b_checks))
+            if "file://" in w6b_text:
+                discrepancies.append({"document": "RESULTS_WAVE6B_SEARCH_COT_CONTROL.md", "error": "contains_file_url"})
+
+        fig12_fp = ROOT / "artifacts" / "wave6_search_cot" / "figures" / "fig12_within_model_search_and_abort_control.svg"
+        if not fig12_fp.is_file():
+            discrepancies.append({"document": "wave6_search_cot/figures/fig12_within_model_search_and_abort_control.svg", "error": "missing_svg"})
+            w6b_fig_status["fig12_within_model_search_and_abort_control.svg"] = {"exists": False}
+        else:
+            raw = fig12_fp.read_text(encoding="utf-8")
+            n_bytes = len(raw.encode("utf-8"))
+            xml_ok = True
+            try:
+                ET.fromstring(raw)
+            except ET.ParseError as exc:
+                xml_ok = False
+                discrepancies.append({"document": "wave6_search_cot/figures/fig12_within_model_search_and_abort_control.svg", "error": f"xml_parse_error: {exc}"})
+            if n_bytes <= 4096:
+                discrepancies.append({"document": "wave6_search_cot/figures/fig12_within_model_search_and_abort_control.svg", "error": f"svg_too_small: {n_bytes}"})
+            w6b_fig_status["fig12_within_model_search_and_abort_control.svg"] = {"exists": True, "bytes": n_bytes, "xml_valid": xml_ok}
+
     # Audit relative markdown links & images
     broken_links = _audit_markdown_links(paper_path) + _audit_markdown_links(readme_path)
     if v11_report_path.is_file():
@@ -517,10 +632,24 @@ def run_provenance_audit(full_hash: bool = True) -> dict[str, Any]:
         broken_links += _audit_markdown_links(w5_dark_path)
     if w5_proto_path.is_file():
         broken_links += _audit_markdown_links(w5_proto_path)
+    if w6a_report_path.is_file():
+        broken_links += _audit_markdown_links(w6a_report_path)
+    if w6b_report_path.is_file():
+        broken_links += _audit_markdown_links(w6b_report_path)
+    for venue_md in (
+        ROOT / "paper" / "venue_ml_geometry" / "SUBMISSION_GUIDE.md",
+        ROOT / "paper" / "venue_compbio_cellgemma" / "COVER_LETTER.md",
+    ):
+        if venue_md.is_file():
+            broken_links += _audit_markdown_links(venue_md)
+            if "file://" in venue_md.read_text(encoding="utf-8"):
+                discrepancies.append({"document": str(venue_md.relative_to(ROOT)), "error": "contains_file_url"})
     archives = verify_all_9_archives(ROOT, full_hash=full_hash)
     archives_15 = verify_all_15_archives(ROOT, full_hash=full_hash)
     archives_16 = verify_all_16_archives(ROOT, full_hash=full_hash)
     archives_17 = verify_all_17_archives(ROOT, full_hash=full_hash)
+    archives_18 = verify_all_18_archives(ROOT, full_hash=full_hash)
+    archives_19 = verify_all_19_archives(ROOT, full_hash=full_hash)
 
     all_passed = (
         len(discrepancies) == 0
@@ -532,12 +661,16 @@ def run_provenance_audit(full_hash: bool = True) -> dict[str, Any]:
         and archives_16["manifests_verified"] == 16
         and bool(archives_17["all_intact"])
         and archives_17["manifests_verified"] == 17
+        and bool(archives_18["all_intact"])
+        and archives_18["manifests_verified"] == 18
+        and bool(archives_19["all_intact"])
+        and archives_19["manifests_verified"] == 19
     )
 
     return {
         "all_passed": all_passed,
-        "paper_checks_total": len(paper_checks) + (len(s5_checks) if paper_fig_status else 0) + len(v3_checks) + len(v4_checks) + len(v5_checks),
-        "readme_checks_total": len(readme_checks) + (len(s5_readme_checks) if paper_fig_status else 0) + len(v3_readme_checks) + len(v4_readme_checks) + len(v5_readme_checks),
+        "paper_checks_total": len(paper_checks) + (len(s5_checks) if paper_fig_status else 0) + len(v3_checks) + len(v4_checks) + len(v5_checks) + len(v6a_checks) + len(v6b_checks),
+        "readme_checks_total": len(readme_checks) + (len(s5_readme_checks) if paper_fig_status else 0) + len(v3_readme_checks) + len(v4_readme_checks) + len(v5_readme_checks) + len(v6a_readme_checks) + len(v6b_readme_checks),
         "n_discrepancies": len(discrepancies),
         "discrepancies": discrepancies,
         "n_broken_links": len(broken_links),
@@ -546,10 +679,14 @@ def run_provenance_audit(full_hash: bool = True) -> dict[str, Any]:
         "paper_figures": paper_fig_status,
         "wave4_figures": w4_fig_status,
         "wave5_figures": w5_fig_status,
+        "wave6a_figures": w6a_fig_status,
+        "wave6b_figures": w6b_fig_status,
         "archives": archives,
         "archives_15": archives_15,
         "archives_16": archives_16,
         "archives_17": archives_17,
+        "archives_18": archives_18,
+        "archives_19": archives_19,
     }
 
 

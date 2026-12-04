@@ -4,37 +4,69 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "neural-mri"
-version = "1.0.0"
-description = "Unsupervised Grassmannian manifold discovery, substrate-dependent model-to-rule distillation, and zero-shot cross-architecture Platonic law transfer"
+version = "6.0.0"
+description = "Standalone zero-PyTorch Platonic geometry & 5-gate falsification toolkit (platonic_mri), unsupervised Grassmannian manifold discovery, and substrate-dependent LLM law extraction"
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Stephen Casella" }]
 requires-python = ">=3.11"
 dependencies = [
+  "numpy",
+  "scipy",
+  "scikit-learn",
+  "pyyaml",
+]
+
+[project.optional-dependencies]
+observatory = [
+  "fastapi",
+  "uvicorn",
+  "websockets>=14",
+  "httpx",
+  "psutil",
+]
+harvest = [
   "torch>=2.8,<2.11",
   "transformers>=4.56,<5",
   "peft>=0.17,<0.19",
   "accelerate>=1.5",
   "safetensors",
-  "numpy",
-  "scipy",
-  "scikit-learn",
   "networkx>=3",
-  "pyyaml",
-  "psutil",
+  "threadpoolctl",
+]
+dev = [
+  "pytest",
+  "playwright",
+]
+all = [
   "fastapi",
   "uvicorn",
   "websockets>=14",
   "httpx",
+  "psutil",
+  "torch>=2.8,<2.11",
+  "transformers>=4.56,<5",
+  "peft>=0.17,<0.19",
+  "accelerate>=1.5",
+  "safetensors",
+  "networkx>=3",
+  "threadpoolctl",
   "pytest",
   "playwright",
-  "threadpoolctl",
 ]
 
+[project.scripts]
+platonic-mri = "platonic_mri.cli:main"
+neural-mri-observatory = "neural_mri.observatory_cli:main"
+
 [project.urls]
-Homepage = "https://github.com/scasella/neural-mri"
+Homepage = "https://scasella.github.io/neural-mri/"
 Repository = "https://github.com/scasella/neural-mri"
 Issues = "https://github.com/scasella/neural-mri/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["neural_mri*", "platonic_mri*"]
 
 [tool.setuptools.package-data]
 "neural_mri.server" = ["static/*", "static/vendor/*"]

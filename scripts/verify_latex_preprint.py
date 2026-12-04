@@ -16,8 +16,10 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import shutil
 import sys
 import time
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +34,8 @@ from neural_mri.wave3_archives import (  # noqa: E402
     verify_all_15_archives,
     verify_all_16_archives,
     verify_all_17_archives,
+    verify_all_18_archives,
+    verify_all_19_archives,
 )
 
 PAPER_DIR = ROOT / "paper"
@@ -89,12 +93,27 @@ def verify_10_archives(root: Path = ROOT) -> dict[str, Any]:
 
 def verify_markdown_cleanups(root: Path = ROOT) -> dict[str, Any]:
     file_url_hits: dict[str, list[str]] = {}
-    md_files = sorted(list(root.glob("*.md")) + list((root / "artifacts" / "wave5_publication").glob("*.md")))
+    md_files = sorted(
+        list(root.glob("*.md"))
+        + list((root / "paper").rglob("*.md"))
+        + list((root / "artifacts" / "wave5_publication").glob("*.md"))
+        + list((root / "artifacts" / "wave6_bio_validation").rglob("*.md"))
+        + list((root / "artifacts" / "wave6_search_cot").rglob("*.md"))
+    )
     for md in md_files:
         txt = md.read_text(encoding="utf-8")
         hits = re.findall(r"file://[^\s)\]>]+", txt)
         if hits:
             file_url_hits[str(md.relative_to(root))] = hits
+
+    docs_dir = root / "docs"
+    if docs_dir.is_dir():
+        for fp in sorted(docs_dir.rglob("*")):
+            if fp.is_file() and fp.suffix.lower() in {".html", ".css", ".js", ".json", ".md", ".svg"}:
+                txt = fp.read_text(encoding="utf-8", errors="ignore")
+                hits = re.findall(r"file://[^\s)\]>'\"]+", txt)
+                if hits:
+                    file_url_hits[str(fp.relative_to(root))] = hits
 
     enc_txt = (root / "ENCYCLOPEDIA_SYSTEM_MECHANICS.md").read_text(encoding="utf-8")
     has_v11_pointer = (
@@ -108,7 +127,10 @@ def verify_markdown_cleanups(root: Path = ROOT) -> dict[str, Any]:
         "paper/main.tex" in readme_txt
         and "paper/main.pdf" in readme_txt
         and "paper/venue_ml_geometry/ml_geometry_main.pdf" in readme_txt
+        and "paper/venue_ml_geometry/ml_geometry_anonymous.pdf" in readme_txt
         and "paper/venue_compbio_cellgemma/cellgemma_mri_main.pdf" in readme_txt
+        and "https://scasella.github.io/neural-mri/" in readme_txt
+        and "platonic_mri" in readme_txt
     )
 
     passed = (len(file_url_hits) == 0) and has_v11_pointer and has_readme_links
@@ -216,13 +238,60 @@ def verify_macros_ascii_and_bibtex(root: Path = ROOT) -> dict[str, Any]:
     }
 
 
-def _verify_single_pdf(mdir: Path, stem: str, min_pages: int, max_pages: int) -> dict[str, Any]:
+def _extract_pdf_searchable_text(pdf_path: Path) -> str:
+    """Extract raw PDF bytes, UTF-16BE /Info metadata, and decompressed TJ-dekerned PDF text."""
+    raw = pdf_path.read_bytes()
+    parts = [raw.decode("latin-1", errors="ignore")]
+
+    def _unescape(m: re.Match[bytes]) -> str:
+        s = m.group(1)
+        b = re.sub(rb"\\([0-7]{3})", lambda x: bytes([int(x.group(1), 8)]), s)
+        b = b.replace(rb"\(", b"(").replace(rb"\)", b")").replace(rb"\\", b"\\")
+        if b.startswith(b"\xfe\xff"):
+            return b[2:].decode("utf-16-be", errors="ignore")
+        return b.decode("latin-1", errors="ignore")
+
+    for m in re.finditer(rb"/(?:Author|Title|Subject|Keywords|Creator)\s*\(((?:\\.|[^\\)])*)\)", raw):
+        parts.append(_unescape(m))
+    for st in re.findall(rb"stream\r?\n(.*?)\r?\nendstream", raw, flags=re.DOTALL):
+        try:
+            dec = zlib.decompress(st).decode("latin-1", errors="ignore")
+        except Exception:
+            continue
+        parts.append(dec)
+        for tj in re.findall(r"\[([^\]]+)\]\s*TJ", dec):
+            segs = re.findall(r"\(((?:\\.|[^\\)])*)\)", tj)
+            parts.append("".join(segs))
+    return "\n".join(parts).lower()
+
+
+def _check_pdf_deidentification(pdf_path: Path, forbidden_terms: tuple[str, ...] = ("casella", "scasella")) -> dict[str, Any]:
+    """Scan raw PDF bytes, UTF-16BE metadata, and decompressed TJ-dekerned streams for author leaks."""
+    blob = _extract_pdf_searchable_text(pdf_path)
+    counts = {term: blob.count(term.lower()) for term in forbidden_terms}
+    return {
+        "deidentified": all(v == 0 for v in counts.values()) and ("anonymous author" in blob),
+        "leak_counts": counts,
+        "has_anonymous_author_marker": ("anonymous author" in blob),
+    }
+
+
+def _verify_single_pdf(
+    mdir: Path,
+    stem: str,
+    min_pages: int,
+    max_pages: int,
+    *,
+    main_body_max_pages: int | None = None,
+    check_anonymous: bool = False,
+) -> dict[str, Any]:
     comp = package_arxiv.compile_paper(mdir, stem=stem)
     pdf_path = mdir / f"{stem}.pdf"
     pdf_valid = pdf_path.is_file() and pdf_path.read_bytes().startswith(b"%PDF-")
 
     log_txt = (mdir / f"{stem}.log").read_text(encoding="latin-1")
     blg_txt = (mdir / f"{stem}.blg").read_text(encoding="latin-1")
+    aux_txt = (mdir / f"{stem}.aux").read_text(encoding="latin-1")
 
     latex_errors = [ln for ln in log_txt.splitlines() if ln.startswith("! ")]
     undef_refs = re.findall(r"Reference `[^']+' on page \d+ undefined|There were undefined references", log_txt)
@@ -234,6 +303,22 @@ def _verify_single_pdf(mdir: Path, stem: str, min_pages: int, max_pages: int) ->
         if (om := re.search(r"Overfull \\hbox \(([0-9.]+)pt too wide\)", ln)) and float(om.group(1)) > 8.0
     ]
 
+    main_body_end_page: int | None = None
+    main_body_ok = True
+    if main_body_max_pages is not None:
+        mb = re.search(r"\\newlabel\{sec:end_of_main_body\}\{\{[^}]*\}\{(\d+)\}", aux_txt)
+        if mb:
+            main_body_end_page = int(mb.group(1))
+            main_body_ok = 1 <= main_body_end_page <= int(main_body_max_pages)
+        else:
+            main_body_ok = False
+
+    anon_check: dict[str, Any] | None = None
+    anon_ok = True
+    if check_anonymous:
+        anon_check = _check_pdf_deidentification(pdf_path)
+        anon_ok = bool(anon_check["deidentified"])
+
     passed = (
         pdf_valid
         and (min_pages <= comp["pages"] <= max_pages)
@@ -242,8 +327,10 @@ def _verify_single_pdf(mdir: Path, stem: str, min_pages: int, max_pages: int) ->
         and len(undef_cites) == 0
         and len(bib_issues) == 0
         and len(overfull_gt8) == 0
+        and main_body_ok
+        and anon_ok
     )
-    return {
+    out: dict[str, Any] = {
         "passed": passed,
         "stem": stem,
         "pages": comp["pages"],
@@ -255,6 +342,13 @@ def _verify_single_pdf(mdir: Path, stem: str, min_pages: int, max_pages: int) ->
         "bibtex_warnings_or_errors": bib_issues,
         "overfull_gt_8pt": overfull_gt8,
     }
+    if main_body_max_pages is not None:
+        out["main_body_end_page"] = main_body_end_page
+        out["main_body_max_pages"] = int(main_body_max_pages)
+        out["main_body_page_cap_ok"] = main_body_ok
+    if anon_check is not None:
+        out["double_blind_check"] = anon_check
+    return out
 
 
 def verify_pdf_and_logs(root: Path = ROOT) -> dict[str, Any]:
@@ -272,10 +366,30 @@ def verify_pdf_and_logs(root: Path = ROOT) -> dict[str, Any]:
     per_ms: dict[str, Any] = {}
     all_ms_ok = True
     for spec in package_arxiv.MANUSCRIPT_SPECS:
-        res = _verify_single_pdf(spec["dir"], spec["stem"], spec["min_pages"], spec["max_pages"])
+        res = _verify_single_pdf(
+            spec["dir"],
+            spec["stem"],
+            spec["min_pages"],
+            spec["max_pages"],
+            main_body_max_pages=spec.get("main_body_max_pages"),
+            check_anonymous=False,
+        )
         per_ms[spec["key"]] = res
         if not res["passed"]:
             all_ms_ok = False
+
+    anon_spec = package_arxiv.ANONYMOUS_MANUSCRIPT_SPEC
+    anon_res = _verify_single_pdf(
+        anon_spec["dir"],
+        anon_spec["stem"],
+        anon_spec["min_pages"],
+        anon_spec["max_pages"],
+        main_body_max_pages=anon_spec.get("main_body_max_pages"),
+        check_anonymous=True,
+    )
+    per_ms[anon_spec["key"]] = anon_res
+    if not anon_res["passed"]:
+        all_ms_ok = False
 
     master = per_ms["master_monograph"]
     return {
@@ -295,10 +409,13 @@ def verify_pdf_and_logs(root: Path = ROOT) -> dict[str, Any]:
 
 def main() -> None:
     t0 = time.perf_counter()
+    assert shutil.disk_usage(ROOT).free >= 14 * (1024**3), "Need >= 14.0 GiB free disk at entry"
     g1 = verify_10_archives(ROOT)
     g1_15 = verify_all_15_archives(ROOT, full_hash=True)
     g1_16 = verify_all_16_archives(ROOT, full_hash=True)
     g1_17 = verify_all_17_archives(ROOT, full_hash=True)
+    g1_18 = verify_all_18_archives(ROOT, full_hash=True)
+    g1_19 = verify_all_19_archives(ROOT, full_hash=True)
     g2 = verify_markdown_cleanups(ROOT)
     g3 = verify_macros_ascii_and_bibtex(ROOT)
     g4 = verify_pdf_and_logs(ROOT)
@@ -314,10 +431,18 @@ def main() -> None:
             g5_all_ok = False
         g5_per_ms[spec["key"]] = {**rt, "bundle_bytes": bnd["bundle_bytes"], "members": bnd["members"], "pages_match_gate4": pages_match}
 
+    # Re-sync docs/papers/*.pdf with freshly verified PDFs via zero-PyTorch static exporter
+    import export_static_observatory  # noqa: E402
+
+    static_obs = export_static_observatory.export_static_observatory()
+
     g1_post = verify_10_archives(ROOT)
     g1_15_post = verify_all_15_archives(ROOT, full_hash=True)
     g1_16_post = verify_all_16_archives(ROOT, full_hash=True)
     g1_17_post = verify_all_17_archives(ROOT, full_hash=True)
+    g1_18_post = verify_all_18_archives(ROOT, full_hash=True)
+    g1_19_post = verify_all_19_archives(ROOT, full_hash=True)
+    assert shutil.disk_usage(ROOT).free >= 14 * (1024**3), "Need >= 14.0 GiB free disk at exit"
 
     all_passed = bool(
         g1["all_intact"]
@@ -331,10 +456,17 @@ def main() -> None:
         and g1_17["all_intact"]
         and g1_17_post["all_intact"]
         and g1_17_post["manifests_verified"] == 17
+        and g1_18["all_intact"]
+        and g1_18_post["all_intact"]
+        and g1_18_post["manifests_verified"] == 18
+        and g1_19["all_intact"]
+        and g1_19_post["all_intact"]
+        and g1_19_post["manifests_verified"] == 19
         and g2["passed"]
         and g3["passed"]
         and g4["passed"]
         and g5_all_ok
+        and static_obs["passed"]
     )
     master_g5 = g5_per_ms["master_monograph"]
     report = {
@@ -348,30 +480,46 @@ def main() -> None:
         "gate1_archives_16_post": {k: g1_16_post[k] for k in ("manifests_verified", "total_files_verified", "all_intact", "errors")},
         "gate1_archives_17_pre": {k: g1_17[k] for k in ("manifests_verified", "total_files_verified", "all_intact", "errors")},
         "gate1_archives_17_post": {k: g1_17_post[k] for k in ("manifests_verified", "total_files_verified", "all_intact", "errors")},
+        "gate1_archives_18_pre": {k: g1_18[k] for k in ("manifests_verified", "total_files_verified", "all_intact", "errors")},
+        "gate1_archives_18_post": {k: g1_18_post[k] for k in ("manifests_verified", "total_files_verified", "all_intact", "errors")},
+        "gate1_archives_19_pre": {k: g1_19[k] for k in ("manifests_verified", "total_files_verified", "all_intact", "errors")},
+        "gate1_archives_19_post": {k: g1_19_post[k] for k in ("manifests_verified", "total_files_verified", "all_intact", "errors")},
         "gate2_markdown_cleanups": g2,
         "gate3_macros_ascii_bibtex": g3,
         "gate4_pdf_typography": g4,
         "gate5_arxiv_roundtrip": {**master_g5, "per_manuscript": g5_per_ms},
+        "static_observatory_sync": static_obs,
     }
     out_json = PAPER_DIR / "preprint_verification.json"
     out_json.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     print(
-        f"[verify_latex_preprint] Gate 1 (10/10, 15/15, 16/16 & 17/17 Archives, "
-        f"{g1_17_post['total_files_verified']} files): "
-        f"{'PASS' if (g1_post['all_intact'] and g1_17_post['all_intact']) else 'FAIL'}"
+        f"[verify_latex_preprint] Gate 1 (10/10 through 19/19 Archives, "
+        f"{g1_19_post['total_files_verified']} files): "
+        f"{'PASS' if (g1_post['all_intact'] and g1_19_post['all_intact']) else 'FAIL'}"
     )
-    print(f"[verify_latex_preprint] Gate 2 (Markdown Cleanups): {'PASS' if g2['passed'] else 'FAIL'}")
+    print(f"[verify_latex_preprint] Gate 2 (Markdown & Docs Cleanups): {'PASS' if g2['passed'] else 'FAIL'}")
     print(
         f"[verify_latex_preprint] Gate 3 (Macros={g3['macro_count']}, 100% ASCII, 3-Paper BibTeX & Abs): "
         f"{'PASS' if g3['passed'] else 'FAIL'}"
     )
     for mk, mv in g4["per_manuscript"].items():
-        rtv = g5_per_ms[mk]
-        print(
-            f"[verify_latex_preprint]   {mk:24s}: Gate4={mv['pages']:2d}p ({'PASS' if mv['passed'] else 'FAIL'}) | "
-            f"Gate5 arXiv={rtv['pages']:2d}p, {rtv['bundle_bytes']:,}B ({'PASS' if rtv['passed'] else 'FAIL'})"
-        )
+        rtv = g5_per_ms.get(mk)
+        mb_str = f" [main<=9: p.{mv['main_body_end_page']}]" if "main_body_end_page" in mv else ""
+        anon_str = f" [anon_leaks={mv['double_blind_check']['leak_counts']}]" if "double_blind_check" in mv else ""
+        if rtv is not None:
+            print(
+                f"[verify_latex_preprint]   {mk:28s}: Gate4={mv['pages']:2d}p{mb_str} ({'PASS' if mv['passed'] else 'FAIL'}) | "
+                f"Gate5 arXiv={rtv['pages']:2d}p, {rtv['bundle_bytes']:,}B ({'PASS' if rtv['passed'] else 'FAIL'})"
+            )
+        else:
+            print(
+                f"[verify_latex_preprint]   {mk:28s}: Gate4={mv['pages']:2d}p{mb_str}{anon_str} ({'PASS' if mv['passed'] else 'FAIL'})"
+            )
+    print(
+        f"[verify_latex_preprint] Static Observatory synced -> docs/ ({static_obs['total_mb']:.2f} MB, "
+        f"{static_obs['n_files']} files, zero_torch={static_obs['zero_torch_verified']})"
+    )
     print(f"[verify_latex_preprint] Overall: {'ALL PASSED' if all_passed else 'FAILED'} in {report['elapsed_seconds']}s -> {out_json}")
     if not all_passed:
         print(json.dumps(report, indent=2))

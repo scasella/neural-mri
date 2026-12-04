@@ -1,0 +1,8 @@
+{
+  "elapsed_seconds": 9527.58,
+  "peak_rss_gb": 0.9172,
+  "peak_mps_gb": 8.0449,
+  "peak_rss_plus_mps_gb": 8.9621,
+  "limit_gb": 14.0,
+  "within_budget": true
+}

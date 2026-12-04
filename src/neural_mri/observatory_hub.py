@@ -16,6 +16,7 @@ Hugging Face weights loaded at startup) and mounts every interactive stage cockp
 from __future__ import annotations
 
 import asyncio
+import csv
 import hashlib
 import json
 import math
@@ -35,6 +36,8 @@ from neural_mri.wave3_archives import (
     verify_all_15_archives,
     verify_all_16_archives,
     verify_all_17_archives,
+    verify_all_18_archives,
+    verify_all_19_archives,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -378,6 +381,8 @@ def _render_hub_html(
     mounted: list[str],
     archive_info_16: dict[str, Any] | None = None,
     archive_info_17: dict[str, Any] | None = None,
+    archive_info_18: dict[str, Any] | None = None,
+    archive_info_19: dict[str, Any] | None = None,
 ) -> str:
     v23 = manifest.get("v23_mri", {})
     tel = manifest.get("concept_telescope", {})
@@ -403,6 +408,20 @@ def _render_hub_html(
             f"({archive_info_17['total_files_verified']} files)"
         )
         arch17_badge = f'<span class="pill" id="archive17Badge" style="border-color:rgba(45,212,191,0.75);color:var(--teal);background:rgba(13,148,136,0.22);">{escape(a17_txt)}</span>'
+    arch18_badge = ""
+    if archive_info_18 and archive_info_18.get("all_intact"):
+        a18_txt = (
+            f"{archive_info_18['manifests_verified']}/{archive_info_18['manifests_total']} SHA-256 Archives Intact "
+            f"({archive_info_18['total_files_verified']} files)"
+        )
+        arch18_badge = f'<span class="pill" id="archive18Badge" style="border-color:rgba(52,211,153,0.85);color:#34d399;background:rgba(5,150,105,0.24);">{escape(a18_txt)}</span>'
+    arch19_badge = ""
+    if archive_info_19 and archive_info_19.get("all_intact"):
+        a19_txt = (
+            f"{archive_info_19['manifests_verified']}/{archive_info_19['manifests_total']} SHA-256 Archives Intact "
+            f"({archive_info_19['total_files_verified']} files)"
+        )
+        arch19_badge = f'<span class="pill" id="archive19Badge" style="border-color:rgba(96,165,250,0.9);color:#60a5fa;background:rgba(37,99,235,0.26);">{escape(a19_txt)}</span>'
 
     return f"""<!doctype html>
 <html lang="en">
@@ -504,10 +523,14 @@ def _render_hub_html(
       <a class="nav-btn" href="/dark-proteome" style="border-color:rgba(45,212,191,0.55);color:var(--teal);">Dark Proteome</a>
       <a class="nav-btn" href="/periodic-table-v4" style="border-color:rgba(251,191,36,0.55);color:var(--amber);">Elements 09–12</a>
       <a class="nav-btn" href="/wave5-synthesis" style="border-color:rgba(45,212,191,0.75);color:var(--teal);">Wave 5 Suite</a>
+      <a class="nav-btn" href="/orthogonal-bio-validation" style="border-color:rgba(52,211,153,0.85);color:#34d399;">Wave 6A Bio-Val</a>
+      <a class="nav-btn" href="/search-cot-control" style="border-color:rgba(96,165,250,0.9);color:#60a5fa;">Wave 6B Search CoT</a>
       <span class="pill gpu" id="gpuBadge">0 GPU Weights Loaded</span>
       <span class="pill" id="archiveBadge">{escape(arch_status)}</span>
       {arch16_badge}
       {arch17_badge}
+      {arch18_badge}
+      {arch19_badge}
     </nav>
   </header>
 
@@ -644,7 +667,7 @@ def _render_hub_html(
       </a>
     </section>
 
-    <h3 class="section-title">Wave 5 Publication Hardening &amp; Venue Two-Paper Suite (Zero-GPU · Manifest #17)</h3>
+    <h3 class="section-title">Wave 5–6B Publication Hardening, Bio-Validation &amp; Within-Model Search Control (Zero-GPU · Manifests #17–#19)</h3>
     <section class="cockpit-grid" id="wave5Grid">
       <a class="cockpit-card" href="/wave5-synthesis" style="border-color:rgba(45,212,191,0.75);">
         <div>
@@ -652,6 +675,20 @@ def _render_hub_html(
           <p>Authentic template-free Qwen3 × Granite CoT rollouts vs. adversarial TF-IDF &amp; Wild Parkinson's, sign-gated 3-regime ODE primacy/recency triad, 16-pathway split Dark-Proteome v2, pre-registered wet-lab protocols, and two standalone venue manuscripts.</p>
         </div>
         <div class="foot"><span>Fig 10 · 17/17 Archives · 3 Compiled PDFs</span><span>Open →</span></div>
+      </a>
+      <a class="cockpit-card" href="/orthogonal-bio-validation" style="border-color:rgba(52,211,153,0.85);">
+        <div>
+          <h3>Wave 6A (`v5.1`) · Orthogonal Human CRISPR/HPA/STRING Validation &amp; Turnkey Wet-Lab Kit</h3>
+          <p>Conditional-Null Gate #4 (804× trans denoising exposing 27.7× cis-chr19 synteny &amp; +6.37 pp LOO bias), prospective Tier 1–4 audit of all 20 frozen Wave 5 dark leads, DepMap 24Q4 Thyroid BCL2L1 vs SYK corroboration, and authentic GRCh38 dCas9-KRAB sgRNAs, exon-junction RT-qPCR primers, 96-well maps &amp; Holm–Sidak/Dunnett gate CLI.</p>
+        </div>
+        <div class="foot"><span>Fig 11 · 18/18 Archives · CRO Reagent Kit</span><span>Open →</span></div>
+      </a>
+      <a class="cockpit-card" href="/search-cot-control" style="border-color:rgba(96,165,250,0.9);">
+        <div>
+          <h3>Wave 6B (`v5.2`) · 100% Within-Model Search CoT Topology, Gate #5 &amp; Online Early-Abort Control</h3>
+          <p>90 brute-force-verified multi-branch search problems across 9 disjoint domains with 100.0% same-generator pairing, Conditional-Null Gate #5 step-scaling de-confounding (max_cov &lt; 1e-14), bilateral Q↔G search topology transfer, and causal online prefix early-abort &amp; iso-compute rerouting tournament.</p>
+        </div>
+        <div class="foot"><span>Fig 12 · 19/19 Archives · Prefix Pareto</span><span>Open →</span></div>
       </a>
     </section>
 
@@ -1179,6 +1216,365 @@ def _render_wave5_synthesis_html(
 </main></body></html>"""
 
 
+def _read_csv_rows(path: Path) -> list[dict[str, str]]:
+    if not path.is_file():
+        return []
+    with path.open("r", encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def _render_orthogonal_bio_validation_html(
+    summary: dict[str, Any],
+    dark_audit: dict[str, Any],
+    bench_summary: dict[str, Any],
+    sgrna_rows: list[dict[str, str]],
+    primer_rows: list[dict[str, str]],
+) -> str:
+    hl = summary.get("headlines", {})
+    g4 = summary.get("conditional_null_gate4_synteny", {})
+    g4_raw = g4.get("full_genome_depmap_raw", {})
+    g4_gls = g4.get("full_genome_depmap_gls", {})
+    g4_loo = g4.get("live_offline_audit", {}).get("loo_ref_comparison", {})
+    p1 = summary.get("protocol1_depmap_genetic_dependency", {})
+    p1c = p1.get("statistical_contrasts", {})
+    tc = dark_audit.get("tier_counts", {})
+    dc = summary.get("data_coverage", {})
+    sg_k = bench_summary.get("sgrna_kit", {})
+    qp_k = bench_summary.get("rt_qpcr_kit", {})
+    ge_k = bench_summary.get("gate_engine_verification", {})
+
+    def _tier_badge(tier: str, res_pw: str | None) -> str:
+        if tier == "TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED":
+            return '<span class="tbadge t1">TIER 1 · Confirmed</span>'
+        if tier == "TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION":
+            return '<span class="tbadge t2">TIER 2 · Co-Expression</span>'
+        if tier == "TIER_3_DIVERGENT_MODALITY_RESOLVED":
+            return f'<span class="tbadge t3">TIER 3 · &rarr; {escape(str(res_pw or "?"))}</span>'
+        return '<span class="tbadge t4">TIER 4 · Clean Null</span>'
+
+    audit_rows_html = []
+    for e in dark_audit.get("entries", []):
+        cr_s = f"{e['chronos_nom_z']:+.2f} (top: {e['chronos_top1_pathway']} {e['chronos_top1_z']:+.2f})" if e.get("chronos_trans_measured") else "Unmeasured"
+        ex_s = f"{e['expr_nom_z']:+.2f}" if e.get("expr_trans_measured") else "n/a"
+        hp_s = f"{e['hpa_sc_nom_z']:+.2f}" if e.get("hpa_sc_trans_measured") else "n/a"
+        top_ct = e["hpa_top_cell_types"][0]["cell_type"] if e.get("hpa_top_cell_types") else "n/a"
+        if_loc = e.get("hpa_if_main_location") or "None"
+        ppi_s = f"{e.get('string_nom_pathway_ge400_hits', 0)}/{e.get('string_n_trans_exp_ge400_partners', 0)}"
+        cohort = "Unanimous v2" if e.get("is_unanimous_v2") else "Boundary v1->v2"
+        notes = "; ".join(e.get("evidence_notes", []))
+        audit_rows_html.append(
+            f'<tr data-tier="{escape(e["orthogonal_tier"])}" data-search="{escape((e["gene"] + " " + e["nominated_pathway"] + " " + str(e.get("resolved_pathway") or "") + " " + notes).lower())}">'
+            f'<td><code>{escape(e["gene"])}</code> <small style="color:#94a3b8;">({escape(e["chr_arm"])})</small></td>'
+            f'<td>{escape(cohort)}</td>'
+            f'<td><code>{escape(e["nominated_pathway"])}</code></td>'
+            f'<td>{float(e["cellgemma_v2_geomean_z"]):+.2f}</td>'
+            f'<td>{escape(cr_s)}</td>'
+            f'<td>{escape(ex_s)} / {escape(hp_s)} <small style="color:#94a3b8;">({escape(top_ct)})</small></td>'
+            f'<td><small>IF: {escape(if_loc)}<br/>PPI&ge;400: {escape(ppi_s)}</small></td>'
+            f'<td>{_tier_badge(e["orthogonal_tier"], e.get("resolved_pathway"))}</td>'
+            f'</tr>'
+        )
+
+    p1_rows_html = []
+    for g in ("BCL2L1", "BRAF", "BIRC2", "BIRC3", "EPHA2", "GPNMB", "SYK"):
+        gd = p1.get("per_gene", {}).get(g, {})
+        th = gd.get("thyroid", {})
+        lg = gd.get("lung", {})
+        pc = gd.get("pan_cancer", {})
+        sp = gd.get("spotlight_thyroid_lines", {})
+        sp_s = " / ".join(f"{sp[nm]:+.2f}" if sp.get(nm) is not None else "n/a" for nm in ("B-CPAP", "FTC-133", "IHH-4"))
+        p1_rows_html.append(
+            f'<tr><td><code>{g}</code></td><td>{escape(str(gd.get("role", "")))}</td>'
+            f'<td><b>{float(th.get("mean") or 0.0):+.3f}</b> ({float(th.get("frac_lt_neg0p5") or 0.0)*100:.1f}%)</td>'
+            f'<td><code>{escape(sp_s)}</code></td>'
+            f'<td>{float(lg.get("mean") or 0.0):+.3f} ({float(lg.get("frac_lt_neg0p5") or 0.0)*100:.1f}%)</td>'
+            f'<td>{float(pc.get("mean") or 0.0):+.3f}</td></tr>'
+        )
+
+    sg_rows_html = []
+    for r in sgrna_rows:
+        sg_rows_html.append(
+            f'<tr data-search="{escape((r.get("gene","") + " " + r.get("sgrna_id","") + " " + r.get("protocol_arm","") + " " + r.get("protospacer_20nt_5to3","")).lower())}">'
+            f'<td><code>{escape(r.get("sgrna_id",""))}</code></td>'
+            f'<td><code>{escape(r.get("gene",""))}</code></td>'
+            f'<td>{escape(r.get("protocol_arm",""))}</td>'
+            f'<td><code>{escape(r.get("protospacer_20nt_5to3",""))}</code></td>'
+            f'<td>{escape(r.get("tss_offset_bp",""))}</td>'
+            f'<td>{escape(r.get("gc_pct",""))}%</td>'
+            f'<td><code style="font-size:10.5px;">{escape(r.get("top_oligo_pcrispria_v2_5to3",""))}</code></td>'
+            f'</tr>'
+        )
+
+    pr_rows_html = []
+    for r in primer_rows:
+        flag = r.get("junction_span_mode", "")
+        pr_rows_html.append(
+            f'<tr data-search="{escape((r.get("gene","") + " " + r.get("ensembl_transcript_id","") + " " + flag).lower())}">'
+            f'<td><code>{escape(r.get("gene",""))}</code></td>'
+            f'<td><small>{escape(r.get("ensembl_transcript_id",""))}</small></td>'
+            f'<td><code>{escape(r.get("fwd_primer_5to3",""))}</code> ({escape(r.get("fwd_tm_c",""))}&deg;C)</td>'
+            f'<td><code>{escape(r.get("rev_primer_5to3",""))}</code> ({escape(r.get("rev_tm_c",""))}&deg;C)</td>'
+            f'<td>{escape(r.get("amplicon_bp",""))} bp</td>'
+            f'<td>{escape(r.get("spans_exon_junction",""))} <small style="color:#fbbf24;">{escape(flag)}</small></td>'
+            f'</tr>'
+        )
+
+    csv_downloads = [
+        ("protocol2_crispri_sgrna_oligos.csv", "Protocol 2 dCas9-KRAB sgRNA Oligos CSV"),
+        ("protocols_1_2_rt_qpcr_primers.csv", "Protocols 1 & 2 RT-qPCR Primers CSV"),
+        ("protocol1_gpnmb_flow_96well_map.csv", "Protocol 1 GPNMB Flow 96-Well Map CSV"),
+        ("protocol2a_seahorse_xfe96_map.csv", "Protocol 2A Seahorse XFe96 Map CSV"),
+        ("protocol2b_lysotracker_96well_map.csv", "Protocol 2B LysoTracker 96-Well Map CSV"),
+    ]
+    dl_links = "".join(
+        f'<a class="nav" href="/api/wave6a/bench-kit/file/{fname}" download>{escape(lbl)}</a>'
+        for fname, lbl in csv_downloads
+    )
+
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><title>Wave 6A Orthogonal Human Bio-Validation &amp; Bench Kit</title>
+<style>
+  body {{ margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:#0b1120; color:#f1f5f9; }}
+  header {{ padding:14px 24px; background:#111827; border-bottom:1px solid #24324a; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }}
+  a.nav {{ color:#34d399; text-decoration:none; border:1px solid #24324a; padding:6px 11px; border-radius:7px; font-size:12.5px; background:#162033; }}
+  a.nav:hover {{ border-color:#34d399; }}
+  main {{ max-width:1380px; margin:0 auto; padding:22px; }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:14px 0 20px; }}
+  .card {{ background:#162033; border:1px solid #24324a; border-radius:10px; padding:13px; }}
+  .card span {{ display:block; color:#94a3b8; font-size:11px; text-transform:uppercase; }}
+  .card b {{ font-size:19px; color:#34d399; }}
+  .card small {{ display:block; color:#94a3b8; font-size:11.5px; margin-top:4px; }}
+  .controls {{ display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 12px; align-items:center; }}
+  input.search, select.filter {{ background:#111827; color:#f1f5f9; border:1px solid #334155; border-radius:7px; padding:7px 11px; font-size:13px; }}
+  table {{ width:100%; border-collapse:collapse; background:#162033; border:1px solid #24324a; border-radius:10px; overflow:hidden; font-size:12px; margin-bottom:20px; }}
+  th, td {{ padding:8px 10px; border-bottom:1px solid #24324a; text-align:left; vertical-align:top; }}
+  th {{ background:#1c283e; color:#94a3b8; font-size:11px; text-transform:uppercase; }}
+  code {{ color:#fbbf24; font-family:ui-monospace,monospace; font-size:11.2px; }}
+  .img-box {{ background:#fff; border-radius:10px; padding:10px; margin:16px 0 22px; }}
+  .img-box img {{ width:100%; height:auto; display:block; }}
+  .tbadge {{ display:inline-block; padding:3px 8px; border-radius:999px; font-weight:700; font-size:10.5px; white-space:nowrap; }}
+  .t1 {{ background:rgba(16,185,129,0.22); color:#34d399; border:1px solid rgba(52,211,153,0.5); }}
+  .t2 {{ background:rgba(59,130,246,0.22); color:#60a5fa; border:1px solid rgba(96,165,250,0.5); }}
+  .t3 {{ background:rgba(249,115,22,0.22); color:#fb923c; border:1px solid rgba(251,146,60,0.5); }}
+  .t4 {{ background:rgba(148,163,184,0.18); color:#cbd5e1; border:1px solid rgba(148,163,184,0.4); }}
+</style></head><body>
+<header>
+  <div><strong>Wave 6A (v5.1) · Orthogonal Human Genetic, Transcriptomic &amp; Subcellular Validation + Turnkey GRCh38 Wet-Lab Kit</strong></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a class="nav" href="/">← Unified Hub</a>
+    <a class="nav" href="/wave5-synthesis">Wave 5 Suite</a>
+    <a class="nav" href="/dark-proteome">Dark Proteome</a>
+    <a class="nav" href="/cellgemma">CellGemma MRI</a>
+  </div>
+</header>
+<main>
+  <p style="color:#94a3b8;">Zero-GPU / zero-PyTorch prospective external validation of Wave 5's frozen CellGemma-E4B predictions against HGNC, Broad DepMap 24Q4 ({dc.get('n_chronos_cell_lines', 1178)} CRISPR lines), HPA Subcellular IF &amp; {dc.get('hpa_sc_n_cell_types', 155)}-cell-type primary atlas, STRING v12 experimental physical PPIs, and Ensembl GRCh38 DNA — locked under Manifest #18 (18/18 SHA-256 archives intact).</p>
+  <div class="grid">
+    <div class="card"><span>Gate #4 Cis-chr19 Synteny</span><b style="color:#fb923c;">{float(hl.get('gate4_chr19_gls_abs15_inflation', 0)):.1f}x ({float(hl.get('gate4_chr19_gls_arm_pos15_inflation', 0)):.1f}x arm)</b><small>GLS cuts trans noise {float(hl.get('gate4_trans_batch_reduction_chr19_x', 0)):.0f}x; cis-LOO bias +{float(hl.get('gate4_gls_cis_leakage_pp', 0)):.2f} pp</small></div>
+    <div class="card"><span>Trans-Chronos LOO (Auto vs Ext)</span><b style="color:#60a5fa;">{float(hl.get('chronos_auto_essential_top1', 0))*100:.1f}% vs {float(hl.get('chronos_extrinsic_lineage_top1', 0))*100:.1f}%</b><small>Combined Pan-Human Tx extrinsic: {float(hl.get('combined_tx_extrinsic_top1', 0))*100:.1f}% (chance 6.25%)</small></div>
+    <div class="card"><span>20 Frozen Leads (T1 / T2 / T3 / T4)</span><b>{tc.get('TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED', 0)} / {tc.get('TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION', 0)} / {tc.get('TIER_3_DIVERGENT_MODALITY_RESOLVED', 0)} / {tc.get('TIER_4_ORTHOGONAL_CLEAN_NULL', 0)}</b><small>9/20 corroborated; 5/20 divergent resolved; 6/20 clean null</small></div>
+    <div class="card"><span>Thyroid BCL2L1 vs SYK (N={p1.get('n_thyroid_lines', 11)})</span><b style="color:#2dd4bf;">{float(p1c.get('bcl2l1_thyroid_mean', 0)):+.3f} vs {float(p1c.get('syk_thyroid_mean', 0)):+.3f}</b><small>BCL2L1 {float(p1c.get('bcl2l1_thyroid_essential_frac', 0))*100:.1f}% ess. vs SYK 0.0% (MWU p={float(p1c.get('bcl2l1_vs_syk_in_thyroid_mwu_p', 1)):.1e})</small></div>
+    <div class="card"><span>Turnkey GRCh38 Bench Kit</span><b style="color:#fbbf24;">{sg_k.get('n_oligos_total', 38)} sgRNAs · {qp_k.get('n_primer_pairs', 34)} qPCR</b><small>3× 96-well maps (seed=42) · Gate CLI {ge_k.get('n_fixtures_passed', 7)}/{ge_k.get('n_fixtures_total', 7)} pass</small></div>
+  </div>
+
+  <div class="img-box"><img src="/api/wave6a/figure" alt="Figure 11: Wave 6A Orthogonal Human Genetic, Primary-Cell and Physical Validation + Turnkey Wet-Lab Kit" /></div>
+
+  <h3>1. Interactive Tier 1–4 Dark-Proteome Orthogonal Audit Explorer (All 20 Frozen Wave 5 Hypotheses)</h3>
+  <div class="controls">
+    <input class="search" id="auditSearch" type="search" placeholder="Filter gene, pathway, or note..." oninput="filterTable('auditTable','auditSearch','tierFilter')" />
+    <select class="filter" id="tierFilter" onchange="filterTable('auditTable','auditSearch','tierFilter')">
+      <option value="ALL">All Tiers (20)</option>
+      <option value="TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED">Tier 1 · Genetic/Physical Confirmed ({tc.get('TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED', 0)})</option>
+      <option value="TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION">Tier 2 · Lineage/Extrinsic Co-Expr ({tc.get('TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION', 0)})</option>
+      <option value="TIER_3_DIVERGENT_MODALITY_RESOLVED">Tier 3 · Divergent Resolved ({tc.get('TIER_3_DIVERGENT_MODALITY_RESOLVED', 0)})</option>
+      <option value="TIER_4_ORTHOGONAL_CLEAN_NULL">Tier 4 · Clean Null ({tc.get('TIER_4_ORTHOGONAL_CLEAN_NULL', 0)})</option>
+    </select>
+  </div>
+  <table id="auditTable"><thead><tr><th>Gene (Chr Arm)</th><th>Cohort</th><th>Frozen v2 Hypothesis</th><th>CG-v2 z</th><th>Trans-Chronos GLS z</th><th>DepMap Expr / HPA scRNA z</th><th>HPA IF / STRING Physical</th><th>Orthogonal Tier Verdict</th></tr></thead><tbody>{''.join(audit_rows_html)}</tbody></table>
+
+  <h3>2. Conditional-Null Gate #4: DepMap 24Q4 Cis-Chromosomal Synteny vs. Strict Trans-GLS</h3>
+  <table><thead><tr><th>Regime &amp; Scope</th><th>Cis-Chr Mean r</th><th>Same-Arm Mean r</th><th>Trans-Chr Mean r</th><th>Trans |r|&gt;0.15 Rate</th><th>Cis/Trans (|r|&gt;0.15)</th><th>Same-Arm (r&gt;0.15)</th></tr></thead><tbody>
+    <tr><td>Raw Pearson · Genome-Wide</td><td>{float(g4_raw.get('genome_wide',{}).get('cis_chr',{}).get('mean_r',0)):+.5f}</td><td>{float(g4_raw.get('genome_wide',{}).get('cis_arm',{}).get('mean_r',0)):+.5f}</td><td>{float(g4_raw.get('genome_wide',{}).get('trans_chr',{}).get('mean_r',0)):+.5f}</td><td>{float(g4_raw.get('genome_wide',{}).get('trans_chr',{}).get('frac_abs_gt_015',0))*100:.3f}%</td><td>{float(g4_raw.get('genome_wide',{}).get('inflation_abs_gt_015_cis_over_trans',0)):.2f}x</td><td>{float(g4_raw.get('genome_wide',{}).get('inflation_pos_gt_015_arm_over_trans',0)):.2f}x</td></tr>
+    <tr><td><b>GLS-Whitened · Genome-Wide</b></td><td>{float(g4_gls.get('genome_wide',{}).get('cis_chr',{}).get('mean_r',0)):+.5f}</td><td>{float(g4_gls.get('genome_wide',{}).get('cis_arm',{}).get('mean_r',0)):+.5f}</td><td>{float(g4_gls.get('genome_wide',{}).get('trans_chr',{}).get('mean_r',0)):+.5f}</td><td><b>{float(g4_gls.get('genome_wide',{}).get('trans_chr',{}).get('frac_abs_gt_015',0))*100:.4f}%</b></td><td><b>{float(g4_gls.get('genome_wide',{}).get('inflation_abs_gt_015_cis_over_trans',0)):.2f}x</b></td><td><b>{float(g4_gls.get('genome_wide',{}).get('inflation_pos_gt_015_arm_over_trans',0)):.2f}x</b></td></tr>
+    <tr><td>Raw Pearson · chr19 Only</td><td>{float(g4_raw.get('chr19',{}).get('cis_chr19',{}).get('mean_r',0)):+.5f}</td><td>{float(g4_raw.get('chr19',{}).get('cis_arm_19pq',{}).get('mean_r',0)):+.5f}</td><td>{float(g4_raw.get('chr19',{}).get('trans_chr19_vs_other',{}).get('mean_r',0)):+.5f}</td><td>{float(g4_raw.get('chr19',{}).get('trans_chr19_vs_other',{}).get('frac_abs_gt_015',0))*100:.3f}%</td><td>{float(g4_raw.get('chr19',{}).get('inflation_abs_gt_015_cis_over_trans',0)):.2f}x</td><td>{float(g4_raw.get('chr19',{}).get('inflation_pos_gt_015_arm_over_trans',0)):.2f}x</td></tr>
+    <tr><td><b>GLS-Whitened · chr19 Only</b></td><td>{float(g4_gls.get('chr19',{}).get('cis_chr19',{}).get('mean_r',0)):+.5f}</td><td>{float(g4_gls.get('chr19',{}).get('cis_arm_19pq',{}).get('mean_r',0)):+.5f}</td><td>{float(g4_gls.get('chr19',{}).get('trans_chr19_vs_other',{}).get('mean_r',0)):+.5f}</td><td><b>{float(g4_gls.get('chr19',{}).get('trans_chr19_vs_other',{}).get('frac_abs_gt_015',0))*100:.4f}%</b></td><td><b>{float(g4_gls.get('chr19',{}).get('inflation_abs_gt_015_cis_over_trans',0)):.2f}x</b></td><td><b>{float(g4_gls.get('chr19',{}).get('inflation_pos_gt_015_arm_over_trans',0)):.2f}x</b></td></tr>
+  </tbody></table>
+  <p style="color:#94a3b8;font-size:12.5px;">GLS cis-included LOO = <b>{float(g4_loo.get('gls_cis_included_top1',0))*100:.2f}%</b> vs strict trans-chromosomal LOO = <b>{float(g4_loo.get('gls_trans_only_top1',0))*100:.2f}%</b> ({float(g4_loo.get('gls_cis_leakage_inflation_pp',0)):+.2f} pp cis-arm leakage eliminated).</p>
+
+  <h3>3. Protocol 1 (GPNMB CAR-T Triage) DepMap 24Q4 Thyroid Genetic Dependency</h3>
+  <table><thead><tr><th>Target</th><th>Drug / Mechanism</th><th>Thyroid Mean (% &lt; -0.5)</th><th>B-CPAP / FTC-133 / IHH-4</th><th>Lung Mean (% &lt; -0.5)</th><th>Pan-Cancer Mean</th></tr></thead><tbody>{''.join(p1_rows_html)}</tbody></table>
+
+  <h3>4. Turnkey GRCh38 Wet-Lab Reagent Kit &amp; CRO CSV Downloads</h3>
+  <div class="controls">{dl_links}</div>
+
+  <h4>Dual-Guide dCas9-KRAB CRISPRi Oligos (pCRISPRia-v2 BstXI/BlpI; {len(sgrna_rows)} Oligos)</h4>
+  <div class="controls"><input class="search" id="sgSearch" type="search" placeholder="Search sgRNA gene, arm, or protospacer..." oninput="filterTable('sgTable','sgSearch',null)" /></div>
+  <table id="sgTable"><thead><tr><th>sgRNA ID</th><th>Gene</th><th>Protocol Arm</th><th>20-nt Protospacer</th><th>TSS Offset</th><th>GC%</th><th>Top Cloning Oligo (5'→3')</th></tr></thead><tbody>{''.join(sg_rows_html)}</tbody></table>
+
+  <h4>Exon-Junction RT-qPCR Knockdown &amp; Marker Primers ({len(primer_rows)} GRCh38 Pairs)</h4>
+  <div class="controls"><input class="search" id="prSearch" type="search" placeholder="Search RT-qPCR gene or DNase flag..." oninput="filterTable('prTable','prSearch',null)" /></div>
+  <table id="prTable"><thead><tr><th>Gene</th><th>Ensembl Transcript</th><th>Forward Primer (5'→3')</th><th>Reverse Primer (5'→3')</th><th>Amplicon</th><th>Exon Junction / DNase Flag</th></tr></thead><tbody>{''.join(pr_rows_html)}</tbody></table>
+</main>
+<script>
+function filterTable(tid, sid, fid) {{
+  const q = (document.getElementById(sid)?.value || '').toLowerCase();
+  const fv = fid ? (document.getElementById(fid)?.value || 'ALL') : 'ALL';
+  const rows = document.querySelectorAll('#' + tid + ' tbody tr');
+  rows.forEach(tr => {{
+    const s = tr.getAttribute('data-search') || '';
+    const t = tr.getAttribute('data-tier') || '';
+    const okQ = !q || s.includes(q);
+    const okT = (fv === 'ALL') || (t === fv);
+    tr.style.display = (okQ && okT) ? '' : 'none';
+  }});
+}}
+</script>
+</body></html>"""
+
+
+def _render_search_cot_control_html(
+    control_summary: dict[str, Any],
+    harvest_summary: dict[str, Any],
+) -> str:
+    """Render Wave 6B (v5.2) 100% Within-Model Search CoT, Gate #5 & Online Early-Abort Cockpit."""
+    hl = control_summary.get("headlines", {})
+    g5 = control_summary.get("part1_conditional_null_gate5", {})
+    g5_f = g5.get("full_trace", {})
+    g5_p = g5.get("prefix_tau_050", {})
+    p2 = control_summary.get("part2_within_model_search_topology", {})
+    bl = p2.get("baselines_and_laws", {})
+    p3 = control_summary.get("part3_causal_online_early_abort", {})
+    a3a = p3.get("assay3a_pareto_by_tau", {})
+    a3b = p3.get("assay3b_iso_compute_tau050", {})
+    showcase = p3.get("showcase_optima_pools", [])
+
+    # Build Pareto table rows across tau = 0.25, 0.50, 0.75
+    pareto_rows_html: list[str] = []
+    pol_labels = [
+        ("P0_Unpruned_Baseline", "P0 Unpruned Baseline"),
+        ("P1_Random_Abort", "P1 Random Abort"),
+        ("P2_Confidence_Entropy_LogProb_Guard", "P2 Confidence (Ent/LP)"),
+        ("P3_Surface_Length_Repetition_Guard", "P3 Surface (Len/Rep)"),
+        ("P4_Platonic_Prefix_State_Guard", "P4 Prefix State (q_τ)"),
+        ("P5_Platonic_Bivector_Kink_Guard", "P5 Bivector+Kink (Consensus)"),
+        ("P5_Single_Encoder_Self", "P5 Single-Encoder Self"),
+        ("P5_Q_to_G_Zero_Shot_All", "P5 0-Shot Q → G"),
+        ("P5_G_to_Q_Zero_Shot_All", "P5 0-Shot G → Q"),
+    ]
+    for pkey, plbl in pol_labels:
+        r25 = a3a.get("tau_025", {}).get(pkey, {})
+        r50 = a3a.get("tau_050", {}).get(pkey, {})
+        r75 = a3a.get("tau_075", {}).get(pkey, {})
+        rb = a3b.get(pkey, {})
+        bold = " style='background:rgba(37,99,235,0.14);'" if pkey == "P5_Platonic_Bivector_Kink_Guard" else ""
+        pareto_rows_html.append(
+            f"<tr{bold}><td><b>{escape(plbl)}</b></td>"
+            f"<td>{float(r25.get('top1_solve_rate', 0))*100:.1f}% ({float(r25.get('tokens_saved_pct', 0)):.1f}% saved)</td>"
+            f"<td><b>{float(r50.get('top1_solve_rate', 0))*100:.1f}%</b> ({float(r50.get('tokens_saved_pct', 0)):.1f}% saved)</td>"
+            f"<td>{float(r50.get('within_pool_auroc', 0.5)):.4f}</td>"
+            f"<td>{float(r75.get('top1_solve_rate', 0))*100:.1f}% ({float(r75.get('tokens_saved_pct', 0)):.1f}% saved)</td>"
+            f"<td><b>{float(rb.get('iso_compute_solve_rate', 0))*100:.1f}%</b></td></tr>"
+        )
+
+    # Build interactive rollout inspector rows from showcase OPTIMA pools
+    roll_rows_html: list[str] = []
+    for pl in showcase:
+        for rl in pl.get("rollouts", []):
+            ok_tag = '<span class="badge ok">CORRECT</span>' if int(rl.get("is_correct", 0)) == 1 else '<span class="badge bad">WRONG</span>'
+            skey = f"{pl.get('problem_id','')} {pl.get('domain','')} {pl.get('generator_model','')} {rl.get('trace_id','')}".lower()
+            roll_rows_html.append(
+                f"<tr data-search='{escape(skey)}' data-gen='{escape(str(pl.get('generator_model','')))}'>"
+                f"<td><code>{escape(str(pl.get('problem_id','')))}</code><br><small>{escape(str(pl.get('domain','')))}</small></td>"
+                f"<td><code>{escape(str(pl.get('generator_model','')))}</code></td>"
+                f"<td><code>{escape(str(rl.get('trace_id','')))}</code> {ok_tag}</td>"
+                f"<td>{rl.get('extracted_answer')} / exp {pl.get('expected_answer')}</td>"
+                f"<td>{rl.get('prefix_steps_tau50')}/{rl.get('n_steps')} steps<br><small>{rl.get('prefix_tokens_tau50')}/{rl.get('n_gen_tokens')} tok</small></td>"
+                f"<td><b>{float(rl.get('p5_score_tau50', 0)):+.3f}</b><br><small>self {float(rl.get('p5_self_tau50', 0)):+.3f}</small></td>"
+                f"<td><small>{escape(str(rl.get('opening_snippet','')))}</small></td></tr>"
+            )
+
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><title>Wave 6B · 100% Within-Model Search CoT &amp; Early-Abort Control</title>
+<style>
+  body {{ margin:0; font-family: 'Inter', -apple-system, sans-serif; background:#0b1120; color:#f1f5f9; }}
+  header {{ padding:14px 24px; background:#111827; border-bottom:1px solid #24324a; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }}
+  a.nav {{ color:#60a5fa; text-decoration:none; font-size:13px; font-weight:600; padding:6px 10px; border:1px solid #24324a; border-radius:6px; }}
+  main {{ max-width:1260px; margin:0 auto; padding:24px 24px 56px; }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(210px,1fr)); gap:12px; margin:16px 0 22px; }}
+  .card {{ background:#162033; border:1px solid #24324a; border-radius:10px; padding:14px 16px; }}
+  .card span {{ display:block; font-size:11px; color:#94a3b8; text-transform:uppercase; }}
+  .card b {{ display:block; font-size:20px; margin-top:4px; }}
+  .card small {{ display:block; font-size:11.5px; color:#94a3b8; margin-top:3px; }}
+  .img-box {{ background:#fff; padding:12px; border-radius:10px; margin:16px 0 24px; }}
+  .img-box img {{ width:100%; height:auto; display:block; }}
+  .controls {{ display:flex; gap:10px; flex-wrap:wrap; margin:12px 0; align-items:center; }}
+  input.search, select.filter {{ background:#111827; color:#f1f5f9; border:1px solid #334155; border-radius:6px; padding:7px 10px; font-size:13px; }}
+  table {{ width:100%; border-collapse:collapse; background:#162033; border:1px solid #24324a; border-radius:10px; overflow:hidden; font-size:12.4px; margin-bottom:22px; }}
+  th, td {{ padding:8px 10px; border-bottom:1px solid #24324a; text-align:left; vertical-align:top; }}
+  th {{ background:#111827; color:#94a3b8; font-size:11px; text-transform:uppercase; }}
+  .badge {{ display:inline-block; padding:2px 7px; border-radius:999px; font-size:10.5px; font-weight:700; }}
+  .ok {{ background:rgba(16,185,129,0.22); color:#34d399; border:1px solid rgba(52,211,153,0.5); }}
+  .bad {{ background:rgba(244,63,94,0.20); color:#fb7185; border:1px solid rgba(251,113,133,0.45); }}
+</style></head><body>
+<header>
+  <div><strong>Wave 6B (v5.2) · 100% Within-Model Search CoT Topology, Conditional-Null Gate #5 &amp; Online Early-Abort Control</strong></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a class="nav" href="/">← Unified Hub</a>
+    <a class="nav" href="/wave5-synthesis">Wave 5 Suite</a>
+    <a class="nav" href="/bivector-reasoning">Wave 4 Bivectors</a>
+    <a class="nav" href="/orthogonal-bio-validation">Wave 6A Bio-Val</a>
+  </div>
+</header>
+<main>
+  <p style="color:#94a3b8;">Zero-GPU / zero-PyTorch causal prefix control over 90 brute-force-verified multi-branch search problems (9 disjoint domains, <b>100.0% same-generator pairing</b>, 0 answer-span leakage, 0 future-token lookahead, {float(harvest_summary.get('total_npz_mb', 0)):.2f} MB float16 cache) — locked under Manifest #19 (19/19 SHA-256 archives intact).</p>
+  <div class="grid">
+    <div class="card"><span>100% Same-Generator Pairs</span><b style="color:#60a5fa;">{hl.get('n_train_pairs',0)} Tr · {hl.get('n_val_pairs',0)} Val · {hl.get('n_optima_pairs',0)} OPT</b><small>OPTIMA: {hl.get('n_optima_qwen_pairs',0)} Qwen + {hl.get('n_optima_granite_pairs',0)} Granite · {hl.get('n_parkinsons_pairs',0)} Park</small></div>
+    <div class="card"><span>Unseen OPTIMA S⁷ Conservation</span><b style="color:#2dd4bf;">r = {float(hl.get('optima_s7_mean_r',0)):.4f} (z={float(hl.get('optima_s7_z',0)):+.1f})</b><small>OP0 r={float(hl.get('optima_op0_mean_r',0)):.4f} (z={float(hl.get('optima_op0_z',0)):+.1f}) · τ=0.50 z={float(hl.get('optima_p50_s7_z',0)):+.1f}</small></div>
+    <div class="card"><span>Gate #5 Two-Sided Scaling</span><b style="color:#fb923c;">{float(hl.get('gate5_raw_all_park_wr',0))*100:.1f}% / {float(hl.get('gate5_naive_s7_park_wr',0))*100:.1f}% → {float(hl.get('gate5_p50_clean_park_wr',0))*100:.1f}%</b><small>Raw O(m²) / Naive 1/(m-1) → Brownian+LEACE (max_cov &lt; 1e-14)</small></div>
+    <div class="card"><span>OPTIMA Prefix-50 vs. TF-IDF</span><b style="color:#34d399;">{float(hl.get('topo50_optima_cons_wr',0))*100:.1f}% vs {float(hl.get('tfidf_optima_wr',0))*100:.1f}%</b><small>Both-Comp {float(hl.get('topo50_optima_bc_wr',0))*100:.1f}% (vs q_T {float(hl.get('end_optima_bc_wr',0))*100:.1f}%) · Park {float(hl.get('topo50_park_wr',0))*100:.1f}%</small></div>
+    <div class="card"><span>Online Prefix Abort (τ=0.50)</span><b style="color:#fbbf24;">{float(hl.get('abort50_tokens_saved_pct',0)):.1f}% Tokens Saved</b><small>P5 AUROC {float(hl.get('abort50_p5_auroc',0)):.4f} · Iso-Compute P5 {float(hl.get('iso_p5_solve',0))*100:.1f}% · Q→G {float(hl.get('iso_p5_q2g_solve',0))*100:.1f}%</small></div>
+  </div>
+
+  <div class="img-box"><img src="/api/wave6b/figure" alt="Figure 12: Wave 6B 100% Within-Model Search CoT, Gate #5 & Online Early-Abort Control" /></div>
+
+  <h3>1. Conditional-Null Gate #5: Two-Sided Step-Count &amp; Path-Length Scaling Trap</h3>
+  <table><thead><tr><th>Bivector Formulation</th><th>r(||Ω||, steps)</th><th>r(||Ω||, log words)</th><th>Wild Search Parkinson's (Ideal 50%)</th><th>Status</th></tr></thead><tbody>
+    <tr><td>Raw Unnormalized All-Pairs Wedge O(m²) (Full)</td><td>{float(g5_f.get('raw_allpairs_r_vs_steps',0)):+.4f}</td><td>{float(g5_f.get('raw_allpairs_r_vs_logwords',0)):+.4f}</td><td><b>{float(g5_f.get('raw_allpairs_parkinsons',{}).get('win_rate',0))*100:.1f}%</b></td><td>TRAP OVER-SUM</td></tr>
+    <tr><td>Naive 1/(m-1) Spherical S⁷ O(1/√(m-1)) (Full)</td><td>{float(g5_f.get('naive_1_over_m_s7_r_vs_steps',0)):+.4f}</td><td>{float(g5_f.get('naive_1_over_m_s7_r_vs_logwords',0)):+.4f}</td><td><b>{float(g5_f.get('naive_1_over_m_s7_parkinsons',{}).get('win_rate',0))*100:.1f}%</b></td><td>TRAP OVER-DIVIDE</td></tr>
+    <tr><td><b>Gate #5 Brownian 1/√(m-1) S⁷ + Causal LEACE (Full)</b></td><td><b>{float(g5_f.get('brownian_leace_r_vs_steps',0)):+.4f}</b></td><td><b>{float(g5_f.get('brownian_leace_r_vs_logwords',0)):+.4f}</b></td><td><b>{float(g5_f.get('brownian_leace_parkinsons',{}).get('win_rate',0))*100:.1f}%</b></td><td>NEUTRAL PASS</td></tr>
+    <tr><td>Raw Unnormalized All-Pairs Wedge (τ = 0.50 Prefix)</td><td>{float(g5_p.get('raw_allpairs_r_vs_steps',0)):+.4f}</td><td>{float(g5_p.get('raw_allpairs_r_vs_logwords',0)):+.4f}</td><td><b>{float(g5_p.get('raw_allpairs_parkinsons',{}).get('win_rate',0))*100:.1f}%</b></td><td>TRAP OVER-SUM</td></tr>
+    <tr><td>Naive 1/(m-1) Spherical S⁷ (τ = 0.50 Prefix)</td><td>{float(g5_p.get('naive_1_over_m_s7_r_vs_steps',0)):+.4f}</td><td>{float(g5_p.get('naive_1_over_m_s7_r_vs_logwords',0)):+.4f}</td><td><b>{float(g5_p.get('naive_1_over_m_s7_parkinsons',{}).get('win_rate',0))*100:.1f}%</b></td><td>TRAP OVER-DIVIDE</td></tr>
+    <tr><td><b>Gate #5 Brownian 1/√(m-1) S⁷ + Causal LEACE (τ = 0.50)</b></td><td><b>{float(g5_p.get('brownian_leace_r_vs_steps',0)):+.4f}</b></td><td><b>{float(g5_p.get('brownian_leace_r_vs_logwords',0)):+.4f}</b></td><td><b>{float(g5_p.get('brownian_leace_parkinsons',{}).get('win_rate',0))*100:.1f}%</b></td><td>NEUTRAL PASS</td></tr>
+  </tbody></table>
+
+  <h3>2. Causal Online Prefix Early-Abort Compute Pareto &amp; Iso-Compute Tournament (N={hl.get('n_optima_pools',0)} OPTIMA Pools)</h3>
+  <table><thead><tr><th>Causal Online Policy (Fit Strictly on Discovery-Train)</th><th>Assay 3A (τ=0.25)</th><th>Assay 3A (τ=0.50)</th><th>τ=0.50 AUROC</th><th>Assay 3A (τ=0.75)</th><th>Assay 3B Iso-Compute (B=2×)</th></tr></thead><tbody>{''.join(pareto_rows_html)}</tbody></table>
+
+  <h3>3. Interactive 100% Within-Model Unseen OPTIMA Search Rollout Inspector</h3>
+  <div class="controls">
+    <input class="search" id="rollSearch" type="search" placeholder="Filter problem, domain, or trace..." oninput="filterRolls()" />
+    <select class="filter" id="genFilter" onchange="filterRolls()">
+      <option value="ALL">All Generators (Qwen + Granite)</option>
+      <option value="qwen">Qwen3-4B-Instruct-2507 Only</option>
+      <option value="granite">Granite-3.1-2B-Instruct Only</option>
+    </select>
+  </div>
+  <table id="rollTable"><thead><tr><th>Problem / Domain</th><th>Generator</th><th>Trace / Outcome</th><th>Extracted / Exp</th><th>τ=0.50 Prefix Budget</th><th>P5 Score (τ=0.50)</th><th>Opening Search Steps (Answer Stripped)</th></tr></thead><tbody>{''.join(roll_rows_html)}</tbody></table>
+</main>
+<script>
+function filterRolls() {{
+  const q = (document.getElementById('rollSearch')?.value || '').toLowerCase();
+  const g = document.getElementById('genFilter')?.value || 'ALL';
+  document.querySelectorAll('#rollTable tbody tr').forEach(tr => {{
+    const s = tr.getAttribute('data-search') || '';
+    const tg = tr.getAttribute('data-gen') || '';
+    tr.style.display = ((!q || s.includes(q)) && (g === 'ALL' || tg === g)) ? '' : 'none';
+  }});
+}}
+</script>
+</body></html>"""
+
+
 # ---------------------------------------------------------------------------
 # FastAPI Hub Factory (Zero GPU / Zero Torch at Startup)
 # ---------------------------------------------------------------------------
@@ -1201,6 +1597,16 @@ def create_unified_hub_app(verify_full_sha256: bool = False) -> FastAPI:
     archive_info_17 = (
         verify_all_17_archives(ROOT, full_hash=verify_full_sha256)
         if (ROOT / "artifacts" / "wave5_publication" / "archive_wave5_publication.sha256").is_file()
+        else None
+    )
+    archive_info_18 = (
+        verify_all_18_archives(ROOT, full_hash=verify_full_sha256)
+        if (ROOT / "artifacts" / "wave6_bio_validation" / "archive_wave6_bio_validation.sha256").is_file()
+        else None
+    )
+    archive_info_19 = (
+        verify_all_19_archives(ROOT, full_hash=verify_full_sha256)
+        if (ROOT / "artifacts" / "wave6_search_cot" / "archive_wave6_search_cot.sha256").is_file()
         else None
     )
     mounted_views: list[str] = ["/", "/mri-v23"]
@@ -1521,6 +1927,113 @@ def create_unified_hub_app(verify_full_sha256: bool = False) -> FastAPI:
             raise HTTPException(404, "Missing fig10_wild_cot_triad_and_dark_v2.svg")
         return FileResponse(fp, media_type="image/svg+xml")
 
+    # 4h. Mount Wave 6A Orthogonal Human Bio-Validation & Turnkey Bench Kit (/orthogonal-bio-validation + /api/wave6a/*)
+    w6_dir = ROOT / "artifacts" / "wave6_bio_validation"
+    w6_kit_dir = w6_dir / "bench_execution_kit"
+    mounted_views.append("/orthogonal-bio-validation")
+
+    @app.get("/orthogonal-bio-validation", response_class=HTMLResponse)
+    def orthogonal_bio_validation_page():
+        sp = w6_dir / "orthogonal_crispr_validation_summary.json"
+        ap = w6_dir / "dark_proteome_orthogonal_audit.json"
+        bp = w6_kit_dir / "bench_execution_kit_summary.json"
+        if not (sp.is_file() and ap.is_file()):
+            return HTMLResponse("<html><body><h2>Wave 6A Orthogonal Bio-Validation Pending</h2><p>Run scripts/run_wave6a_offline_suite.py</p></body></html>")
+        return HTMLResponse(
+            _render_orthogonal_bio_validation_html(
+                _read_json(sp),
+                _read_json(ap),
+                _read_json(bp) if bp.is_file() else {},
+                _read_csv_rows(w6_kit_dir / "protocol2_crispri_sgrna_oligos.csv"),
+                _read_csv_rows(w6_kit_dir / "protocols_1_2_rt_qpcr_primers.csv"),
+            )
+        )
+
+    @app.get("/api/wave6a/summary")
+    def wave6a_summary():
+        sp = w6_dir / "orthogonal_crispr_validation_summary.json"
+        ap = w6_dir / "dark_proteome_orthogonal_audit.json"
+        mp = w6_dir / "wave6a_master_summary.json"
+        if not (sp.is_file() and ap.is_file()):
+            return {"available": False}
+        return {
+            "available": True,
+            "summary": _read_json(sp),
+            "dark_proteome_audit": _read_json(ap),
+            "master": _read_json(mp) if mp.is_file() else None,
+        }
+
+    @app.get("/api/wave6a/bench-kit")
+    def wave6a_bench_kit():
+        bp = w6_kit_dir / "bench_execution_kit_summary.json"
+        if not bp.is_file():
+            return {"available": False}
+        return {
+            "available": True,
+            "summary": _read_json(bp),
+            "sgrna_oligos": _read_csv_rows(w6_kit_dir / "protocol2_crispri_sgrna_oligos.csv"),
+            "rt_qpcr_primers": _read_csv_rows(w6_kit_dir / "protocols_1_2_rt_qpcr_primers.csv"),
+        }
+
+    @app.get("/api/wave6a/bench-kit/file/{filename}")
+    def wave6a_bench_kit_file(filename: str):
+        safe = Path(filename).name
+        allowed = {
+            "protocol2_crispri_sgrna_oligos.csv",
+            "protocols_1_2_rt_qpcr_primers.csv",
+            "protocol1_gpnmb_flow_96well_map.csv",
+            "protocol2a_seahorse_xfe96_map.csv",
+            "protocol2b_lysotracker_96well_map.csv",
+            "bench_execution_kit_summary.json",
+        }
+        if safe not in allowed:
+            raise HTTPException(404, f"Unknown bench-kit file: {filename}")
+        fp = w6_kit_dir / safe
+        if not fp.is_file():
+            raise HTTPException(404, f"Missing bench-kit file: {safe}")
+        media = "application/json" if fp.suffix == ".json" else "text/csv"
+        return FileResponse(fp, media_type=media, filename=safe)
+
+    @app.get("/api/wave6a/figure")
+    def wave6a_figure():
+        fp = w6_dir / "figures" / "fig11_orthogonal_crispr_and_bench_kit.svg"
+        if not fp.is_file():
+            raise HTTPException(404, "Missing fig11_orthogonal_crispr_and_bench_kit.svg")
+        return FileResponse(fp, media_type="image/svg+xml")
+
+    # 4i. Mount Wave 6B 100% Within-Model Search CoT & Online Early-Abort Control (/search-cot-control + /api/wave6b/*)
+    w6b_dir = ROOT / "artifacts" / "wave6_search_cot"
+    mounted_views.append("/search-cot-control")
+
+    @app.get("/search-cot-control", response_class=HTMLResponse)
+    def search_cot_control_page():
+        sp = w6b_dir / "search_cot_control_summary.json"
+        hp = w6b_dir / "search_cot_harvest_summary.json"
+        if not sp.is_file():
+            return HTMLResponse("<html><body><h2>Wave 6B Search CoT Control Pending</h2><p>Run scripts/run_wave6b_offline_suite.py</p></body></html>")
+        return HTMLResponse(_render_search_cot_control_html(_read_json(sp), _read_json(hp) if hp.is_file() else {}))
+
+    @app.get("/api/wave6b/summary")
+    def wave6b_summary():
+        sp = w6b_dir / "search_cot_control_summary.json"
+        hp = w6b_dir / "search_cot_harvest_summary.json"
+        mp = w6b_dir / "wave6b_master_summary.json"
+        if not sp.is_file():
+            return {"available": False}
+        return {
+            "available": True,
+            "control_summary": _read_json(sp),
+            "harvest_summary": _read_json(hp) if hp.is_file() else None,
+            "master": _read_json(mp) if mp.is_file() else None,
+        }
+
+    @app.get("/api/wave6b/figure")
+    def wave6b_figure():
+        fp = w6b_dir / "figures" / "fig12_within_model_search_and_abort_control.svg"
+        if not fp.is_file():
+            raise HTTPException(404, "Missing fig12_within_model_search_and_abort_control.svg")
+        return FileResponse(fp, media_type="image/svg+xml")
+
     boot_seconds = round(time.perf_counter() - t_start, 4)
 
     # 5. Unified Landing Page, Figures & Cached v2.3 View
@@ -1533,6 +2046,8 @@ def create_unified_hub_app(verify_full_sha256: bool = False) -> FastAPI:
                 mounted_views,
                 archive_info_16=archive_info_16,
                 archive_info_17=archive_info_17,
+                archive_info_18=archive_info_18,
+                archive_info_19=archive_info_19,
             )
         )
 
@@ -1573,6 +2088,8 @@ def create_unified_hub_app(verify_full_sha256: bool = False) -> FastAPI:
             "archives": archive_info,
             "archives_16": archive_info_16,
             "archives_17": archive_info_17,
+            "archives_18": archive_info_18,
+            "archives_19": archive_info_19,
             "figures": sorted(p.name for p in FIG_DIR.glob("*.svg")) if FIG_DIR.is_dir() else [],
             "manifest": manifest,
         }
@@ -1587,6 +2104,8 @@ __all__ = [
     "verify_all_15_archives",
     "verify_all_16_archives",
     "verify_all_17_archives",
+    "verify_all_18_archives",
+    "verify_all_19_archives",
     "CachedTelescopeRuntime",
     "create_unified_hub_app",
 ]

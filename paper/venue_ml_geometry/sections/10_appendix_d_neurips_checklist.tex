@@ -1,0 +1,21 @@
+\section{NeurIPS Paper Checklist}
+\label{app:neurips_checklist}
+
+\begin{enumerate}
+  \item \textbf{Claims:} \emph{Yes.} Every headline claim in the Abstract and Section~\ref{sec:ml_intro} is programmatically linked via ASCII macros to locked JSON artifacts verified under \archNineteenManifests/\archNineteenManifests\ SHA-256 manifests, with negative/null outcomes reported alongside positive results.
+  \item \textbf{Limitations:} \emph{Yes.} Section~\ref{sec:ml_discussion} and Appendix~\ref{app:cot_extended} explicitly bound steering ceilings, custom harness blindspots, static wild remedy failure, proportional-horizon vs.\ $T$-blind streaming, late wrap-up dilution, strong \code{P2} token confidence, G$\to$Q asymmetry, and biological fine-tuning attenuation.
+  \item \textbf{Theory Assumptions and Proofs:} \emph{Yes.} Proposition~\ref{prop:swap_cca} and Theorem~\ref{thm:brownian} state all assumptions explicitly and are proved in Appendix~\ref{app:proofs}.
+  \item \textbf{Experimental Result Reproducibility:} \emph{Yes.} All offline runners (\code{scripts/run\_wave*\_offline\_suite.py}), macro builders (\code{scripts/build\_paper\_assets.py}), and verifiers (\code{scripts/verify\_latex\_preprint.py}) run deterministically on CPU with zero PyTorch imports in seconds.
+  \item \textbf{Open Access to Data and Code:} \emph{Yes.} All source code, the standalone \code{platonic\_mri} package, locked JSON summaries, and verification scripts are released under the MIT license (anonymized for double-blind review).
+  \item \textbf{Experimental Setting / Details:} \emph{Yes.} Backbone checkpoints, layer depths, split partitions (strictly disjoint domains), seeds (\code{seed=42}), ridge hyperparameters, and exact permutation counts ($B=1{,}000$--$5{,}000$) are documented in Sections~\ref{sec:ml_methods}--\ref{sec:ml_closed_loop} and locked JSON configs.
+  \item \textbf{Experiment Statistical Significance:} \emph{Yes.} Exact binomial, Wilcoxon, McNemar, Mantel, and bootstrap/permutation $p$-values and 95\% CIs are reported throughout.
+  \item \textbf{Experiments Compute Resources:} \emph{Yes.} Every experiment ran on a single 24\,GiB Apple Silicon M4 Pro laptop; offline suites complete in 3--20\,s ($\le 2.5$\,GB RAM, 0 GPU).
+  \item \textbf{Code of Ethics:} \emph{Yes.} Only public open-weight models and public/open-license benchmarks and postmortems are used; zero private or personally identifiable user data is harvested.
+  \item \textbf{Broader Impacts:} \emph{Yes.} Discussed in the Impact and Reproducibility Statement; conditional-null falsification gates reduce false interpretability claims in deployed AI auditing.
+  \item \textbf{Safeguards:} \emph{NA.} This paper introduces analytical interpretability tools and falsification gates rather than releasing new high-risk generative weights.
+  \item \textbf{Licenses for Existing Assets:} \emph{Yes.} Open-weight checkpoints (\code{Qwen3}, \code{Granite-3.1}, \code{CellGemma}), OSS repositories, and public incident archives are used strictly under their respective public licenses.
+  \item \textbf{New Assets:} \emph{Yes.} The \code{platonic\_mri} toolkit, 90-problem search-CoT benchmark, and 520-incident wild postmortem corpus are documented and released under MIT.
+  \item \textbf{Crowdsourcing and Research with Human Subjects:} \emph{NA.} No human subjects or crowdsourcing were used.
+  \item \textbf{IRB Approvals:} \emph{NA.} No human-subjects research was conducted.
+  \item \textbf{Declaration of LLM Usage:} \emph{Yes.} Frozen open-weight LLMs (\code{Qwen3-4B}, \code{Granite-3.1-2B}, \code{CellGemma-E4B}) are the scientific objects of study; all empirical metrics, tables, and proofs are programmatically verified against locked artifacts.
+\end{enumerate}

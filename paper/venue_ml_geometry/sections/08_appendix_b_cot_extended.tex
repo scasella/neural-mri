@@ -1,0 +1,40 @@
+\section{Extended CMV, Wild CoT, and Prefix-Horizon Boundary Analysis}
+\label{app:cot_extended}
+
+Figure~\ref{fig:app_bivectors} and Table~\ref{tab:app_wild_cot} report the complete Wave~4 CMV/CoT bivector atlas and Wave~5 template-free wild CoT rollout audit underlying Section~\ref{sec:ml_bivectors}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/fig7_bivector_reasoning.pdf}
+  \caption{\textbf{Wave 4 CMV Exterior Bivectors and Controlled CoT Loop-Closure Transfer.} (a)~28-plane CMV conservation ($S^7$ $z=+\wFourCmvSSevenZ$, OP0 $z=+\wFourCmvOpZeroZ$). (b)~Closing-state sufficiency clean null (\wFourCmvLiftPP\,pp, $p=\wFourCmvLiftP$). (c)~Wave~4 \wFourCotWts-weight loop-closure law (\wFourCotOptConsPct\% OPTIMA, \wFourCotParkPct\% Parkinson's).}
+  \label{fig:app_bivectors}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \caption{\textbf{Wave 5 Template-Free Wild CoT Rollout Benchmark (Unseen OPTIMA $N=\wFiveWildNOptima$ \& Wild Parkinson's $N=\wFiveWildNPark$).} All erasers, CCA axes, and weights fit strictly on Discovery-Train ($N=\wFiveWildNTrain$, 5 disjoint domains) with final answer spans stripped.}
+  \label{tab:app_wild_cot}
+  \scriptsize
+  \setlength{\tabcolsep}{3.6pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}rrrr@{}}
+    \toprule
+    \textbf{Model / Baseline (Fit Strictly on Train)} & \textbf{OPTIMA} & \textbf{Q$\to$G} & \textbf{G$\to$Q} & \textbf{Wild Park.} \\
+    \midrule
+    Adversarial \code{TF-IDF} (1--2 gram linear) & \wFiveWildTfidfOptPct\% & --- & --- & \wFiveWildTfidfParkPct\% \\
+    Surface Confounds (len/steps/ent/logprob) & \wFiveWildSurfOptPct\% & --- & --- & \wFiveWildSurfParkPct\% \\
+    Endpoint-Only Platonic ($q_T$, 8-wt) & \wFiveWildEndOptPct\% & --- & --- & \wFiveWildEndParkPct\% \\
+    Bivector + Trajectory Loop (7-wt) & \wFiveWildBivOptPct\% & \wFiveWildBivQtoGPct\% & \wFiveWildBivGtoQPct\% & \wFiveWildBivParkPct\% \\
+    Endpoint + Bivector/Loop Combined (8-wt) & \wFiveWildCombOptPct\% & \wFiveWildCombQtoGPct\% & \wFiveWildCombGtoQPct\% & \wFiveWildCombParkPct\% \\
+    \midrule
+    \multicolumn{5}{@{}p{\textwidth}@{}}{\scriptsize \emph{Conservation:} $S^7$ $r_{QG}=\wFiveWildSSevenR$ ($z=\wFiveWildSSevenZ$); OP0 $r_{QG}=\wFiveWildOpZeroR$ ($z=\wFiveWildOpZeroZ$). \emph{Same-gen OPTIMA ($N=\wFiveWildSameGenOptN$):} TF-IDF \wFiveWildTfidfSameGenPct\%, Surface \wFiveWildSurfSameGenPct\%, Bivector-7 \wFiveWildBivSameGenPct\%, Combined-8 \wFiveWildCombSameGenPct\%. \emph{Paired (Biv-7 vs.\ TF-IDF):} \wFiveWildBivVsTfidfPP\,pp ($p=\wFiveWildBivVsTfidfP$).} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Proportional-Horizon $\tau=0.50$ vs.\ $T$-Blind Fixed-Token Streaming Boundary}
+
+To prevent any misreading of Wave~6B's early-abort assay, we explicitly distinguish two online stopping regimes:
+\begin{enumerate}
+  \item \textbf{State-Causal Proportional Horizon ($m = \max(3, \lceil \tau T \rceil)$, evaluated in Table~\ref{tab:wave6b_search_control}):} Every confound, \code{LEACE} projection, CCA coordinate, Brownian bivector, and policy score is computed strictly from steps $1\dots m$ via \code{score\_single\_prefix\_causal} with verified single-prefix parity error $0.00$ (zero hidden states, zero log-probabilities, and zero tokens beyond step $m$ ever enter the feature map, and Gate~\#5 feature-level \code{LEACE} removes linear correlation with $m$ to $<10^{-14}$). However, choosing the checkpoint index $m$ as a fraction $\tau$ of each rollout's completed step count $T$ assumes an oracle or budget-matched checkpoint schedule tied to trace length $T$.
+  \item \textbf{$T$-Blind Fixed-Token / Fixed-Step Streaming Boundary:} In live autoregressive serving where total future length $T$ is unknown at decoding time, an online early-abort controller must trigger at a \emph{fixed} step count $m_{\mathrm{fix}}$ (e.g., $m_{\mathrm{fix}} = 5$) or fixed token budget $B_{\mathrm{tok}}$ (e.g., 160 tokens) shared identically across all parallel branches in a pool. Because Wave~6B demonstrates that mid-search branching geometry peaks near $\tau \in [0.25, 0.50]$ (mean \wSixBMeanSteps\ steps/trace, i.e., steps 3--5) before late wrap-up prose dilutes signal at $\tau=1.00$ (\wSixBTopoFullOptPct\%), deploying \code{P5} in production streaming requires combining Gate~\#5 Brownian scaling with a fixed-budget checkpoint $B_{\mathrm{tok}}$ (and optionally fusing \code{P5} with within-model token confidence \code{P2}). We document this distinction candidly so downstream benchmarks evaluate both proportional-horizon and strictly $T$-blind fixed-token checkpoints.
+\end{enumerate}

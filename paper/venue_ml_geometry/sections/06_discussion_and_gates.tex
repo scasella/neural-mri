@@ -1,48 +1,44 @@
-\section{Discussion: Practitioner Decision Matrix, Falsification Gates, and Reproducibility}
+\section{Discussion: Practitioner Matrix, Falsification Discipline, and Conclusion}
 \label{sec:ml_discussion}
 
-Synthesizing all studies from formal syntax through nonlinear RK4 control yields a concrete engineering prescription (Table~\ref{tab:ml_decision}): compile all the way to microsecond pure-stdlib code on formal syntax and structured traces (Regime~I), stop one layer higher at compact \code{LEACE} + symmetrized-CCA Platonic laws on open prose (Regime~II), and deploy zero-additive context-bilinear counter-torque $M_{\mathrm{ctx}}$ with $k=8$--$16$ local polarity calibration for closed-loop nonlinear control (Regime~III-B).
+Synthesizing all studies yields an operational compilation prescription (Table~\ref{tab:ml_decision}): compile all the way to microsecond pure-stdlib rules on formal syntax and structured traces (Regime~I), stop one layer higher at compact \code{LEACE} + symmetrized-CCA Platonic laws and Brownian-scaled bivectors on natural prose and search CoT (Regime~II), and deploy zero-additive context-bilinear counter-torque $M_{\mathrm{ctx}}$ with $k=8$--$16$ local polarity calibration for closed-loop nonlinear control (Regime~III-B).
 
-\begin{table}[t]
+\begin{table}[h!]
   \centering
   \caption{\textbf{Practitioner Decision Matrix across Representational Substrates and Control Regimes.}}
   \label{tab:ml_decision}
   \scriptsize
-  \setlength{\tabcolsep}{3.5pt}
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{2.85cm}>{\raggedright\arraybackslash}X@{}}
+  \setlength{\tabcolsep}{2.8pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X@{}}
     \toprule
-    \textbf{Substrate / Regime} & \textbf{Recommended Pipeline} & \textbf{Footprint} & \textbf{Verified Outcome \& Specificity} \\
+    \textbf{Substrate} & \textbf{Recommended Pipeline} & \textbf{Footprint} & \textbf{Verified Outcome \& Specificity} \\
     \midrule
-    \textbf{I-A. Formal Syntax} (Python AST) &
-      L\mriEpiPeakLayer\ onion-peel $\to$ pure-stdlib \code{ast} scanner &
-      Zero-AI (\astLatencyUs\,$\mu$s, \astSpeedupX$\times$) &
-      \astOptRuleAUROC\ OPTIMA (beats \astOptLitAUROC\ lit.\ \& \astOptTeacherAUROC\ teacher); \astParkFPRedX$\times$ lower refactor FP \\
-    \addlinespace[2pt]
-    \textbf{I-B. Action Traces} (SWE-Gym) &
-      L\mriEpiPeakLayer\ BSF + $\kappa_1(x)$ kink ($x^*=\trajPeelOneXStar$) $\to$ \trajNWeights-wt guard &
-      Zero-AI (\trajLatencyUs\,$\mu$s, \trajSpeedupX$\times$) &
-      \trajOptRuleAUROC\ OPTIMA ($+\trajOptGainVsMedPP$\,pp vs.\ $q_{50}$); \trajParkFPElev\ debug FP \\
-    \addlinespace[2pt]
-    \textbf{II. Natural Prose \& Reasoning} &
-      Closed-form \code{LEACE} + sym.\ CCA + exterior bivectors &
-      Frozen enc.\ + \cmvPlatNWeights\ wts (\cmvPlatCompressX$\times$) &
-      \cmvPlatAllPct\% CMV All-\cmvNAllHeldout\ ($+\cmvQtoGDiffPP$\,pp Q$\to$G); CMV $S^7$ $z=+\wFourCmvSSevenZ$; wild CoT $S^7$ $z=\wFiveWildSSevenZ$ \\
-    \addlinespace[2pt]
-    \textbf{III-A. Static Failure Atlases} &
-      Baseline + \code{LEACE} Quotient ($K=\saKDims$) + \saVElevenWts-wt bilinear &
-      Frozen enc.\ + \saVElevenWts\ bilinear wts &
-      \saTwinConsTopOnePct\% twins; \saVElevenOptimaPct\% OPTIMA, \saVElevenParkAPct\% placebo; wild $N=\wFourWildTwoN$ (\wFourPFivePromoted/4 3-sp., $R^2<10^{-31}$) \\
-    \addlinespace[2pt]
-    \textbf{III-B. Closed-Loop Control} &
-      \code{LEACE} + context-bilinear $M_{\mathrm{ctx}}$ + $k=8$--$16$ cal. &
-      Low-rank $M_{\mathrm{ctx}}$ + signed triad &
-      \clPFiveStabPct\% RK4 stab.\ (\clPFiveBFPct\% BF) vs.\ \clPOneStabPct\% Ising; LODO \clLodoZeroPct\%$\to$\clLodoSixteenPct\%; \code{grid\_ode} \wFiveGridNonRecPct\% non-recency \\
+    \textbf{I-A. Syntax} (AST) &
+      L\mriEpiPeakLayer\ peel $\to$ pure-stdlib \code{ast} &
+      Zero-AI (\astLatencyUs\,$\mu$s) &
+      \astOptRuleAUROC\ OPTIMA (vs.\ \astOptLitAUROC\ lit.); \astParkFPRedX$\times$ lower FP \\
+    \textbf{I-B. Traces} (SWE) &
+      L\mriEpiPeakLayer\ BSF + $\kappa_1$ ($x^*=\trajPeelOneXStar$) &
+      Zero-AI (\trajLatencyUs\,$\mu$s) &
+      \trajOptRuleAUROC\ OPTIMA ($+\trajOptGainVsMedPP$\,pp); \trajParkFPElev\ debug FP \\
+    \textbf{II. Prose \& Search} &
+      \code{LEACE} + CCA + Brownian $S^7$ &
+      Frozen enc.\ + 8--10 wts &
+      \cmvPlatAllPct\% CMV ($+\cmvQtoGDiffPP$\,pp Q$\to$G); \wSixBTopoFiftyOptPct\% search (\wSixBTopoFiftyOptBCPct\% B-C); \wSixBAbortSavePct\% tok.\ saved \\
+    \textbf{III-A. Static Atlas} &
+      \code{LEACE} Quotient + \saVElevenWts-wt bil. &
+      Frozen enc.\ + \saVElevenWts\ wts &
+      \saTwinConsTopOnePct\% twins; \saVElevenOptimaPct\% OPTIMA, \saVElevenParkAPct\% plac.; \wFourPFivePromoted/4 wild ($R^2<10^{-31}$) \\
+    \textbf{III-B. Closed-Loop} &
+      \code{LEACE} + $M_{\mathrm{ctx}}$ + $k=8$--$16$ &
+      Low-rank $M_{\mathrm{ctx}}$ &
+      \clPFiveStabPct\% RK4 stab.\ (\clPFiveBFPct\% BF) vs.\ \clPOneStabPct\% Ising; \code{grid\_ode} \wFiveGridNonRecPct\% non-recency \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\subsection{Three Mandatory Conditional-Null Gates and Candid Limitations}
+\paragraph{Falsification Discipline and Candid Boundaries.}
+Four conditional-null gates prevent false geometric claims: Top-K $\chi^2_4$-tail gating (\wFourTorQwenNaive/16$\to$\wFourTorQwenCond/16, \wFourTorCgNaive/128$\to$\wFourTorCgCond/128), isotropic skew permutation testing ($\sqrt{(d-1)/(2d)}$), sign-gated sequential order decomposition, and Gate~\#5 two-sided Brownian scaling (\wSixBGateFiveRawParkPct\% and \wSixBGateFiveNaiveParkPct\% $\to$ \wSixBGateFiveCleanParkPct\%). Connecting directly to \citet{michaud2026manifold}, \citet{shai2026factored}, and \citet{fel2025archetypal}, we candidly bound operational ceilings: narrow residual clamps cannot override open generation (\mriOpenSiteHits/\mriSiteCount\ hits; \citealt{geiger2021causal}); custom C++ harnesses escape generic trace parsers (\code{conan-io\_\_conan} \trajConanAUROC; \citealt{pan2024training,wang2025openhands}); static text remedies fail wild incidents (\wildRemRealPct\%); late CoT wrap-up prose dilutes full-trace bivectors (\wSixBTopoFullOptPct\% vs.\ \wSixBTopoFiftyOptPct\% at $\tau=0.50$); single-model token confidence (\wSixBAbortPTwoTopPct\% Top-1) remains a strong within-model baseline alongside asymmetric G$\to$Q transfer (\wSixBIsoGtoQPct\%); and \code{CellGemma} shows expected specialization attenuation on \code{E09}/\code{E12}.
 
-Our falsification-first methodology highlights three statistical traps that routinely produce false geometric claims unless explicitly gated: (i) the \emph{Top-K Origin-Void Clifford Torus Trap}, where $\chi^2_4$-tail norm gating collapses \wFourTorQwenNaive/16 \code{Qwen3} and \wFourTorCgNaive/128 \code{CellGemma} naive FDR$<0.05$ hits to \wFourTorQwenCond/16 and \wFourTorCgCond/128; (ii) the \emph{Isotropic Random-Matrix Skew Trap}, requiring permutation testing above $\sqrt{(d-1)/(2d)}$ rather than 50\%; and (iii) the \emph{Overdamped Recency-Overwrite Trap}, requiring sign-gated decomposition of sequential action asymmetry. Our evidence connects directly to \citet{michaud2026manifold}, \citet{shai2026factored}, and \citet{fel2025archetypal} by showing how \code{GrassmannianBSF} and closed-form \code{LEACE} remove nuisance carriers and 1D SAE tiling without supervised labels, while candidly bounding where narrow causal steering (\mriOpenSiteHits/\mriSiteCount\ open hits; \citealt{geiger2021causal}), custom test harnesses (\code{conan-io\_\_conan} \trajConanAUROC; \citealt{pan2024training,wang2025openhands}), static wild remedies (\wildRemRealPct\%), and biological model specialization (\code{CellGemma} on \code{E09}/\code{E12}) reach hard operational limits.
-
-\paragraph{Reproducibility.} Every offline result reproduces deterministically on CPU with zero PyTorch imports (\code{scripts/run\_wave4\_offline\_suite.py} in \wFourElapsedSec\,s, \code{scripts/run\_wave5\_offline\_suite.py} in \wFiveElapsedSec\,s, $\le$\wFivePeakRSS\,GB RSS), protected by \archSeventeenManifests/\archSeventeenManifests\ immutable SHA-256 manifests (\archSeventeenFiles\ files), interactive FastAPI Observatory views (\code{scripts/serve\_observatory.py}), and programmatic JSON-to-LaTeX verification (\code{scripts/verify\_latex\_preprint.py}).
+\paragraph{Conclusion.}
+Mechanistic interpretability becomes an actionable engineering discipline when paired with substrate-appropriate compilation, cross-species Platonic alignment, and exact conditional-null falsification. All five primitives and audit gates ship as a standalone zero-PyTorch Python package (\code{platonic\_mri}) verified across \archNineteenManifests/\archNineteenManifests\ immutable SHA-256 manifests (\archNineteenFiles\ files) and reproducible offline on CPU in seconds.

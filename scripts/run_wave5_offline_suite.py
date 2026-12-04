@@ -209,11 +209,18 @@ def main() -> None:
 
     free_out = assert_disk_headroom("wave5_offline_end")
     elapsed = round(time.perf_counter() - t0, 3)
+    master_path = args.out_dir / "wave5_master_summary.json"
+    prev_master = read_json(master_path) if (locked_m17_exists and master_path.is_file()) else {}
+    canon_elapsed = float(prev_master.get("elapsed_seconds", elapsed))
+    canon_mem = prev_master.get("memory_report", mem) if prev_master.get("memory_report") else mem
+
     master = {
         "campaign": "wave5_v5_0_publication_hardening_and_two_paper_suite",
         "seed": int(args.seed),
-        "elapsed_seconds": elapsed,
-        "memory_report": mem,
+        "elapsed_seconds": canon_elapsed,
+        "memory_report": canon_mem,
+        "last_repro_elapsed_seconds": elapsed,
+        "last_repro_memory_report": mem,
         "zero_torch_verified": ("torch" not in sys.modules and "transformers" not in sys.modules),
         "manifest_17_parity_verified": bool(locked_m17_exists),
         "free_disk_start_gib": free_in,
@@ -227,7 +234,7 @@ def main() -> None:
         "wild_cot_headlines": hw,
         "dark_proteome_v2_headlines": hd,
     }
-    save_json(args.out_dir / "wave5_master_summary.json", master)
+    save_json(master_path, master)
 
     assert "torch" not in sys.modules, "torch leaked during Wave 5 offline suite!"
     assert "transformers" not in sys.modules, "transformers leaked during Wave 5 offline suite!"

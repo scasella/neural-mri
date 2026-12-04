@@ -35,6 +35,8 @@ FIGURE_FILES = [
     "fig8_cellgemma_42layer_and_dark_genes.pdf",
     "fig9_multiset_elements_09_12.pdf",
     "fig10_wild_cot_triad_and_dark_v2.pdf",
+    "fig11_orthogonal_crispr_and_bench_kit.pdf",
+    "fig12_within_model_search_and_abort_control.pdf",
 ]
 
 MANUSCRIPT_SPECS: list[dict[str, Any]] = [
@@ -52,7 +54,8 @@ MANUSCRIPT_SPECS: list[dict[str, Any]] = [
         "stem": "ml_geometry_main",
         "bundle": PAPER_DIR / "venue_ml_geometry" / "arxiv_ml_geometry.tar.gz",
         "min_pages": 11,
-        "max_pages": 20,
+        "max_pages": 24,
+        "main_body_max_pages": 9,
     },
     {
         "key": "venue_compbio_cellgemma",
@@ -63,6 +66,15 @@ MANUSCRIPT_SPECS: list[dict[str, Any]] = [
         "max_pages": 20,
     },
 ]
+
+ANONYMOUS_MANUSCRIPT_SPEC: dict[str, Any] = {
+    "key": "venue_ml_geometry_anonymous",
+    "dir": PAPER_DIR / "venue_ml_geometry",
+    "stem": "ml_geometry_anonymous",
+    "min_pages": 11,
+    "max_pages": 24,
+    "main_body_max_pages": 9,
+}
 
 _FIG_PATH_RE = re.compile(r"(?:\.\./)?figures/(fig\d+_[a-z0-9_]+\.pdf)")
 _FIG_NAME_RE = re.compile(r"\b(fig\d+_[a-z0-9_]+\.pdf)\b")
@@ -267,7 +279,7 @@ def roundtrip_compile_bundle(bundle_path: Path = BUNDLE_PATH) -> dict[str, Any]:
 
 
 def package_all_manuscripts() -> list[dict[str, Any]]:
-    """Compile, bundle, and isolated-round-trip verify all available manuscripts."""
+    """Compile all 4 PDFs (including double-blind anonymous) and round-trip verify all 3 arXiv bundles."""
     results: list[dict[str, Any]] = []
     for spec in MANUSCRIPT_SPECS:
         mdir: Path = spec["dir"]
@@ -279,6 +291,11 @@ def package_all_manuscripts() -> list[dict[str, Any]]:
         bnd = build_arxiv_bundle(mdir, bundle, stem=stem)
         rt = roundtrip_compile_bundle(bundle)
         results.append({"key": spec["key"], "compile": comp, "bundle": bnd, "roundtrip": rt})
+    anon_dir: Path = ANONYMOUS_MANUSCRIPT_SPEC["dir"]
+    anon_stem: str = ANONYMOUS_MANUSCRIPT_SPEC["stem"]
+    if (anon_dir / f"{anon_stem}.tex").is_file():
+        comp_a = compile_paper(anon_dir, stem=anon_stem)
+        results.append({"key": ANONYMOUS_MANUSCRIPT_SPEC["key"], "compile": comp_a, "bundle": None, "roundtrip": None})
     return results
 
 
@@ -287,11 +304,14 @@ def main() -> None:
         comp = res["compile"]
         bnd = res["bundle"]
         rt = res["roundtrip"]
-        print(
-            f"[package_arxiv] {res['key']}: {comp['pages']}p ({comp['pdf_bytes']:,}B) | "
-            f"bundle={bnd['bundle_bytes']:,}B ({len(bnd['members'])} flat files) | "
-            f"round-trip PASSED ({rt['pages']}p, 0 undef, 0 overfull > 8pt)"
-        )
+        if bnd is not None and rt is not None:
+            print(
+                f"[package_arxiv] {res['key']}: {comp['pages']}p ({comp['pdf_bytes']:,}B) | "
+                f"bundle={bnd['bundle_bytes']:,}B ({len(bnd['members'])} flat files) | "
+                f"round-trip PASSED ({rt['pages']}p, 0 undef, 0 overfull > 8pt)"
+            )
+        else:
+            print(f"[package_arxiv] {res['key']}: {comp['pages']}p ({comp['pdf_bytes']:,}B) | double-blind PDF compiled")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,109 @@
+{
+  "module": "wave6b_phase2_search_cot_harvest",
+  "seed": 42,
+  "max_new_tokens": 300,
+  "base_temperatures": [
+    0.65,
+    0.65,
+    0.85,
+    1.05,
+    1.2,
+    1.3
+  ],
+  "ground_truth_verification": {
+    "all_verified": true,
+    "n_problems": 90,
+    "n_domains": 9,
+    "per_domain": {
+      "countdown_target_search": 12,
+      "knights_knaves_sat": 12,
+      "grid_detour_routing": 12,
+      "cryptarithm_modular_csp": 12,
+      "precedence_mutex_scheduling": 6,
+      "fault_diagnostic_isolation": 6,
+      "bug_invariant_localization": 10,
+      "network_cut_bottleneck": 10,
+      "state_machine_reachability": 10
+    }
+  },
+  "corpus_audit": {
+    "n_problems_total": 90,
+    "n_raw_candidates_qwen": 625,
+    "n_raw_candidates_granite": 594,
+    "n_main_pairs": 137,
+    "n_main_same_generator_pairs": 137,
+    "same_generator_fraction": 1.0,
+    "split_main_pairs": {
+      "discovery_train": 58,
+      "discovery_val": 24,
+      "optima": 55
+    },
+    "generator_main_pairs": {
+      "granite": 56,
+      "qwen": 81
+    },
+    "main_mean_wc_ratio_pos_over_neg": 0.9678,
+    "n_candidate_pools": 80,
+    "pool_split_counts": {
+      "optima": 33,
+      "discovery_val": 15,
+      "discovery_train": 32
+    },
+    "n_parkinsons_pairs": 54,
+    "n_parkinsons_same_generator_pairs": 54,
+    "parkinsons_mean_wc_ratio_verbose_over_terse": 1.8737,
+    "n_unique_traces_harvested": 429,
+    "total_steps_packed": 4091,
+    "mean_steps_per_trace": 9.54,
+    "est_combined_npz_mb": 30.02,
+    "corpus_sha256": "49f73a3f2fcc30c94e049f9d5795b66c9d1f6893510714c1b28ccfc58bb7a0e6",
+    "pools_sha256": "5aec72b809a8f17a943c1dcd8a9073c462055cacf37bab7d15ff69f74b9451c5"
+  },
+  "models": {
+    "qwen": {
+      "model_key": "qwen",
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "hf_sha": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "target_layer": 20,
+      "n_layers_orig": 36,
+      "hidden_size": 2560,
+      "n_traces": 429,
+      "n_total_steps": 4091,
+      "max_seq_len": 656,
+      "elapsed_seconds": 163.38,
+      "npz_path": "/Users/scasella/Downloads/manifold-anna/artifacts/wave6_search_cot/search_cot_states_qwen.npz",
+      "npz_bytes": 17380322,
+      "npz_mb": 16.575,
+      "npz_sha256": "de98c662baf5be1dd2a340ba202b62cd0b12b376b641c42150aa94ba7d000dd3",
+      "peak_rss_gb": 0.954,
+      "peak_rss_plus_mps_gb": 5.971,
+      "free_disk_before_gib": 34.419,
+      "free_disk_after_gib": 34.417
+    },
+    "granite": {
+      "model_key": "granite",
+      "model_id": "ibm-granite/granite-3.1-2b-instruct",
+      "hf_sha": "bbc2aed595bd38bd770263dc3ab831db9794441d",
+      "target_layer": 22,
+      "n_layers_orig": 40,
+      "hidden_size": 2048,
+      "n_traces": 429,
+      "n_total_steps": 4091,
+      "max_seq_len": 715,
+      "elapsed_seconds": 119.99,
+      "npz_path": "/Users/scasella/Downloads/manifold-anna/artifacts/wave6_search_cot/search_cot_states_granite.npz",
+      "npz_bytes": 13985249,
+      "npz_mb": 13.337,
+      "npz_sha256": "e63ef94e9fe72bea17933557892d523dbfce622df675f47ff6cac3b1135eb5c6",
+      "peak_rss_gb": 0.7502,
+      "peak_rss_plus_mps_gb": 3.7493,
+      "free_disk_before_gib": 34.444,
+      "free_disk_after_gib": 34.406
+    }
+  },
+  "total_npz_mb": 29.912,
+  "within_npz_budget_35mb": true,
+  "free_disk_final_gib": 34.409,
+  "archives_18_entry": true,
+  "archives_18_exit": true
+}

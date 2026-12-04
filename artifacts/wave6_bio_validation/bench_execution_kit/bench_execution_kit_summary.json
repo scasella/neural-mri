@@ -1,0 +1,160 @@
+{
+  "module": "wave6a_phase3_bench_execution_kit",
+  "seed": 42,
+  "zero_torch_verified": true,
+  "assembly": "GRCh38",
+  "sgrna_kit": {
+    "n_target_genes": 18,
+    "target_genes": [
+      "C19ORF53",
+      "C19ORF85",
+      "C19ORF33",
+      "C9ORF78",
+      "TMEM14C",
+      "TMEM223",
+      "TMEM258",
+      "NDUFS8",
+      "ATP5F1A",
+      "TMEM106B",
+      "TMEM38B",
+      "ATP6V1A",
+      "LAMP1",
+      "SF3B1",
+      "TMEM140",
+      "FAM177B",
+      "C4ORF51",
+      "C6ORF226"
+    ],
+    "n_non_targeting_controls": 2,
+    "n_oligos_total": 38,
+    "min_intragene_tss_spacing_bp": 20,
+    "n_in_optimal_25_to_150_window": 36,
+    "zero_tttt_verified": true,
+    "zero_bstxi_blpi_verified": true,
+    "unique_12bp_seeds_verified": true
+  },
+  "rt_qpcr_kit": {
+    "n_primer_pairs": 34,
+    "n_exon_junction_spanning": 32,
+    "n_single_exon_dnase_flagged": 2,
+    "single_exon_genes": [
+      "C6ORF226",
+      "TMEM158"
+    ],
+    "tm_method": "SantaLucia_1998_unified_NN_50mM_Na_250nM_oligo",
+    "tm_range_c": [
+      58.64,
+      60.47
+    ],
+    "max_delta_tm_c": 0.43,
+    "amplicon_range_bp": [
+      77,
+      163
+    ]
+  },
+  "plate_maps": {
+    "protocol1_gpnmb_flow_96well": {
+      "total_wells": 96,
+      "moat_wells": 36,
+      "assay_wells": 60,
+      "n_arms": 13
+    },
+    "protocol2a_seahorse_xfe96": {
+      "total_wells": 96,
+      "corner_background_wells": 4,
+      "assay_wells": 92,
+      "n_sgrnas": 22
+    },
+    "protocol2b_lysotracker_96well": {
+      "total_wells": 96,
+      "moat_wells": 36,
+      "assay_wells": 60,
+      "conditions": [
+        "Bafilomycin_A1_50nM",
+        "Basal",
+        "Torin1_250nM"
+      ]
+    }
+  },
+  "gate_engine_verification": {
+    "n_fixtures_total": 7,
+    "n_fixtures_passed": 7,
+    "all_exact_match": true,
+    "checks": [
+      {
+        "fixture": "synthetic_pass_protocol1",
+        "actual_verdict": "PASS_PULMONARY_SHIELD_CONFIRMED",
+        "expected_verdict": "PASS_PULMONARY_SHIELD_CONFIRMED",
+        "passed": true
+      },
+      {
+        "fixture": "synthetic_pass_protocol2a",
+        "actual_verdict": "PASS_ALL_NOMINATIONS_CONFIRMED",
+        "expected_verdict": "PASS_ALL_NOMINATIONS_CONFIRMED",
+        "passed": true
+      },
+      {
+        "fixture": "synthetic_pass_protocol2b",
+        "actual_verdict": "PASS_ALL_NOMINATIONS_CONFIRMED",
+        "expected_verdict": "PASS_ALL_NOMINATIONS_CONFIRMED",
+        "passed": true
+      },
+      {
+        "fixture": "synthetic_null_falsified_protocol1",
+        "actual_verdict": "FALSIFIED_SHIELD_REJECTED",
+        "expected_verdict": "FALSIFIED_SHIELD_REJECTED",
+        "passed": true
+      },
+      {
+        "fixture": "synthetic_null_falsified_protocol2a",
+        "actual_verdict": "FALSIFIED_MANIFOLD_FALSE_POSITIVE",
+        "expected_verdict": "FALSIFIED_MANIFOLD_FALSE_POSITIVE",
+        "passed": true
+      },
+      {
+        "fixture": "synthetic_null_falsified_protocol2b",
+        "actual_verdict": "FALSIFIED_MANIFOLD_FALSE_POSITIVE",
+        "expected_verdict": "FALSIFIED_MANIFOLD_FALSE_POSITIVE",
+        "passed": true
+      },
+      {
+        "fixture": "synthetic_gs9973_hazard_inversion_protocol1",
+        "actual_verdict": "FALSIFIED_GS9973_HAZARD_INVERSION",
+        "expected_verdict": "FALSIFIED_GS9973_HAZARD_INVERSION",
+        "passed": true
+      }
+    ]
+  },
+  "files_written": {
+    "protocol2_crispri_sgrna_oligos.csv": {
+      "path": "artifacts/wave6_bio_validation/bench_execution_kit/protocol2_crispri_sgrna_oligos.csv",
+      "rows": 38,
+      "bytes": 13870,
+      "sha256": "a4c32357fa42f8f034ebdfa9d994fe4c5cc10986f5a2c11f28cf9a0a4892f68f"
+    },
+    "protocols_1_2_rt_qpcr_primers.csv": {
+      "path": "artifacts/wave6_bio_validation/bench_execution_kit/protocols_1_2_rt_qpcr_primers.csv",
+      "rows": 34,
+      "bytes": 9336,
+      "sha256": "9de032e01be66f88b90557b2dca9e44957483cd445e583c8252466f6b0455707"
+    },
+    "protocol1_gpnmb_flow_96well_map.csv": {
+      "path": "artifacts/wave6_bio_validation/bench_execution_kit/protocol1_gpnmb_flow_96well_map.csv",
+      "rows": 96,
+      "bytes": 6152,
+      "sha256": "4c51f9a50fa33cdfbf7920f020e0f4875197119d03baaa65f11e3b76d145a5f6"
+    },
+    "protocol2a_seahorse_xfe96_map.csv": {
+      "path": "artifacts/wave6_bio_validation/bench_execution_kit/protocol2a_seahorse_xfe96_map.csv",
+      "rows": 96,
+      "bytes": 5904,
+      "sha256": "ddd5a4a55c66fe53ef50aa67111a4b7fbe6329a7146bf123d8560f00c2332f6b"
+    },
+    "protocol2b_lysotracker_96well_map.csv": {
+      "path": "artifacts/wave6_bio_validation/bench_execution_kit/protocol2b_lysotracker_96well_map.csv",
+      "rows": 96,
+      "bytes": 7582,
+      "sha256": "81ce7c5ca341826fff0c25c15018f3bc76718865263b85b4178271859b22abbc"
+    }
+  }
+}

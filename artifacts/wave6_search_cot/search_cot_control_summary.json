@@ -1,0 +1,4588 @@
+{
+  "module": "wave6b_phase3_search_cot_control",
+  "version": "v5.2",
+  "seed": 42,
+  "zero_torch_verified": true,
+  "cohort_invariants": {
+    "same_generator_fraction_main": 1.0,
+    "same_generator_fraction_parkinsons": 1.0,
+    "zero_answer_leakage_verified": true,
+    "n_unique_traces": 429,
+    "n_train_pairs": 58,
+    "n_val_pairs": 24,
+    "n_optima_pairs": 55,
+    "n_optima_qwen_pairs": 32,
+    "n_optima_granite_pairs": 23,
+    "n_parkinsons_pairs": 54,
+    "n_candidate_pools_total": 80,
+    "n_optima_pools": 33,
+    "n_optima_pools_qwen": 19,
+    "n_optima_pools_granite": 14,
+    "mean_steps_per_trace": 9.54,
+    "min_steps": 5,
+    "max_steps": 16
+  },
+  "part1_conditional_null_gate5": {
+    "n_traces": 429,
+    "n_parkinsons_pairs": 54,
+    "leace_8confound_names": [
+      "log_words_prefix",
+      "n_steps_prefix",
+      "politeness_prefix",
+      "hedging_prefix",
+      "bullets_prefix",
+      "mean_tok_entropy_prefix",
+      "mean_sent_logprob_prefix",
+      "trigram_repeat_rate_prefix"
+    ],
+    "leace_qwen_max_cov_residual": 3.42e-15,
+    "leace_granite_max_cov_residual": 5.97e-16,
+    "leace_max_cov_lt_1e14": true,
+    "full_trace": {
+      "raw_allpairs_r_vs_steps": 0.7712,
+      "raw_allpairs_r_vs_logwords": 0.3887,
+      "raw_allpairs_parkinsons": {
+        "n_pairs": 54,
+        "win_rate": 0.9444,
+        "ci95": [
+          0.8704,
+          1.0
+        ],
+        "p_wilcoxon": 3.077e-10,
+        "p_binom": 1.459e-12,
+        "abs_dev_from_50": 0.4444
+      },
+      "raw_adj_r_vs_steps": 0.357,
+      "raw_adj_r_vs_logwords": 0.1432,
+      "raw_adj_parkinsons": {
+        "n_pairs": 54,
+        "win_rate": 0.7222,
+        "ci95": [
+          0.6106,
+          0.8333
+        ],
+        "p_wilcoxon": 0.0002645,
+        "p_binom": 0.0007481,
+        "abs_dev_from_50": 0.2222
+      },
+      "naive_1_over_m_s7_r_vs_steps": -0.585,
+      "naive_1_over_m_s7_r_vs_logwords": -0.4267,
+      "naive_1_over_m_s7_parkinsons": {
+        "n_pairs": 54,
+        "win_rate": 0.1481,
+        "ci95": [
+          0.0556,
+          0.2407
+        ],
+        "p_wilcoxon": 1.0,
+        "p_binom": 1.0,
+        "abs_dev_from_50": 0.3519
+      },
+      "clean_s7_leace_r_vs_steps": -0.0937,
+      "clean_s7_leace_r_vs_logwords": -0.1357,
+      "clean_s7_leace_parkinsons": {
+        "n_pairs": 54,
+        "win_rate": 0.4259,
+        "ci95": [
+          0.2963,
+          0.5741
+        ],
+        "p_wilcoxon": 0.9477,
+        "p_binom": 0.8898,
+        "abs_dev_from_50": 0.0741
+      },
+      "brownian_leace_r_vs_steps": -0.157,
+      "brownian_leace_r_vs_logwords": -0.1239,
+      "brownian_leace_parkinsons": {
+        "n_pairs": 54,
+        "win_rate": 0.3889,
+        "ci95": [
+          0.2593,
+          0.5185
+        ],
+        "p_wilcoxon": 0.987,
+        "p_binom": 0.962,
+        "abs_dev_from_50": 0.1111
+      }
+    },
+    "prefix_tau_050": {
+      "raw_allpairs_r_vs_steps": 0.7649,
+      "raw_allpairs_r_vs_logwords": 0.4105,
+      "raw_allpairs_parkinsons": {
+        "n_pairs": 54,
+        "win_rate": 0.8704,
+        "ci95": [
+          0.7778,
+          0.9444
+        ],
+        "p_wilcoxon": 5.28e-09,
+        "p_binom": 1.146e-08,
+        "abs_dev_from_50": 0.3704
+      },
+      "naive_1_over_m_s7_r_vs_steps": -0.644,
+      "naive_1_over_m_s7_r_vs_logwords": -0.4219,
+      "naive_1_over_m_s7_parkinsons": {
+        "n_pairs": 54,
+        "win_rate": 0.0926,
+        "ci95": [
+          0.0185,
+          0.1667
+        ],
+        "p_wilcoxon": 1.0,
+        "p_binom": 1.0,
+        "abs_dev_from_50": 0.4074
+      },
+      "clean_s7_leace_r_vs_steps": -0.1914,
+      "clean_s7_leace_r_vs_logwords": -0.2065,
+      "clean_s7_leace_parkinsons": {
+        "n_pairs": 54,
+        "win_rate": 0.4074,
+        "ci95": [
+          0.2593,
+          0.537
+        ],
+        "p_wilcoxon": 0.9827,
+        "p_binom": 0.9332,
+        "abs_dev_from_50": 0.0926
+      },
+      "brownian_leace_r_vs_steps": -0.1001,
+      "brownian_leace_r_vs_logwords": -0.1434,
+      "brownian_leace_parkinsons": {
+        "n_pairs": 54,
+        "win_rate": 0.4259,
+        "ci95": [
+          0.2963,
+          0.5741
+        ],
+        "p_wilcoxon": 0.9083,
+        "p_binom": 0.8898,
+        "abs_dev_from_50": 0.0741
+      }
+    },
+    "feature_leace_tau50_max_cov": 1.01e-16
+  },
+  "part2_within_model_search_topology": {
+    "cca_swap_invariance_error": 0.0,
+    "cca_train_canon_corrs": [
+      0.9967,
+      0.9939,
+      0.9959,
+      0.9918,
+      0.9924,
+      0.9919,
+      0.9946,
+      0.987
+    ],
+    "top2_train_conserved_planes": [
+      1,
+      7
+    ],
+    "optima_bivector_conservation_full": {
+      "n_trajectories": 110,
+      "n_permutations": 1000,
+      "s7_conservation": {
+        "mean_r_qg": 0.5308,
+        "median_r_qg": 0.5463,
+        "top_plane_name": "cca_5^cca_6",
+        "top_plane_r_qg": 0.7455,
+        "scramble_null_mean_r": -0.0003,
+        "scramble_z": 14.12,
+        "scramble_p": 0.000999,
+        "planes_p_lt_005": 27,
+        "planes_p_lt_001": 26
+      },
+      "op0_fixed_endpoint_conservation": {
+        "max_endpoint_error": 3.55e-15,
+        "mean_r_qg": 0.5248,
+        "median_r_qg": 0.5788,
+        "top_plane_name": "cca_5^cca_6",
+        "top_plane_r_qg": 0.7524,
+        "scramble_null_mean_r": -0.0003,
+        "scramble_z": 15.46,
+        "scramble_p": 0.000999,
+        "planes_p_lt_005": 25,
+        "planes_p_lt_001": 25
+      }
+    },
+    "optima_bivector_conservation_prefix50": {
+      "n_trajectories": 110,
+      "n_permutations": 1000,
+      "s7_conservation": {
+        "mean_r_qg": 0.498,
+        "median_r_qg": 0.5204,
+        "top_plane_name": "cca_6^cca_8",
+        "top_plane_r_qg": 0.7388,
+        "scramble_null_mean_r": -0.0005,
+        "scramble_z": 10.11,
+        "scramble_p": 0.000999,
+        "planes_p_lt_005": 27,
+        "planes_p_lt_001": 25
+      },
+      "op0_fixed_endpoint_conservation": {
+        "max_endpoint_error": 2.66e-15,
+        "mean_r_qg": 0.496,
+        "median_r_qg": 0.5064,
+        "top_plane_name": "cca_1^cca_3",
+        "top_plane_r_qg": 0.7353,
+        "scramble_null_mean_r": -0.002,
+        "scramble_z": 10.62,
+        "scramble_p": 0.000999,
+        "planes_p_lt_005": 27,
+        "planes_p_lt_001": 27
+      }
+    },
+    "baselines_and_laws": {
+      "adversarial_tfidf_full": {
+        "vocab_size": 1396,
+        "best_C": 0.05,
+        "train_cv_wr": 0.569,
+        "discovery_val": {
+          "n_pairs": 24,
+          "win_rate": 0.3333,
+          "ci95": [
+            0.1667,
+            0.5417
+          ],
+          "p_wilcoxon": 0.8797,
+          "p_binom": 0.968,
+          "abs_dev_from_50": 0.1667
+        },
+        "optima": {
+          "n_pairs": 55,
+          "win_rate": 0.4727,
+          "ci95": [
+            0.3455,
+            0.6
+          ],
+          "p_wilcoxon": 0.6835,
+          "p_binom": 0.705,
+          "abs_dev_from_50": 0.0273
+        },
+        "optima_both_completed": {
+          "n_pairs": 36,
+          "win_rate": 0.4167,
+          "ci95": [
+            0.25,
+            0.5833
+          ],
+          "p_wilcoxon": 0.8868,
+          "p_binom": 0.8785,
+          "abs_dev_from_50": 0.0833
+        },
+        "optima_qwen_only": {
+          "n_pairs": 32,
+          "win_rate": 0.5,
+          "ci95": [
+            0.3125,
+            0.6875
+          ],
+          "p_wilcoxon": 0.511,
+          "p_binom": 0.57,
+          "abs_dev_from_50": 0.0
+        },
+        "optima_granite_only": {
+          "n_pairs": 23,
+          "win_rate": 0.4348,
+          "ci95": [
+            0.2174,
+            0.6087
+          ],
+          "p_wilcoxon": 0.795,
+          "p_binom": 0.7976,
+          "abs_dev_from_50": 0.0652
+        },
+        "heldout_val_plus_optima": {
+          "n_pairs": 79,
+          "win_rate": 0.4304,
+          "ci95": [
+            0.3165,
+            0.5316
+          ],
+          "p_wilcoxon": 0.8695,
+          "p_binom": 0.9117,
+          "abs_dev_from_50": 0.0696
+        },
+        "parkinsons": {
+          "n_pairs": 54,
+          "win_rate": 0.4444,
+          "ci95": [
+            0.3148,
+            0.5741
+          ],
+          "p_wilcoxon": 0.6619,
+          "p_binom": 0.8296,
+          "abs_dev_from_50": 0.0556
+        }
+      },
+      "adversarial_tfidf_prefix50": {
+        "vocab_size": 901,
+        "best_C": 0.2,
+        "train_cv_wr": 0.5517,
+        "discovery_val": {
+          "n_pairs": 24,
+          "win_rate": 0.5417,
+          "ci95": [
+            0.3333,
+            0.75
+          ],
+          "p_wilcoxon": 0.4498,
+          "p_binom": 0.4194,
+          "abs_dev_from_50": 0.0417
+        },
+        "optima": {
+          "n_pairs": 55,
+          "win_rate": 0.4364,
+          "ci95": [
+            0.3091,
+            0.5636
+          ],
+          "p_wilcoxon": 0.9179,
+          "p_binom": 0.8597,
+          "abs_dev_from_50": 0.0636
+        },
+        "optima_both_completed": {
+          "n_pairs": 36,
+          "win_rate": 0.3889,
+          "ci95": [
+            0.25,
+            0.5556
+          ],
+          "p_wilcoxon": 0.9641,
+          "p_binom": 0.9338,
+          "abs_dev_from_50": 0.1111
+        },
+        "optima_qwen_only": {
+          "n_pairs": 32,
+          "win_rate": 0.4375,
+          "ci95": [
+            0.25,
+            0.625
+          ],
+          "p_wilcoxon": 0.8916,
+          "p_binom": 0.8115,
+          "abs_dev_from_50": 0.0625
+        },
+        "optima_granite_only": {
+          "n_pairs": 23,
+          "win_rate": 0.4348,
+          "ci95": [
+            0.2174,
+            0.6522
+          ],
+          "p_wilcoxon": 0.7774,
+          "p_binom": 0.7976,
+          "abs_dev_from_50": 0.0652
+        },
+        "heldout_val_plus_optima": {
+          "n_pairs": 79,
+          "win_rate": 0.4684,
+          "ci95": [
+            0.3668,
+            0.5823
+          ],
+          "p_wilcoxon": 0.8685,
+          "p_binom": 0.7501,
+          "abs_dev_from_50": 0.0316
+        },
+        "parkinsons": {
+          "n_pairs": 54,
+          "win_rate": 0.5185,
+          "ci95": [
+            0.3889,
+            0.6667
+          ],
+          "p_wilcoxon": 0.2334,
+          "p_binom": 0.446,
+          "abs_dev_from_50": 0.0185
+        }
+      },
+      "surface_8confound_baseline": {
+        "name": "surface_8confound_full_baseline",
+        "n_weights": 8,
+        "feature_names": [
+          "log_words_prefix",
+          "n_steps_prefix",
+          "politeness_prefix",
+          "hedging_prefix",
+          "bullets_prefix",
+          "mean_tok_entropy_prefix",
+          "mean_sent_logprob_prefix",
+          "trigram_repeat_rate_prefix"
+        ],
+        "C_consensus": 0.05,
+        "train_cv_wr_consensus": 0.6552,
+        "train_cv_wr_qwen": 0.6724,
+        "train_cv_wr_granite": 0.5862,
+        "weights_consensus": [
+          -0.101,
+          -0.4167,
+          -0.1226,
+          -0.1762,
+          -0.3305,
+          0.2545,
+          -0.3099,
+          -0.0029
+        ],
+        "weights_qwen": [
+          -0.1125,
+          -0.6114,
+          -0.1933,
+          -0.2264,
+          -0.4599,
+          0.2894,
+          -0.4923,
+          0.0254
+        ],
+        "weights_granite": [
+          -0.0049,
+          -0.0163,
+          -0.0023,
+          -0.0103,
+          -0.0153,
+          0.0078,
+          -0.0015,
+          -0.0036
+        ],
+        "independent_weight_sign_agreement": "7/8",
+        "independent_weight_cosine": 0.8646,
+        "splits": {
+          "discovery_val": {
+            "consensus": {
+              "n_pairs": 24,
+              "win_rate": 0.6667,
+              "ci95": [
+                0.4583,
+                0.8333
+              ],
+              "p_wilcoxon": 0.1514,
+              "p_binom": 0.07579,
+              "abs_dev_from_50": 0.1667
+            },
+            "q_to_q": {
+              "n_pairs": 24,
+              "win_rate": 0.6667,
+              "ci95": [
+                0.4583,
+                0.875
+              ],
+              "p_wilcoxon": 0.08899,
+              "p_binom": 0.07579,
+              "abs_dev_from_50": 0.1667
+            },
+            "g_to_g": {
+              "n_pairs": 24,
+              "win_rate": 0.5,
+              "ci95": [
+                0.2917,
+                0.7083
+              ],
+              "p_wilcoxon": 0.5056,
+              "p_binom": 0.5806,
+              "abs_dev_from_50": 0.0
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 24,
+              "win_rate": 0.5833,
+              "ci95": [
+                0.375,
+                0.75
+              ],
+              "p_wilcoxon": 0.5056,
+              "p_binom": 0.2706,
+              "abs_dev_from_50": 0.0833
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 24,
+              "win_rate": 0.5833,
+              "ci95": [
+                0.375,
+                0.7917
+              ],
+              "p_wilcoxon": 0.1583,
+              "p_binom": 0.2706,
+              "abs_dev_from_50": 0.0833
+            }
+          },
+          "optima": {
+            "consensus": {
+              "n_pairs": 55,
+              "win_rate": 0.6182,
+              "ci95": [
+                0.4909,
+                0.7455
+              ],
+              "p_wilcoxon": 0.002847,
+              "p_binom": 0.05239,
+              "abs_dev_from_50": 0.1182
+            },
+            "q_to_q": {
+              "n_pairs": 55,
+              "win_rate": 0.7273,
+              "ci95": [
+                0.6,
+                0.8364
+              ],
+              "p_wilcoxon": 0.0004401,
+              "p_binom": 0.0005079,
+              "abs_dev_from_50": 0.2273
+            },
+            "g_to_g": {
+              "n_pairs": 55,
+              "win_rate": 0.6,
+              "ci95": [
+                0.4727,
+                0.7273
+              ],
+              "p_wilcoxon": 0.015,
+              "p_binom": 0.0885,
+              "abs_dev_from_50": 0.1
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 55,
+              "win_rate": 0.5818,
+              "ci95": [
+                0.4545,
+                0.7091
+              ],
+              "p_wilcoxon": 0.05203,
+              "p_binom": 0.1403,
+              "abs_dev_from_50": 0.0818
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 55,
+              "win_rate": 0.6909,
+              "ci95": [
+                0.5818,
+                0.8182
+              ],
+              "p_wilcoxon": 0.0002783,
+              "p_binom": 0.003228,
+              "abs_dev_from_50": 0.1909
+            }
+          },
+          "optima_both_completed": {
+            "consensus": {
+              "n_pairs": 36,
+              "win_rate": 0.4722,
+              "ci95": [
+                0.3056,
+                0.6389
+              ],
+              "p_wilcoxon": 0.2301,
+              "p_binom": 0.6911,
+              "abs_dev_from_50": 0.0278
+            },
+            "q_to_q": {
+              "n_pairs": 36,
+              "win_rate": 0.6389,
+              "ci95": [
+                0.5,
+                0.7785
+              ],
+              "p_wilcoxon": 0.06949,
+              "p_binom": 0.06625,
+              "abs_dev_from_50": 0.1389
+            },
+            "g_to_g": {
+              "n_pairs": 36,
+              "win_rate": 0.4722,
+              "ci95": [
+                0.3056,
+                0.6389
+              ],
+              "p_wilcoxon": 0.5769,
+              "p_binom": 0.6911,
+              "abs_dev_from_50": 0.0278
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 36,
+              "win_rate": 0.4444,
+              "ci95": [
+                0.2778,
+                0.6111
+              ],
+              "p_wilcoxon": 0.671,
+              "p_binom": 0.7975,
+              "abs_dev_from_50": 0.0556
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 36,
+              "win_rate": 0.5833,
+              "ci95": [
+                0.4167,
+                0.7229
+              ],
+              "p_wilcoxon": 0.05758,
+              "p_binom": 0.2025,
+              "abs_dev_from_50": 0.0833
+            }
+          },
+          "optima_qwen_only": {
+            "consensus": {
+              "n_pairs": 32,
+              "win_rate": 0.6562,
+              "ci95": [
+                0.5,
+                0.8125
+              ],
+              "p_wilcoxon": 0.0133,
+              "p_binom": 0.05509,
+              "abs_dev_from_50": 0.1562
+            },
+            "q_to_q": {
+              "n_pairs": 32,
+              "win_rate": 0.75,
+              "ci95": [
+                0.5938,
+                0.875
+              ],
+              "p_wilcoxon": 0.003447,
+              "p_binom": 0.0035,
+              "abs_dev_from_50": 0.25
+            },
+            "g_to_g": {
+              "n_pairs": 32,
+              "win_rate": 0.625,
+              "ci95": [
+                0.4688,
+                0.7812
+              ],
+              "p_wilcoxon": 0.0227,
+              "p_binom": 0.1077,
+              "abs_dev_from_50": 0.125
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 32,
+              "win_rate": 0.5938,
+              "ci95": [
+                0.4367,
+                0.75
+              ],
+              "p_wilcoxon": 0.1156,
+              "p_binom": 0.1885,
+              "abs_dev_from_50": 0.0938
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 32,
+              "win_rate": 0.7188,
+              "ci95": [
+                0.5625,
+                0.875
+              ],
+              "p_wilcoxon": 0.003667,
+              "p_binom": 0.01003,
+              "abs_dev_from_50": 0.2188
+            }
+          },
+          "optima_granite_only": {
+            "consensus": {
+              "n_pairs": 23,
+              "win_rate": 0.5652,
+              "ci95": [
+                0.3478,
+                0.7826
+              ],
+              "p_wilcoxon": 0.04899,
+              "p_binom": 0.3388,
+              "abs_dev_from_50": 0.0652
+            },
+            "q_to_q": {
+              "n_pairs": 23,
+              "win_rate": 0.6957,
+              "ci95": [
+                0.5207,
+                0.8696
+              ],
+              "p_wilcoxon": 0.02076,
+              "p_binom": 0.04657,
+              "abs_dev_from_50": 0.1957
+            },
+            "g_to_g": {
+              "n_pairs": 23,
+              "win_rate": 0.5652,
+              "ci95": [
+                0.3478,
+                0.7391
+              ],
+              "p_wilcoxon": 0.205,
+              "p_binom": 0.3388,
+              "abs_dev_from_50": 0.0652
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 23,
+              "win_rate": 0.5652,
+              "ci95": [
+                0.3478,
+                0.7826
+              ],
+              "p_wilcoxon": 0.1573,
+              "p_binom": 0.3388,
+              "abs_dev_from_50": 0.0652
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 23,
+              "win_rate": 0.6522,
+              "ci95": [
+                0.4783,
+                0.8261
+              ],
+              "p_wilcoxon": 0.01069,
+              "p_binom": 0.105,
+              "abs_dev_from_50": 0.1522
+            }
+          },
+          "heldout_val_plus_optima": {
+            "consensus": {
+              "n_pairs": 79,
+              "win_rate": 0.6329,
+              "ci95": [
+                0.519,
+                0.7342
+              ],
+              "p_wilcoxon": 0.002837,
+              "p_binom": 0.01191,
+              "abs_dev_from_50": 0.1329
+            },
+            "q_to_q": {
+              "n_pairs": 79,
+              "win_rate": 0.7089,
+              "ci95": [
+                0.6076,
+                0.8101
+              ],
+              "p_wilcoxon": 0.0002511,
+              "p_binom": 0.0001318,
+              "abs_dev_from_50": 0.2089
+            },
+            "g_to_g": {
+              "n_pairs": 79,
+              "win_rate": 0.5696,
+              "ci95": [
+                0.4557,
+                0.6709
+              ],
+              "p_wilcoxon": 0.02801,
+              "p_binom": 0.1302,
+              "abs_dev_from_50": 0.0696
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 79,
+              "win_rate": 0.5823,
+              "ci95": [
+                0.481,
+                0.6835
+              ],
+              "p_wilcoxon": 0.09514,
+              "p_binom": 0.08831,
+              "abs_dev_from_50": 0.0823
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 79,
+              "win_rate": 0.6582,
+              "ci95": [
+                0.5566,
+                0.7595
+              ],
+              "p_wilcoxon": 0.000275,
+              "p_binom": 0.003277,
+              "abs_dev_from_50": 0.1582
+            }
+          },
+          "parkinsons": {
+            "consensus": {
+              "n_pairs": 54,
+              "win_rate": 0.0556,
+              "ci95": [
+                0.0,
+                0.1296
+              ],
+              "p_wilcoxon": 1.0,
+              "p_binom": 1.0,
+              "abs_dev_from_50": 0.4444
+            },
+            "q_to_q": {
+              "n_pairs": 54,
+              "win_rate": 0.0926,
+              "ci95": [
+                0.0185,
+                0.1852
+              ],
+              "p_wilcoxon": 1.0,
+              "p_binom": 1.0,
+              "abs_dev_from_50": 0.4074
+            },
+            "g_to_g": {
+              "n_pairs": 54,
+              "win_rate": 0.037,
+              "ci95": [
+                0.0,
+                0.0926
+              ],
+              "p_wilcoxon": 1.0,
+              "p_binom": 1.0,
+              "abs_dev_from_50": 0.463
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 54,
+              "win_rate": 0.037,
+              "ci95": [
+                0.0,
+                0.0926
+              ],
+              "p_wilcoxon": 1.0,
+              "p_binom": 1.0,
+              "abs_dev_from_50": 0.463
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 54,
+              "win_rate": 0.037,
+              "ci95": [
+                0.0,
+                0.0926
+              ],
+              "p_wilcoxon": 1.0,
+              "p_binom": 1.0,
+              "abs_dev_from_50": 0.463
+            }
+          }
+        }
+      },
+      "platonic_endpoint_qT_8wt": {
+        "name": "platonic_endpoint_qT_8wt",
+        "n_weights": 8,
+        "feature_names": [
+          "end_cca_1",
+          "end_cca_2",
+          "end_cca_3",
+          "end_cca_4",
+          "end_cca_5",
+          "end_cca_6",
+          "end_cca_7",
+          "end_cca_8"
+        ],
+        "C_consensus": 0.02,
+        "train_cv_wr_consensus": 0.8793,
+        "train_cv_wr_qwen": 0.8448,
+        "train_cv_wr_granite": 0.8793,
+        "weights_consensus": [
+          0.3723,
+          -0.0203,
+          0.1308,
+          -0.2496,
+          -0.2027,
+          -0.1096,
+          0.2621,
+          0.0268
+        ],
+        "weights_qwen": [
+          0.0466,
+          -0.0065,
+          0.0124,
+          -0.0243,
+          -0.0314,
+          -0.0144,
+          0.0373,
+          -0.0011
+        ],
+        "weights_granite": [
+          0.5976,
+          -0.0365,
+          0.1726,
+          -0.385,
+          -0.2404,
+          -0.1722,
+          0.2962,
+          0.0669
+        ],
+        "independent_weight_sign_agreement": "7/8",
+        "independent_weight_cosine": 0.9615,
+        "splits": {
+          "discovery_val": {
+            "consensus": {
+              "n_pairs": 24,
+              "win_rate": 0.5833,
+              "ci95": [
+                0.375,
+                0.7917
+              ],
+              "p_wilcoxon": 0.02124,
+              "p_binom": 0.2706,
+              "abs_dev_from_50": 0.0833
+            },
+            "q_to_q": {
+              "n_pairs": 24,
+              "win_rate": 0.6667,
+              "ci95": [
+                0.4583,
+                0.8333
+              ],
+              "p_wilcoxon": 0.01832,
+              "p_binom": 0.07579,
+              "abs_dev_from_50": 0.1667
+            },
+            "g_to_g": {
+              "n_pairs": 24,
+              "win_rate": 0.6667,
+              "ci95": [
+                0.499,
+                0.8333
+              ],
+              "p_wilcoxon": 0.01574,
+              "p_binom": 0.07579,
+              "abs_dev_from_50": 0.1667
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 24,
+              "win_rate": 0.625,
+              "ci95": [
+                0.4167,
+                0.7917
+              ],
+              "p_wilcoxon": 0.01832,
+              "p_binom": 0.1537,
+              "abs_dev_from_50": 0.125
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 24,
+              "win_rate": 0.625,
+              "ci95": [
+                0.4167,
+                0.7917
+              ],
+              "p_wilcoxon": 0.01974,
+              "p_binom": 0.1537,
+              "abs_dev_from_50": 0.125
+            }
+          },
+          "optima": {
+            "consensus": {
+              "n_pairs": 55,
+              "win_rate": 0.6182,
+              "ci95": [
+                0.4909,
+                0.7455
+              ],
+              "p_wilcoxon": 0.02088,
+              "p_binom": 0.05239,
+              "abs_dev_from_50": 0.1182
+            },
+            "q_to_q": {
+              "n_pairs": 55,
+              "win_rate": 0.5818,
+              "ci95": [
+                0.4545,
+                0.7091
+              ],
+              "p_wilcoxon": 0.03716,
+              "p_binom": 0.1403,
+              "abs_dev_from_50": 0.0818
+            },
+            "g_to_g": {
+              "n_pairs": 55,
+              "win_rate": 0.6909,
+              "ci95": [
+                0.5636,
+                0.8
+              ],
+              "p_wilcoxon": 0.005053,
+              "p_binom": 0.003228,
+              "abs_dev_from_50": 0.1909
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 55,
+              "win_rate": 0.6364,
+              "ci95": [
+                0.5091,
+                0.7636
+              ],
+              "p_wilcoxon": 0.007212,
+              "p_binom": 0.02903,
+              "abs_dev_from_50": 0.1364
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 55,
+              "win_rate": 0.6,
+              "ci95": [
+                0.4727,
+                0.7273
+              ],
+              "p_wilcoxon": 0.0469,
+              "p_binom": 0.0885,
+              "abs_dev_from_50": 0.1
+            }
+          },
+          "optima_both_completed": {
+            "consensus": {
+              "n_pairs": 36,
+              "win_rate": 0.4444,
+              "ci95": [
+                0.2778,
+                0.6111
+              ],
+              "p_wilcoxon": 0.904,
+              "p_binom": 0.7975,
+              "abs_dev_from_50": 0.0556
+            },
+            "q_to_q": {
+              "n_pairs": 36,
+              "win_rate": 0.3889,
+              "ci95": [
+                0.2222,
+                0.5556
+              ],
+              "p_wilcoxon": 0.9654,
+              "p_binom": 0.9338,
+              "abs_dev_from_50": 0.1111
+            },
+            "g_to_g": {
+              "n_pairs": 36,
+              "win_rate": 0.5278,
+              "ci95": [
+                0.3611,
+                0.6944
+              ],
+              "p_wilcoxon": 0.7199,
+              "p_binom": 0.434,
+              "abs_dev_from_50": 0.0278
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 36,
+              "win_rate": 0.4444,
+              "ci95": [
+                0.2778,
+                0.6111
+              ],
+              "p_wilcoxon": 0.7652,
+              "p_binom": 0.7975,
+              "abs_dev_from_50": 0.0556
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 36,
+              "win_rate": 0.4167,
+              "ci95": [
+                0.25,
+                0.5833
+              ],
+              "p_wilcoxon": 0.9654,
+              "p_binom": 0.8785,
+              "abs_dev_from_50": 0.0833
+            }
+          },
+          "optima_qwen_only": {
+            "consensus": {
+              "n_pairs": 32,
+              "win_rate": 0.6875,
+              "ci95": [
+                0.5,
+                0.8438
+              ],
+              "p_wilcoxon": 0.01081,
+              "p_binom": 0.02505,
+              "abs_dev_from_50": 0.1875
+            },
+            "q_to_q": {
+              "n_pairs": 32,
+              "win_rate": 0.6562,
+              "ci95": [
+                0.4688,
+                0.8125
+              ],
+              "p_wilcoxon": 0.01399,
+              "p_binom": 0.05509,
+              "abs_dev_from_50": 0.1562
+            },
+            "g_to_g": {
+              "n_pairs": 32,
+              "win_rate": 0.7812,
+              "ci95": [
+                0.625,
+                0.9062
+              ],
+              "p_wilcoxon": 0.003667,
+              "p_binom": 0.001051,
+              "abs_dev_from_50": 0.2812
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 32,
+              "win_rate": 0.7188,
+              "ci95": [
+                0.5312,
+                0.875
+              ],
+              "p_wilcoxon": 0.004399,
+              "p_binom": 0.01003,
+              "abs_dev_from_50": 0.2188
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 32,
+              "win_rate": 0.6562,
+              "ci95": [
+                0.4688,
+                0.8125
+              ],
+              "p_wilcoxon": 0.02488,
+              "p_binom": 0.05509,
+              "abs_dev_from_50": 0.1562
+            }
+          },
+          "optima_granite_only": {
+            "consensus": {
+              "n_pairs": 23,
+              "win_rate": 0.5217,
+              "ci95": [
+                0.3478,
+                0.6957
+              ],
+              "p_wilcoxon": 0.4584,
+              "p_binom": 0.5,
+              "abs_dev_from_50": 0.0217
+            },
+            "q_to_q": {
+              "n_pairs": 23,
+              "win_rate": 0.4783,
+              "ci95": [
+                0.3043,
+                0.6957
+              ],
+              "p_wilcoxon": 0.5416,
+              "p_binom": 0.6612,
+              "abs_dev_from_50": 0.0217
+            },
+            "g_to_g": {
+              "n_pairs": 23,
+              "win_rate": 0.5652,
+              "ci95": [
+                0.3478,
+                0.7391
+              ],
+              "p_wilcoxon": 0.3325,
+              "p_binom": 0.3388,
+              "abs_dev_from_50": 0.0652
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 23,
+              "win_rate": 0.5217,
+              "ci95": [
+                0.3478,
+                0.6957
+              ],
+              "p_wilcoxon": 0.3999,
+              "p_binom": 0.5,
+              "abs_dev_from_50": 0.0217
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 23,
+              "win_rate": 0.5217,
+              "ci95": [
+                0.3467,
+                0.7391
+              ],
+              "p_wilcoxon": 0.5885,
+              "p_binom": 0.5,
+              "abs_dev_from_50": 0.0217
+            }
+          },
+          "heldout_val_plus_optima": {
+            "consensus": {
+              "n_pairs": 79,
+              "win_rate": 0.6076,
+              "ci95": [
+                0.5063,
+                0.7089
+              ],
+              "p_wilcoxon": 0.001764,
+              "p_binom": 0.03558,
+              "abs_dev_from_50": 0.1076
+            },
+            "q_to_q": {
+              "n_pairs": 79,
+              "win_rate": 0.6076,
+              "ci95": [
+                0.4937,
+                0.7089
+              ],
+              "p_wilcoxon": 0.004729,
+              "p_binom": 0.03558,
+              "abs_dev_from_50": 0.1076
+            },
+            "g_to_g": {
+              "n_pairs": 79,
+              "win_rate": 0.6835,
+              "ci95": [
+                0.5823,
+                0.7722
+              ],
+              "p_wilcoxon": 0.000312,
+              "p_binom": 0.000733,
+              "abs_dev_from_50": 0.1835
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 79,
+              "win_rate": 0.6329,
+              "ci95": [
+                0.5316,
+                0.7342
+              ],
+              "p_wilcoxon": 0.0005027,
+              "p_binom": 0.01191,
+              "abs_dev_from_50": 0.1329
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 79,
+              "win_rate": 0.6076,
+              "ci95": [
+                0.5063,
+                0.7089
+              ],
+              "p_wilcoxon": 0.004797,
+              "p_binom": 0.03558,
+              "abs_dev_from_50": 0.1076
+            }
+          },
+          "parkinsons": {
+            "consensus": {
+              "n_pairs": 54,
+              "win_rate": 0.4815,
+              "ci95": [
+                0.3519,
+                0.6111
+              ],
+              "p_wilcoxon": 0.5017,
+              "p_binom": 0.6583,
+              "abs_dev_from_50": 0.0185
+            },
+            "q_to_q": {
+              "n_pairs": 54,
+              "win_rate": 0.4815,
+              "ci95": [
+                0.3519,
+                0.6111
+              ],
+              "p_wilcoxon": 0.6619,
+              "p_binom": 0.6583,
+              "abs_dev_from_50": 0.0185
+            },
+            "g_to_g": {
+              "n_pairs": 54,
+              "win_rate": 0.5,
+              "ci95": [
+                0.3704,
+                0.6296
+              ],
+              "p_wilcoxon": 0.2662,
+              "p_binom": 0.554,
+              "abs_dev_from_50": 0.0
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 54,
+              "win_rate": 0.4815,
+              "ci95": [
+                0.3519,
+                0.6111
+              ],
+              "p_wilcoxon": 0.2748,
+              "p_binom": 0.6583,
+              "abs_dev_from_50": 0.0185
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 54,
+              "win_rate": 0.463,
+              "ci95": [
+                0.3329,
+                0.5926
+              ],
+              "p_wilcoxon": 0.8136,
+              "p_binom": 0.7517,
+              "abs_dev_from_50": 0.037
+            }
+          }
+        }
+      },
+      "platonic_search_topology_prefix50_8wt": {
+        "name": "platonic_search_topology_prefix50_8wt",
+        "n_weights": 8,
+        "feature_names": [
+          "omega_brownian_s7_norm",
+          "omega_brownian_plane_1",
+          "omega_brownian_plane_7",
+          "step_reversal_oscillation",
+          "goal_loop_closure",
+          "brownian_tortuosity_ratio",
+          "prefix_endpoint_cca1",
+          "prefix_endpoint_cca2"
+        ],
+        "C_consensus": 0.001,
+        "train_cv_wr_consensus": 0.5517,
+        "train_cv_wr_qwen": 0.569,
+        "train_cv_wr_granite": 0.5862,
+        "weights_consensus": [
+          0.0082,
+          -0.007,
+          0.0038,
+          -0.0072,
+          -0.0032,
+          -0.0049,
+          0.0082,
+          0.0046
+        ],
+        "weights_qwen": [
+          0.3948,
+          0.0424,
+          0.0488,
+          -0.139,
+          0.0785,
+          -0.1454,
+          0.0898,
+          0.0636
+        ],
+        "weights_granite": [
+          0.0039,
+          -0.0157,
+          0.002,
+          -0.0101,
+          -0.0085,
+          -0.004,
+          0.0118,
+          0.0059
+        ],
+        "independent_weight_sign_agreement": "6/8",
+        "independent_weight_cosine": 0.3165,
+        "splits": {
+          "discovery_val": {
+            "consensus": {
+              "n_pairs": 24,
+              "win_rate": 0.3333,
+              "ci95": [
+                0.1667,
+                0.5417
+              ],
+              "p_wilcoxon": 0.8616,
+              "p_binom": 0.968,
+              "abs_dev_from_50": 0.1667
+            },
+            "q_to_q": {
+              "n_pairs": 24,
+              "win_rate": 0.4583,
+              "ci95": [
+                0.25,
+                0.6667
+              ],
+              "p_wilcoxon": 0.8202,
+              "p_binom": 0.7294,
+              "abs_dev_from_50": 0.0417
+            },
+            "g_to_g": {
+              "n_pairs": 24,
+              "win_rate": 0.375,
+              "ci95": [
+                0.2083,
+                0.5833
+              ],
+              "p_wilcoxon": 0.7888,
+              "p_binom": 0.9242,
+              "abs_dev_from_50": 0.125
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 24,
+              "win_rate": 0.5417,
+              "ci95": [
+                0.3333,
+                0.75
+              ],
+              "p_wilcoxon": 0.6476,
+              "p_binom": 0.4194,
+              "abs_dev_from_50": 0.0417
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 24,
+              "win_rate": 0.4583,
+              "ci95": [
+                0.25,
+                0.6667
+              ],
+              "p_wilcoxon": 0.7081,
+              "p_binom": 0.7294,
+              "abs_dev_from_50": 0.0417
+            }
+          },
+          "optima": {
+            "consensus": {
+              "n_pairs": 55,
+              "win_rate": 0.6545,
+              "ci95": [
+                0.5273,
+                0.7818
+              ],
+              "p_wilcoxon": 0.02217,
+              "p_binom": 0.01501,
+              "abs_dev_from_50": 0.1545
+            },
+            "q_to_q": {
+              "n_pairs": 55,
+              "win_rate": 0.5818,
+              "ci95": [
+                0.4541,
+                0.7091
+              ],
+              "p_wilcoxon": 0.1029,
+              "p_binom": 0.1403,
+              "abs_dev_from_50": 0.0818
+            },
+            "g_to_g": {
+              "n_pairs": 55,
+              "win_rate": 0.5273,
+              "ci95": [
+                0.4182,
+                0.6545
+              ],
+              "p_wilcoxon": 0.09703,
+              "p_binom": 0.3939,
+              "abs_dev_from_50": 0.0273
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 55,
+              "win_rate": 0.5273,
+              "ci95": [
+                0.4,
+                0.6545
+              ],
+              "p_wilcoxon": 0.1475,
+              "p_binom": 0.3939,
+              "abs_dev_from_50": 0.0273
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 55,
+              "win_rate": 0.5273,
+              "ci95": [
+                0.4,
+                0.6545
+              ],
+              "p_wilcoxon": 0.1418,
+              "p_binom": 0.3939,
+              "abs_dev_from_50": 0.0273
+            }
+          },
+          "optima_both_completed": {
+            "consensus": {
+              "n_pairs": 36,
+              "win_rate": 0.7222,
+              "ci95": [
+                0.5833,
+                0.8611
+              ],
+              "p_wilcoxon": 0.01742,
+              "p_binom": 0.005665,
+              "abs_dev_from_50": 0.2222
+            },
+            "q_to_q": {
+              "n_pairs": 36,
+              "win_rate": 0.5556,
+              "ci95": [
+                0.3889,
+                0.7222
+              ],
+              "p_wilcoxon": 0.06533,
+              "p_binom": 0.3089,
+              "abs_dev_from_50": 0.0556
+            },
+            "g_to_g": {
+              "n_pairs": 36,
+              "win_rate": 0.5556,
+              "ci95": [
+                0.3889,
+                0.7222
+              ],
+              "p_wilcoxon": 0.15,
+              "p_binom": 0.3089,
+              "abs_dev_from_50": 0.0556
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 36,
+              "win_rate": 0.5278,
+              "ci95": [
+                0.3611,
+                0.6944
+              ],
+              "p_wilcoxon": 0.1132,
+              "p_binom": 0.434,
+              "abs_dev_from_50": 0.0278
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 36,
+              "win_rate": 0.6111,
+              "ci95": [
+                0.4444,
+                0.7785
+              ],
+              "p_wilcoxon": 0.03221,
+              "p_binom": 0.1215,
+              "abs_dev_from_50": 0.1111
+            }
+          },
+          "optima_qwen_only": {
+            "consensus": {
+              "n_pairs": 32,
+              "win_rate": 0.6562,
+              "ci95": [
+                0.5,
+                0.8125
+              ],
+              "p_wilcoxon": 0.03852,
+              "p_binom": 0.05509,
+              "abs_dev_from_50": 0.1562
+            },
+            "q_to_q": {
+              "n_pairs": 32,
+              "win_rate": 0.625,
+              "ci95": [
+                0.4688,
+                0.7812
+              ],
+              "p_wilcoxon": 0.1084,
+              "p_binom": 0.1077,
+              "abs_dev_from_50": 0.125
+            },
+            "g_to_g": {
+              "n_pairs": 32,
+              "win_rate": 0.5,
+              "ci95": [
+                0.3438,
+                0.6562
+              ],
+              "p_wilcoxon": 0.1847,
+              "p_binom": 0.57,
+              "abs_dev_from_50": 0.0
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 32,
+              "win_rate": 0.5,
+              "ci95": [
+                0.343,
+                0.6562
+              ],
+              "p_wilcoxon": 0.3526,
+              "p_binom": 0.57,
+              "abs_dev_from_50": 0.0
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 32,
+              "win_rate": 0.5312,
+              "ci95": [
+                0.375,
+                0.7188
+              ],
+              "p_wilcoxon": 0.1156,
+              "p_binom": 0.43,
+              "abs_dev_from_50": 0.0312
+            }
+          },
+          "optima_granite_only": {
+            "consensus": {
+              "n_pairs": 23,
+              "win_rate": 0.6522,
+              "ci95": [
+                0.4348,
+                0.8261
+              ],
+              "p_wilcoxon": 0.1431,
+              "p_binom": 0.105,
+              "abs_dev_from_50": 0.1522
+            },
+            "q_to_q": {
+              "n_pairs": 23,
+              "win_rate": 0.5217,
+              "ci95": [
+                0.3043,
+                0.6957
+              ],
+              "p_wilcoxon": 0.3217,
+              "p_binom": 0.5,
+              "abs_dev_from_50": 0.0217
+            },
+            "g_to_g": {
+              "n_pairs": 23,
+              "win_rate": 0.5652,
+              "ci95": [
+                0.3902,
+                0.7391
+              ],
+              "p_wilcoxon": 0.1647,
+              "p_binom": 0.3388,
+              "abs_dev_from_50": 0.0652
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 23,
+              "win_rate": 0.5652,
+              "ci95": [
+                0.3478,
+                0.7391
+              ],
+              "p_wilcoxon": 0.1501,
+              "p_binom": 0.3388,
+              "abs_dev_from_50": 0.0652
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 23,
+              "win_rate": 0.5217,
+              "ci95": [
+                0.3043,
+                0.7391
+              ],
+              "p_wilcoxon": 0.4115,
+              "p_binom": 0.5,
+              "abs_dev_from_50": 0.0217
+            }
+          },
+          "heldout_val_plus_optima": {
+            "consensus": {
+              "n_pairs": 79,
+              "win_rate": 0.557,
+              "ci95": [
+                0.4557,
+                0.6582
+              ],
+              "p_wilcoxon": 0.08258,
+              "p_binom": 0.1841,
+              "abs_dev_from_50": 0.057
+            },
+            "q_to_q": {
+              "n_pairs": 79,
+              "win_rate": 0.5443,
+              "ci95": [
+                0.4304,
+                0.6582
+              ],
+              "p_wilcoxon": 0.2871,
+              "p_binom": 0.2499,
+              "abs_dev_from_50": 0.0443
+            },
+            "g_to_g": {
+              "n_pairs": 79,
+              "win_rate": 0.481,
+              "ci95": [
+                0.3671,
+                0.5823
+              ],
+              "p_wilcoxon": 0.2318,
+              "p_binom": 0.6735,
+              "abs_dev_from_50": 0.019
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 79,
+              "win_rate": 0.5316,
+              "ci95": [
+                0.4304,
+                0.6329
+              ],
+              "p_wilcoxon": 0.2439,
+              "p_binom": 0.3265,
+              "abs_dev_from_50": 0.0316
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 79,
+              "win_rate": 0.5063,
+              "ci95": [
+                0.4051,
+                0.6076
+              ],
+              "p_wilcoxon": 0.2258,
+              "p_binom": 0.5,
+              "abs_dev_from_50": 0.0063
+            }
+          },
+          "parkinsons": {
+            "consensus": {
+              "n_pairs": 54,
+              "win_rate": 0.463,
+              "ci95": [
+                0.3333,
+                0.5926
+              ],
+              "p_wilcoxon": 0.9217,
+              "p_binom": 0.7517,
+              "abs_dev_from_50": 0.037
+            },
+            "q_to_q": {
+              "n_pairs": 54,
+              "win_rate": 0.4444,
+              "ci95": [
+                0.3148,
+                0.5741
+              ],
+              "p_wilcoxon": 0.7504,
+              "p_binom": 0.8296,
+              "abs_dev_from_50": 0.0556
+            },
+            "g_to_g": {
+              "n_pairs": 54,
+              "win_rate": 0.537,
+              "ci95": [
+                0.3889,
+                0.6667
+              ],
+              "p_wilcoxon": 0.7821,
+              "p_binom": 0.3417,
+              "abs_dev_from_50": 0.037
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 54,
+              "win_rate": 0.4815,
+              "ci95": [
+                0.3519,
+                0.6111
+              ],
+              "p_wilcoxon": 0.8601,
+              "p_binom": 0.6583,
+              "abs_dev_from_50": 0.0185
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 54,
+              "win_rate": 0.4444,
+              "ci95": [
+                0.3148,
+                0.5741
+              ],
+              "p_wilcoxon": 0.9254,
+              "p_binom": 0.8296,
+              "abs_dev_from_50": 0.0556
+            }
+          }
+        }
+      },
+      "platonic_search_topology_prefix75_8wt": {
+        "name": "platonic_search_topology_prefix75_8wt",
+        "n_weights": 8,
+        "feature_names": [
+          "omega_brownian_s7_norm",
+          "omega_brownian_plane_1",
+          "omega_brownian_plane_7",
+          "step_reversal_oscillation",
+          "goal_loop_closure",
+          "brownian_tortuosity_ratio",
+          "prefix_endpoint_cca1",
+          "prefix_endpoint_cca2"
+        ],
+        "C_consensus": 0.5,
+        "train_cv_wr_consensus": 0.5,
+        "train_cv_wr_qwen": 0.569,
+        "train_cv_wr_granite": 0.431,
+        "weights_consensus": [
+          0.1664,
+          0.0126,
+          0.4267,
+          -0.3889,
+          -0.2017,
+          -0.4044,
+          0.0957,
+          -0.0325
+        ],
+        "weights_qwen": [
+          0.7025,
+          -0.0422,
+          0.5983,
+          -0.8322,
+          -0.5305,
+          -0.4856,
+          0.0526,
+          -0.0047
+        ],
+        "weights_granite": [
+          0.0498,
+          0.1505,
+          0.3418,
+          -0.1148,
+          -0.1668,
+          -0.4602,
+          0.1867,
+          -0.0437
+        ],
+        "independent_weight_sign_agreement": "7/8",
+        "independent_weight_cosine": 0.6891,
+        "splits": {
+          "discovery_val": {
+            "consensus": {
+              "n_pairs": 24,
+              "win_rate": 0.625,
+              "ci95": [
+                0.4167,
+                0.8333
+              ],
+              "p_wilcoxon": 0.1724,
+              "p_binom": 0.1537,
+              "abs_dev_from_50": 0.125
+            },
+            "q_to_q": {
+              "n_pairs": 24,
+              "win_rate": 0.5417,
+              "ci95": [
+                0.375,
+                0.75
+              ],
+              "p_wilcoxon": 0.3317,
+              "p_binom": 0.4194,
+              "abs_dev_from_50": 0.0417
+            },
+            "g_to_g": {
+              "n_pairs": 24,
+              "win_rate": 0.5417,
+              "ci95": [
+                0.3333,
+                0.75
+              ],
+              "p_wilcoxon": 0.2454,
+              "p_binom": 0.4194,
+              "abs_dev_from_50": 0.0417
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 24,
+              "win_rate": 0.5,
+              "ci95": [
+                0.2917,
+                0.7083
+              ],
+              "p_wilcoxon": 0.3216,
+              "p_binom": 0.5806,
+              "abs_dev_from_50": 0.0
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 24,
+              "win_rate": 0.625,
+              "ci95": [
+                0.4167,
+                0.7917
+              ],
+              "p_wilcoxon": 0.1038,
+              "p_binom": 0.1537,
+              "abs_dev_from_50": 0.125
+            }
+          },
+          "optima": {
+            "consensus": {
+              "n_pairs": 55,
+              "win_rate": 0.5455,
+              "ci95": [
+                0.4,
+                0.6727
+              ],
+              "p_wilcoxon": 0.2594,
+              "p_binom": 0.295,
+              "abs_dev_from_50": 0.0455
+            },
+            "q_to_q": {
+              "n_pairs": 55,
+              "win_rate": 0.5455,
+              "ci95": [
+                0.4182,
+                0.6727
+              ],
+              "p_wilcoxon": 0.2058,
+              "p_binom": 0.295,
+              "abs_dev_from_50": 0.0455
+            },
+            "g_to_g": {
+              "n_pairs": 55,
+              "win_rate": 0.5273,
+              "ci95": [
+                0.4,
+                0.6545
+              ],
+              "p_wilcoxon": 0.3195,
+              "p_binom": 0.3939,
+              "abs_dev_from_50": 0.0273
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 55,
+              "win_rate": 0.5091,
+              "ci95": [
+                0.3818,
+                0.6545
+              ],
+              "p_wilcoxon": 0.3076,
+              "p_binom": 0.5,
+              "abs_dev_from_50": 0.0091
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 55,
+              "win_rate": 0.5818,
+              "ci95": [
+                0.4545,
+                0.7091
+              ],
+              "p_wilcoxon": 0.2034,
+              "p_binom": 0.1403,
+              "abs_dev_from_50": 0.0818
+            }
+          },
+          "optima_both_completed": {
+            "consensus": {
+              "n_pairs": 36,
+              "win_rate": 0.6389,
+              "ci95": [
+                0.4722,
+                0.7778
+              ],
+              "p_wilcoxon": 0.08814,
+              "p_binom": 0.06625,
+              "abs_dev_from_50": 0.1389
+            },
+            "q_to_q": {
+              "n_pairs": 36,
+              "win_rate": 0.6111,
+              "ci95": [
+                0.4444,
+                0.7778
+              ],
+              "p_wilcoxon": 0.06533,
+              "p_binom": 0.1215,
+              "abs_dev_from_50": 0.1111
+            },
+            "g_to_g": {
+              "n_pairs": 36,
+              "win_rate": 0.5833,
+              "ci95": [
+                0.4167,
+                0.75
+              ],
+              "p_wilcoxon": 0.1291,
+              "p_binom": 0.2025,
+              "abs_dev_from_50": 0.0833
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 36,
+              "win_rate": 0.4722,
+              "ci95": [
+                0.3056,
+                0.6389
+              ],
+              "p_wilcoxon": 0.329,
+              "p_binom": 0.6911,
+              "abs_dev_from_50": 0.0278
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 36,
+              "win_rate": 0.6389,
+              "ci95": [
+                0.4722,
+                0.7778
+              ],
+              "p_wilcoxon": 0.1291,
+              "p_binom": 0.06625,
+              "abs_dev_from_50": 0.1389
+            }
+          },
+          "optima_qwen_only": {
+            "consensus": {
+              "n_pairs": 32,
+              "win_rate": 0.4062,
+              "ci95": [
+                0.25,
+                0.5625
+              ],
+              "p_wilcoxon": 0.8103,
+              "p_binom": 0.8923,
+              "abs_dev_from_50": 0.0938
+            },
+            "q_to_q": {
+              "n_pairs": 32,
+              "win_rate": 0.5,
+              "ci95": [
+                0.343,
+                0.657
+              ],
+              "p_wilcoxon": 0.6336,
+              "p_binom": 0.57,
+              "abs_dev_from_50": 0.0
+            },
+            "g_to_g": {
+              "n_pairs": 32,
+              "win_rate": 0.4062,
+              "ci95": [
+                0.25,
+                0.5938
+              ],
+              "p_wilcoxon": 0.865,
+              "p_binom": 0.8923,
+              "abs_dev_from_50": 0.0938
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 32,
+              "win_rate": 0.5,
+              "ci95": [
+                0.3438,
+                0.6875
+              ],
+              "p_wilcoxon": 0.584,
+              "p_binom": 0.57,
+              "abs_dev_from_50": 0.0
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 32,
+              "win_rate": 0.5312,
+              "ci95": [
+                0.375,
+                0.6875
+              ],
+              "p_wilcoxon": 0.6125,
+              "p_binom": 0.43,
+              "abs_dev_from_50": 0.0312
+            }
+          },
+          "optima_granite_only": {
+            "consensus": {
+              "n_pairs": 23,
+              "win_rate": 0.7391,
+              "ci95": [
+                0.5652,
+                0.913
+              ],
+              "p_wilcoxon": 0.02813,
+              "p_binom": 0.01734,
+              "abs_dev_from_50": 0.2391
+            },
+            "q_to_q": {
+              "n_pairs": 23,
+              "win_rate": 0.6087,
+              "ci95": [
+                0.3913,
+                0.7826
+              ],
+              "p_wilcoxon": 0.1172,
+              "p_binom": 0.2024,
+              "abs_dev_from_50": 0.1087
+            },
+            "g_to_g": {
+              "n_pairs": 23,
+              "win_rate": 0.6957,
+              "ci95": [
+                0.5217,
+                0.8696
+              ],
+              "p_wilcoxon": 0.009779,
+              "p_binom": 0.04657,
+              "abs_dev_from_50": 0.1957
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 23,
+              "win_rate": 0.5217,
+              "ci95": [
+                0.3478,
+                0.6957
+              ],
+              "p_wilcoxon": 0.1573,
+              "p_binom": 0.5,
+              "abs_dev_from_50": 0.0217
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 23,
+              "win_rate": 0.6522,
+              "ci95": [
+                0.4348,
+                0.8261
+              ],
+              "p_wilcoxon": 0.08476,
+              "p_binom": 0.105,
+              "abs_dev_from_50": 0.1522
+            }
+          },
+          "heldout_val_plus_optima": {
+            "consensus": {
+              "n_pairs": 79,
+              "win_rate": 0.5696,
+              "ci95": [
+                0.4684,
+                0.6835
+              ],
+              "p_wilcoxon": 0.1467,
+              "p_binom": 0.1302,
+              "abs_dev_from_50": 0.0696
+            },
+            "q_to_q": {
+              "n_pairs": 79,
+              "win_rate": 0.5443,
+              "ci95": [
+                0.4427,
+                0.6582
+              ],
+              "p_wilcoxon": 0.1559,
+              "p_binom": 0.2499,
+              "abs_dev_from_50": 0.0443
+            },
+            "g_to_g": {
+              "n_pairs": 79,
+              "win_rate": 0.5316,
+              "ci95": [
+                0.4301,
+                0.6456
+              ],
+              "p_wilcoxon": 0.2114,
+              "p_binom": 0.3265,
+              "abs_dev_from_50": 0.0316
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 79,
+              "win_rate": 0.5063,
+              "ci95": [
+                0.3924,
+                0.6079
+              ],
+              "p_wilcoxon": 0.2563,
+              "p_binom": 0.5,
+              "abs_dev_from_50": 0.0063
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 79,
+              "win_rate": 0.5949,
+              "ci95": [
+                0.4934,
+                0.7089
+              ],
+              "p_wilcoxon": 0.08408,
+              "p_binom": 0.05733,
+              "abs_dev_from_50": 0.0949
+            }
+          },
+          "parkinsons": {
+            "consensus": {
+              "n_pairs": 54,
+              "win_rate": 0.3148,
+              "ci95": [
+                0.2037,
+                0.4444
+              ],
+              "p_wilcoxon": 0.9889,
+              "p_binom": 0.9981,
+              "abs_dev_from_50": 0.1852
+            },
+            "q_to_q": {
+              "n_pairs": 54,
+              "win_rate": 0.3704,
+              "ci95": [
+                0.2407,
+                0.5
+              ],
+              "p_wilcoxon": 0.9966,
+              "p_binom": 0.9799,
+              "abs_dev_from_50": 0.1296
+            },
+            "g_to_g": {
+              "n_pairs": 54,
+              "win_rate": 0.3889,
+              "ci95": [
+                0.2593,
+                0.5185
+              ],
+              "p_wilcoxon": 0.8358,
+              "p_binom": 0.962,
+              "abs_dev_from_50": 0.1111
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 54,
+              "win_rate": 0.463,
+              "ci95": [
+                0.3333,
+                0.5931
+              ],
+              "p_wilcoxon": 0.8676,
+              "p_binom": 0.7517,
+              "abs_dev_from_50": 0.037
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 54,
+              "win_rate": 0.3704,
+              "ci95": [
+                0.2407,
+                0.5
+              ],
+              "p_wilcoxon": 0.9876,
+              "p_binom": 0.9799,
+              "abs_dev_from_50": 0.1296
+            }
+          }
+        }
+      },
+      "platonic_search_topology_full_8wt": {
+        "name": "platonic_search_topology_full_8wt",
+        "n_weights": 8,
+        "feature_names": [
+          "omega_brownian_s7_norm",
+          "omega_brownian_plane_1",
+          "omega_brownian_plane_7",
+          "step_reversal_oscillation",
+          "goal_loop_closure",
+          "brownian_tortuosity_ratio",
+          "prefix_endpoint_cca1",
+          "prefix_endpoint_cca2"
+        ],
+        "C_consensus": 0.001,
+        "train_cv_wr_consensus": 0.7931,
+        "train_cv_wr_qwen": 0.7586,
+        "train_cv_wr_granite": 0.8276,
+        "weights_consensus": [
+          0.0375,
+          0.0241,
+          0.0424,
+          -0.0153,
+          -0.01,
+          -0.0331,
+          0.0408,
+          -0.0352
+        ],
+        "weights_qwen": [
+          0.0991,
+          0.0672,
+          0.1016,
+          -0.1109,
+          0.0024,
+          -0.0612,
+          0.0967,
+          -0.0781
+        ],
+        "weights_granite": [
+          0.1734,
+          -0.5024,
+          1.1818,
+          -0.0918,
+          -0.3321,
+          -0.1915,
+          0.3427,
+          -0.4263
+        ],
+        "independent_weight_sign_agreement": "6/8",
+        "independent_weight_cosine": 0.5518,
+        "splits": {
+          "discovery_val": {
+            "consensus": {
+              "n_pairs": 24,
+              "win_rate": 0.6667,
+              "ci95": [
+                0.4583,
+                0.8333
+              ],
+              "p_wilcoxon": 0.00689,
+              "p_binom": 0.07579,
+              "abs_dev_from_50": 0.1667
+            },
+            "q_to_q": {
+              "n_pairs": 24,
+              "win_rate": 0.7083,
+              "ci95": [
+                0.5,
+                0.875
+              ],
+              "p_wilcoxon": 0.04196,
+              "p_binom": 0.03196,
+              "abs_dev_from_50": 0.2083
+            },
+            "g_to_g": {
+              "n_pairs": 24,
+              "win_rate": 0.625,
+              "ci95": [
+                0.4167,
+                0.8333
+              ],
+              "p_wilcoxon": 0.05055,
+              "p_binom": 0.1537,
+              "abs_dev_from_50": 0.125
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 24,
+              "win_rate": 0.625,
+              "ci95": [
+                0.4167,
+                0.8333
+              ],
+              "p_wilcoxon": 0.02124,
+              "p_binom": 0.1537,
+              "abs_dev_from_50": 0.125
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 24,
+              "win_rate": 0.625,
+              "ci95": [
+                0.4167,
+                0.7917
+              ],
+              "p_wilcoxon": 0.05698,
+              "p_binom": 0.1537,
+              "abs_dev_from_50": 0.125
+            }
+          },
+          "optima": {
+            "consensus": {
+              "n_pairs": 55,
+              "win_rate": 0.5273,
+              "ci95": [
+                0.4,
+                0.6545
+              ],
+              "p_wilcoxon": 0.1122,
+              "p_binom": 0.3939,
+              "abs_dev_from_50": 0.0273
+            },
+            "q_to_q": {
+              "n_pairs": 55,
+              "win_rate": 0.5455,
+              "ci95": [
+                0.4,
+                0.6727
+              ],
+              "p_wilcoxon": 0.08602,
+              "p_binom": 0.295,
+              "abs_dev_from_50": 0.0455
+            },
+            "g_to_g": {
+              "n_pairs": 55,
+              "win_rate": 0.5455,
+              "ci95": [
+                0.4182,
+                0.6727
+              ],
+              "p_wilcoxon": 0.1014,
+              "p_binom": 0.295,
+              "abs_dev_from_50": 0.0455
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 55,
+              "win_rate": 0.4909,
+              "ci95": [
+                0.3455,
+                0.6182
+              ],
+              "p_wilcoxon": 0.213,
+              "p_binom": 0.6061,
+              "abs_dev_from_50": 0.0091
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 55,
+              "win_rate": 0.5636,
+              "ci95": [
+                0.4364,
+                0.6909
+              ],
+              "p_wilcoxon": 0.05384,
+              "p_binom": 0.2094,
+              "abs_dev_from_50": 0.0636
+            }
+          },
+          "optima_both_completed": {
+            "consensus": {
+              "n_pairs": 36,
+              "win_rate": 0.3333,
+              "ci95": [
+                0.1944,
+                0.5
+              ],
+              "p_wilcoxon": 0.9881,
+              "p_binom": 0.9856,
+              "abs_dev_from_50": 0.1667
+            },
+            "q_to_q": {
+              "n_pairs": 36,
+              "win_rate": 0.3611,
+              "ci95": [
+                0.2222,
+                0.5
+              ],
+              "p_wilcoxon": 0.9819,
+              "p_binom": 0.9674,
+              "abs_dev_from_50": 0.1389
+            },
+            "g_to_g": {
+              "n_pairs": 36,
+              "win_rate": 0.3611,
+              "ci95": [
+                0.2222,
+                0.5278
+              ],
+              "p_wilcoxon": 0.9628,
+              "p_binom": 0.9674,
+              "abs_dev_from_50": 0.1389
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 36,
+              "win_rate": 0.3056,
+              "ci95": [
+                0.1667,
+                0.4722
+              ],
+              "p_wilcoxon": 0.9804,
+              "p_binom": 0.9943,
+              "abs_dev_from_50": 0.1944
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 36,
+              "win_rate": 0.4167,
+              "ci95": [
+                0.25,
+                0.5556
+              ],
+              "p_wilcoxon": 0.9367,
+              "p_binom": 0.8785,
+              "abs_dev_from_50": 0.0833
+            }
+          },
+          "optima_qwen_only": {
+            "consensus": {
+              "n_pairs": 32,
+              "win_rate": 0.5938,
+              "ci95": [
+                0.4062,
+                0.75
+              ],
+              "p_wilcoxon": 0.04919,
+              "p_binom": 0.1885,
+              "abs_dev_from_50": 0.0938
+            },
+            "q_to_q": {
+              "n_pairs": 32,
+              "win_rate": 0.5625,
+              "ci95": [
+                0.375,
+                0.7188
+              ],
+              "p_wilcoxon": 0.03111,
+              "p_binom": 0.2983,
+              "abs_dev_from_50": 0.0625
+            },
+            "g_to_g": {
+              "n_pairs": 32,
+              "win_rate": 0.6562,
+              "ci95": [
+                0.4688,
+                0.8125
+              ],
+              "p_wilcoxon": 0.03694,
+              "p_binom": 0.05509,
+              "abs_dev_from_50": 0.1562
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 32,
+              "win_rate": 0.625,
+              "ci95": [
+                0.4375,
+                0.7812
+              ],
+              "p_wilcoxon": 0.08881,
+              "p_binom": 0.1077,
+              "abs_dev_from_50": 0.125
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 32,
+              "win_rate": 0.625,
+              "ci95": [
+                0.4375,
+                0.7812
+              ],
+              "p_wilcoxon": 0.0227,
+              "p_binom": 0.1077,
+              "abs_dev_from_50": 0.125
+            }
+          },
+          "optima_granite_only": {
+            "consensus": {
+              "n_pairs": 23,
+              "win_rate": 0.4348,
+              "ci95": [
+                0.2598,
+                0.6522
+              ],
+              "p_wilcoxon": 0.6566,
+              "p_binom": 0.7976,
+              "abs_dev_from_50": 0.0652
+            },
+            "q_to_q": {
+              "n_pairs": 23,
+              "win_rate": 0.5217,
+              "ci95": [
+                0.3043,
+                0.6967
+              ],
+              "p_wilcoxon": 0.5534,
+              "p_binom": 0.5,
+              "abs_dev_from_50": 0.0217
+            },
+            "g_to_g": {
+              "n_pairs": 23,
+              "win_rate": 0.3913,
+              "ci95": [
+                0.2174,
+                0.6087
+              ],
+              "p_wilcoxon": 0.689,
+              "p_binom": 0.895,
+              "abs_dev_from_50": 0.1087
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 23,
+              "win_rate": 0.3043,
+              "ci95": [
+                0.1304,
+                0.5217
+              ],
+              "p_wilcoxon": 0.7495,
+              "p_binom": 0.9827,
+              "abs_dev_from_50": 0.1957
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 23,
+              "win_rate": 0.4783,
+              "ci95": [
+                0.2609,
+                0.6522
+              ],
+              "p_wilcoxon": 0.5534,
+              "p_binom": 0.6612,
+              "abs_dev_from_50": 0.0217
+            }
+          },
+          "heldout_val_plus_optima": {
+            "consensus": {
+              "n_pairs": 79,
+              "win_rate": 0.5696,
+              "ci95": [
+                0.4557,
+                0.6709
+              ],
+              "p_wilcoxon": 0.01213,
+              "p_binom": 0.1302,
+              "abs_dev_from_50": 0.0696
+            },
+            "q_to_q": {
+              "n_pairs": 79,
+              "win_rate": 0.5949,
+              "ci95": [
+                0.4937,
+                0.6965
+              ],
+              "p_wilcoxon": 0.02281,
+              "p_binom": 0.05733,
+              "abs_dev_from_50": 0.0949
+            },
+            "g_to_g": {
+              "n_pairs": 79,
+              "win_rate": 0.5696,
+              "ci95": [
+                0.4557,
+                0.6709
+              ],
+              "p_wilcoxon": 0.02255,
+              "p_binom": 0.1302,
+              "abs_dev_from_50": 0.0696
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 79,
+              "win_rate": 0.5316,
+              "ci95": [
+                0.4177,
+                0.6329
+              ],
+              "p_wilcoxon": 0.03605,
+              "p_binom": 0.3265,
+              "abs_dev_from_50": 0.0316
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 79,
+              "win_rate": 0.5823,
+              "ci95": [
+                0.4684,
+                0.6962
+              ],
+              "p_wilcoxon": 0.01482,
+              "p_binom": 0.08831,
+              "abs_dev_from_50": 0.0823
+            }
+          },
+          "parkinsons": {
+            "consensus": {
+              "n_pairs": 54,
+              "win_rate": 0.4815,
+              "ci95": [
+                0.3519,
+                0.6111
+              ],
+              "p_wilcoxon": 0.8766,
+              "p_binom": 0.6583,
+              "abs_dev_from_50": 0.0185
+            },
+            "q_to_q": {
+              "n_pairs": 54,
+              "win_rate": 0.3889,
+              "ci95": [
+                0.2593,
+                0.5185
+              ],
+              "p_wilcoxon": 0.9925,
+              "p_binom": 0.962,
+              "abs_dev_from_50": 0.1111
+            },
+            "g_to_g": {
+              "n_pairs": 54,
+              "win_rate": 0.5185,
+              "ci95": [
+                0.3889,
+                0.6481
+              ],
+              "p_wilcoxon": 0.4266,
+              "p_binom": 0.446,
+              "abs_dev_from_50": 0.0185
+            },
+            "q_to_g_zero_shot": {
+              "n_pairs": 54,
+              "win_rate": 0.5185,
+              "ci95": [
+                0.3889,
+                0.6481
+              ],
+              "p_wilcoxon": 0.6492,
+              "p_binom": 0.446,
+              "abs_dev_from_50": 0.0185
+            },
+            "g_to_q_zero_shot": {
+              "n_pairs": 54,
+              "win_rate": 0.3148,
+              "ci95": [
+                0.2032,
+                0.4444
+              ],
+              "p_wilcoxon": 0.9976,
+              "p_binom": 0.9981,
+              "abs_dev_from_50": 0.1852
+            }
+          }
+        }
+      }
+    },
+    "paired_comparisons": {
+      "optima_topo050_vs_tfidf": {
+        "lift_pp": 18.18,
+        "n10_new_only": 20,
+        "n01_base_only": 10,
+        "p_wilcoxon_two_sided": 0.09056,
+        "p_mcnemar_two_sided": 0.09874
+      },
+      "optima_topo050_vs_surface": {
+        "lift_pp": 3.64,
+        "n10_new_only": 17,
+        "n01_base_only": 15,
+        "p_wilcoxon_two_sided": 0.6753,
+        "p_mcnemar_two_sided": 0.8601
+      },
+      "optima_topo050_vs_endpoint": {
+        "lift_pp": 3.64,
+        "n10_new_only": 17,
+        "n01_base_only": 15,
+        "p_wilcoxon_two_sided": 0.9666,
+        "p_mcnemar_two_sided": 0.8601
+      },
+      "optima_bc_topo050_vs_endpoint": {
+        "lift_pp": 27.78,
+        "n10_new_only": 16,
+        "n01_base_only": 6,
+        "p_wilcoxon_two_sided": 0.03776,
+        "p_mcnemar_two_sided": 0.05248
+      },
+      "optima_bc_topo050_vs_tfidf": {
+        "lift_pp": 30.56,
+        "n10_new_only": 15,
+        "n01_base_only": 4,
+        "p_wilcoxon_two_sided": 0.02716,
+        "p_mcnemar_two_sided": 0.01921
+      },
+      "optima_topo100_vs_tfidf": {
+        "lift_pp": 5.45,
+        "n10_new_only": 14,
+        "n01_base_only": 11,
+        "p_wilcoxon_two_sided": 0.06529,
+        "p_mcnemar_two_sided": 0.69
+      },
+      "optima_topo100_vs_surface": {
+        "lift_pp": -9.09,
+        "n10_new_only": 6,
+        "n01_base_only": 11,
+        "p_wilcoxon_two_sided": 0.3836,
+        "p_mcnemar_two_sided": 0.3323
+      },
+      "optima_topo100_vs_endpoint": {
+        "lift_pp": -9.09,
+        "n10_new_only": 5,
+        "n01_base_only": 10,
+        "p_wilcoxon_two_sided": 0.251,
+        "p_mcnemar_two_sided": 0.3018
+      },
+      "heldout_topo050_vs_tfidf": {
+        "lift_pp": 12.66,
+        "n10_new_only": 25,
+        "n01_base_only": 15,
+        "p_wilcoxon_two_sided": 0.07446,
+        "p_mcnemar_two_sided": 0.1539
+      }
+    }
+  },
+  "part3_causal_online_early_abort": {
+    "assay3a_pareto_by_tau": {
+      "tau_025": {
+        "P0_Unpruned_Baseline": {
+          "tau": 0.25,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4106,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.5889,
+          "within_pool_auroc": 0.5,
+          "tokens_paid_total": 36675.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        },
+        "P1_Random_Abort": {
+          "tau": 0.25,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4106,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.5586,
+          "within_pool_auroc": 0.5,
+          "tokens_paid_total": 26680.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.2725,
+          "tokens_saved_pct": 27.25
+        },
+        "P2_Confidence_Entropy_LogProb_Guard": {
+          "tau": 0.25,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4545,
+          "survivor_mean_solve_rate": 0.4495,
+          "survivor_majority_solve_rate": 0.7273,
+          "within_pool_auroc": 0.5404,
+          "tokens_paid_total": 26117.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.2879,
+          "tokens_saved_pct": 28.79
+        },
+        "P2_Confidence_Self": {
+          "tau": 0.25,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4848,
+          "survivor_mean_solve_rate": 0.4545,
+          "survivor_majority_solve_rate": 0.6364,
+          "within_pool_auroc": 0.5707,
+          "tokens_paid_total": 26980.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.2643,
+          "tokens_saved_pct": 26.43
+        },
+        "P3_Surface_Length_Repetition_Guard": {
+          "tau": 0.25,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4848,
+          "survivor_mean_solve_rate": 0.4646,
+          "survivor_majority_solve_rate": 0.5152,
+          "within_pool_auroc": 0.5644,
+          "tokens_paid_total": 25247.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.3116,
+          "tokens_saved_pct": 31.16
+        },
+        "P3_Surface_Self": {
+          "tau": 0.25,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4848,
+          "survivor_mean_solve_rate": 0.4646,
+          "survivor_majority_solve_rate": 0.5152,
+          "within_pool_auroc": 0.5644,
+          "tokens_paid_total": 25247.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.3116,
+          "tokens_saved_pct": 31.16
+        },
+        "P4_Platonic_Prefix_State_Guard": {
+          "tau": 0.25,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4545,
+          "survivor_mean_solve_rate": 0.4394,
+          "survivor_majority_solve_rate": 0.6364,
+          "within_pool_auroc": 0.4899,
+          "tokens_paid_total": 26220.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.2851,
+          "tokens_saved_pct": 28.51
+        },
+        "P4_Platonic_State_Self": {
+          "tau": 0.25,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4848,
+          "survivor_mean_solve_rate": 0.4141,
+          "survivor_majority_solve_rate": 0.6667,
+          "within_pool_auroc": 0.4798,
+          "tokens_paid_total": 26310.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.2826,
+          "tokens_saved_pct": 28.26
+        },
+        "P5_Platonic_Bivector_Kink_Guard": {
+          "tau": 0.25,
+          "n_pools": 33,
+          "top1_solve_rate": 0.5758,
+          "survivor_mean_solve_rate": 0.399,
+          "survivor_majority_solve_rate": 0.6061,
+          "within_pool_auroc": 0.553,
+          "tokens_paid_total": 26863.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.2675,
+          "tokens_saved_pct": 26.75
+        },
+        "P5_Single_Encoder_Self": {
+          "tau": 0.25,
+          "n_pools": 33,
+          "top1_solve_rate": 0.5758,
+          "survivor_mean_solve_rate": 0.404,
+          "survivor_majority_solve_rate": 0.6364,
+          "within_pool_auroc": 0.5227,
+          "tokens_paid_total": 27072.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.2618,
+          "tokens_saved_pct": 26.18
+        },
+        "P5_Q_to_G_Zero_Shot_All": {
+          "tau": 0.25,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4848,
+          "survivor_mean_solve_rate": 0.4141,
+          "survivor_majority_solve_rate": 0.5455,
+          "within_pool_auroc": 0.5202,
+          "tokens_paid_total": 26344.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.2817,
+          "tokens_saved_pct": 28.17
+        },
+        "P5_G_to_Q_Zero_Shot_All": {
+          "tau": 0.25,
+          "n_pools": 33,
+          "top1_solve_rate": 0.5152,
+          "survivor_mean_solve_rate": 0.4091,
+          "survivor_majority_solve_rate": 0.6061,
+          "within_pool_auroc": 0.5152,
+          "tokens_paid_total": 26820.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.2687,
+          "tokens_saved_pct": 26.87
+        },
+        "P5_Q_to_G_Zero_Shot_On_Granite_Pools": {
+          "tau": 0.25,
+          "n_pools": 14,
+          "top1_solve_rate": 0.3571,
+          "survivor_mean_solve_rate": 0.3571,
+          "survivor_majority_solve_rate": 0.3571,
+          "within_pool_auroc": 0.5357,
+          "tokens_paid_total": 9118.0,
+          "tokens_unpruned_total": 12240.0,
+          "tokens_saved_frac": 0.2551,
+          "tokens_saved_pct": 25.51
+        },
+        "P5_G_to_Q_Zero_Shot_On_Qwen_Pools": {
+          "tau": 0.25,
+          "n_pools": 19,
+          "top1_solve_rate": 0.5789,
+          "survivor_mean_solve_rate": 0.4561,
+          "survivor_majority_solve_rate": 0.7368,
+          "within_pool_auroc": 0.4781,
+          "tokens_paid_total": 17547.0,
+          "tokens_unpruned_total": 24435.0,
+          "tokens_saved_frac": 0.2819,
+          "tokens_saved_pct": 28.19
+        }
+      },
+      "tau_050": {
+        "P0_Unpruned_Baseline": {
+          "tau": 0.5,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4106,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.5889,
+          "within_pool_auroc": 0.5,
+          "tokens_paid_total": 36675.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        },
+        "P1_Random_Abort": {
+          "tau": 0.5,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4106,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.5586,
+          "within_pool_auroc": 0.5,
+          "tokens_paid_total": 29203.6,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.2037,
+          "tokens_saved_pct": 20.37
+        },
+        "P2_Confidence_Entropy_LogProb_Guard": {
+          "tau": 0.5,
+          "n_pools": 33,
+          "top1_solve_rate": 0.5758,
+          "survivor_mean_solve_rate": 0.4394,
+          "survivor_majority_solve_rate": 0.6364,
+          "within_pool_auroc": 0.601,
+          "tokens_paid_total": 29135.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.2056,
+          "tokens_saved_pct": 20.56
+        },
+        "P2_Confidence_Self": {
+          "tau": 0.5,
+          "n_pools": 33,
+          "top1_solve_rate": 0.5152,
+          "survivor_mean_solve_rate": 0.4495,
+          "survivor_majority_solve_rate": 0.6364,
+          "within_pool_auroc": 0.5833,
+          "tokens_paid_total": 29056.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.2077,
+          "tokens_saved_pct": 20.77
+        },
+        "P3_Surface_Length_Repetition_Guard": {
+          "tau": 0.5,
+          "n_pools": 33,
+          "top1_solve_rate": 0.5152,
+          "survivor_mean_solve_rate": 0.4596,
+          "survivor_majority_solve_rate": 0.4545,
+          "within_pool_auroc": 0.5631,
+          "tokens_paid_total": 28327.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.2276,
+          "tokens_saved_pct": 22.76
+        },
+        "P3_Surface_Self": {
+          "tau": 0.5,
+          "n_pools": 33,
+          "top1_solve_rate": 0.5152,
+          "survivor_mean_solve_rate": 0.4596,
+          "survivor_majority_solve_rate": 0.4545,
+          "within_pool_auroc": 0.5631,
+          "tokens_paid_total": 28327.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.2276,
+          "tokens_saved_pct": 22.76
+        },
+        "P4_Platonic_Prefix_State_Guard": {
+          "tau": 0.5,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4242,
+          "survivor_mean_solve_rate": 0.4141,
+          "survivor_majority_solve_rate": 0.5758,
+          "within_pool_auroc": 0.5025,
+          "tokens_paid_total": 29408.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.1981,
+          "tokens_saved_pct": 19.81
+        },
+        "P4_Platonic_State_Self": {
+          "tau": 0.5,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4545,
+          "survivor_mean_solve_rate": 0.399,
+          "survivor_majority_solve_rate": 0.6364,
+          "within_pool_auroc": 0.5051,
+          "tokens_paid_total": 29996.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.1821,
+          "tokens_saved_pct": 18.21
+        },
+        "P5_Platonic_Bivector_Kink_Guard": {
+          "tau": 0.5,
+          "n_pools": 33,
+          "top1_solve_rate": 0.5152,
+          "survivor_mean_solve_rate": 0.4495,
+          "survivor_majority_solve_rate": 0.6061,
+          "within_pool_auroc": 0.5884,
+          "tokens_paid_total": 29172.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.2046,
+          "tokens_saved_pct": 20.46
+        },
+        "P5_Single_Encoder_Self": {
+          "tau": 0.5,
+          "n_pools": 33,
+          "top1_solve_rate": 0.5152,
+          "survivor_mean_solve_rate": 0.4697,
+          "survivor_majority_solve_rate": 0.6364,
+          "within_pool_auroc": 0.5758,
+          "tokens_paid_total": 29227.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.2031,
+          "tokens_saved_pct": 20.31
+        },
+        "P5_Q_to_G_Zero_Shot_All": {
+          "tau": 0.5,
+          "n_pools": 33,
+          "top1_solve_rate": 0.5152,
+          "survivor_mean_solve_rate": 0.4444,
+          "survivor_majority_solve_rate": 0.6364,
+          "within_pool_auroc": 0.5732,
+          "tokens_paid_total": 29408.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.1981,
+          "tokens_saved_pct": 19.81
+        },
+        "P5_G_to_Q_Zero_Shot_All": {
+          "tau": 0.5,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4242,
+          "survivor_mean_solve_rate": 0.3939,
+          "survivor_majority_solve_rate": 0.5152,
+          "within_pool_auroc": 0.4672,
+          "tokens_paid_total": 29643.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.1917,
+          "tokens_saved_pct": 19.17
+        },
+        "P5_Q_to_G_Zero_Shot_On_Granite_Pools": {
+          "tau": 0.5,
+          "n_pools": 14,
+          "top1_solve_rate": 0.2857,
+          "survivor_mean_solve_rate": 0.3571,
+          "survivor_majority_solve_rate": 0.3571,
+          "within_pool_auroc": 0.5774,
+          "tokens_paid_total": 9605.0,
+          "tokens_unpruned_total": 12240.0,
+          "tokens_saved_frac": 0.2153,
+          "tokens_saved_pct": 21.53
+        },
+        "P5_G_to_Q_Zero_Shot_On_Qwen_Pools": {
+          "tau": 0.5,
+          "n_pools": 19,
+          "top1_solve_rate": 0.6316,
+          "survivor_mean_solve_rate": 0.4737,
+          "survivor_majority_solve_rate": 0.7895,
+          "within_pool_auroc": 0.5175,
+          "tokens_paid_total": 19792.0,
+          "tokens_unpruned_total": 24435.0,
+          "tokens_saved_frac": 0.19,
+          "tokens_saved_pct": 19.0
+        }
+      },
+      "tau_075": {
+        "P0_Unpruned_Baseline": {
+          "tau": 0.75,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4106,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.5889,
+          "within_pool_auroc": 0.5,
+          "tokens_paid_total": 36675.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        },
+        "P1_Random_Abort": {
+          "tau": 0.75,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4106,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.5586,
+          "within_pool_auroc": 0.5,
+          "tokens_paid_total": 32843.8,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.1045,
+          "tokens_saved_pct": 10.45
+        },
+        "P2_Confidence_Entropy_LogProb_Guard": {
+          "tau": 0.75,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4545,
+          "survivor_mean_solve_rate": 0.399,
+          "survivor_majority_solve_rate": 0.6364,
+          "within_pool_auroc": 0.5253,
+          "tokens_paid_total": 32833.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.1048,
+          "tokens_saved_pct": 10.48
+        },
+        "P2_Confidence_Self": {
+          "tau": 0.75,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4848,
+          "survivor_mean_solve_rate": 0.4495,
+          "survivor_majority_solve_rate": 0.5758,
+          "within_pool_auroc": 0.5556,
+          "tokens_paid_total": 32610.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.1108,
+          "tokens_saved_pct": 11.08
+        },
+        "P3_Surface_Length_Repetition_Guard": {
+          "tau": 0.75,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4545,
+          "survivor_mean_solve_rate": 0.4495,
+          "survivor_majority_solve_rate": 0.4242,
+          "within_pool_auroc": 0.5505,
+          "tokens_paid_total": 32172.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.1228,
+          "tokens_saved_pct": 12.28
+        },
+        "P3_Surface_Self": {
+          "tau": 0.75,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4545,
+          "survivor_mean_solve_rate": 0.4495,
+          "survivor_majority_solve_rate": 0.4242,
+          "within_pool_auroc": 0.5505,
+          "tokens_paid_total": 32172.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.1228,
+          "tokens_saved_pct": 12.28
+        },
+        "P4_Platonic_Prefix_State_Guard": {
+          "tau": 0.75,
+          "n_pools": 33,
+          "top1_solve_rate": 0.5152,
+          "survivor_mean_solve_rate": 0.4495,
+          "survivor_majority_solve_rate": 0.6364,
+          "within_pool_auroc": 0.5934,
+          "tokens_paid_total": 32084.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.1252,
+          "tokens_saved_pct": 12.52
+        },
+        "P4_Platonic_State_Self": {
+          "tau": 0.75,
+          "n_pools": 33,
+          "top1_solve_rate": 0.5152,
+          "survivor_mean_solve_rate": 0.4899,
+          "survivor_majority_solve_rate": 0.697,
+          "within_pool_auroc": 0.5985,
+          "tokens_paid_total": 31851.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.1315,
+          "tokens_saved_pct": 13.15
+        },
+        "P5_Platonic_Bivector_Kink_Guard": {
+          "tau": 0.75,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4242,
+          "survivor_mean_solve_rate": 0.4596,
+          "survivor_majority_solve_rate": 0.6667,
+          "within_pool_auroc": 0.5556,
+          "tokens_paid_total": 32623.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.1105,
+          "tokens_saved_pct": 11.05
+        },
+        "P5_Single_Encoder_Self": {
+          "tau": 0.75,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4848,
+          "survivor_mean_solve_rate": 0.5,
+          "survivor_majority_solve_rate": 0.7273,
+          "within_pool_auroc": 0.6061,
+          "tokens_paid_total": 32663.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.1094,
+          "tokens_saved_pct": 10.94
+        },
+        "P5_Q_to_G_Zero_Shot_All": {
+          "tau": 0.75,
+          "n_pools": 33,
+          "top1_solve_rate": 0.3939,
+          "survivor_mean_solve_rate": 0.4495,
+          "survivor_majority_solve_rate": 0.5455,
+          "within_pool_auroc": 0.5328,
+          "tokens_paid_total": 32309.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.119,
+          "tokens_saved_pct": 11.9
+        },
+        "P5_G_to_Q_Zero_Shot_All": {
+          "tau": 0.75,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4545,
+          "survivor_mean_solve_rate": 0.4596,
+          "survivor_majority_solve_rate": 0.6667,
+          "within_pool_auroc": 0.5556,
+          "tokens_paid_total": 32676.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.109,
+          "tokens_saved_pct": 10.9
+        },
+        "P5_Q_to_G_Zero_Shot_On_Granite_Pools": {
+          "tau": 0.75,
+          "n_pools": 14,
+          "top1_solve_rate": 0.5,
+          "survivor_mean_solve_rate": 0.3929,
+          "survivor_majority_solve_rate": 0.4286,
+          "within_pool_auroc": 0.619,
+          "tokens_paid_total": 10652.0,
+          "tokens_unpruned_total": 12240.0,
+          "tokens_saved_frac": 0.1297,
+          "tokens_saved_pct": 12.97
+        },
+        "P5_G_to_Q_Zero_Shot_On_Qwen_Pools": {
+          "tau": 0.75,
+          "n_pools": 19,
+          "top1_solve_rate": 0.4211,
+          "survivor_mean_solve_rate": 0.4912,
+          "survivor_majority_solve_rate": 0.7895,
+          "within_pool_auroc": 0.4561,
+          "tokens_paid_total": 21991.0,
+          "tokens_unpruned_total": 24435.0,
+          "tokens_saved_frac": 0.1,
+          "tokens_saved_pct": 10.0
+        }
+      },
+      "tau_100": {
+        "P0_Unpruned_Baseline": {
+          "tau": 1.0,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4106,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.5889,
+          "within_pool_auroc": 0.5,
+          "tokens_paid_total": 36675.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        },
+        "P1_Random_Abort": {
+          "tau": 1.0,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4106,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.5889,
+          "within_pool_auroc": 0.5,
+          "tokens_paid_total": 36675.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        },
+        "P2_Confidence_Entropy_LogProb_Guard": {
+          "tau": 1.0,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4242,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.697,
+          "within_pool_auroc": 0.5909,
+          "tokens_paid_total": 36675.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        },
+        "P2_Confidence_Self": {
+          "tau": 1.0,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4848,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.6061,
+          "within_pool_auroc": 0.553,
+          "tokens_paid_total": 36675.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        },
+        "P3_Surface_Length_Repetition_Guard": {
+          "tau": 1.0,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4848,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.5758,
+          "within_pool_auroc": 0.6086,
+          "tokens_paid_total": 36675.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        },
+        "P3_Surface_Self": {
+          "tau": 1.0,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4848,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.5758,
+          "within_pool_auroc": 0.6086,
+          "tokens_paid_total": 36675.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        },
+        "P4_Platonic_Prefix_State_Guard": {
+          "tau": 1.0,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4848,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.5152,
+          "within_pool_auroc": 0.6263,
+          "tokens_paid_total": 36675.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        },
+        "P4_Platonic_State_Self": {
+          "tau": 1.0,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4848,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.5455,
+          "within_pool_auroc": 0.6061,
+          "tokens_paid_total": 36675.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        },
+        "P5_Platonic_Bivector_Kink_Guard": {
+          "tau": 1.0,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4545,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.6061,
+          "within_pool_auroc": 0.5707,
+          "tokens_paid_total": 36675.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        },
+        "P5_Single_Encoder_Self": {
+          "tau": 1.0,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4848,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.5758,
+          "within_pool_auroc": 0.5657,
+          "tokens_paid_total": 36675.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        },
+        "P5_Q_to_G_Zero_Shot_All": {
+          "tau": 1.0,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4848,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.5455,
+          "within_pool_auroc": 0.5354,
+          "tokens_paid_total": 36675.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        },
+        "P5_G_to_Q_Zero_Shot_All": {
+          "tau": 1.0,
+          "n_pools": 33,
+          "top1_solve_rate": 0.4545,
+          "survivor_mean_solve_rate": 0.4106,
+          "survivor_majority_solve_rate": 0.4848,
+          "within_pool_auroc": 0.6263,
+          "tokens_paid_total": 36675.0,
+          "tokens_unpruned_total": 36675.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        },
+        "P5_Q_to_G_Zero_Shot_On_Granite_Pools": {
+          "tau": 1.0,
+          "n_pools": 14,
+          "top1_solve_rate": 0.3571,
+          "survivor_mean_solve_rate": 0.3107,
+          "survivor_majority_solve_rate": 0.3571,
+          "within_pool_auroc": 0.5179,
+          "tokens_paid_total": 12240.0,
+          "tokens_unpruned_total": 12240.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        },
+        "P5_G_to_Q_Zero_Shot_On_Qwen_Pools": {
+          "tau": 1.0,
+          "n_pools": 19,
+          "top1_solve_rate": 0.5789,
+          "survivor_mean_solve_rate": 0.4842,
+          "survivor_majority_solve_rate": 0.6316,
+          "within_pool_auroc": 0.6404,
+          "tokens_paid_total": 24435.0,
+          "tokens_unpruned_total": 24435.0,
+          "tokens_saved_frac": 0.0,
+          "tokens_saved_pct": 0.0
+        }
+      }
+    },
+    "assay3b_iso_compute_tau050": {
+      "causal_single_prefix_parity_err": 0.0,
+      "P0_Unpruned_Baseline": {
+        "tau": 0.5,
+        "budget_rollout_mult": 2.0,
+        "n_pools": 33,
+        "iso_compute_solve_rate": 0.4067,
+        "iso_compute_pass_at_budget": 0.5214,
+        "mean_completed_rollouts": 1.47,
+        "mean_aborted_prefixes": 0.0,
+        "mean_budget_utilization": 0.7083
+      },
+      "P1_Random_Abort": {
+        "tau": 0.5,
+        "budget_rollout_mult": 2.0,
+        "n_pools": 33,
+        "iso_compute_solve_rate": 0.4258,
+        "iso_compute_pass_at_budget": 0.4583,
+        "mean_completed_rollouts": 1.13,
+        "mean_aborted_prefixes": 1.32,
+        "mean_budget_utilization": 0.8715
+      },
+      "P2_Confidence_Entropy_LogProb_Guard": {
+        "tau": 0.5,
+        "budget_rollout_mult": 2.0,
+        "n_pools": 33,
+        "iso_compute_solve_rate": 0.4456,
+        "iso_compute_pass_at_budget": 0.4815,
+        "mean_completed_rollouts": 1.16,
+        "mean_aborted_prefixes": 1.28,
+        "mean_budget_utilization": 0.8669
+      },
+      "P3_Surface_Length_Repetition_Guard": {
+        "tau": 0.5,
+        "budget_rollout_mult": 2.0,
+        "n_pools": 33,
+        "iso_compute_solve_rate": 0.4374,
+        "iso_compute_pass_at_budget": 0.5436,
+        "mean_completed_rollouts": 1.31,
+        "mean_aborted_prefixes": 1.02,
+        "mean_budget_utilization": 0.8644
+      },
+      "P4_Platonic_Prefix_State_Guard": {
+        "tau": 0.5,
+        "budget_rollout_mult": 2.0,
+        "n_pools": 33,
+        "iso_compute_solve_rate": 0.4473,
+        "iso_compute_pass_at_budget": 0.497,
+        "mean_completed_rollouts": 1.17,
+        "mean_aborted_prefixes": 1.22,
+        "mean_budget_utilization": 0.8691
+      },
+      "P5_Platonic_Bivector_Kink_Guard": {
+        "tau": 0.5,
+        "budget_rollout_mult": 2.0,
+        "n_pools": 33,
+        "iso_compute_solve_rate": 0.4467,
+        "iso_compute_pass_at_budget": 0.4779,
+        "mean_completed_rollouts": 1.09,
+        "mean_aborted_prefixes": 1.45,
+        "mean_budget_utilization": 0.8765
+      },
+      "P5_Single_Encoder_Self": {
+        "tau": 0.5,
+        "budget_rollout_mult": 2.0,
+        "n_pools": 33,
+        "iso_compute_solve_rate": 0.4614,
+        "iso_compute_pass_at_budget": 0.4858,
+        "mean_completed_rollouts": 1.1,
+        "mean_aborted_prefixes": 1.36,
+        "mean_budget_utilization": 0.87
+      },
+      "P5_Q_to_G_Zero_Shot_All": {
+        "tau": 0.5,
+        "budget_rollout_mult": 2.0,
+        "n_pools": 33,
+        "iso_compute_solve_rate": 0.4706,
+        "iso_compute_pass_at_budget": 0.4914,
+        "mean_completed_rollouts": 1.06,
+        "mean_aborted_prefixes": 1.54,
+        "mean_budget_utilization": 0.8775
+      },
+      "P5_G_to_Q_Zero_Shot_All": {
+        "tau": 0.5,
+        "budget_rollout_mult": 2.0,
+        "n_pools": 33,
+        "iso_compute_solve_rate": 0.4355,
+        "iso_compute_pass_at_budget": 0.4414,
+        "mean_completed_rollouts": 1.05,
+        "mean_aborted_prefixes": 1.56,
+        "mean_budget_utilization": 0.8778
+      },
+      "P5_Q_to_G_Zero_Shot_On_Granite_Pools": {
+        "tau": 0.5,
+        "budget_rollout_mult": 2.0,
+        "n_pools": 14,
+        "iso_compute_solve_rate": 0.3104,
+        "iso_compute_pass_at_budget": 0.3489,
+        "mean_completed_rollouts": 1.13,
+        "mean_aborted_prefixes": 1.4,
+        "mean_budget_utilization": 0.8854
+      },
+      "P5_G_to_Q_Zero_Shot_On_Qwen_Pools": {
+        "tau": 0.5,
+        "budget_rollout_mult": 2.0,
+        "n_pools": 19,
+        "iso_compute_solve_rate": 0.5703,
+        "iso_compute_pass_at_budget": 0.5747,
+        "mean_completed_rollouts": 1.07,
+        "mean_aborted_prefixes": 1.52,
+        "mean_budget_utilization": 0.8682
+      }
+    },
+    "paired_comparisons": {
+      "assay3a_tau50_p5_vs_p0_unpruned": {
+        "lift_pp": 10.45,
+        "n_better": 17,
+        "n_worse": 16,
+        "p_wilcoxon_two_sided": 0.1368,
+        "p_sign_two_sided": 1.0
+      },
+      "assay3a_tau50_p5_vs_p2_confidence": {
+        "lift_pp": -6.06,
+        "n_better": 7,
+        "n_worse": 9,
+        "p_wilcoxon_two_sided": 0.6171,
+        "p_sign_two_sided": 0.8036
+      },
+      "assay3a_tau50_p5_vs_p3_surface": {
+        "lift_pp": 0.0,
+        "n_better": 5,
+        "n_worse": 5,
+        "p_wilcoxon_two_sided": 1.0,
+        "p_sign_two_sided": 1.0
+      },
+      "assay3b_iso_p5_vs_p0_unpruned": {
+        "lift_pp": 3.99,
+        "n_better": 20,
+        "n_worse": 13,
+        "p_wilcoxon_two_sided": 0.1288,
+        "p_sign_two_sided": 0.2962
+      },
+      "assay3b_iso_p5_vs_p1_random": {
+        "lift_pp": 2.09,
+        "n_better": 21,
+        "n_worse": 12,
+        "p_wilcoxon_two_sided": 0.3911,
+        "p_sign_two_sided": 0.1628
+      },
+      "assay3b_iso_p5_vs_p2_confidence": {
+        "lift_pp": 0.11,
+        "n_better": 18,
+        "n_worse": 14,
+        "p_wilcoxon_two_sided": 0.6671,
+        "p_sign_two_sided": 0.5966
+      },
+      "assay3b_iso_p5_self_vs_p0": {
+        "lift_pp": 5.46,
+        "n_better": 19,
+        "n_worse": 14,
+        "p_wilcoxon_two_sided": 0.02993,
+        "p_sign_two_sided": 0.4869
+      }
+    },
+    "showcase_optima_pools": [
+      {
+        "pool_id": "pool_bug_01_granite",
+        "problem_id": "bug_01",
+        "domain": "bug_invariant_localization",
+        "generator_model": "granite",
+        "expected_answer": 3,
+        "k_pool": 4,
+        "n_correct": 2,
+        "rollouts": [
+          {
+            "trace_id": "scot_0169",
+            "is_correct": 0,
+            "extracted_answer": 4.0,
+            "n_steps": 5,
+            "prefix_steps_tau50": 3,
+            "n_gen_tokens": 125,
+            "prefix_tokens_tau50": 60,
+            "p5_score_tau50": 0.0201,
+            "p5_self_tau50": 0.0524,
+            "p2_conf_tau50": 0.0004,
+            "opening_snippet": "4. Replace best = cur with best += cur in the else branch. This fix ensures the function correctly calculates the length of the longest contiguous run of 1s."
+          },
+          {
+            "trace_id": "scot_0171",
+            "is_correct": 0,
+            "extracted_answer": 1.0,
+            "n_steps": 5,
+            "prefix_steps_tau50": 3,
+            "n_gen_tokens": 63,
+            "prefix_tokens_tau50": 38,
+            "p5_score_tau50": -0.0014,
+            "p5_self_tau50": 0.016,
+            "p2_conf_tau50": -0.0061,
+            "opening_snippet": "The issue lies in the initialization of `best` which is set to 0, leading to an incorrect initial comparison."
+          },
+          {
+            "trace_id": "scot_0170",
+            "is_correct": 1,
+            "extracted_answer": 3.0,
+            "n_steps": 5,
+            "prefix_steps_tau50": 3,
+            "n_gen_tokens": 114,
+            "prefix_tokens_tau50": 50,
+            "p5_score_tau50": 0.0544,
+            "p5_self_tau50": 0.1727,
+            "p2_conf_tau50": -0.0037,
+            "opening_snippet": "The correct fix is 3. Update best = max(best, cur) inside the b == 1 branch after cur += 1."
+          },
+          {
+            "trace_id": "scot_0168",
+            "is_correct": 1,
+            "extracted_answer": 3.0,
+            "n_steps": 5,
+            "prefix_steps_tau50": 3,
+            "n_gen_tokens": 122,
+            "prefix_tokens_tau50": 55,
+            "p5_score_tau50": 0.0497,
+            "p5_self_tau50": 0.1613,
+            "p2_conf_tau50": -0.0062,
+            "opening_snippet": "The correct fix is 3. Update best = max(best, cur) inside the b == 1 branch after cur += 1."
+          }
+        ]
+      },
+      {
+        "pool_id": "pool_bug_01_qwen",
+        "problem_id": "bug_01",
+        "domain": "bug_invariant_localization",
+        "generator_model": "qwen",
+        "expected_answer": 3,
+        "k_pool": 5,
+        "n_correct": 3,
+        "rollouts": [
+          {
+            "trace_id": "scot_0165",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 8,
+            "prefix_steps_tau50": 4,
+            "n_gen_tokens": 360,
+            "prefix_tokens_tau50": 106,
+            "p5_score_tau50": 0.0022,
+            "p5_self_tau50": -0.3552,
+            "p2_conf_tau50": -0.0009,
+            "opening_snippet": "Test each option against the required cases. Option 1: best = 1 fails on [0,0,0] \u2192 returns 1, should be 0."
+          },
+          {
+            "trace_id": "scot_0166",
+            "is_correct": 1,
+            "extracted_answer": 3.0,
+            "n_steps": 9,
+            "prefix_steps_tau50": 5,
+            "n_gen_tokens": 223,
+            "prefix_tokens_tau50": 140,
+            "p5_score_tau50": 0.0043,
+            "p5_self_tau50": -0.1676,
+            "p2_conf_tau50": -0.0011,
+            "opening_snippet": "Test each fix against the given cases. Fix 1: best = 1 \u2192 fails on [0,0,0] which should return 0."
+          },
+          {
+            "trace_id": "scot_0167",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 9,
+            "prefix_steps_tau50": 5,
+            "n_gen_tokens": 360,
+            "prefix_tokens_tau50": 149,
+            "p5_score_tau50": -0.0042,
+            "p5_self_tau50": -0.2277,
+            "p2_conf_tau50": -0.0037,
+            "opening_snippet": "Test each fix against the cases. Case 1: [1,0,1,1,1] \u2192 should return 3."
+          },
+          {
+            "trace_id": "scot_0164",
+            "is_correct": 1,
+            "extracted_answer": 3.0,
+            "n_steps": 8,
+            "prefix_steps_tau50": 4,
+            "n_gen_tokens": 186,
+            "prefix_tokens_tau50": 78,
+            "p5_score_tau50": -0.0136,
+            "p5_self_tau50": -0.556,
+            "p2_conf_tau50": 0.0012,
+            "opening_snippet": "Test each option against the given cases. Case [1,0,1,1,1]: Expected 3."
+          },
+          {
+            "trace_id": "scot_0274",
+            "is_correct": 1,
+            "extracted_answer": 3.0,
+            "n_steps": 5,
+            "prefix_steps_tau50": 3,
+            "n_gen_tokens": 122,
+            "prefix_tokens_tau50": 82,
+            "p5_score_tau50": 0.0178,
+            "p5_self_tau50": -0.2624,
+            "p2_conf_tau50": 0.0016,
+            "opening_snippet": "The function fails on [1,0,1,1,1] because it resets cur to 0 on encountering 0, missing the run of three 1s. Option 3 updates best after cur increases, ensuring the longest run is "
+          }
+        ]
+      },
+      {
+        "pool_id": "pool_bug_02_qwen",
+        "problem_id": "bug_02",
+        "domain": "bug_invariant_localization",
+        "generator_model": "qwen",
+        "expected_answer": 2,
+        "k_pool": 5,
+        "n_correct": 3,
+        "rollouts": [
+          {
+            "trace_id": "scot_0172",
+            "is_correct": 1,
+            "extracted_answer": 2.0,
+            "n_steps": 7,
+            "prefix_steps_tau50": 4,
+            "n_gen_tokens": 203,
+            "prefix_tokens_tau50": 125,
+            "p5_score_tau50": -0.0018,
+            "p5_self_tau50": 0.0142,
+            "p2_conf_tau50": -0.0014,
+            "opening_snippet": "The issue is that when arr[mid] >= target, the algorithm incorrectly excludes mid by setting hi = mid - 1, missing the first valid index. Fix 2 keeps mid as a candidate by changing"
+          },
+          {
+            "trace_id": "scot_0175",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 14,
+            "prefix_steps_tau50": 7,
+            "n_gen_tokens": 360,
+            "prefix_tokens_tau50": 171,
+            "p5_score_tau50": -0.0116,
+            "p5_self_tau50": -0.304,
+            "p2_conf_tau50": -0.0042,
+            "opening_snippet": "The failing case is [2,5,7,9], target=5: the function returns -1 but should return 1. The issue is that when arr[mid] >= target, it sets hi = mid - 1, which excludes mid."
+          },
+          {
+            "trace_id": "scot_0174",
+            "is_correct": 1,
+            "extracted_answer": 2.0,
+            "n_steps": 7,
+            "prefix_steps_tau50": 4,
+            "n_gen_tokens": 160,
+            "prefix_tokens_tau50": 117,
+            "p5_score_tau50": -0.0054,
+            "p5_self_tau50": -0.2297,
+            "p2_conf_tau50": -0.0114,
+            "opening_snippet": "The issue is that the while loop condition and update logic cause the search to skip valid indices when arr[mid] >= target. In the witness case [2,5,7,9], target=5, mid=2 (arr[2]=7"
+          },
+          {
+            "trace_id": "scot_0173",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 13,
+            "prefix_steps_tau50": 7,
+            "n_gen_tokens": 360,
+            "prefix_tokens_tau50": 156,
+            "p5_score_tau50": 0.0011,
+            "p5_self_tau50": -0.1037,
+            "p2_conf_tau50": 0.0007,
+            "opening_snippet": "Test each option against the required cases. Option 1: Changes condition to > target."
+          },
+          {
+            "trace_id": "scot_0275",
+            "is_correct": 1,
+            "extracted_answer": 2.0,
+            "n_steps": 5,
+            "prefix_steps_tau50": 3,
+            "n_gen_tokens": 136,
+            "prefix_tokens_tau50": 97,
+            "p5_score_tau50": -0.0207,
+            "p5_self_tau50": -0.0492,
+            "p2_conf_tau50": 0.0015,
+            "opening_snippet": "The issue is that when `arr[mid] >= target`, the code sets `hi = mid - 1`, which may skip the correct index. In `[2,5,7,9]`, `target=5`, `mid=2` (value 7)"
+          }
+        ]
+      },
+      {
+        "pool_id": "pool_bug_04_qwen",
+        "problem_id": "bug_04",
+        "domain": "bug_invariant_localization",
+        "generator_model": "qwen",
+        "expected_answer": 1,
+        "k_pool": 5,
+        "n_correct": 4,
+        "rollouts": [
+          {
+            "trace_id": "scot_0178",
+            "is_correct": 1,
+            "extracted_answer": 1.0,
+            "n_steps": 6,
+            "prefix_steps_tau50": 3,
+            "n_gen_tokens": 120,
+            "prefix_tokens_tau50": 76,
+            "p5_score_tau50": 0.0002,
+            "p5_self_tau50": -0.1043,
+            "p2_conf_tau50": -0.0105,
+            "opening_snippet": "The original function fails when all elements are negative because it starts second at 0, which is larger than any negative number. Option 1 initializes first and second from the f"
+          },
+          {
+            "trace_id": "scot_0179",
+            "is_correct": 0,
+            "extracted_answer": 5.0,
+            "n_steps": 6,
+            "prefix_steps_tau50": 3,
+            "n_gen_tokens": 141,
+            "prefix_tokens_tau50": 71,
+            "p5_score_tau50": 0.0042,
+            "p5_self_tau50": -0.0637,
+            "p2_conf_tau50": -0.0051,
+            "opening_snippet": "The original function fails on negative lists because it starts second at 0, which is larger than all negatives. Fix 5 sets second to -1, ensuring it can be updated by negative val"
+          },
+          {
+            "trace_id": "scot_0276",
+            "is_correct": 1,
+            "extracted_answer": 1.0,
+            "n_steps": 6,
+            "prefix_steps_tau50": 3,
+            "n_gen_tokens": 133,
+            "prefix_tokens_tau50": 87,
+            "p5_score_tau50": 0.0005,
+            "p5_self_tau50": -0.5632,
+            "p2_conf_tau50": -0.0102,
+            "opening_snippet": "The original function fails when all elements are negative because it initializes `second = 0`, which is greater than any negative number. In the case `[-2, -5, -8, -4]`, the large"
+          },
+          {
+            "trace_id": "scot_0277",
+            "is_correct": 1,
+            "extracted_answer": 1.0,
+            "n_steps": 6,
+            "prefix_steps_tau50": 3,
+            "n_gen_tokens": 138,
+            "prefix_tokens_tau50": 58,
+            "p5_score_tau50": -0.01,
+            "p5_self_tau50": -0.5809,
+            "p2_conf_tau50": -0.0003,
+            "opening_snippet": "Test case [-2, -5, -8, -4]: original code fails, returns 0 instead of -4. Fix 1: initializes first and second from first two elements, then loops from third."
+          },
+          {
+            "trace_id": "scot_0278",
+            "is_correct": 1,
+            "extracted_answer": 1.0,
+            "n_steps": 15,
+            "prefix_steps_tau50": 8,
+            "n_gen_tokens": 299,
+            "prefix_tokens_tau50": 180,
+            "p5_score_tau50": -0.0072,
+            "p5_self_tau50": -0.2841,
+            "p2_conf_tau50": -0.0025,
+            "opening_snippet": "Test each option against the given cases. Original fails on [-2, -5, -8, -4] because second remains 0 when all values are negative."
+          }
+        ]
+      },
+      {
+        "pool_id": "pool_bug_05_qwen",
+        "problem_id": "bug_05",
+        "domain": "bug_invariant_localization",
+        "generator_model": "qwen",
+        "expected_answer": 4,
+        "k_pool": 5,
+        "n_correct": 3,
+        "rollouts": [
+          {
+            "trace_id": "scot_0181",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 8,
+            "prefix_steps_tau50": 4,
+            "n_gen_tokens": 360,
+            "prefix_tokens_tau50": 122,
+            "p5_score_tau50": -0.0177,
+            "p5_self_tau50": -0.1885,
+            "p2_conf_tau50": 0.0027,
+            "opening_snippet": "Test each fix against the given cases. Case 1: [5,1,2,6], k=2"
+          },
+          {
+            "trace_id": "scot_0183",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 14,
+            "prefix_steps_tau50": 7,
+            "n_gen_tokens": 360,
+            "prefix_tokens_tau50": 168,
+            "p5_score_tau50": -0.01,
+            "p5_self_tau50": -0.119,
+            "p2_conf_tau50": 0.0004,
+            "opening_snippet": "Test each fix against the three cases. Case 1: [5,1,2,6], k=2"
+          },
+          {
+            "trace_id": "scot_0180",
+            "is_correct": 1,
+            "extracted_answer": 4.0,
+            "n_steps": 8,
+            "prefix_steps_tau50": 4,
+            "n_gen_tokens": 272,
+            "prefix_tokens_tau50": 77,
+            "p5_score_tau50": 0.0257,
+            "p5_self_tau50": -0.1863,
+            "p2_conf_tau50": 0.005,
+            "opening_snippet": "Test each fix against the cases: Fix 1: Loop starts at k-1 \u2192 misses first valid window; fails on [5,1,2,6] with k=2."
+          },
+          {
+            "trace_id": "scot_0182",
+            "is_correct": 1,
+            "extracted_answer": 4.0,
+            "n_steps": 15,
+            "prefix_steps_tau50": 8,
+            "n_gen_tokens": 357,
+            "prefix_tokens_tau50": 130,
+            "p5_score_tau50": -0.0085,
+            "p5_self_tau50": -0.0137,
+            "p2_conf_tau50": 0.0012,
+            "opening_snippet": "Test each fix against the required cases. Fix 1: Loop starts at k-1."
+          },
+          {
+            "trace_id": "scot_0279",
+            "is_correct": 1,
+            "extracted_answer": 4.0,
+            "n_steps": 8,
+            "prefix_steps_tau50": 4,
+            "n_gen_tokens": 132,
+            "prefix_tokens_tau50": 65,
+            "p5_score_tau50": -0.0159,
+            "p5_self_tau50": -0.2936,
+            "p2_conf_tau50": 0.0045,
+            "opening_snippet": "The function fails because it incorrectly slides the window: adding `arr[i]` and subtracting `arr[i - k + 1]` shifts the window wrong. Testing each option:"
+          }
+        ]
+      },
+      {
+        "pool_id": "pool_bug_06_qwen",
+        "problem_id": "bug_06",
+        "domain": "bug_invariant_localization",
+        "generator_model": "qwen",
+        "expected_answer": 2,
+        "k_pool": 5,
+        "n_correct": 3,
+        "rollouts": [
+          {
+            "trace_id": "scot_0186",
+            "is_correct": 1,
+            "extracted_answer": 2.0,
+            "n_steps": 13,
+            "prefix_steps_tau50": 7,
+            "n_gen_tokens": 289,
+            "prefix_tokens_tau50": 163,
+            "p5_score_tau50": -0.0112,
+            "p5_self_tau50": -0.2252,
+            "p2_conf_tau50": -0.0043,
+            "opening_snippet": "The failing case '(()' has depth 2 at end, so it should return False, but currently returns True. Option 1 (depth <= 0) would fail on '(()' because depth is 2."
+          },
+          {
+            "trace_id": "scot_0184",
+            "is_correct": 1,
+            "extracted_answer": 2.0,
+            "n_steps": 7,
+            "prefix_steps_tau50": 4,
+            "n_gen_tokens": 254,
+            "prefix_tokens_tau50": 134,
+            "p5_score_tau50": 0.0031,
+            "p5_self_tau50": 0.1844,
+            "p2_conf_tau50": -0.0015,
+            "opening_snippet": "Test each fix against the cases: 1. '(()' \u2192 depth becomes 2, then 1, then 1 \u2192 depth < 0 never triggers \u2192 returns True \u2192 fails on '(()' should be False."
+          },
+          {
+            "trace_id": "scot_0185",
+            "is_correct": 0,
+            "extracted_answer": 3.0,
+            "n_steps": 8,
+            "prefix_steps_tau50": 4,
+            "n_gen_tokens": 220,
+            "prefix_tokens_tau50": 93,
+            "p5_score_tau50": -0.001,
+            "p5_self_tau50": -0.1742,
+            "p2_conf_tau50": -0.0041,
+            "opening_snippet": "Test each fix against the cases: Case 1: '(()' \u2014 depth becomes 2, never negative, so returns True \u2014 correct for failing witness."
+          },
+          {
+            "trace_id": "scot_0187",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 14,
+            "prefix_steps_tau50": 7,
+            "n_gen_tokens": 360,
+            "prefix_tokens_tau50": 205,
+            "p5_score_tau50": 0.0002,
+            "p5_self_tau50": -0.0445,
+            "p2_conf_tau50": -0.0081,
+            "opening_snippet": "Check each option against the required cases. Option 1: '(()' would go to depth 2, then depth 1, then depth 0, no negative, returns True \u2014 correct."
+          },
+          {
+            "trace_id": "scot_0280",
+            "is_correct": 1,
+            "extracted_answer": 2.0,
+            "n_steps": 12,
+            "prefix_steps_tau50": 6,
+            "n_gen_tokens": 303,
+            "prefix_tokens_tau50": 120,
+            "p5_score_tau50": 0.0145,
+            "p5_self_tau50": 0.1044,
+            "p2_conf_tau50": -0.0006,
+            "opening_snippet": "Test each fix against the cases: 1. If depth < 0 becomes <= 0: fails on '()()' (depth goes to 0, then back, but negative not caught early)."
+          }
+        ]
+      },
+      {
+        "pool_id": "pool_bug_07_qwen",
+        "problem_id": "bug_07",
+        "domain": "bug_invariant_localization",
+        "generator_model": "qwen",
+        "expected_answer": 5,
+        "k_pool": 5,
+        "n_correct": 3,
+        "rollouts": [
+          {
+            "trace_id": "scot_0188",
+            "is_correct": 1,
+            "extracted_answer": 5.0,
+            "n_steps": 10,
+            "prefix_steps_tau50": 5,
+            "n_gen_tokens": 237,
+            "prefix_tokens_tau50": 141,
+            "p5_score_tau50": -0.0228,
+            "p5_self_tau50": -0.3097,
+            "p2_conf_tau50": -0.0056,
+            "opening_snippet": "The witness case [(1,10),(2,4)] fails because the function treats (2,4) as overlapping and merges it incorrectly, resulting in only 3 units covered instead of 9. The issue is that "
+          },
+          {
+            "trace_id": "scot_0189",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 12,
+            "prefix_steps_tau50": 6,
+            "n_gen_tokens": 360,
+            "prefix_tokens_tau50": 170,
+            "p5_score_tau50": -0.0168,
+            "p5_self_tau50": -0.5453,
+            "p2_conf_tau50": 0.0009,
+            "opening_snippet": "Test case 1: [(1,10),(2,4)] \u2014 intervals overlap, so coverage should be 10 - 1 = 9. Current code returns 3 due to incorrect overlap logic."
+          },
+          {
+            "trace_id": "scot_0190",
+            "is_correct": 1,
+            "extracted_answer": 5.0,
+            "n_steps": 7,
+            "prefix_steps_tau50": 4,
+            "n_gen_tokens": 154,
+            "prefix_tokens_tau50": 118,
+            "p5_score_tau50": -0.0054,
+            "p5_self_tau50": -0.9339,
+            "p2_conf_tau50": -0.0108,
+            "opening_snippet": "The witness case [(1,10),(2,4)] shows a problem: intervals that overlap should merge, not count the gap. The current code counts (10-1)=9 but returns 3 \u2014 meaning it incorrectly sep"
+          },
+          {
+            "trace_id": "scot_0191",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 13,
+            "prefix_steps_tau50": 7,
+            "n_gen_tokens": 360,
+            "prefix_tokens_tau50": 146,
+            "p5_score_tau50": -0.0127,
+            "p5_self_tau50": -0.2878,
+            "p2_conf_tau50": -0.0037,
+            "opening_snippet": "Test case 1: [(1,10),(2,4)] \u2014 original returns 3, expected 9. Overlap? 2 <= 10 \u2192 merge to (1,10)."
+          },
+          {
+            "trace_id": "scot_0281",
+            "is_correct": 1,
+            "extracted_answer": 5.0,
+            "n_steps": 6,
+            "prefix_steps_tau50": 3,
+            "n_gen_tokens": 150,
+            "prefix_tokens_tau50": 69,
+            "p5_score_tau50": 0.0081,
+            "p5_self_tau50": -0.2716,
+            "p2_conf_tau50": -0.0011,
+            "opening_snippet": "The witness case [(1,10), (2,4)] shows the function returns 3 instead of 9, indicating it fails to merge overlapping intervals properly. The issue is that when s <= cur_e, it merge"
+          }
+        ]
+      },
+      {
+        "pool_id": "pool_bug_09_qwen",
+        "problem_id": "bug_09",
+        "domain": "bug_invariant_localization",
+        "generator_model": "qwen",
+        "expected_answer": 3,
+        "k_pool": 5,
+        "n_correct": 2,
+        "rollouts": [
+          {
+            "trace_id": "scot_0192",
+            "is_correct": 1,
+            "extracted_answer": 3.0,
+            "n_steps": 12,
+            "prefix_steps_tau50": 6,
+            "n_gen_tokens": 344,
+            "prefix_tokens_tau50": 140,
+            "p5_score_tau50": 0.0085,
+            "p5_self_tau50": 0.6605,
+            "p2_conf_tau50": -0.0017,
+            "opening_snippet": "Test each fix against the given cases. Fix 1: Setting low = 0 causes issues with negative prices and invalid min."
+          },
+          {
+            "trace_id": "scot_0195",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 12,
+            "prefix_steps_tau50": 6,
+            "n_gen_tokens": 360,
+            "prefix_tokens_tau50": 102,
+            "p5_score_tau50": -0.0027,
+            "p5_self_tau50": 0.3625,
+            "p2_conf_tau50": -0.0017,
+            "opening_snippet": "Test each fix on the given cases. Case [3,9,1,4]: Original returns 3. Expected 6."
+          },
+          {
+            "trace_id": "scot_0194",
+            "is_correct": 1,
+            "extracted_answer": 3.0,
+            "n_steps": 8,
+            "prefix_steps_tau50": 4,
+            "n_gen_tokens": 283,
+            "prefix_tokens_tau50": 105,
+            "p5_score_tau50": -0.013,
+            "p5_self_tau50": 0.4257,
+            "p2_conf_tau50": 0.0047,
+            "opening_snippet": "Test each fix against the cases: Case 1: [3,9,1,4] Fix 1: low = 0, but prices start at 3 \u2192 p < 0 never true, low stays 0, best never set \u2192 profit = 0 \u2192 wrong."
+          },
+          {
+            "trace_id": "scot_0193",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 13,
+            "prefix_steps_tau50": 7,
+            "n_gen_tokens": 360,
+            "prefix_tokens_tau50": 200,
+            "p5_score_tau50": -0.0002,
+            "p5_self_tau50": -0.1916,
+            "p2_conf_tau50": 0.0055,
+            "opening_snippet": "The function fails on [3, 9, 1, 4] because it incorrectly resets best to 0 when a lower price is found, missing the later profit from 1 to 4. Option 5 changes best to accumulate di"
+          },
+          {
+            "trace_id": "scot_0282",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 14,
+            "prefix_steps_tau50": 7,
+            "n_gen_tokens": 300,
+            "prefix_tokens_tau50": 155,
+            "p5_score_tau50": -0.0045,
+            "p5_self_tau50": -0.0814,
+            "p2_conf_tau50": 0.0021,
+            "opening_snippet": "The function fails on [3,9,1,4] because it resets best to 0 when a lower price is found, missing the opportunity to later capture a higher profit from a later buy-sell pair. Option"
+          }
+        ]
+      },
+      {
+        "pool_id": "pool_bug_10_qwen",
+        "problem_id": "bug_10",
+        "domain": "bug_invariant_localization",
+        "generator_model": "qwen",
+        "expected_answer": 4,
+        "k_pool": 5,
+        "n_correct": 1,
+        "rollouts": [
+          {
+            "trace_id": "scot_0198",
+            "is_correct": 1,
+            "extracted_answer": 4.0,
+            "n_steps": 14,
+            "prefix_steps_tau50": 7,
+            "n_gen_tokens": 282,
+            "prefix_tokens_tau50": 151,
+            "p5_score_tau50": -0.0041,
+            "p5_self_tau50": -0.2343,
+            "p2_conf_tau50": -0.0042,
+            "opening_snippet": "The function counts transitions between different values, where each transition marks the start of a new run. In [4,4,2,4], transitions occur at index 2 (4\u21922) and index 3 (2\u21924), so"
+          },
+          {
+            "trace_id": "scot_0199",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 16,
+            "prefix_steps_tau50": 8,
+            "n_gen_tokens": 360,
+            "prefix_tokens_tau50": 218,
+            "p5_score_tau50": 0.0009,
+            "p5_self_tau50": 0.2917,
+            "p2_conf_tau50": -0.0003,
+            "opening_snippet": "Test each fix against the given cases: Case [4,4,2,4]: runs should be 3. Fix 1: loop from 0 to n-1, checks i=0: 4==4 (no), i=1: 4!=2 (yes), i=2: 2!=4 (yes) \u2192 2 runs \u2192 fails."
+          },
+          {
+            "trace_id": "scot_0283",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 15,
+            "prefix_steps_tau50": 8,
+            "n_gen_tokens": 360,
+            "prefix_tokens_tau50": 177,
+            "p5_score_tau50": -0.0128,
+            "p5_self_tau50": -0.3684,
+            "p2_conf_tau50": -0.0022,
+            "opening_snippet": "The function counts transitions between different values, with each transition marking the start of a new run. For [4,4,2,4], the transitions are at index 2 (4\u21922) and index 3 (2\u21924)"
+          },
+          {
+            "trace_id": "scot_0284",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 16,
+            "prefix_steps_tau50": 8,
+            "n_gen_tokens": 360,
+            "prefix_tokens_tau50": 183,
+            "p5_score_tau50": 0.0078,
+            "p5_self_tau50": 0.1481,
+            "p2_conf_tau50": -0.0005,
+            "opening_snippet": "Test each option against the required behaviors: Case [4,4,2,4]: expected runs = 3 (4,4; 4\u21922; 2\u21924 \u2192 3 changes)."
+          },
+          {
+            "trace_id": "scot_0285",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 15,
+            "prefix_steps_tau50": 8,
+            "n_gen_tokens": 360,
+            "prefix_tokens_tau50": 183,
+            "p5_score_tau50": -0.0171,
+            "p5_self_tau50": -0.3776,
+            "p2_conf_tau50": -0.0045,
+            "opening_snippet": "The current function counts transitions between different values, and each transition marks the start of a new run. In [4,4,2,4], the changes are at index 2 (4\u21922) and index 3 (2\u21924)"
+          }
+        ]
+      },
+      {
+        "pool_id": "pool_net_01_granite",
+        "problem_id": "net_01",
+        "domain": "network_cut_bottleneck",
+        "generator_model": "granite",
+        "expected_answer": 9,
+        "k_pool": 5,
+        "n_correct": 1,
+        "rollouts": [
+          {
+            "trace_id": "scot_0200",
+            "is_correct": 1,
+            "extracted_answer": 9.0,
+            "n_steps": 10,
+            "prefix_steps_tau50": 5,
+            "n_gen_tokens": 248,
+            "prefix_tokens_tau50": 94,
+            "p5_score_tau50": 0.0051,
+            "p5_self_tau50": 0.0281,
+            "p2_conf_tau50": 0.0001,
+            "opening_snippet": "In this flow network, the maximum flow from S to T can be determined by considering the bottlenecks and available paths. First, observe that sending 5 along S->A->B->T blocks S->B,"
+          },
+          {
+            "trace_id": "scot_0201",
+            "is_correct": 0,
+            "extracted_answer": 13.0,
+            "n_steps": 9,
+            "prefix_steps_tau50": 5,
+            "n_gen_tokens": 207,
+            "prefix_tokens_tau50": 118,
+            "p5_score_tau50": 0.0053,
+            "p5_self_tau50": 0.05,
+            "p2_conf_tau50": -0.0127,
+            "opening_snippet": "To find the maximum s-t flow, we must ensure no path exceeds its capacity. Initially, send 5 from S to A, 4 from S to B, and 4 from A to T, totaling 13."
+          },
+          {
+            "trace_id": "scot_0286",
+            "is_correct": 0,
+            "extracted_answer": 13.0,
+            "n_steps": 12,
+            "prefix_steps_tau50": 6,
+            "n_gen_tokens": 236,
+            "prefix_tokens_tau50": 127,
+            "p5_score_tau50": -0.0095,
+            "p5_self_tau50": -0.0007,
+            "p2_conf_tau50": -0.0014,
+            "opening_snippet": "First, let's analyze the given network: S to A (5), S to B (4), A to B (5), A to T (4), B to T (5). The maximum flow from S to T can be found by considering the bottlenecks in the "
+          },
+          {
+            "trace_id": "scot_0287",
+            "is_correct": 0,
+            "extracted_answer": 12.0,
+            "n_steps": 8,
+            "prefix_steps_tau50": 4,
+            "n_gen_tokens": 222,
+            "prefix_tokens_tau50": 110,
+            "p5_score_tau50": -0.0095,
+            "p5_self_tau50": -0.0076,
+            "p2_conf_tau50": -0.0065,
+            "opening_snippet": "To find the exact maximum s-t flow, we must consider all possible paths from S to T. The critical path involves S->A(5) and A->T(4), as these edges have the highest capacities and "
+          },
+          {
+            "trace_id": "scot_0288",
+            "is_correct": 0,
+            "extracted_answer": 14.0,
+            "n_steps": 8,
+            "prefix_steps_tau50": 4,
+            "n_gen_tokens": 195,
+            "prefix_tokens_tau50": 87,
+            "p5_score_tau50": 0.0238,
+            "p5_self_tau50": 0.0723,
+            "p2_conf_tau50": 0.0031,
+            "opening_snippet": "To find the maximum s-t flow, we must consider the network's constraints and potential bottlenecks. Initially, send 5 units from S to A, utilizing the 5-unit capacity edge."
+          }
+        ]
+      },
+      {
+        "pool_id": "pool_net_02_granite",
+        "problem_id": "net_02",
+        "domain": "network_cut_bottleneck",
+        "generator_model": "granite",
+        "expected_answer": 8,
+        "k_pool": 5,
+        "n_correct": 1,
+        "rollouts": [
+          {
+            "trace_id": "scot_0203",
+            "is_correct": 0,
+            "extracted_answer": 17.0,
+            "n_steps": 7,
+            "prefix_steps_tau50": 4,
+            "n_gen_tokens": 239,
+            "prefix_tokens_tau50": 109,
+            "p5_score_tau50": -0.0041,
+            "p5_self_tau50": -0.0107,
+            "p2_conf_tau50": 0.0,
+            "opening_snippet": "First, identify the bottleneck capacity in the network, which is the minimum edge capacity among S to T paths. Here, the bottleneck is 4 from S to C."
+          },
+          {
+            "trace_id": "scot_0202",
+            "is_correct": 1,
+            "extracted_answer": 8.0,
+            "n_steps": 7,
+            "prefix_steps_tau50": 4,
+            "n_gen_tokens": 234,
+            "prefix_tokens_tau50": 127,
+            "p5_score_tau50": 0.0098,
+            "p5_self_tau50": 0.0553,
+            "p2_conf_tau50": -0.0015,
+            "opening_snippet": "To find the maximum s-t flow, we first identify the direct paths from S to T: S->A->C->T and S->B->T. The bottleneck capacity along these paths is 4 (from A->C) and 4 (from B->T), "
+          },
+          {
+            "trace_id": "scot_0289",
+            "is_correct": 0,
+            "extracted_answer": 19.0,
+            "n_steps": 5,
+            "prefix_steps_tau50": 3,
+            "n_gen_tokens": 204,
+            "prefix_tokens_tau50": 115,
+            "p5_score_tau50": -0.0182,
+            "p5_self_tau50": -0.0468,
+            "p2_conf_tau50": 0.0046,
+            "opening_snippet": "To find the maximum s-t flow, we must first identify the available paths from S to T. The direct paths are S->A->B->T and S->A->C->T, each with capacities 6 and 4 respectively."
+          },
+          {
+            "trace_id": "scot_0290",
+            "is_correct": 0,
+            "extracted_answer": 5.0,
+            "n_steps": 9,
+            "prefix_steps_tau50": 5,
+            "n_gen_tokens": 198,
+            "prefix_tokens_tau50": 114,
+            "p5_score_tau50": -0.0198,
+            "p5_self_tau50": -0.0388,
+            "p2_conf_tau50": 0.0039,
+            "opening_snippet": "To find the maximum s-t flow, we first identify the direct paths from S to T. These are S->A->C->T and S->B->T."
+          },
+          {
+            "trace_id": "scot_0291",
+            "is_correct": 0,
+            "extracted_answer": 4.0,
+            "n_steps": 7,
+            "prefix_steps_tau50": 4,
+            "n_gen_tokens": 168,
+            "prefix_tokens_tau50": 109,
+            "p5_score_tau50": -0.0136,
+            "p5_self_tau50": -0.0225,
+            "p2_conf_tau50": 0.003,
+            "opening_snippet": "In this flow network, the maximum s-t flow is determined by the bottleneck capacity along the paths from S to T. The direct paths are S->A->B->T (6) and S->A->C->T (4)."
+          }
+        ]
+      },
+      {
+        "pool_id": "pool_net_03_qwen",
+        "problem_id": "net_03",
+        "domain": "network_cut_bottleneck",
+        "generator_model": "qwen",
+        "expected_answer": 7,
+        "k_pool": 5,
+        "n_correct": 3,
+        "rollouts": [
+          {
+            "trace_id": "scot_0207",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 14,
+            "prefix_steps_tau50": 7,
+            "n_gen_tokens": 300,
+            "prefix_tokens_tau50": 116,
+            "p5_score_tau50": 0.0105,
+            "p5_self_tau50": 0.228,
+            "p2_conf_tau50": 0.0043,
+            "opening_snippet": "We check the cut {S, A, B} | {C, T}. Edges from left to right: A\u2192C (3), B\u2192C (2), B\u2192T (2)."
+          },
+          {
+            "trace_id": "scot_0206",
+            "is_correct": 1,
+            "extracted_answer": 7.0,
+            "n_steps": 13,
+            "prefix_steps_tau50": 7,
+            "n_gen_tokens": 240,
+            "prefix_tokens_tau50": 125,
+            "p5_score_tau50": 0.0,
+            "p5_self_tau50": -0.1304,
+            "p2_conf_tau50": 0.0005,
+            "opening_snippet": "Test cut {S, A, B} vs {C, T}. Edges from left to right: A->C(3), B->C(2), B->T(2)."
+          },
+          {
+            "trace_id": "scot_0205",
+            "is_correct": 0,
+            "extracted_answer": null,
+            "n_steps": 14,
+            "prefix_steps_tau50": 7,
+            "n_gen_tokens": 360,
+            "prefix_tokens_tau50": 157,
+            "p5_score_tau50": -0.0061,
+            "p5_self_tau50": -0.0896,
+            "p2_conf_tau50": 0.0046,
+            "opening_snippet": "Test the cut {S, A, B} vs {C, T}. Edges crossing from left to right: A->C(3), B->C(2), B->T(2)."
+          },
+          {
+            "trace_id": "scot_0204",
+            "is_correct": 1,
+            "extracted_answer": 7.0,
+            "n_steps": 13,
+            "prefix_steps_tau50": 7,
+            "n_gen_tokens": 307,
+            "prefix_tokens_tau50": 140,
+            "p5_score_tau50": 0.0146,
+            "p5_self_tau50": -0.0128,
+            "p2_conf_tau50": 0.0008,
+            "opening_snippet": "Check the cut {S, A, B} | {C, T}. Edges from left to right: A->C(3), B->C(2), B->T(2)."
+          },
+          {
+            "trace_id": "scot_0292",
+            "is_correct": 1,
+            "extracted_answer": 7.0,
+            "n_steps": 12,
+            "prefix_steps_tau50": 6,
+            "n_gen_tokens": 192,
+            "prefix_tokens_tau50": 110,
+            "p5_score_tau50": 0.0102,
+            "p5_self_tau50": 0.291,
+            "p2_conf_tau50": 0.0045,
+            "opening_snippet": "Test the cut {S, A, B} | {C, T}. Edges crossing from left to right: A->C(3), B->C(2), B->T(2)."
+          }
+        ]
+      }
+    ]
+  },
+  "verdict": "CONFIRMED_WITHIN_MODEL_SIGNAL",
+  "headlines": {
+    "n_unique_traces": 429,
+    "n_train_pairs": 58,
+    "n_val_pairs": 24,
+    "n_optima_pairs": 55,
+    "n_optima_both_completed_pairs": 36,
+    "n_optima_qwen_pairs": 32,
+    "n_optima_granite_pairs": 23,
+    "n_parkinsons_pairs": 54,
+    "n_optima_pools": 33,
+    "n_optima_pools_qwen": 19,
+    "n_optima_pools_granite": 14,
+    "same_generator_fraction": 1.0,
+    "mean_steps_per_trace": 9.54,
+    "gate5_raw_all_r_steps": 0.7712,
+    "gate5_raw_all_r_logw": 0.3887,
+    "gate5_raw_all_park_wr": 0.9444,
+    "gate5_naive_s7_r_steps": -0.585,
+    "gate5_naive_s7_park_wr": 0.1481,
+    "gate5_clean_s7_r_steps": -0.157,
+    "gate5_clean_s7_r_logw": -0.1239,
+    "gate5_clean_s7_park_wr": 0.3889,
+    "gate5_brown_raw_r_steps": -0.0937,
+    "gate5_brown_raw_park_wr": 0.4259,
+    "gate5_p50_raw_park_wr": 0.8704,
+    "gate5_p50_naive_park_wr": 0.0926,
+    "gate5_p50_clean_park_wr": 0.4259,
+    "leace_qwen_max_cov": 3.42e-15,
+    "leace_granite_max_cov": 5.97e-16,
+    "leace_feat_tau50_max_cov": 1.01e-16,
+    "cca_swap_error": 0.0,
+    "optima_s7_mean_r": 0.5308,
+    "optima_s7_top_r": 0.7455,
+    "optima_s7_z": 14.12,
+    "optima_s7_p": 0.000999,
+    "optima_s7_planes_p05": 27,
+    "optima_op0_mean_r": 0.5248,
+    "optima_op0_top_r": 0.7524,
+    "optima_op0_z": 15.46,
+    "optima_op0_p": 0.000999,
+    "optima_op0_planes_p05": 25,
+    "optima_p50_s7_mean_r": 0.498,
+    "optima_p50_s7_z": 10.11,
+    "tfidf_optima_wr": 0.4727,
+    "tfidf_optima_bc_wr": 0.4167,
+    "tfidf_optima_qwen_wr": 0.5,
+    "tfidf_optima_granite_wr": 0.4348,
+    "tfidf_park_wr": 0.4444,
+    "surf_optima_wr": 0.6182,
+    "surf_optima_bc_wr": 0.4722,
+    "surf_park_wr": 0.0556,
+    "end_optima_wr": 0.6182,
+    "end_optima_bc_wr": 0.4444,
+    "end_optima_q2g_wr": 0.6364,
+    "end_optima_g2q_wr": 0.6,
+    "end_park_wr": 0.4815,
+    "topo50_optima_cons_wr": 0.6545,
+    "topo50_optima_cons_p": 0.01501,
+    "topo50_optima_bc_wr": 0.7222,
+    "topo50_optima_bc_p": 0.005665,
+    "topo50_optima_qwen_wr": 0.6562,
+    "topo50_optima_granite_wr": 0.6522,
+    "topo50_optima_q2g_wr": 0.5273,
+    "topo50_optima_g2q_wr": 0.5273,
+    "topo50_park_wr": 0.463,
+    "topo50_sign_agree": "6/8",
+    "topo50_vs_tfidf_pp": 18.18,
+    "topo50_vs_tfidf_p": 0.09874,
+    "topo50_bc_vs_end_pp": 27.78,
+    "topo50_bc_vs_end_p": 0.05248,
+    "topo75_optima_cons_wr": 0.5455,
+    "topo75_optima_bc_wr": 0.6389,
+    "topo75_optima_q2g_wr": 0.5091,
+    "topo75_optima_g2q_wr": 0.5818,
+    "topo75_park_wr": 0.3148,
+    "topo100_optima_cons_wr": 0.5273,
+    "topo100_optima_cons_p": 0.3939,
+    "topo100_optima_bc_wr": 0.3333,
+    "topo100_optima_qwen_wr": 0.5938,
+    "topo100_optima_granite_wr": 0.4348,
+    "topo100_optima_q2g_wr": 0.4909,
+    "topo100_optima_g2q_wr": 0.5636,
+    "topo100_park_wr": 0.4815,
+    "topo100_sign_agree": "6/8",
+    "topo100_vs_tfidf_pp": 5.45,
+    "topo100_vs_tfidf_p": 0.69,
+    "abort50_tokens_saved_pct": 20.46,
+    "abort50_p0_top1_solve": 0.4106,
+    "abort50_p1_top1_solve": 0.4106,
+    "abort50_p2_top1_solve": 0.5758,
+    "abort50_p3_top1_solve": 0.5152,
+    "abort50_p4_top1_solve": 0.4242,
+    "abort50_p5_top1_solve": 0.5152,
+    "abort50_p5_self_top1_solve": 0.5152,
+    "abort50_p5_auroc": 0.5884,
+    "abort50_p5_self_auroc": 0.5758,
+    "abort50_p2_auroc": 0.601,
+    "abort50_p3_auroc": 0.5631,
+    "abort50_p4_auroc": 0.5025,
+    "abort50_p5_q2g_auroc": 0.5732,
+    "abort50_p5_g2q_auroc": 0.4672,
+    "abort50_p5_q2g_on_g_auroc": 0.5774,
+    "abort50_p5_g2q_on_q_auroc": 0.5175,
+    "iso_p0_solve": 0.4067,
+    "iso_p1_solve": 0.4258,
+    "iso_p2_solve": 0.4456,
+    "iso_p3_solve": 0.4374,
+    "iso_p4_solve": 0.4473,
+    "iso_p5_solve": 0.4467,
+    "iso_p5_self_solve": 0.4614,
+    "iso_p5_q2g_solve": 0.4706,
+    "iso_p5_g2q_solve": 0.4355,
+    "iso_p5_vs_p0_pp": 3.99,
+    "iso_p5_vs_p0_p": 0.1288,
+    "iso_p5_vs_p2_pp": 0.11,
+    "verdict": "CONFIRMED_WITHIN_MODEL_SIGNAL"
+  }
+}

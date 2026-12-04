@@ -1,0 +1,65 @@
+\section{Formal Proofs and Regime I Distillation Benchmarks}
+\label{app:proofs}
+
+\subsection{Proof of Proposition~\ref{prop:swap_cca} ($M$-Species Bitwise Swap-Invariant MAXVAR CCA)}
+
+\begin{proof}
+Let $\{(u_i, v_i)\}_{i=1}^n$ be paired representations across $M \ge 2$ views, and let $\sigma_i \in \{+1,-1\}$ denote an arbitrary binary swap mask flipping $(u_i, v_i) \mapsto (v_i, u_i)$ whenever $\sigma_i = -1$. In IEEE-754 floating-point arithmetic, addition is strictly commutative, so the pair midpoints $\mu_i^{(m)} = \tfrac{1}{2}(\tilde{\vect{x}}_{u_i}^{(m)} + \tilde{\vect{x}}_{v_i}^{(m)})$ and their grand mean $\bar{\mu}^{(m)} = \frac{1}{n}\sum_i \mu_i^{(m)}$ are bit-for-bit invariant under any $\sigma \in \{+1,-1\}^n$. Similarly, subtraction obeys exact sign-bit negation: $\tilde{\vect{x}}_{v_i}^{(m)} - \tilde{\vect{x}}_{u_i}^{(m)} = -(\tilde{\vect{x}}_{u_i}^{(m)} - \tilde{\vect{x}}_{v_i}^{(m)})$ with zero mantissa rounding difference. Because the canonical orientation rule selects the first view $m^*(i)$ with a nonzero entry and its first nonzero index $j^*(i)$, flipping $(u_i, v_i)$ leaves $(m^*(i), j^*(i))$ unchanged while inverting the sign of the entry at $(m^*(i), j^*(i))$, hence inverting $s_i \mapsto -s_i$ identically across all $M$ views. Consequently, $\vect{d}_i^{(m)} = s_i \cdot \tfrac{1}{2}(\tilde{\vect{x}}_{u_i}^{(m)} - \tilde{\vect{x}}_{v_i}^{(m)})$ is bit-for-bit identical for every $(i, m)$ before and after any subset of swaps. Because the regularized PCA whiteners $W_m$, the concatenated whitened matrix $Z_{\mathrm{cat}} = [D^{(1)}W_1,\dots,D^{(M)}W_M]$, its thin SVD, and the deterministic view-0 sign anchors depend solely on the identical floating-point arrays $\{D^{(m)}\}_{m=1}^M$, every canonical projection $A_m$ is bit-for-bit invariant ($0.00$ max absolute difference).
+\end{proof}
+
+\subsection{Proof of Gate~\#5 Two-Sided Brownian Scaling Theorem}
+
+\begin{theorem}[Two-Sided Step-Count Scaling of Exterior Bivectors]
+\label{thm:brownian}
+Let $\{\vect{u}_t\}_{t=1}^m \subset S^{K-1}$ be a variable-length unit-sphere trajectory with bounded step covariance and weakly dependent increments $\Delta \vect{u}_t = \vect{u}_{t+1}-\vect{u}_t$ of typical angular scale $\delta > 0$, so that $\E[\vect{u}_t \wedge \vect{u}_{t+1}] = \vect{0}$ under a neutral (directionless) random walk and $\Var(\vect{u}_t \wedge \vect{u}_{t+1}) = \sigma^2 > 0$. Then:
+\begin{enumerate}
+  \item Raw all-pairs wedge sums $\Omega^{\mathrm{all}} = \sum_{1\le s<t\le m} \vect{u}_s \wedge \vect{u}_t$ have $\binom{m}{2}$ correlated terms and grow as $\E[\|\Omega^{\mathrm{all}}\|_F] = \Theta(m^2)$ along coherent drift or $\Theta(m^{3/2})$ under diffusion, creating severe verbose false positives.
+  \item Raw adjacent sums $\Omega^{\mathrm{adj}} = \frac{1}{2}\sum_{t=1}^{m-1} \vect{u}_t \wedge \vect{u}_{t+1}$ accumulate $(m-1)$ zero-mean increments, giving $\E[\|\Omega^{\mathrm{adj}}\|_F^2] = \Theta(m-1)$ and $\E[\|\Omega^{\mathrm{adj}}\|_F] = \Theta(\sqrt{m-1})$.
+  \item Naive per-step averaging $\Omega^{\mathrm{step}} = \frac{1}{m-1}\Omega^{\mathrm{adj}}$ divides a $\Theta(\sqrt{m-1})$ sum by $(m-1)$, forcing $\E[\|\Omega^{\mathrm{step}}\|_F] = \Theta(1/\sqrt{m-1}) \to 0$ as $m$ grows and inverting the bias into a terse-trace artifact.
+  \item Brownian variance-stabilized scaling $\Omega^{\mathrm{Brown}} = \frac{1}{\sqrt{m-1}}\Omega^{\mathrm{adj}}$ satisfies $\E[\|\Omega^{\mathrm{Brown}}\|_F^2] = \Theta(1)$ across all $m \ge 2$; applying locked training-set causal \code{LEACE} orthogonal to $[m, \log m, \sqrt{m-1}]$ eliminates residual linear step-count covariance to $<10^{-14}$ without observing any token beyond step $m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $\Omega^{\mathrm{adj}} = \frac{1}{2}\sum_{t=1}^{m-1} \vect{\xi}_t$ with $\vect{\xi}_t = \vect{u}_t \wedge \vect{u}_{t+1}$. Expanding the squared Frobenius norm yields
+\[
+  \E\bigl[\|\Omega^{\mathrm{adj}}\|_F^2\bigr]
+  = \frac{1}{4}\sum_{t=1}^{m-1}\E\bigl[\|\vect{\xi}_t\|_F^2\bigr]
+  + \frac{1}{2}\sum_{1\le s<t\le m-1}\E\bigl[\inner{\vect{\xi}_s}{\vect{\xi}_t}\bigr]
+  = (m-1)c_0\bigl(1+o(1)\bigr),
+\]
+for mixing increments with $c_0 = \frac{1}{4}\E[\|\vect{\xi}_1\|_F^2] + \frac{1}{2}\sum_{h=1}^\infty \E[\inner{\vect{\xi}_1}{\vect{\xi}_{1+h}}] > 0$. Dividing by $(m-1)$ scales the second moment by $(m-1)^{-1}$, giving root-mean-square norm $\sqrt{c_0/(m-1)} = \Theta(1/\sqrt{m-1})$; dividing instead by $\sqrt{m-1}$ cancels the $(m-1)$ factor identically, yielding $\E[\|\Omega^{\mathrm{Brown}}\|_F^2] = c_0(1+o(1)) = \Theta(1)$. Finally, because locked \code{LEACE} applies $P_\perp = I - Q Q^\top$ solely to the causal feature vector evaluated on steps $1\dots m$, zero future information beyond step $m$ enters the transform while training covariance with $[m,\log m,\sqrt{m-1}]$ vanishes to machine precision.
+\end{proof}
+
+\subsection{Detailed Regime I Compilation Benchmarks and Study 4 Transfer}
+
+Table~\ref{tab:app_regime1} consolidates the zero-AI Regime~I benchmarks (Python AST and SWE-Gym agent trajectories), and Figure~\ref{fig:app_platonic} visualizes Study~4's zero-shot cross-species CMV transfer matrix.
+
+\begin{table}[h]
+  \centering
+  \caption{\textbf{Regime I Zero-AI Pure-Stdlib Compilation Benchmarks (Studies 3A \& 3B).}}
+  \label{tab:app_regime1}
+  \scriptsize
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}rrrrr@{}}
+    \toprule
+    \textbf{Study \& Rule} & \textbf{Weights} & \textbf{Latency} & \textbf{Speedup} & \textbf{OPTIMA AUROC} & \textbf{Parkinson's} \\
+    \midrule
+    3A: Literature Complexity & --- & --- & --- & \astOptLitAUROC & \astParkLitAUROC \\
+    3A: Frozen L\mriEpiPeakLayer\ Teacher & 4,608 & ${\sim}250$\,ms & $1\times$ & \astOptTeacherAUROC & \astParkTeacherAUROC \\
+    \textbf{3A: Pure-Stdlib \code{ast} Rule} & \textbf{\astNWeights} & \textbf{\astLatencyUs\,$\mu$s} & \textbf{\astSpeedupX$\times$} & \textbf{\astOptRuleAUROC} & \textbf{\astParkRuleAUROC} \\
+    \midrule
+    3B: SWE Hand-Written Guard & --- & --- & --- & \trajOptHWAUROC & \trajParkHWAUROC \\
+    3B: Degenerate Median ($q_{50}=1.0$) & --- & --- & --- & \trajOptMedianAUROC & --- \\
+    3B: Frozen L\mriEpiPeakLayer\ Teacher & 4,608 & ${\sim}418$\,ms & $1\times$ & \trajOptTeacherAUROC & --- \\
+    \textbf{3B: Pure-Stdlib $\kappa_1$ Guard} & \textbf{\trajNWeights} & \textbf{\trajLatencyUs\,$\mu$s} & \textbf{\trajSpeedupX$\times$} & \textbf{\trajOptRuleAUROC} & \textbf{\trajParkRuleAUROC} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/fig2_cross_species_transfer.pdf}
+  \caption{\textbf{Study 4 Zero-Shot Cross-Species Transfer in Shared Platonic Coordinates.} Closed-form \code{LEACE} + symmetrized within-OP CCA unlocks bilateral Q$\leftrightarrow$G transfer ($+\cmvQtoGDiffPP$\,pp vs.\ Non-Platonic, $p=\cmvQtoGPVal$) with \cmvSharedSameSign/\cmvSharedTerms\ independent sign agreement.}
+  \label{fig:app_platonic}
+\end{figure}

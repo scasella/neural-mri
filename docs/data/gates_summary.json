@@ -1,0 +1,42 @@
+[
+  {
+    "id": "Gate #1",
+    "title": "Top-K chi2_4-Tail Clifford Torus Origin-Void Trap",
+    "naive": "120/128 CellGemma & 2/16 Qwen3 blocks pass naive 4D Gaussian FDR<0.05",
+    "conditional": "0/128 CellGemma & 0/16 Qwen3 survive exact Top-K chi2_4-tail norm gating (origin void q10/q50 mechanically inflates 0.56 -> 0.94-0.96)",
+    "remedy": "Always condition sparse 4D dictionary clouds on ||z||^2 ~ chi2_4 | chi2_4 > F^{-1}(1 - k/G) before claiming toroidal topology.",
+    "snippet": "from platonic_mri import gates\nres = gates.audit_gate1_topk_clifford_torus(Z_4d, k_active=4, n_total_blocks=128)\nprint(res.n_passing_naive_fdr05, '->', res.n_surviving_cond_fdr05, res.verdict)"
+  },
+  {
+    "id": "Gate #2",
+    "title": "Isotropic Random-Matrix Skew Trap",
+    "naive": "Biological post-perturbation operator M_post skew Frobenius share = 67.9% (> 50% looks strongly non-conservative)",
+    "conditional": "Exact d=12 isotropic random-matrix baseline is sqrt(11/24) = 67.70%; action-permutation p = 0.869 (NULL in CellGemma, NON-NULL p <= 2e-4 in RK4 ODEs)",
+    "remedy": "Compare ||M_skew||_F / ||M||_F against sqrt((d-1)/(2d)) and run paired action-label permutations.",
+    "snippet": "from platonic_mri import gates\nres = gates.audit_gate2_isotropic_skew(M_op, U_left=Q_ctx, V_right=dQ_act, n_perm=1000)\nprint(res.skew_frobenius_share, 'vs iso', res.isotropic_skew_baseline, res.verdict)"
+  },
+  {
+    "id": "Gate #3",
+    "title": "Signed 3-Regime Sequential Order-Asymmetry Triad",
+    "naive": "Squaring unsigned r^2 conflates last-action recency overwrite (r < 0) with opposite first-action cliff primacy (r > 0)",
+    "conditional": "bio_ode: 94.13% recency (r=-0.970); service_sim: 56.65% queue hysteresis; grid_ode: 0.00% recency / 27.78% cliff primacy / 72.22% interaction (r=+0.527)",
+    "remedy": "Sign-gate variance shares into max(0,-r)^2 (recency), max(0,+r)^2 (primacy), and 1-r^2 (nonlinear interaction).",
+    "snippet": "from platonic_mri import gates\nres = gates.audit_gate3_signed_order_triad(loss_uv, loss_vu, benefit_u, benefit_v)\nprint(res.regime_classification, res.recency_overwrite_share, res.cliff_primacy_share)"
+  },
+  {
+    "id": "Gate #4",
+    "title": "Wainberg GLS & Cis-Chromosomal Synteny Trap (chr19)",
+    "naive": "Raw DepMap Chronos Pearson is swamped by screen-batch noise; GLS whitening alone still retains huge same-chromosome proximity bias",
+    "conditional": "GLS cuts chr19 trans batch noise 804x while exposing 27.71x cis-chr19 (55.39x same-arm) synteny (+6.37 pp LOO bias)",
+    "remedy": "Enforce BOTH Wainberg GLS whitening (Sigma^{-1/2}) AND strict trans-chromosomal masking (chr_ref != chr_query).",
+    "snippet": "from platonic_mri import gates\nres = gates.audit_gate4_trans_chromosomal_gls(X_chronos, chroms)\nZ_safe = res.Z_gls  # pair with chr_i != chr_j masking"
+  },
+  {
+    "id": "Gate #5",
+    "title": "Two-Sided Step-Count & Path-Length Brownian Bivector Scaling Trap",
+    "naive": "Raw all-pairs wedges scale O(m^2) (94.4% Park.); naive 1/(m-1) over-divides diffusive paths O(1/sqrt(m-1)) (14.8% Park.)",
+    "conditional": "Brownian 1/sqrt(m-1) spherical S^7 scaling + two-stage unlabeled causal LEACE (max_cov < 1e-14) restores O(1) neutrality (42.6% Park. at tau=0.50; 72.2% both-completed OPTIMA)",
+    "remedy": "Scale spherical exterior bivectors by 1/sqrt(m-1) and erase [m, log m, sqrt(m-1)] with locked causal LEACE.",
+    "snippet": "from platonic_mri import gates\nres = gates.audit_gate5_brownian_bivector_scaling(paths, parkinsons_pairs=pairs)\nprint(res.verdict, res.leace_max_cov_residual)"
+  }
+]

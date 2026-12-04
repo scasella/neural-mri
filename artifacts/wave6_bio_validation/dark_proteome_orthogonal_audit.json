@@ -1,0 +1,2790 @@
+{
+  "module": "wave6a_phase2_dark_proteome_orthogonal_audit",
+  "seed": 42,
+  "zero_torch_verified": true,
+  "strict_trans_chromosomal_enforced": true,
+  "n_audited_total": 20,
+  "n_locked_unanimous_v2": 16,
+  "n_locked_boundary_spotlights": 4,
+  "tier_counts": {
+    "TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED": 3,
+    "TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION": 6,
+    "TIER_3_DIVERGENT_MODALITY_RESOLVED": 5,
+    "TIER_4_ORTHOGONAL_CLEAN_NULL": 6
+  },
+  "tier_counts_unanimous_16": {
+    "TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED": 1,
+    "TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION": 5,
+    "TIER_3_DIVERGENT_MODALITY_RESOLVED": 5,
+    "TIER_4_ORTHOGONAL_CLEAN_NULL": 5
+  },
+  "tier_counts_boundary_4": {
+    "TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED": 2,
+    "TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION": 1,
+    "TIER_3_DIVERGENT_MODALITY_RESOLVED": 0,
+    "TIER_4_ORTHOGONAL_CLEAN_NULL": 1
+  },
+  "cohort_enrichment": {
+    "dark_broad": {
+      "n_unanimous_measured": 16,
+      "n_non_unanimous_measured": 636,
+      "unanimous_mean_max_orth_z": 3.4866,
+      "non_unanimous_mean_max_orth_z": 2.7867,
+      "unanimous_frac_ge_1p96": 0.5625,
+      "non_unanimous_frac_ge_1p96": 0.5597,
+      "unanimous_mean_chronos_z": -0.4143,
+      "non_unanimous_mean_chronos_z": 0.0581,
+      "mwu_p": 0.17638,
+      "perm5k_p": 0.16837
+    },
+    "dark_corf": {
+      "n_unanimous_measured": 9,
+      "n_non_unanimous_measured": 208,
+      "unanimous_mean_max_orth_z": 3.0881,
+      "non_unanimous_mean_max_orth_z": 2.4133,
+      "unanimous_frac_ge_1p96": 0.5556,
+      "non_unanimous_frac_ge_1p96": 0.4952,
+      "unanimous_mean_chronos_z": -0.524,
+      "non_unanimous_mean_chronos_z": 0.1211,
+      "mwu_p": 0.31661,
+      "perm5k_p": 0.22056
+    }
+  },
+  "entries": [
+    {
+      "audit_rank": 1,
+      "gene": "TMEM258",
+      "hgnc_official_symbol": "TMEM258",
+      "ensembl_gene_id": "ENSG00000134825",
+      "chromosome": "11",
+      "chr_arm": "11q",
+      "location": "11q12.2",
+      "is_c_orf": false,
+      "is_unanimous_v2": true,
+      "nominated_pathway": "OXPHOS",
+      "hypothesis_origin": "Locked Wave 5 3-way unanimous v2",
+      "cellgemma_v2_geomean_z": 2.4193,
+      "cellgemma_v2_view_z": [
+        3.23,
+        2.12,
+        2.07
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": -0.8528,
+      "chronos_pan_q10": -1.087,
+      "chronos_essential_frac": 0.9703,
+      "chronos_nom_z": 3.228,
+      "chronos_nom_p": 0.00059988,
+      "chronos_nom_rank": 1,
+      "chronos_top1_pathway": "OXPHOS",
+      "chronos_top1_z": 3.228,
+      "chronos_top1_p": 0.00059988,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "DDOST",
+          "chr": "1",
+          "gls_r": 0.1301,
+          "pathways": []
+        },
+        {
+          "gene": "RPN2",
+          "chr": "20",
+          "gls_r": 0.1277,
+          "pathways": []
+        },
+        {
+          "gene": "STT3B",
+          "chr": "3",
+          "gls_r": 0.1132,
+          "pathways": []
+        },
+        {
+          "gene": "KLK8",
+          "chr": "19",
+          "gls_r": 0.1099,
+          "pathways": []
+        },
+        {
+          "gene": "DAD1",
+          "chr": "14",
+          "gls_r": 0.1072,
+          "pathways": []
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": 3.51,
+      "expr_nom_p": 0.00039992,
+      "expr_nom_rank": 2,
+      "expr_top1_pathway": "Ribosome",
+      "expr_top1_z": 9.237,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": 7.103,
+      "hpa_sc_nom_p": 0.00019996,
+      "hpa_sc_nom_rank": 2,
+      "hpa_sc_top1_pathway": "Ribosome",
+      "hpa_sc_top1_z": 11.571,
+      "hpa_melanocyte_z": 1.05,
+      "hpa_at2_z": 0.68,
+      "hpa_immune_max_z": 1.51,
+      "hpa_immune_top_cell_type": "plasma cells",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "epididymal principal cells",
+          "z_score": 1.81,
+          "log1p_ncpm": 7.266
+        },
+        {
+          "cell_type": "plasma cells",
+          "z_score": 1.51,
+          "log1p_ncpm": 6.855
+        },
+        {
+          "cell_type": "extravillous trophoblasts",
+          "z_score": 1.46,
+          "log1p_ncpm": 6.793
+        }
+      ],
+      "hpa_if_measured": true,
+      "hpa_if_reliability": "Approved",
+      "hpa_if_main_location": "Cytosol",
+      "hpa_if_additional_location": "Plasma membrane",
+      "hpa_if_organelle_tags": [
+        "Plasma_Membrane",
+        "Cytosol"
+      ],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 37,
+      "string_n_trans_exp_ge400_partners": 18,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "DDOST",
+          "chr": "1",
+          "experiments": 935,
+          "pathways": []
+        },
+        {
+          "gene": "MLEC",
+          "chr": "12",
+          "experiments": 926,
+          "pathways": []
+        },
+        {
+          "gene": "RPN1",
+          "chr": "3",
+          "experiments": 926,
+          "pathways": []
+        },
+        {
+          "gene": "STT3B",
+          "chr": "3",
+          "experiments": 926,
+          "pathways": []
+        },
+        {
+          "gene": "OST4",
+          "chr": "2",
+          "experiments": 900,
+          "pathways": []
+        }
+      ],
+      "orthogonal_tier": "TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED",
+      "resolved_pathway": "OXPHOS",
+      "evidence_notes": [
+        "Trans-Chronos GLS matches OXPHOS (z=+3.23, p=6.00e-04, rk=1)",
+        "Note: STRING exp>=400 complex partners include DDOST(935), MLEC(926), RPN1(926), STT3B(926)"
+      ]
+    },
+    {
+      "audit_rank": 2,
+      "gene": "TMEM14C",
+      "hgnc_official_symbol": "TMEM14C",
+      "ensembl_gene_id": "ENSG00000111843",
+      "chromosome": "6",
+      "chr_arm": "6p",
+      "location": "6p24.2",
+      "is_c_orf": false,
+      "is_unanimous_v2": true,
+      "nominated_pathway": "OXPHOS",
+      "hypothesis_origin": "Locked Wave 5 3-way unanimous v2",
+      "cellgemma_v2_geomean_z": 2.4126,
+      "cellgemma_v2_view_z": [
+        3.13,
+        2.07,
+        2.17
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": 0.0904,
+      "chronos_pan_q10": -0.0321,
+      "chronos_essential_frac": 0.0,
+      "chronos_nom_z": -0.849,
+      "chronos_nom_p": 0.79504,
+      "chronos_nom_rank": 13,
+      "chronos_top1_pathway": "Melanocyte_Pigmentation",
+      "chronos_top1_z": 1.142,
+      "chronos_top1_p": 0.12557,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "ZFP36L2",
+          "chr": "2",
+          "gls_r": 0.1115,
+          "pathways": []
+        },
+        {
+          "gene": "RAB8B",
+          "chr": "15",
+          "gls_r": 0.1086,
+          "pathways": []
+        },
+        {
+          "gene": "SSX1",
+          "chr": "X",
+          "gls_r": 0.1077,
+          "pathways": []
+        },
+        {
+          "gene": "SH3GLB2",
+          "chr": "9",
+          "gls_r": 0.1074,
+          "pathways": []
+        },
+        {
+          "gene": "ADCK5",
+          "chr": "8",
+          "gls_r": 0.1068,
+          "pathways": []
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": 1.882,
+      "expr_nom_p": 0.032394,
+      "expr_nom_rank": 2,
+      "expr_top1_pathway": "Ribosome",
+      "expr_top1_z": 3.017,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": 1.419,
+      "hpa_sc_nom_p": 0.077984,
+      "hpa_sc_nom_rank": 6,
+      "hpa_sc_top1_pathway": "Ribosome",
+      "hpa_sc_top1_z": 5.671,
+      "hpa_melanocyte_z": 1.0,
+      "hpa_at2_z": 0.81,
+      "hpa_immune_max_z": 0.81,
+      "hpa_immune_top_cell_type": "plasma cells",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "erythrocyte progenitors",
+          "z_score": 3.25,
+          "log1p_ncpm": 5.781
+        },
+        {
+          "cell_type": "megakaryocyte progenitors",
+          "z_score": 1.86,
+          "log1p_ncpm": 4.414
+        },
+        {
+          "cell_type": "megakaryocytes",
+          "z_score": 1.84,
+          "log1p_ncpm": 4.395
+        }
+      ],
+      "hpa_if_measured": false,
+      "hpa_if_reliability": "",
+      "hpa_if_main_location": "",
+      "hpa_if_additional_location": "",
+      "hpa_if_organelle_tags": [],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 8,
+      "string_n_trans_exp_ge400_partners": 0,
+      "string_nom_pathway_hits": 1,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 209,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "LNX1",
+          "chr": "4",
+          "experiments": 230,
+          "pathways": []
+        },
+        {
+          "gene": "SPCS2",
+          "chr": "11",
+          "experiments": 226,
+          "pathways": []
+        },
+        {
+          "gene": "SFXN1",
+          "chr": "5",
+          "experiments": 212,
+          "pathways": []
+        },
+        {
+          "gene": "NDUFS3",
+          "chr": "11",
+          "experiments": 209,
+          "pathways": [
+            "OXPHOS"
+          ]
+        },
+        {
+          "gene": "CRELD1",
+          "chr": "3",
+          "experiments": 174,
+          "pathways": []
+        }
+      ],
+      "orthogonal_tier": "TIER_4_ORTHOGONAL_CLEAN_NULL",
+      "resolved_pathway": null,
+      "evidence_notes": [
+        "No nominal external genetic, co-expression, IF, or physical confirmation yet; prioritized for CRISPRi falsification"
+      ]
+    },
+    {
+      "audit_rank": 3,
+      "gene": "TMEM140",
+      "hgnc_official_symbol": "TMEM140",
+      "ensembl_gene_id": "ENSG00000146859",
+      "chromosome": "7",
+      "chr_arm": "7q",
+      "location": "7q33",
+      "is_c_orf": false,
+      "is_unanimous_v2": true,
+      "nominated_pathway": "Interferon_ISG",
+      "hypothesis_origin": "Locked Wave 5 3-way unanimous v2",
+      "cellgemma_v2_geomean_z": 2.3409,
+      "cellgemma_v2_view_z": [
+        2.38,
+        2.55,
+        2.11
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": 0.0309,
+      "chronos_pan_q10": -0.0954,
+      "chronos_essential_frac": 0.0025,
+      "chronos_nom_z": 0.292,
+      "chronos_nom_p": 0.37912,
+      "chronos_nom_rank": 8,
+      "chronos_top1_pathway": "Cell_Cycle_Mitosis",
+      "chronos_top1_z": 1.619,
+      "chronos_top1_p": 0.04899,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "TSPOAP1",
+          "chr": "17",
+          "gls_r": 0.1082,
+          "pathways": []
+        },
+        {
+          "gene": "FAAH",
+          "chr": "1",
+          "gls_r": 0.1035,
+          "pathways": []
+        },
+        {
+          "gene": "KCTD12",
+          "chr": "13",
+          "gls_r": 0.1031,
+          "pathways": []
+        },
+        {
+          "gene": "RASA3",
+          "chr": "13",
+          "gls_r": 0.103,
+          "pathways": []
+        },
+        {
+          "gene": "HIGD1B",
+          "chr": "17",
+          "gls_r": 0.1025,
+          "pathways": []
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": 4.068,
+      "expr_nom_p": 0.00019996,
+      "expr_nom_rank": 1,
+      "expr_top1_pathway": "Interferon_ISG",
+      "expr_top1_z": 4.068,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": 5.295,
+      "hpa_sc_nom_p": 0.00019996,
+      "hpa_sc_nom_rank": 2,
+      "hpa_sc_top1_pathway": "Antigen_Presentation",
+      "hpa_sc_top1_z": 7.485,
+      "hpa_melanocyte_z": 1.58,
+      "hpa_at2_z": -0.83,
+      "hpa_immune_max_z": 2.2,
+      "hpa_immune_top_cell_type": "plasma cells",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "platelets",
+          "z_score": 3.91,
+          "log1p_ncpm": 6.574
+        },
+        {
+          "cell_type": "neutrophils",
+          "z_score": 2.44,
+          "log1p_ncpm": 4.879
+        },
+        {
+          "cell_type": "plasma cells",
+          "z_score": 2.2,
+          "log1p_ncpm": 4.609
+        }
+      ],
+      "hpa_if_measured": false,
+      "hpa_if_reliability": "",
+      "hpa_if_main_location": "",
+      "hpa_if_additional_location": "",
+      "hpa_if_organelle_tags": [],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 8,
+      "string_n_trans_exp_ge400_partners": 0,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "TMEM182",
+          "chr": "2",
+          "experiments": 319,
+          "pathways": []
+        },
+        {
+          "gene": "VIRMA",
+          "chr": "8",
+          "experiments": 292,
+          "pathways": []
+        },
+        {
+          "gene": "SLC38A2",
+          "chr": "12",
+          "experiments": 238,
+          "pathways": []
+        },
+        {
+          "gene": "STMN3",
+          "chr": "20",
+          "experiments": 204,
+          "pathways": []
+        },
+        {
+          "gene": "STXBP1",
+          "chr": "9",
+          "experiments": 167,
+          "pathways": []
+        }
+      ],
+      "orthogonal_tier": "TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION",
+      "resolved_pathway": "Interferon_ISG",
+      "evidence_notes": [
+        "DepMap GLS co-expression confirms Interferon_ISG (z=+4.07, p=2.00e-04)",
+        "HPA primary scRNA confirms Interferon_ISG (z=+5.29, p=2.00e-04)"
+      ]
+    },
+    {
+      "audit_rank": 4,
+      "gene": "C20ORF203",
+      "hgnc_official_symbol": "C20orf203",
+      "ensembl_gene_id": "ENSG00000198547",
+      "chromosome": "20",
+      "chr_arm": "20q",
+      "location": "20q11.21",
+      "is_c_orf": true,
+      "is_unanimous_v2": true,
+      "nominated_pathway": "Melanocyte_Pigmentation",
+      "hypothesis_origin": "Locked Wave 5 3-way unanimous v2",
+      "cellgemma_v2_geomean_z": 2.1887,
+      "cellgemma_v2_view_z": [
+        2.97,
+        2.04,
+        1.73
+      ],
+      "chronos_trans_measured": false,
+      "chronos_pan_mean": null,
+      "chronos_pan_q10": null,
+      "chronos_essential_frac": null,
+      "chronos_nom_z": null,
+      "chronos_nom_p": null,
+      "chronos_nom_rank": null,
+      "chronos_top1_pathway": null,
+      "chronos_top1_z": null,
+      "chronos_top1_p": null,
+      "chronos_top5_trans_partners": [],
+      "expr_trans_measured": true,
+      "expr_nom_z": 0.246,
+      "expr_nom_p": 0.39812,
+      "expr_nom_rank": 6,
+      "expr_top1_pathway": "Proteasome",
+      "expr_top1_z": 2.224,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": 3.145,
+      "hpa_sc_nom_p": 0.0021996,
+      "hpa_sc_nom_rank": 5,
+      "hpa_sc_top1_pathway": "Lysosome_Autophagy",
+      "hpa_sc_top1_z": 4.241,
+      "hpa_melanocyte_z": -0.32,
+      "hpa_at2_z": -0.32,
+      "hpa_immune_max_z": -0.32,
+      "hpa_immune_top_cell_type": "b-cells",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "retinal horizontal cells",
+          "z_score": 7.21,
+          "log1p_ncpm": 1.099
+        },
+        {
+          "cell_type": "brain inhibitory neurons",
+          "z_score": 4.77,
+          "log1p_ncpm": 0.742
+        },
+        {
+          "cell_type": "retinal amacrine cells",
+          "z_score": 3.32,
+          "log1p_ncpm": 0.531
+        }
+      ],
+      "hpa_if_measured": false,
+      "hpa_if_reliability": "",
+      "hpa_if_main_location": "",
+      "hpa_if_additional_location": "",
+      "hpa_if_organelle_tags": [],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 2,
+      "string_n_trans_exp_ge400_partners": 1,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "CNRIP1",
+          "chr": "2",
+          "experiments": 515,
+          "pathways": []
+        },
+        {
+          "gene": "POTEI",
+          "chr": "2",
+          "experiments": 343,
+          "pathways": []
+        }
+      ],
+      "orthogonal_tier": "TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION",
+      "resolved_pathway": "Melanocyte_Pigmentation",
+      "evidence_notes": [
+        "HPA primary scRNA confirms Melanocyte_Pigmentation (z=+3.15, p=2.20e-03)"
+      ]
+    },
+    {
+      "audit_rank": 5,
+      "gene": "C19ORF53",
+      "hgnc_official_symbol": "C19orf53",
+      "ensembl_gene_id": "ENSG00000104979",
+      "chromosome": "19",
+      "chr_arm": "19p",
+      "location": "19p13.13",
+      "is_c_orf": true,
+      "is_unanimous_v2": true,
+      "nominated_pathway": "OXPHOS",
+      "hypothesis_origin": "Locked Wave 5 3-way unanimous v2",
+      "cellgemma_v2_geomean_z": 2.0739,
+      "cellgemma_v2_view_z": [
+        2.69,
+        1.92,
+        1.73
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": -0.611,
+      "chronos_pan_q10": -0.9996,
+      "chronos_essential_frac": 0.6435,
+      "chronos_nom_z": -1.706,
+      "chronos_nom_p": 0.95721,
+      "chronos_nom_rank": 16,
+      "chronos_top1_pathway": "Apoptosis",
+      "chronos_top1_z": 1.728,
+      "chronos_top1_p": 0.042192,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "METAP1",
+          "chr": "4",
+          "gls_r": 0.1392,
+          "pathways": []
+        },
+        {
+          "gene": "ZNF593",
+          "chr": "1",
+          "gls_r": 0.1201,
+          "pathways": []
+        },
+        {
+          "gene": "DAB2",
+          "chr": "5",
+          "gls_r": 0.1035,
+          "pathways": []
+        },
+        {
+          "gene": "SLC26A6",
+          "chr": "3",
+          "gls_r": 0.1035,
+          "pathways": []
+        },
+        {
+          "gene": "TTLL7",
+          "chr": "1",
+          "gls_r": 0.1023,
+          "pathways": []
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": 3.642,
+      "expr_nom_p": 0.00059988,
+      "expr_nom_rank": 2,
+      "expr_top1_pathway": "Ribosome",
+      "expr_top1_z": 8.179,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": 7.684,
+      "hpa_sc_nom_p": 0.00019996,
+      "hpa_sc_nom_rank": 2,
+      "hpa_sc_top1_pathway": "Ribosome",
+      "hpa_sc_top1_z": 11.599,
+      "hpa_melanocyte_z": 0.61,
+      "hpa_at2_z": 0.73,
+      "hpa_immune_max_z": 0.8,
+      "hpa_immune_top_cell_type": "plasma cells",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "esophageal suprabasal cells",
+          "z_score": 1.53,
+          "log1p_ncpm": 6.441
+        },
+        {
+          "cell_type": "decidual stromal cells",
+          "z_score": 1.41,
+          "log1p_ncpm": 6.285
+        },
+        {
+          "cell_type": "esophageal basal cells",
+          "z_score": 1.39,
+          "log1p_ncpm": 6.266
+        }
+      ],
+      "hpa_if_measured": true,
+      "hpa_if_reliability": "Approved",
+      "hpa_if_main_location": "Nucleoli;Nucleoplasm",
+      "hpa_if_additional_location": "",
+      "hpa_if_organelle_tags": [
+        "Nucleoplasm_Splicing_Speckles",
+        "Nucleoli"
+      ],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": "Ribosome",
+      "string_n_trans_exp_partners": 14,
+      "string_n_trans_exp_ge400_partners": 0,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "AKIRIN1",
+          "chr": "1",
+          "experiments": 292,
+          "pathways": []
+        },
+        {
+          "gene": "AKIRIN2",
+          "chr": "6",
+          "experiments": 292,
+          "pathways": []
+        },
+        {
+          "gene": "FOXA1",
+          "chr": "14",
+          "experiments": 292,
+          "pathways": []
+        },
+        {
+          "gene": "H4C6",
+          "chr": "6",
+          "experiments": 292,
+          "pathways": []
+        },
+        {
+          "gene": "KDM1A",
+          "chr": "1",
+          "experiments": 292,
+          "pathways": []
+        }
+      ],
+      "orthogonal_tier": "TIER_3_DIVERGENT_MODALITY_RESOLVED",
+      "resolved_pathway": "Ribosome",
+      "evidence_notes": [
+        "HPA IF (Approved: Nucleoli;Nucleoplasm) + #1 co-expression (DepMap z=+8.18, HPA z=+11.60) resolves to Ribosome"
+      ]
+    },
+    {
+      "audit_rank": 6,
+      "gene": "TMEM158",
+      "hgnc_official_symbol": "TMEM158",
+      "ensembl_gene_id": "ENSG00000249992",
+      "chromosome": "3",
+      "chr_arm": "3p",
+      "location": "3p21.31",
+      "is_c_orf": false,
+      "is_unanimous_v2": true,
+      "nominated_pathway": "MMP_ADAM_ECM",
+      "hypothesis_origin": "Locked Wave 5 3-way unanimous v2",
+      "cellgemma_v2_geomean_z": 1.9789,
+      "cellgemma_v2_view_z": [
+        2.85,
+        1.49,
+        1.82
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": 0.0763,
+      "chronos_pan_q10": -0.0663,
+      "chronos_essential_frac": 0.0,
+      "chronos_nom_z": -1.594,
+      "chronos_nom_p": 0.94121,
+      "chronos_nom_rank": 15,
+      "chronos_top1_pathway": "Apoptosis",
+      "chronos_top1_z": 0.876,
+      "chronos_top1_p": 0.18436,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "RSPO4",
+          "chr": "20",
+          "gls_r": 0.1238,
+          "pathways": []
+        },
+        {
+          "gene": "LRRC4",
+          "chr": "7",
+          "gls_r": 0.1191,
+          "pathways": []
+        },
+        {
+          "gene": "ONECUT3",
+          "chr": "19",
+          "gls_r": 0.118,
+          "pathways": []
+        },
+        {
+          "gene": "ZCCHC24",
+          "chr": "10",
+          "gls_r": 0.118,
+          "pathways": []
+        },
+        {
+          "gene": "PAPSS1",
+          "chr": "4",
+          "gls_r": 0.1119,
+          "pathways": []
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": 2.569,
+      "expr_nom_p": 0.0053989,
+      "expr_nom_rank": 1,
+      "expr_top1_pathway": "MMP_ADAM_ECM",
+      "expr_top1_z": 2.569,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": 7.324,
+      "hpa_sc_nom_p": 0.00019996,
+      "hpa_sc_nom_rank": 1,
+      "hpa_sc_top1_pathway": "MMP_ADAM_ECM",
+      "hpa_sc_top1_z": 7.324,
+      "hpa_melanocyte_z": -0.49,
+      "hpa_at2_z": -0.85,
+      "hpa_immune_max_z": 1.21,
+      "hpa_immune_top_cell_type": "monocytes",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "platelets",
+          "z_score": 3.67,
+          "log1p_ncpm": 5.238
+        },
+        {
+          "cell_type": "m\u00fcller glia",
+          "z_score": 3.09,
+          "log1p_ncpm": 4.582
+        },
+        {
+          "cell_type": "other brain neurons",
+          "z_score": 2.67,
+          "log1p_ncpm": 4.117
+        }
+      ],
+      "hpa_if_measured": false,
+      "hpa_if_reliability": "",
+      "hpa_if_main_location": "",
+      "hpa_if_additional_location": "",
+      "hpa_if_organelle_tags": [],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 1,
+      "string_n_trans_exp_ge400_partners": 0,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "BTNL2",
+          "chr": "6",
+          "experiments": 166,
+          "pathways": []
+        }
+      ],
+      "orthogonal_tier": "TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION",
+      "resolved_pathway": "MMP_ADAM_ECM",
+      "evidence_notes": [
+        "DepMap GLS co-expression confirms MMP_ADAM_ECM (z=+2.57, p=5.40e-03)",
+        "HPA primary scRNA confirms MMP_ADAM_ECM (z=+7.32, p=2.00e-04)"
+      ]
+    },
+    {
+      "audit_rank": 7,
+      "gene": "C4ORF33",
+      "hgnc_official_symbol": "C4orf33",
+      "ensembl_gene_id": "ENSG00000151470",
+      "chromosome": "4",
+      "chr_arm": "4q",
+      "location": "4q28.2",
+      "is_c_orf": true,
+      "is_unanimous_v2": true,
+      "nominated_pathway": "Interferon_ISG",
+      "hypothesis_origin": "Locked Wave 5 3-way unanimous v2",
+      "cellgemma_v2_geomean_z": 1.9784,
+      "cellgemma_v2_view_z": [
+        2.11,
+        1.92,
+        1.92
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": 0.0293,
+      "chronos_pan_q10": -0.0807,
+      "chronos_essential_frac": 0.0,
+      "chronos_nom_z": -0.5,
+      "chronos_nom_p": 0.68486,
+      "chronos_nom_rank": 11,
+      "chronos_top1_pathway": "BMP_SMAD",
+      "chronos_top1_z": 1.502,
+      "chronos_top1_p": 0.066587,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "MS4A13",
+          "chr": "11",
+          "gls_r": 0.1124,
+          "pathways": []
+        },
+        {
+          "gene": "PRPF40B",
+          "chr": "12",
+          "gls_r": 0.1117,
+          "pathways": []
+        },
+        {
+          "gene": "MRPL27",
+          "chr": "17",
+          "gls_r": 0.108,
+          "pathways": []
+        },
+        {
+          "gene": "TM4SF19",
+          "chr": "3",
+          "gls_r": 0.1073,
+          "pathways": []
+        },
+        {
+          "gene": "GAST",
+          "chr": "17",
+          "gls_r": 0.107,
+          "pathways": []
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": 2.016,
+      "expr_nom_p": 0.021596,
+      "expr_nom_rank": 2,
+      "expr_top1_pathway": "Apoptosis",
+      "expr_top1_z": 2.779,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": 0.713,
+      "hpa_sc_nom_p": 0.23875,
+      "hpa_sc_nom_rank": 10,
+      "hpa_sc_top1_pathway": "Spliceosome_RNA_Processing",
+      "hpa_sc_top1_z": 5.197,
+      "hpa_melanocyte_z": -0.4,
+      "hpa_at2_z": -0.27,
+      "hpa_immune_max_z": 1.41,
+      "hpa_immune_top_cell_type": "monocyte progenitors",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "megakaryocytes",
+          "z_score": 3.02,
+          "log1p_ncpm": 4.531
+        },
+        {
+          "cell_type": "breast lactating cells",
+          "z_score": 2.13,
+          "log1p_ncpm": 3.996
+        },
+        {
+          "cell_type": "endometrial ciliated cells",
+          "z_score": 1.7,
+          "log1p_ncpm": 3.74
+        }
+      ],
+      "hpa_if_measured": true,
+      "hpa_if_reliability": "Approved",
+      "hpa_if_main_location": "Golgi apparatus",
+      "hpa_if_additional_location": "Nuclear bodies",
+      "hpa_if_organelle_tags": [
+        "Golgi_ER_Secretory"
+      ],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 4,
+      "string_n_trans_exp_ge400_partners": 1,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "VAC14",
+          "chr": "16",
+          "experiments": 452,
+          "pathways": []
+        },
+        {
+          "gene": "TRIP13",
+          "chr": "5",
+          "experiments": 361,
+          "pathways": []
+        },
+        {
+          "gene": "DDX39A",
+          "chr": "19",
+          "experiments": 292,
+          "pathways": []
+        },
+        {
+          "gene": "DCXR",
+          "chr": "17",
+          "experiments": 272,
+          "pathways": []
+        }
+      ],
+      "orthogonal_tier": "TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION",
+      "resolved_pathway": "Interferon_ISG",
+      "evidence_notes": [
+        "DepMap GLS co-expression confirms Interferon_ISG (z=+2.02, p=2.16e-02)"
+      ]
+    },
+    {
+      "audit_rank": 8,
+      "gene": "C17ORF58",
+      "hgnc_official_symbol": "C17orf58",
+      "ensembl_gene_id": "ENSG00000186665",
+      "chromosome": "17",
+      "chr_arm": "17q",
+      "location": "17q24.2",
+      "is_c_orf": true,
+      "is_unanimous_v2": true,
+      "nominated_pathway": "Cell_Cycle_Mitosis",
+      "hypothesis_origin": "Locked Wave 5 3-way unanimous v2",
+      "cellgemma_v2_geomean_z": 1.964,
+      "cellgemma_v2_view_z": [
+        1.66,
+        2.15,
+        2.12
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": -0.3795,
+      "chronos_pan_q10": -0.6,
+      "chronos_essential_frac": 0.202,
+      "chronos_nom_z": 0.439,
+      "chronos_nom_p": 0.33793,
+      "chronos_nom_rank": 6,
+      "chronos_top1_pathway": "Antigen_Presentation",
+      "chronos_top1_z": 2.398,
+      "chronos_top1_p": 0.0083983,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "DND1",
+          "chr": "5",
+          "gls_r": 0.3403,
+          "pathways": []
+        },
+        {
+          "gene": "C4ORF36",
+          "chr": "4",
+          "gls_r": 0.1443,
+          "pathways": []
+        },
+        {
+          "gene": "ARID4A",
+          "chr": "14",
+          "gls_r": 0.1411,
+          "pathways": []
+        },
+        {
+          "gene": "PHLPP1",
+          "chr": "18",
+          "gls_r": 0.1228,
+          "pathways": []
+        },
+        {
+          "gene": "HLA-B",
+          "chr": "6",
+          "gls_r": 0.1106,
+          "pathways": [
+            "Antigen_Presentation"
+          ]
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": -0.176,
+      "expr_nom_p": 0.57489,
+      "expr_nom_rank": 8,
+      "expr_top1_pathway": "Ferroptosis_Redox",
+      "expr_top1_z": 2.769,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": -1.697,
+      "hpa_sc_nom_p": 0.95541,
+      "hpa_sc_nom_rank": 8,
+      "hpa_sc_top1_pathway": "Ribosome",
+      "hpa_sc_top1_z": 10.081,
+      "hpa_melanocyte_z": 0.05,
+      "hpa_at2_z": 0.08,
+      "hpa_immune_max_z": 0.47,
+      "hpa_immune_top_cell_type": "plasma cells",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "decidual stromal cells",
+          "z_score": 2.42,
+          "log1p_ncpm": 4.27
+        },
+        {
+          "cell_type": "breast hormone-responsive cells",
+          "z_score": 2.17,
+          "log1p_ncpm": 4.035
+        },
+        {
+          "cell_type": "oocytes",
+          "z_score": 1.77,
+          "log1p_ncpm": 3.664
+        }
+      ],
+      "hpa_if_measured": true,
+      "hpa_if_reliability": "Approved",
+      "hpa_if_main_location": "Cytosol;Plasma membrane",
+      "hpa_if_additional_location": "",
+      "hpa_if_organelle_tags": [
+        "Plasma_Membrane",
+        "Cytosol"
+      ],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 13,
+      "string_n_trans_exp_ge400_partners": 0,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "MYSM1",
+          "chr": "1",
+          "experiments": 340,
+          "pathways": []
+        },
+        {
+          "gene": "PBRM1",
+          "chr": "3",
+          "experiments": 308,
+          "pathways": []
+        },
+        {
+          "gene": "SMARCB1",
+          "chr": "22",
+          "experiments": 307,
+          "pathways": []
+        },
+        {
+          "gene": "SMARCC1",
+          "chr": "3",
+          "experiments": 192,
+          "pathways": []
+        },
+        {
+          "gene": "SMARCC2",
+          "chr": "12",
+          "experiments": 192,
+          "pathways": []
+        }
+      ],
+      "orthogonal_tier": "TIER_4_ORTHOGONAL_CLEAN_NULL",
+      "resolved_pathway": null,
+      "evidence_notes": [
+        "No nominal external genetic, co-expression, IF, or physical confirmation yet; prioritized for CRISPRi falsification"
+      ]
+    },
+    {
+      "audit_rank": 9,
+      "gene": "FAM177B",
+      "hgnc_official_symbol": "FAM177B",
+      "ensembl_gene_id": "ENSG00000197520",
+      "chromosome": "1",
+      "chr_arm": "1q",
+      "location": "1q41",
+      "is_c_orf": false,
+      "is_unanimous_v2": true,
+      "nominated_pathway": "Interferon_ISG",
+      "hypothesis_origin": "Locked Wave 5 3-way unanimous v2",
+      "cellgemma_v2_geomean_z": 1.9486,
+      "cellgemma_v2_view_z": [
+        2.16,
+        1.77,
+        1.94
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": -0.0768,
+      "chronos_pan_q10": -0.205,
+      "chronos_essential_frac": 0.0042,
+      "chronos_nom_z": -0.428,
+      "chronos_nom_p": 0.66947,
+      "chronos_nom_rank": 13,
+      "chronos_top1_pathway": "OXPHOS",
+      "chronos_top1_z": 3.199,
+      "chronos_top1_p": 0.00059988,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "KRTAP8-1",
+          "chr": "21",
+          "gls_r": 0.1215,
+          "pathways": []
+        },
+        {
+          "gene": "VSIG2",
+          "chr": "11",
+          "gls_r": 0.1202,
+          "pathways": []
+        },
+        {
+          "gene": "RNF128",
+          "chr": "X",
+          "gls_r": 0.1179,
+          "pathways": []
+        },
+        {
+          "gene": "AQP11",
+          "chr": "11",
+          "gls_r": 0.1163,
+          "pathways": []
+        },
+        {
+          "gene": "ALS2CL",
+          "chr": "3",
+          "gls_r": 0.1138,
+          "pathways": []
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": -0.383,
+      "expr_nom_p": 0.64867,
+      "expr_nom_rank": 10,
+      "expr_top1_pathway": "OXPHOS",
+      "expr_top1_z": 2.349,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": 4.092,
+      "hpa_sc_nom_p": 0.00019996,
+      "hpa_sc_nom_rank": 4,
+      "hpa_sc_top1_pathway": "Ribosome",
+      "hpa_sc_top1_z": 9.096,
+      "hpa_melanocyte_z": -0.8,
+      "hpa_at2_z": -0.19,
+      "hpa_immune_max_z": 2.7,
+      "hpa_immune_top_cell_type": "b-cells",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "foveolar cells",
+          "z_score": 3.68,
+          "log1p_ncpm": 5.613
+        },
+        {
+          "cell_type": "goblet cells",
+          "z_score": 3.65,
+          "log1p_ncpm": 5.578
+        },
+        {
+          "cell_type": "microglia",
+          "z_score": 3.38,
+          "log1p_ncpm": 5.262
+        }
+      ],
+      "hpa_if_measured": true,
+      "hpa_if_reliability": "Approved",
+      "hpa_if_main_location": "Mid piece",
+      "hpa_if_additional_location": "",
+      "hpa_if_organelle_tags": [],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 0,
+      "string_n_trans_exp_ge400_partners": 0,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [],
+      "orthogonal_tier": "TIER_3_DIVERGENT_MODALITY_RESOLVED",
+      "resolved_pathway": "OXPHOS",
+      "evidence_notes": [
+        "Trans-Chronos GLS resolves to OXPHOS (z=+3.20, p=6.00e-04) vs nominated Interferon_ISG (z=-0.43)"
+      ]
+    },
+    {
+      "audit_rank": 10,
+      "gene": "C4ORF51",
+      "hgnc_official_symbol": "C4orf51",
+      "ensembl_gene_id": "ENSG00000237136",
+      "chromosome": "4",
+      "chr_arm": "4q",
+      "location": "4q31.21",
+      "is_c_orf": true,
+      "is_unanimous_v2": true,
+      "nominated_pathway": "Melanocyte_Pigmentation",
+      "hypothesis_origin": "Locked Wave 5 3-way unanimous v2",
+      "cellgemma_v2_geomean_z": 1.9019,
+      "cellgemma_v2_view_z": [
+        2.4,
+        1.71,
+        1.68
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": -0.043,
+      "chronos_pan_q10": -0.1451,
+      "chronos_essential_frac": 0.0025,
+      "chronos_nom_z": -1.681,
+      "chronos_nom_p": 0.95321,
+      "chronos_nom_rank": 15,
+      "chronos_top1_pathway": "Antigen_Presentation",
+      "chronos_top1_z": 2.849,
+      "chronos_top1_p": 0.0027994,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "HPRT1",
+          "chr": "X",
+          "gls_r": 0.1187,
+          "pathways": []
+        },
+        {
+          "gene": "CCDC91",
+          "chr": "12",
+          "gls_r": 0.1141,
+          "pathways": []
+        },
+        {
+          "gene": "MAGOHB",
+          "chr": "12",
+          "gls_r": 0.1125,
+          "pathways": []
+        },
+        {
+          "gene": "GON4L",
+          "chr": "1",
+          "gls_r": 0.1094,
+          "pathways": []
+        },
+        {
+          "gene": "PLA2G4A",
+          "chr": "1",
+          "gls_r": 0.1085,
+          "pathways": []
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": -0.76,
+      "expr_nom_p": 0.77365,
+      "expr_nom_rank": 12,
+      "expr_top1_pathway": "MMP_ADAM_ECM",
+      "expr_top1_z": 2.352,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": 1.535,
+      "hpa_sc_nom_p": 0.069786,
+      "hpa_sc_nom_rank": 2,
+      "hpa_sc_top1_pathway": "Chaperone_UPR",
+      "hpa_sc_top1_z": 6.149,
+      "hpa_melanocyte_z": 0.31,
+      "hpa_at2_z": -0.45,
+      "hpa_immune_max_z": 0.37,
+      "hpa_immune_top_cell_type": "t-cells",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "early spermatids",
+          "z_score": 4.46,
+          "log1p_ncpm": 4.645
+        },
+        {
+          "cell_type": "late primary spermatocytes",
+          "z_score": 4.18,
+          "log1p_ncpm": 4.422
+        },
+        {
+          "cell_type": "early primary spermatocytes",
+          "z_score": 2.08,
+          "log1p_ncpm": 2.779
+        }
+      ],
+      "hpa_if_measured": false,
+      "hpa_if_reliability": "",
+      "hpa_if_main_location": "",
+      "hpa_if_additional_location": "",
+      "hpa_if_organelle_tags": [],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 0,
+      "string_n_trans_exp_ge400_partners": 0,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [],
+      "orthogonal_tier": "TIER_3_DIVERGENT_MODALITY_RESOLVED",
+      "resolved_pathway": "Antigen_Presentation",
+      "evidence_notes": [
+        "Trans-Chronos GLS resolves to Antigen_Presentation (z=+2.85, p=2.80e-03) vs nominated Melanocyte_Pigmentation (z=-1.68)"
+      ]
+    },
+    {
+      "audit_rank": 11,
+      "gene": "C9ORF78",
+      "hgnc_official_symbol": "C9orf78",
+      "ensembl_gene_id": "ENSG00000136819",
+      "chromosome": "9",
+      "chr_arm": "9q",
+      "location": "9q34.11",
+      "is_c_orf": true,
+      "is_unanimous_v2": true,
+      "nominated_pathway": "OXPHOS",
+      "hypothesis_origin": "Locked Wave 5 3-way unanimous v2",
+      "cellgemma_v2_geomean_z": 1.8115,
+      "cellgemma_v2_view_z": [
+        1.59,
+        1.91,
+        1.95
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": -0.3367,
+      "chronos_pan_q10": -0.5982,
+      "chronos_essential_frac": 0.1944,
+      "chronos_nom_z": -1.192,
+      "chronos_nom_p": 0.87822,
+      "chronos_nom_rank": 13,
+      "chronos_top1_pathway": "MAPK_RTK",
+      "chronos_top1_z": 1.243,
+      "chronos_top1_p": 0.10878,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "STEEP1",
+          "chr": "X",
+          "gls_r": 0.145,
+          "pathways": []
+        },
+        {
+          "gene": "METTL23",
+          "chr": "17",
+          "gls_r": 0.1281,
+          "pathways": []
+        },
+        {
+          "gene": "PRKRIP1",
+          "chr": "7",
+          "gls_r": 0.1239,
+          "pathways": []
+        },
+        {
+          "gene": "LINS1",
+          "chr": "15",
+          "gls_r": 0.1204,
+          "pathways": []
+        },
+        {
+          "gene": "YJU2B",
+          "chr": "19",
+          "gls_r": 0.1177,
+          "pathways": []
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": -0.934,
+      "expr_nom_p": 0.82484,
+      "expr_nom_rank": 14,
+      "expr_top1_pathway": "Spliceosome_RNA_Processing",
+      "expr_top1_z": 3.648,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": 6.647,
+      "hpa_sc_nom_p": 0.00019996,
+      "hpa_sc_nom_rank": 2,
+      "hpa_sc_top1_pathway": "Ribosome",
+      "hpa_sc_top1_z": 11.615,
+      "hpa_melanocyte_z": 0.42,
+      "hpa_at2_z": 0.17,
+      "hpa_immune_max_z": 1.41,
+      "hpa_immune_top_cell_type": "t-cells",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "erythrocytes",
+          "z_score": 3.03,
+          "log1p_ncpm": 6.184
+        },
+        {
+          "cell_type": "epididymal clear cells",
+          "z_score": 2.61,
+          "log1p_ncpm": 5.855
+        },
+        {
+          "cell_type": "oocytes",
+          "z_score": 2.07,
+          "log1p_ncpm": 5.434
+        }
+      ],
+      "hpa_if_measured": true,
+      "hpa_if_reliability": "Enhanced",
+      "hpa_if_main_location": "Nucleoplasm",
+      "hpa_if_additional_location": "",
+      "hpa_if_organelle_tags": [
+        "Nucleoplasm_Splicing_Speckles"
+      ],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 579,
+      "string_n_trans_exp_ge400_partners": 14,
+      "string_nom_pathway_hits": 12,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 292,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": "Spliceosome_RNA_Processing",
+      "string_top_divergent_hits": 2,
+      "string_top_divergent_fisher_p": 0.00031907,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "SNRNP200",
+          "chr": "2",
+          "experiments": 943,
+          "pathways": []
+        },
+        {
+          "gene": "PRPF8",
+          "chr": "17",
+          "experiments": 896,
+          "pathways": [
+            "Spliceosome_RNA_Processing"
+          ]
+        },
+        {
+          "gene": "NCDN",
+          "chr": "1",
+          "experiments": 579,
+          "pathways": []
+        },
+        {
+          "gene": "AAR2",
+          "chr": "20",
+          "experiments": 555,
+          "pathways": []
+        },
+        {
+          "gene": "NKAPD1",
+          "chr": "11",
+          "experiments": 538,
+          "pathways": []
+        }
+      ],
+      "orthogonal_tier": "TIER_3_DIVERGENT_MODALITY_RESOLVED",
+      "resolved_pathway": "Spliceosome_RNA_Processing",
+      "evidence_notes": [
+        "STRING v12 physical PPI (exp>=400, 2 trans hits, p=3.19e-04) resolves to Spliceosome_RNA_Processing"
+      ]
+    },
+    {
+      "audit_rank": 12,
+      "gene": "C6ORF226",
+      "hgnc_official_symbol": "PEX39",
+      "ensembl_gene_id": "ENSG00000221821",
+      "chromosome": "6",
+      "chr_arm": "6p",
+      "location": "6p21.1",
+      "is_c_orf": true,
+      "is_unanimous_v2": true,
+      "nominated_pathway": "Antigen_Presentation",
+      "hypothesis_origin": "Locked Wave 5 3-way unanimous v2",
+      "cellgemma_v2_geomean_z": 1.7421,
+      "cellgemma_v2_view_z": [
+        2.31,
+        1.71,
+        1.34
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": -0.0873,
+      "chronos_pan_q10": -0.2226,
+      "chronos_essential_frac": 0.0068,
+      "chronos_nom_z": 0.377,
+      "chronos_nom_p": 0.35453,
+      "chronos_nom_rank": 5,
+      "chronos_top1_pathway": "Apoptosis",
+      "chronos_top1_z": 3.206,
+      "chronos_top1_p": 0.00039992,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "LRCH1",
+          "chr": "13",
+          "gls_r": 0.1287,
+          "pathways": []
+        },
+        {
+          "gene": "PTPN7",
+          "chr": "1",
+          "gls_r": 0.1203,
+          "pathways": []
+        },
+        {
+          "gene": "SLC19A2",
+          "chr": "1",
+          "gls_r": 0.1149,
+          "pathways": []
+        },
+        {
+          "gene": "NIBAN2",
+          "chr": "9",
+          "gls_r": 0.1141,
+          "pathways": []
+        },
+        {
+          "gene": "ZXDB",
+          "chr": "X",
+          "gls_r": 0.1138,
+          "pathways": []
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": 0.422,
+      "expr_nom_p": 0.33633,
+      "expr_nom_rank": 8,
+      "expr_top1_pathway": "Lysosome_Autophagy",
+      "expr_top1_z": 2.051,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": 0.094,
+      "hpa_sc_nom_p": 0.47331,
+      "hpa_sc_nom_rank": 7,
+      "hpa_sc_top1_pathway": "Ribosome",
+      "hpa_sc_top1_z": 9.366,
+      "hpa_melanocyte_z": 1.62,
+      "hpa_at2_z": 0.32,
+      "hpa_immune_max_z": 0.81,
+      "hpa_immune_top_cell_type": "nk-cells",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "epididymal principal cells",
+          "z_score": 2.22,
+          "log1p_ncpm": 4.277
+        },
+        {
+          "cell_type": "platelets",
+          "z_score": 2.05,
+          "log1p_ncpm": 4.141
+        },
+        {
+          "cell_type": "respiratory ciliated cells",
+          "z_score": 1.63,
+          "log1p_ncpm": 3.801
+        }
+      ],
+      "hpa_if_measured": true,
+      "hpa_if_reliability": "Approved",
+      "hpa_if_main_location": "Nuclear speckles",
+      "hpa_if_additional_location": "",
+      "hpa_if_organelle_tags": [
+        "Nucleoplasm_Splicing_Speckles"
+      ],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 6,
+      "string_n_trans_exp_ge400_partners": 2,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "ACAA1",
+          "chr": "3",
+          "experiments": 679,
+          "pathways": []
+        },
+        {
+          "gene": "PHYH",
+          "chr": "10",
+          "experiments": 671,
+          "pathways": []
+        },
+        {
+          "gene": "APPBP2",
+          "chr": "17",
+          "experiments": 220,
+          "pathways": []
+        },
+        {
+          "gene": "HNRNPK",
+          "chr": "9",
+          "experiments": 198,
+          "pathways": [
+            "Spliceosome_RNA_Processing"
+          ]
+        },
+        {
+          "gene": "CCNDBP1",
+          "chr": "15",
+          "experiments": 191,
+          "pathways": [
+            "Cell_Cycle_Mitosis"
+          ]
+        }
+      ],
+      "orthogonal_tier": "TIER_3_DIVERGENT_MODALITY_RESOLVED",
+      "resolved_pathway": "Apoptosis",
+      "evidence_notes": [
+        "Trans-Chronos GLS resolves to Apoptosis (z=+3.21, p=4.00e-04) vs nominated Antigen_Presentation (z=+0.38)"
+      ]
+    },
+    {
+      "audit_rank": 13,
+      "gene": "C19ORF33",
+      "hgnc_official_symbol": "C19orf33",
+      "ensembl_gene_id": "ENSG00000167644",
+      "chromosome": "19",
+      "chr_arm": "19q",
+      "location": "19q13.2",
+      "is_c_orf": true,
+      "is_unanimous_v2": true,
+      "nominated_pathway": "OXPHOS",
+      "hypothesis_origin": "Locked Wave 5 3-way unanimous v2",
+      "cellgemma_v2_geomean_z": 1.6829,
+      "cellgemma_v2_view_z": [
+        1.92,
+        1.41,
+        1.76
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": 0.0774,
+      "chronos_pan_q10": -0.0591,
+      "chronos_essential_frac": 0.0017,
+      "chronos_nom_z": 0.595,
+      "chronos_nom_p": 0.27814,
+      "chronos_nom_rank": 6,
+      "chronos_top1_pathway": "Ferroptosis_Redox",
+      "chronos_top1_z": 1.653,
+      "chronos_top1_p": 0.044191,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "TOLLIP",
+          "chr": "11",
+          "gls_r": 0.1431,
+          "pathways": []
+        },
+        {
+          "gene": "ALAS2",
+          "chr": "X",
+          "gls_r": 0.1301,
+          "pathways": []
+        },
+        {
+          "gene": "ZNF286A",
+          "chr": "17",
+          "gls_r": 0.1157,
+          "pathways": []
+        },
+        {
+          "gene": "DIPK1C",
+          "chr": "18",
+          "gls_r": 0.1141,
+          "pathways": []
+        },
+        {
+          "gene": "STPG1",
+          "chr": "1",
+          "gls_r": 0.1083,
+          "pathways": []
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": -1.134,
+      "expr_nom_p": 0.87183,
+      "expr_nom_rank": 13,
+      "expr_top1_pathway": "Ribosome",
+      "expr_top1_z": 4.959,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": 6.58,
+      "hpa_sc_nom_p": 0.00019996,
+      "hpa_sc_nom_rank": 2,
+      "hpa_sc_top1_pathway": "Ribosome",
+      "hpa_sc_top1_z": 9.368,
+      "hpa_melanocyte_z": -0.29,
+      "hpa_at2_z": 1.1,
+      "hpa_immune_max_z": -0.11,
+      "hpa_immune_top_cell_type": "nk-cells",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "colonocytes",
+          "z_score": 2.33,
+          "log1p_ncpm": 7.836
+        },
+        {
+          "cell_type": "enterocytes",
+          "z_score": 2.14,
+          "log1p_ncpm": 7.398
+        },
+        {
+          "cell_type": "esophageal apical cells",
+          "z_score": 1.95,
+          "log1p_ncpm": 6.953
+        }
+      ],
+      "hpa_if_measured": true,
+      "hpa_if_reliability": "Supported",
+      "hpa_if_main_location": "Nucleoplasm",
+      "hpa_if_additional_location": "Cytosol;Plasma membrane",
+      "hpa_if_organelle_tags": [
+        "Nucleoplasm_Splicing_Speckles",
+        "Plasma_Membrane",
+        "Cytosol"
+      ],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 3,
+      "string_n_trans_exp_ge400_partners": 0,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "KIF20A",
+          "chr": "5",
+          "experiments": 292,
+          "pathways": [
+            "Cell_Cycle_Mitosis"
+          ]
+        },
+        {
+          "gene": "XIAP",
+          "chr": "X",
+          "experiments": 292,
+          "pathways": [
+            "Apoptosis"
+          ]
+        },
+        {
+          "gene": "DVL2",
+          "chr": "17",
+          "experiments": 166,
+          "pathways": []
+        }
+      ],
+      "orthogonal_tier": "TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION",
+      "resolved_pathway": "OXPHOS",
+      "evidence_notes": [
+        "HPA primary scRNA confirms OXPHOS (z=+6.58, p=2.00e-04)"
+      ]
+    },
+    {
+      "audit_rank": 14,
+      "gene": "C2ORF15",
+      "hgnc_official_symbol": "C2orf15",
+      "ensembl_gene_id": "ENSG00000273045",
+      "chromosome": "2",
+      "chr_arm": "2q",
+      "location": "2q11.2",
+      "is_c_orf": true,
+      "is_unanimous_v2": true,
+      "nominated_pathway": "Melanocyte_Pigmentation",
+      "hypothesis_origin": "Locked Wave 5 3-way unanimous v2",
+      "cellgemma_v2_geomean_z": 1.6201,
+      "cellgemma_v2_view_z": [
+        1.99,
+        1.68,
+        1.28
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": 0.0882,
+      "chronos_pan_q10": -0.0667,
+      "chronos_essential_frac": 0.0008,
+      "chronos_nom_z": -0.537,
+      "chronos_nom_p": 0.70586,
+      "chronos_nom_rank": 13,
+      "chronos_top1_pathway": "Ferroptosis_Redox",
+      "chronos_top1_z": 1.642,
+      "chronos_top1_p": 0.05079,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "RUFY3",
+          "chr": "4",
+          "gls_r": 0.1472,
+          "pathways": []
+        },
+        {
+          "gene": "ADORA1",
+          "chr": "1",
+          "gls_r": 0.119,
+          "pathways": []
+        },
+        {
+          "gene": "OLAH",
+          "chr": "10",
+          "gls_r": 0.1162,
+          "pathways": []
+        },
+        {
+          "gene": "NMD3",
+          "chr": "3",
+          "gls_r": 0.1061,
+          "pathways": []
+        },
+        {
+          "gene": "RRP1B",
+          "chr": "21",
+          "gls_r": 0.1021,
+          "pathways": []
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": -0.624,
+      "expr_nom_p": 0.73145,
+      "expr_nom_rank": 14,
+      "expr_top1_pathway": "Lysosome_Autophagy",
+      "expr_top1_z": 2.223,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": -1.88,
+      "hpa_sc_nom_p": 0.96801,
+      "hpa_sc_nom_rank": 13,
+      "hpa_sc_top1_pathway": "Ribosome",
+      "hpa_sc_top1_z": 9.159,
+      "hpa_melanocyte_z": 0.47,
+      "hpa_at2_z": 0.47,
+      "hpa_immune_max_z": 0.22,
+      "hpa_immune_top_cell_type": "monocyte progenitors",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "paneth cells",
+          "z_score": 4.72,
+          "log1p_ncpm": 1.589
+        },
+        {
+          "cell_type": "corticotrophs",
+          "z_score": 3.17,
+          "log1p_ncpm": 1.132
+        },
+        {
+          "cell_type": "epididymal efferent duct ciliated cells",
+          "z_score": 3.17,
+          "log1p_ncpm": 1.132
+        }
+      ],
+      "hpa_if_measured": false,
+      "hpa_if_reliability": "",
+      "hpa_if_main_location": "",
+      "hpa_if_additional_location": "",
+      "hpa_if_organelle_tags": [],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 1,
+      "string_n_trans_exp_ge400_partners": 0,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "DYNLT3",
+          "chr": "X",
+          "experiments": 320,
+          "pathways": []
+        }
+      ],
+      "orthogonal_tier": "TIER_4_ORTHOGONAL_CLEAN_NULL",
+      "resolved_pathway": null,
+      "evidence_notes": [
+        "No nominal external genetic, co-expression, IF, or physical confirmation yet; prioritized for CRISPRi falsification"
+      ]
+    },
+    {
+      "audit_rank": 15,
+      "gene": "TMEM123",
+      "hgnc_official_symbol": "TMEM123",
+      "ensembl_gene_id": "ENSG00000152558",
+      "chromosome": "11",
+      "chr_arm": "11q",
+      "location": "11q22.2",
+      "is_c_orf": false,
+      "is_unanimous_v2": true,
+      "nominated_pathway": "Interferon_ISG",
+      "hypothesis_origin": "Locked Wave 5 3-way unanimous v2",
+      "cellgemma_v2_geomean_z": 1.3691,
+      "cellgemma_v2_view_z": [
+        1.42,
+        1.27,
+        1.41
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": 0.0885,
+      "chronos_pan_q10": -0.0551,
+      "chronos_essential_frac": 0.0,
+      "chronos_nom_z": -0.788,
+      "chronos_nom_p": 0.77864,
+      "chronos_nom_rank": 11,
+      "chronos_top1_pathway": "Chaperone_UPR",
+      "chronos_top1_z": 2.481,
+      "chronos_top1_p": 0.0073985,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "NCOA7",
+          "chr": "6",
+          "gls_r": 0.1146,
+          "pathways": []
+        },
+        {
+          "gene": "PAPOLG",
+          "chr": "2",
+          "gls_r": 0.1135,
+          "pathways": []
+        },
+        {
+          "gene": "CAVIN4",
+          "chr": "9",
+          "gls_r": 0.1099,
+          "pathways": []
+        },
+        {
+          "gene": "ZNF124",
+          "chr": "1",
+          "gls_r": 0.1065,
+          "pathways": []
+        },
+        {
+          "gene": "RTN4IP1",
+          "chr": "6",
+          "gls_r": 0.1047,
+          "pathways": []
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": -0.995,
+      "expr_nom_p": 0.83983,
+      "expr_nom_rank": 10,
+      "expr_top1_pathway": "Chaperone_UPR",
+      "expr_top1_z": 3.445,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": 1.464,
+      "hpa_sc_nom_p": 0.064187,
+      "hpa_sc_nom_rank": 7,
+      "hpa_sc_top1_pathway": "Ribosome",
+      "hpa_sc_top1_z": 10.402,
+      "hpa_melanocyte_z": 0.41,
+      "hpa_at2_z": 0.07,
+      "hpa_immune_max_z": 1.34,
+      "hpa_immune_top_cell_type": "monocytes",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "kupffer cells",
+          "z_score": 1.51,
+          "log1p_ncpm": 6.219
+        },
+        {
+          "cell_type": "lacrimal acinar cells",
+          "z_score": 1.43,
+          "log1p_ncpm": 6.129
+        },
+        {
+          "cell_type": "monocytes",
+          "z_score": 1.34,
+          "log1p_ncpm": 6.016
+        }
+      ],
+      "hpa_if_measured": true,
+      "hpa_if_reliability": "Approved",
+      "hpa_if_main_location": "Golgi apparatus",
+      "hpa_if_additional_location": "Cytosol;Vesicles",
+      "hpa_if_organelle_tags": [
+        "Vesicles_Lysosomes_Endosomes",
+        "Golgi_ER_Secretory",
+        "Cytosol"
+      ],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 41,
+      "string_n_trans_exp_ge400_partners": 1,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "WDFY1",
+          "chr": "2",
+          "experiments": 424,
+          "pathways": []
+        },
+        {
+          "gene": "MAGEA11",
+          "chr": "X",
+          "experiments": 287,
+          "pathways": []
+        },
+        {
+          "gene": "ACSF2",
+          "chr": "17",
+          "experiments": 248,
+          "pathways": []
+        },
+        {
+          "gene": "MRPL13",
+          "chr": "8",
+          "experiments": 248,
+          "pathways": []
+        },
+        {
+          "gene": "MRPL24",
+          "chr": "1",
+          "experiments": 248,
+          "pathways": []
+        }
+      ],
+      "orthogonal_tier": "TIER_4_ORTHOGONAL_CLEAN_NULL",
+      "resolved_pathway": null,
+      "evidence_notes": [
+        "No nominal external genetic, co-expression, IF, or physical confirmation yet; prioritized for CRISPRi falsification",
+        "STRING exp>=400 non-panel physical partners: WDFY1(424)"
+      ]
+    },
+    {
+      "audit_rank": 16,
+      "gene": "FAM219A",
+      "hgnc_official_symbol": "FAM219A",
+      "ensembl_gene_id": "ENSG00000164970",
+      "chromosome": "9",
+      "chr_arm": "9p",
+      "location": "9p13.3",
+      "is_c_orf": false,
+      "is_unanimous_v2": true,
+      "nominated_pathway": "Apoptosis",
+      "hypothesis_origin": "Locked Wave 5 3-way unanimous v2",
+      "cellgemma_v2_geomean_z": 1.3288,
+      "cellgemma_v2_view_z": [
+        1.2,
+        1.42,
+        1.38
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": -0.0677,
+      "chronos_pan_q10": -0.254,
+      "chronos_essential_frac": 0.0093,
+      "chronos_nom_z": -1.871,
+      "chronos_nom_p": 0.96881,
+      "chronos_nom_rank": 16,
+      "chronos_top1_pathway": "DNA_Repair",
+      "chronos_top1_z": 0.796,
+      "chronos_top1_p": 0.21236,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "TRPV2",
+          "chr": "17",
+          "gls_r": 0.1,
+          "pathways": []
+        },
+        {
+          "gene": "ZNF655",
+          "chr": "7",
+          "gls_r": 0.0994,
+          "pathways": []
+        },
+        {
+          "gene": "LSM5",
+          "chr": "7",
+          "gls_r": 0.0991,
+          "pathways": []
+        },
+        {
+          "gene": "CACNA1I",
+          "chr": "22",
+          "gls_r": 0.0983,
+          "pathways": []
+        },
+        {
+          "gene": "AGPAT3",
+          "chr": "21",
+          "gls_r": 0.097,
+          "pathways": []
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": 1.035,
+      "expr_nom_p": 0.15137,
+      "expr_nom_rank": 4,
+      "expr_top1_pathway": "Proteasome",
+      "expr_top1_z": 10.955,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": -0.419,
+      "hpa_sc_nom_p": 0.65807,
+      "hpa_sc_nom_rank": 10,
+      "hpa_sc_top1_pathway": "MMP_ADAM_ECM",
+      "hpa_sc_top1_z": 7.488,
+      "hpa_melanocyte_z": -0.31,
+      "hpa_at2_z": 0.56,
+      "hpa_immune_max_z": 0.3,
+      "hpa_immune_top_cell_type": "macrophages",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "myonuclei",
+          "z_score": 2.06,
+          "log1p_ncpm": 4.652
+        },
+        {
+          "cell_type": "retinal ganglion cells",
+          "z_score": 2.05,
+          "log1p_ncpm": 4.641
+        },
+        {
+          "cell_type": "lactotrophs",
+          "z_score": 1.85,
+          "log1p_ncpm": 4.473
+        }
+      ],
+      "hpa_if_measured": true,
+      "hpa_if_reliability": "Approved",
+      "hpa_if_main_location": "Golgi apparatus",
+      "hpa_if_additional_location": "Nucleoplasm;Vesicles",
+      "hpa_if_organelle_tags": [
+        "Nucleoplasm_Splicing_Speckles",
+        "Vesicles_Lysosomes_Endosomes",
+        "Golgi_ER_Secretory"
+      ],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 25,
+      "string_n_trans_exp_ge400_partners": 6,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "GPR37",
+          "chr": "7",
+          "experiments": 595,
+          "pathways": []
+        },
+        {
+          "gene": "GATAD2A",
+          "chr": "19",
+          "experiments": 528,
+          "pathways": []
+        },
+        {
+          "gene": "MTA3",
+          "chr": "2",
+          "experiments": 528,
+          "pathways": []
+        },
+        {
+          "gene": "MBD3",
+          "chr": "19",
+          "experiments": 501,
+          "pathways": []
+        },
+        {
+          "gene": "GATAD2B",
+          "chr": "1",
+          "experiments": 429,
+          "pathways": []
+        }
+      ],
+      "orthogonal_tier": "TIER_4_ORTHOGONAL_CLEAN_NULL",
+      "resolved_pathway": null,
+      "evidence_notes": [
+        "No nominal external genetic, co-expression, IF, or physical confirmation yet; prioritized for CRISPRi falsification",
+        "STRING exp>=400 non-panel physical partners: GPR37(595), GATAD2A(528), MTA3(528), MBD3(501)"
+      ]
+    },
+    {
+      "audit_rank": 17,
+      "gene": "TMEM106B",
+      "hgnc_official_symbol": "TMEM106B",
+      "ensembl_gene_id": "ENSG00000106460",
+      "chromosome": "7",
+      "chr_arm": "7p",
+      "location": "7p21.3",
+      "is_c_orf": false,
+      "is_unanimous_v2": false,
+      "nominated_pathway": "Lysosome_Autophagy",
+      "hypothesis_origin": "v2 Deep PLE resolution (v1 BMP_SMAD -> v2 V2 Lysosome_Autophagy)",
+      "cellgemma_v2_geomean_z": 1.9525,
+      "cellgemma_v2_view_z": [
+        1.9,
+        1.66,
+        2.36
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": 0.0486,
+      "chronos_pan_q10": -0.1075,
+      "chronos_essential_frac": 0.0008,
+      "chronos_nom_z": 0.278,
+      "chronos_nom_p": 0.38972,
+      "chronos_nom_rank": 7,
+      "chronos_top1_pathway": "BMP_SMAD",
+      "chronos_top1_z": 1.339,
+      "chronos_top1_p": 0.092581,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "GCA",
+          "chr": "2",
+          "gls_r": 0.1281,
+          "pathways": []
+        },
+        {
+          "gene": "ABHD16B",
+          "chr": "20",
+          "gls_r": 0.1274,
+          "pathways": []
+        },
+        {
+          "gene": "MANBA",
+          "chr": "4",
+          "gls_r": 0.1127,
+          "pathways": []
+        },
+        {
+          "gene": "LGALS9C",
+          "chr": "17",
+          "gls_r": 0.1071,
+          "pathways": []
+        },
+        {
+          "gene": "ZNF576",
+          "chr": "19",
+          "gls_r": 0.1066,
+          "pathways": []
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": 0.921,
+      "expr_nom_p": 0.17257,
+      "expr_nom_rank": 2,
+      "expr_top1_pathway": "Ribosome",
+      "expr_top1_z": 1.015,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": 3.139,
+      "hpa_sc_nom_p": 0.0009998,
+      "hpa_sc_nom_rank": 3,
+      "hpa_sc_top1_pathway": "BMP_SMAD",
+      "hpa_sc_top1_z": 4.712,
+      "hpa_melanocyte_z": 0.73,
+      "hpa_at2_z": 0.36,
+      "hpa_immune_max_z": -0.08,
+      "hpa_immune_top_cell_type": "t-cells",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "syncytiotrophoblasts",
+          "z_score": 2.08,
+          "log1p_ncpm": 5.363
+        },
+        {
+          "cell_type": "lacrimal acinar cells",
+          "z_score": 1.65,
+          "log1p_ncpm": 5.051
+        },
+        {
+          "cell_type": "corticotrophs",
+          "z_score": 1.37,
+          "log1p_ncpm": 4.848
+        }
+      ],
+      "hpa_if_measured": true,
+      "hpa_if_reliability": "Supported",
+      "hpa_if_main_location": "Endosomes;Lysosomes",
+      "hpa_if_additional_location": "",
+      "hpa_if_organelle_tags": [
+        "Vesicles_Lysosomes_Endosomes"
+      ],
+      "hpa_if_confirms_nominated": true,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 24,
+      "string_n_trans_exp_ge400_partners": 3,
+      "string_nom_pathway_hits": 1,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 292,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "TMEM106C",
+          "chr": "12",
+          "experiments": 437,
+          "pathways": []
+        },
+        {
+          "gene": "TMEM192",
+          "chr": "4",
+          "experiments": 427,
+          "pathways": []
+        },
+        {
+          "gene": "BTNL8",
+          "chr": "5",
+          "experiments": 414,
+          "pathways": []
+        },
+        {
+          "gene": "ATP6AP1",
+          "chr": "X",
+          "experiments": 317,
+          "pathways": []
+        },
+        {
+          "gene": "AGTRAP",
+          "chr": "1",
+          "experiments": 302,
+          "pathways": []
+        }
+      ],
+      "orthogonal_tier": "TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED",
+      "resolved_pathway": "Lysosome_Autophagy",
+      "evidence_notes": [
+        "HPA IF (Supported) localizes to Endosomes;Lysosomes",
+        "Note: STRING exp>=400 complex partners include TMEM106C(437), TMEM192(427), BTNL8(414)"
+      ]
+    },
+    {
+      "audit_rank": 18,
+      "gene": "TMEM223",
+      "hgnc_official_symbol": "TMEM223",
+      "ensembl_gene_id": "ENSG00000168569",
+      "chromosome": "11",
+      "chr_arm": "11q",
+      "location": "11q12.3",
+      "is_c_orf": false,
+      "is_unanimous_v2": false,
+      "nominated_pathway": "OXPHOS",
+      "hypothesis_origin": "v1 unanimous OXPHOS; v2 V1 & V3 OXPHOS (V2 split)",
+      "cellgemma_v2_geomean_z": 1.5652,
+      "cellgemma_v2_view_z": [
+        1.66,
+        1.75,
+        1.32
+      ],
+      "chronos_trans_measured": true,
+      "chronos_pan_mean": -0.1119,
+      "chronos_pan_q10": -0.2578,
+      "chronos_essential_frac": 0.0017,
+      "chronos_nom_z": -1.361,
+      "chronos_nom_p": 0.91302,
+      "chronos_nom_rank": 14,
+      "chronos_top1_pathway": "Antigen_Presentation",
+      "chronos_top1_z": 1.841,
+      "chronos_top1_p": 0.035793,
+      "chronos_top5_trans_partners": [
+        {
+          "gene": "JAKMIP3",
+          "chr": "10",
+          "gls_r": 0.1272,
+          "pathways": []
+        },
+        {
+          "gene": "FBXL13",
+          "chr": "7",
+          "gls_r": 0.118,
+          "pathways": []
+        },
+        {
+          "gene": "CA12",
+          "chr": "15",
+          "gls_r": 0.1163,
+          "pathways": []
+        },
+        {
+          "gene": "TMEM102",
+          "chr": "17",
+          "gls_r": 0.1147,
+          "pathways": []
+        },
+        {
+          "gene": "EPOR",
+          "chr": "19",
+          "gls_r": 0.1136,
+          "pathways": []
+        }
+      ],
+      "expr_trans_measured": true,
+      "expr_nom_z": 6.921,
+      "expr_nom_p": 0.00019996,
+      "expr_nom_rank": 1,
+      "expr_top1_pathway": "OXPHOS",
+      "expr_top1_z": 6.921,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": 7.073,
+      "hpa_sc_nom_p": 0.00019996,
+      "hpa_sc_nom_rank": 2,
+      "hpa_sc_top1_pathway": "Ribosome",
+      "hpa_sc_top1_z": 9.225,
+      "hpa_melanocyte_z": 0.4,
+      "hpa_at2_z": 0.34,
+      "hpa_immune_max_z": 0.91,
+      "hpa_immune_top_cell_type": "plasma cells",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "breast myoepithelial cells",
+          "z_score": 2.35,
+          "log1p_ncpm": 4.707
+        },
+        {
+          "cell_type": "migrating cytotrophoblasts",
+          "z_score": 1.76,
+          "log1p_ncpm": 4.289
+        },
+        {
+          "cell_type": "cytotrophoblasts",
+          "z_score": 1.58,
+          "log1p_ncpm": 4.16
+        }
+      ],
+      "hpa_if_measured": true,
+      "hpa_if_reliability": "Approved",
+      "hpa_if_main_location": "Mitochondria;Nuclear membrane;Nucleoplasm",
+      "hpa_if_additional_location": "",
+      "hpa_if_organelle_tags": [
+        "Mitochondria",
+        "Nucleoplasm_Splicing_Speckles"
+      ],
+      "hpa_if_confirms_nominated": true,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 34,
+      "string_n_trans_exp_ge400_partners": 1,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "SLC25A5",
+          "chr": "X",
+          "experiments": 422,
+          "pathways": []
+        },
+        {
+          "gene": "ATAD3A",
+          "chr": "1",
+          "experiments": 292,
+          "pathways": []
+        },
+        {
+          "gene": "COA3",
+          "chr": "17",
+          "experiments": 292,
+          "pathways": []
+        },
+        {
+          "gene": "DDX39A",
+          "chr": "19",
+          "experiments": 292,
+          "pathways": []
+        },
+        {
+          "gene": "PLEKHA4",
+          "chr": "19",
+          "experiments": 292,
+          "pathways": []
+        }
+      ],
+      "orthogonal_tier": "TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED",
+      "resolved_pathway": "OXPHOS",
+      "evidence_notes": [
+        "HPA IF (Approved) localizes to Mitochondria;Nuclear membrane;Nucleoplasm",
+        "Note: STRING exp>=400 complex partners include SLC25A5(422)"
+      ]
+    },
+    {
+      "audit_rank": 19,
+      "gene": "C19ORF85",
+      "hgnc_official_symbol": "C19orf85",
+      "ensembl_gene_id": "ENSG00000283567",
+      "chromosome": "19",
+      "chr_arm": "19q",
+      "location": "19q13.42",
+      "is_c_orf": true,
+      "is_unanimous_v2": false,
+      "nominated_pathway": "OXPHOS",
+      "hypothesis_origin": "v1 unanimous OXPHOS; v2 V1 & V2 OXPHOS (V3 -> Spliceosome_RNA_Processing)",
+      "cellgemma_v2_geomean_z": 1.8399,
+      "cellgemma_v2_view_z": [
+        1.42,
+        2.41,
+        1.82
+      ],
+      "chronos_trans_measured": false,
+      "chronos_pan_mean": null,
+      "chronos_pan_q10": null,
+      "chronos_essential_frac": null,
+      "chronos_nom_z": null,
+      "chronos_nom_p": null,
+      "chronos_nom_rank": null,
+      "chronos_top1_pathway": null,
+      "chronos_top1_z": null,
+      "chronos_top1_p": null,
+      "chronos_top5_trans_partners": [],
+      "expr_trans_measured": false,
+      "expr_nom_z": null,
+      "expr_nom_p": null,
+      "expr_nom_rank": null,
+      "expr_top1_pathway": null,
+      "expr_top1_z": null,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": -7.615,
+      "hpa_sc_nom_p": 1.0,
+      "hpa_sc_nom_rank": 15,
+      "hpa_sc_top1_pathway": "MMP_ADAM_ECM",
+      "hpa_sc_top1_z": 5.454,
+      "hpa_melanocyte_z": -0.17,
+      "hpa_at2_z": -0.17,
+      "hpa_immune_max_z": -0.17,
+      "hpa_immune_top_cell_type": "b-cells",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "submucosal glandular cells",
+          "z_score": 7.35,
+          "log1p_ncpm": 0.182
+        },
+        {
+          "cell_type": "pituicytes/fscs",
+          "z_score": 7.35,
+          "log1p_ncpm": 0.182
+        },
+        {
+          "cell_type": "adipocytes",
+          "z_score": 3.76,
+          "log1p_ncpm": 0.095
+        }
+      ],
+      "hpa_if_measured": false,
+      "hpa_if_reliability": "",
+      "hpa_if_main_location": "",
+      "hpa_if_additional_location": "",
+      "hpa_if_organelle_tags": [],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 4,
+      "string_n_trans_exp_ge400_partners": 0,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "DIABLO",
+          "chr": "12",
+          "experiments": 253,
+          "pathways": [
+            "Apoptosis"
+          ]
+        },
+        {
+          "gene": "INCENP",
+          "chr": "11",
+          "experiments": 248,
+          "pathways": []
+        },
+        {
+          "gene": "AURKA",
+          "chr": "20",
+          "experiments": 118,
+          "pathways": [
+            "Cell_Cycle_Mitosis"
+          ]
+        },
+        {
+          "gene": "AURKB",
+          "chr": "17",
+          "experiments": 118,
+          "pathways": [
+            "Cell_Cycle_Mitosis"
+          ]
+        }
+      ],
+      "orthogonal_tier": "TIER_4_ORTHOGONAL_CLEAN_NULL",
+      "resolved_pathway": null,
+      "evidence_notes": [
+        "No nominal external genetic, co-expression, IF, or physical confirmation yet; prioritized for CRISPRi falsification"
+      ]
+    },
+    {
+      "audit_rank": 20,
+      "gene": "FAM72A",
+      "hgnc_official_symbol": "RUMY1",
+      "ensembl_gene_id": "ENSG00000196550",
+      "chromosome": "1",
+      "chr_arm": "1q",
+      "location": "1q32.1",
+      "is_c_orf": false,
+      "is_unanimous_v2": false,
+      "nominated_pathway": "Cell_Cycle_Mitosis",
+      "hypothesis_origin": "v1 unanimous Cell_Cycle_Mitosis; v2 V1 & V3 Cell_Cycle_Mitosis (V2 split)",
+      "cellgemma_v2_geomean_z": 1.8606,
+      "cellgemma_v2_view_z": [
+        2.22,
+        1.86,
+        1.56
+      ],
+      "chronos_trans_measured": false,
+      "chronos_pan_mean": null,
+      "chronos_pan_q10": null,
+      "chronos_essential_frac": null,
+      "chronos_nom_z": null,
+      "chronos_nom_p": null,
+      "chronos_nom_rank": null,
+      "chronos_top1_pathway": null,
+      "chronos_top1_z": null,
+      "chronos_top1_p": null,
+      "chronos_top5_trans_partners": [],
+      "expr_trans_measured": true,
+      "expr_nom_z": 10.036,
+      "expr_nom_p": 0.00019996,
+      "expr_nom_rank": 1,
+      "expr_top1_pathway": "Cell_Cycle_Mitosis",
+      "expr_top1_z": 10.036,
+      "hpa_sc_trans_measured": true,
+      "hpa_sc_nom_z": 9.561,
+      "hpa_sc_nom_p": 0.00019996,
+      "hpa_sc_nom_rank": 1,
+      "hpa_sc_top1_pathway": "Cell_Cycle_Mitosis",
+      "hpa_sc_top1_z": 9.561,
+      "hpa_melanocyte_z": -0.06,
+      "hpa_at2_z": -0.69,
+      "hpa_immune_max_z": 1.53,
+      "hpa_immune_top_cell_type": "macrophages",
+      "hpa_top_cell_types": [
+        {
+          "cell_type": "late primary spermatocytes",
+          "z_score": 5.42,
+          "log1p_ncpm": 3.953
+        },
+        {
+          "cell_type": "kupffer cells",
+          "z_score": 3.35,
+          "log1p_ncpm": 2.609
+        },
+        {
+          "cell_type": "early spermatids",
+          "z_score": 3.3,
+          "log1p_ncpm": 2.58
+        }
+      ],
+      "hpa_if_measured": true,
+      "hpa_if_reliability": "Approved",
+      "hpa_if_main_location": "Vesicles",
+      "hpa_if_additional_location": "Cytosol;Plasma membrane",
+      "hpa_if_organelle_tags": [
+        "Vesicles_Lysosomes_Endosomes",
+        "Plasma_Membrane",
+        "Cytosol"
+      ],
+      "hpa_if_confirms_nominated": false,
+      "hpa_if_divergent_pathway": null,
+      "string_n_trans_exp_partners": 1,
+      "string_n_trans_exp_ge400_partners": 0,
+      "string_nom_pathway_hits": 0,
+      "string_nom_pathway_ge400_hits": 0,
+      "string_nom_pathway_max_exp": 0,
+      "string_nom_pathway_fisher_p": 1.0,
+      "string_top_divergent_pathway": null,
+      "string_top_divergent_hits": 0,
+      "string_top_divergent_fisher_p": null,
+      "string_top5_trans_exp_partners": [
+        {
+          "gene": "MPPED2",
+          "chr": "11",
+          "experiments": 360,
+          "pathways": []
+        }
+      ],
+      "orthogonal_tier": "TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION",
+      "resolved_pathway": "Cell_Cycle_Mitosis",
+      "evidence_notes": [
+        "DepMap GLS co-expression confirms Cell_Cycle_Mitosis (z=+10.04, p=2.00e-04)",
+        "HPA primary scRNA confirms Cell_Cycle_Mitosis (z=+9.56, p=2.00e-04)"
+      ]
+    }
+  ]
+}

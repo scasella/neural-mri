@@ -5,7 +5,7 @@
 
 \hypersetup{
   pdftitle={Mechanistic MRI of a 42-Layer Transcriptomic Foundation Model: KV-Sharing Phase Transitions, De-Texted Pulmonary Safety Triage, and a 3-Way Human Dark-Proteome Atlas},
-  pdfauthor={Neural MRI Open-Science Research Release}
+  pdfauthor={Stephen Casella}
 }
 \fancyhead[L]{\footnotesize\textsc{Mechanistic MRI of a 42-Layer Transcriptomic Foundation Model (\code{CellGemma-E4B})}}
 
@@ -17,13 +17,14 @@
 }
 
 \author{%
-  \textbf{Neural MRI Open-Science Research Release}\\[2pt]
-  \footnotesize Executed End-to-End on Apple Silicon (M4 Pro, 24 GiB Unified Memory)\\
+  \textbf{Stephen Casella}\\[2pt]
+  \footnotesize Code \& \code{platonic\_mri} Toolkit: \url{https://github.com/scasella/neural-mri}\\
+  \footnotesize Interactive Observatory: \url{https://scasella.github.io/neural-mri/}\\
   \footnotesize Target Model: Google DeepMind \code{google/cellgemma-e4b} (42 Layers, 19,881 Canonical HGNC Genes)\\
-  \footnotesize Artifact Checksums: \archSeventeenManifests/\archSeventeenManifests\ SHA-256 Manifests Intact (\archSeventeenFiles\ Locked Files)
+  \footnotesize Artifact Checksums: \archNineteenManifests/\archNineteenManifests\ SHA-256 Manifests Intact (\archNineteenFiles\ Locked Files)
 }
 
-\date{\small Standalone Computational Biology Manuscript --- Programmatically Verified Against Locked JSON Artifacts}
+\date{\small Target-Venue Computational Biology Article (\code{v6.0}) --- Programmatically Verified Against Locked Artifacts}
 
 \begin{document}
 \maketitle
@@ -31,9 +32,20 @@
 
 \input{sections/00_abstract}
 
-\vspace{0.4em}
-\noindent\rule{\textwidth}{0.4pt}
-\vspace{0.3em}
+\vspace{0.5em}
+\noindent\fcolorbox{navyaccent}{softtint}{%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+    \small
+    \textbf{\textcolor{navyaccent}{Key Points / Highlights}}
+    \begin{itemize}
+      \item \textbf{42-Layer Architectural Phase Transition:} Gemma-4's L23$\to$L24 KV-sharing boundary induces a \wFourPleJumpX$\times$ PLE crystallization jump (peaking at L\wFourPlePeakLayer), an MHA $W_{VO}$ Mantel sign flip (L\wFourMhaPeakLayer\ $\to$ L\wFourMhaMinLayer), and a $-\cgMichaudPertDropPP$\,pp Coordinate$\to$Forecast crossover.
+      \item \textbf{Four Mandatory Conditional-Null Falsification Gates:} Exact conditional nulls collapse \wFourTorCgNaive/128 naive Clifford tori to \wFourTorCgCond/128, falsify static Ising flux ($r=\cgIsingFluxR$) and biological skew (\cgMPostSkewPct\% vs.\ \cgIsoSkewPct\% null), and expose \wSixGateFourChrNineteenGlsFold$\times$ GLS cis-\code{chr19} synteny (\wSixGateFourCisLeakPP\,pp LOO inflation).
+      \item \textbf{De-Texted Pulmonary Safety Triage \& Thyroid Genetics:} Strictly de-texted empirical transcriptomes retain \cgDetextDegVarPct\% DEG variance, falsify \code{GS-9973} (\cgWlGsAtTwoDlo), and validate \code{NVP-BHG712} as an \code{AT2} shield (\cgWlNvpAtTwoDlo; $\Delta\mathrm{TWI}=\cgWlNvpNavTwiGain$), corroborated by DepMap thyroid \code{BCL2L1} dependency (\wSixBclThyMean\ vs.\ \code{SYK} \wSixSykThyMean, $p=\wSixBclVsSykP$).
+      \item \textbf{Orthogonal Dark-Proteome Validation \& Turnkey GRCh38 Bench Kit:} 16-pathway 3-view intersection enriches \code{C*orf*} genes \wFiveDarkCorfFold$\times$ (\wFiveDarkCorfHits/\wFourDarkCorfN); prospective DepMap/HPA/STRING auditing corroborates \wSixTierCorrobAll/20 leads, catches chemical misassignments (\code{C19ORF53}$\to$\code{Ribosome}, \code{C9ORF78}$\to$\code{Spliceosome}), and ships \wSixSgRnaOligosN\ GRCh38 CRISPRi oligos, \wSixQpcrPairsN\ RT-qPCR pairs, and a verified gate CLI.
+    \end{itemize}
+  \end{minipage}%
+}
+\vspace{0.5em}
 
 \input{sections/01_introduction}
 \input{sections/02_static_manifold_and_42layer_circuits}
@@ -41,6 +53,10 @@
 \input{sections/04_scrna_gpnmb_triage}
 \input{sections/05_dark_proteome_v2}
 \input{sections/06_wetlab_protocols_and_discussion}
+\input{sections/07_methods_and_wetlab}
+
+\section*{Data, Code, and Interactive Observatory Availability}
+All source code, the standalone zero-PyTorch \code{platonic\_mri} toolkit (implementing \code{LEACE}, 4D \code{GrassmannianBSF} analysis, and all conditional-null gates including \code{audit\_\allowbreak gate1\_\allowbreak topk\_\allowbreak clifford\_\allowbreak torus} and \code{audit\_\allowbreak gate4\_\allowbreak trans\_\allowbreak chromosomal\_\allowbreak gls}), locked JSON summaries, CRO-ready Ensembl GRCh38 CRISPRi sgRNA and RT-qPCR CSV tables, randomized 96-well plate maps, and the executable Holm--Sidak/Dunnett wet-lab gate CLI (\code{scripts/\allowbreak analyze\_wetlab\_readouts.py}) are publicly released under the MIT license at \url{https://github.com/scasella/neural-mri}. A serverless interactive Observatory exposing the 42-layer phase diagram, searchable 20-gene Dark-Proteome v2 audit table, and downloadable GRCh38 bench kit is hosted at \url{https://scasella.github.io/neural-mri/}. Every empirical result is locked across \archNineteenManifests/\archNineteenManifests\ immutable SHA-256 manifests (\archNineteenFiles\ verified files) and reproduces deterministically offline on CPU with zero PyTorch imports.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

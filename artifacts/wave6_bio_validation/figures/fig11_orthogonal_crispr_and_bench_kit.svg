@@ -1,0 +1,408 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="628" viewBox="0 0 1440 628">
+<style>
+  .title { font: 700 17px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .sub { font: 400 11px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+  .panel-title { font: 700 12.6px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .sec-title { font: 700 10.6px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #1E293B; }
+  .lbl { font: 500 10px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #334155; }
+  .gene { font: 700 9.8px 'SFMono-Regular', Menlo, Consolas, monospace; fill: #0F172A; }
+  .val { font: 700 9.6px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .cell { font: 700 9.0px 'SFMono-Regular', Menlo, Consolas, monospace; }
+  .pill { font: 700 8.8px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+  .tiny { font: 500 8.8px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+  .hdr { font: 700 8.8px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+</style>
+<rect x="0" y="0" width="1440" height="628" fill="#FFFFFF" />
+<text x="20" y="28" class="title">Figure 11: Orthogonal Human Genetic, Primary-Cell &amp; Physical Validation of CellGemma-E4B + Turnkey Wet-Lab Kit</text>
+<text x="20" y="46" class="sub">Gate #4: GLS cuts chr19 trans noise 804x, exposing 27.7x cis-chr19 (55.4x arm) synteny (+6.37 pp LOO bias) | 20 Frozen Leads: 3 T1 / 6 T2 / 5 T3 / 6 T4 | Thyroid BCL2L1 -1.29 vs SYK +0.005</text>
+<rect x="20" y="62" width="434" height="548" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="32" y="83" class="panel-title">A. Gate #4 Synteny Trap &amp; Trans-Chr Modality Bridge</text>
+<rect x="32" y="96" width="410" height="174" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+<text x="40" y="112" class="sec-title">Gate #4: DepMap 24Q4 Cis-chr19 Synteny (17,784 Genes; 1,306 chr19)</text>
+<text x="160" y="136" text-anchor="end" class="lbl">Raw chr19 Cis/Trans</text>
+<rect x="166" y="126" width="5.7" height="14" rx="2.5" fill="#64748B" />
+<text x="176.7" y="136" class="tiny">1.61x (1.93% noise)</text>
+<text x="160" y="160" text-anchor="end" class="lbl">GLS Genome Cis/Trans</text>
+<rect x="166" y="150" width="60.9" height="14" rx="2.5" fill="#E69F00" />
+<text x="231.9" y="160" class="tiny">17.2x (537x denoised)</text>
+<text x="160" y="184" text-anchor="end" class="lbl">GLS chr19 Cis/Trans</text>
+<rect x="166" y="174" width="97.9" height="14" rx="2.5" fill="#D55E00" />
+<text x="268.9" y="184" class="tiny">27.7x (804x denoised)</text>
+<text x="160" y="208" text-anchor="end" class="lbl">GLS Arm 19p/q (r&gt;.15)</text>
+<rect x="166" y="198" width="195.7" height="14" rx="2.5" fill="#991B1B" />
+<text x="356.7" y="208" text-anchor="end" class="pill" fill="#FFFFFF">55.4x arm bias</text>
+<rect x="40" y="224" width="394" height="38" rx="4" fill="#FEF2F2" stroke="#FECACA" />
+<text x="48" y="239" class="val" fill="#991B1B">LOO Cis-Leakage: 46.24% (cis-in) -&gt; 39.87% (strict trans, +6.37 pp)</text>
+<text x="48" y="254" class="tiny">GLS+Trans enforces 0/20 cis-chr19 neighbors; lifts Ag-Pres +17.9, Mitosis +16.9, Apopt +15.2 pp.</text>
+<rect x="32" y="282" width="410" height="316" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+<text x="40" y="298" class="sec-title">Trans-Chr 16-Pathway LOO Top-1 (840 Ref Genes; Chance 6.25%)</text>
+<rect x="40" y="304" width="10" height="10" rx="2" fill="#0072B2" />
+<text x="54" y="312" class="tiny">Cell-Autonomous Essential (9 pw)</text>
+<rect x="216" y="304" width="10" height="10" rx="2" fill="#E69F00" />
+<text x="230" y="312" class="tiny">Extrinsic / Lineage (7 pw)</text>
+<rect x="352" y="304" width="10" height="10" rx="2" fill="#009E73" />
+<text x="366" y="312" class="tiny">Physical PPI</text>
+<line x1="152.0" y1="320" x2="152.0" y2="508" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="152.0" y="521" text-anchor="middle" class="tiny">0%</text>
+<line x1="211.0" y1="320" x2="211.0" y2="508" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="211.0" y="521" text-anchor="middle" class="tiny">25%</text>
+<line x1="270.0" y1="320" x2="270.0" y2="508" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="270.0" y="521" text-anchor="middle" class="tiny">50%</text>
+<line x1="329.0" y1="320" x2="329.0" y2="508" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="329.0" y="521" text-anchor="middle" class="tiny">75%</text>
+<line x1="388.0" y1="320" x2="388.0" y2="508" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="388.0" y="521" text-anchor="middle" class="tiny">100%</text>
+<line x1="166.8" y1="320" x2="166.8" y2="508" stroke="#0F172A" stroke-dasharray="3,2" stroke-width="1.0" />
+<text x="145" y="340" text-anchor="end" class="lbl">DepMap Chronos</text>
+<rect x="152" y="325" width="123.9" height="12" rx="2" fill="#0072B2" />
+<text x="279.9" y="334.5" class="val">52.5%</text>
+<rect x="152" y="339" width="40.5" height="12" rx="2" fill="#E69F00" />
+<text x="196.5" y="348.5" class="tiny">17.1%</text>
+<text x="145" y="378" text-anchor="end" class="lbl">DepMap Expr GLS</text>
+<rect x="152" y="363" width="159.2" height="12" rx="2" fill="#0072B2" />
+<text x="315.2" y="372.5" class="val">67.5%</text>
+<rect x="152" y="377" width="136.6" height="12" rx="2" fill="#E69F00" />
+<text x="292.6" y="386.5" class="tiny">57.9%</text>
+<text x="145" y="416" text-anchor="end" class="lbl">HPA 155-CT scRNA</text>
+<rect x="152" y="401" width="130.5" height="12" rx="2" fill="#0072B2" />
+<text x="286.5" y="410.5" class="val">55.3%</text>
+<rect x="152" y="415" width="106.0" height="12" rx="2" fill="#E69F00" />
+<text x="262.0" y="424.5" class="tiny">44.9%</text>
+<text x="145" y="454" text-anchor="end" class="lbl">Combined Tx</text>
+<rect x="152" y="439" width="145.8" height="12" rx="2" fill="#0072B2" />
+<text x="301.8" y="448.5" class="val">61.8%</text>
+<rect x="152" y="453" width="115.9" height="12" rx="2" fill="#E69F00" />
+<text x="271.9" y="462.5" class="tiny">49.1%</text>
+<text x="145" y="491" text-anchor="end" class="lbl">STRING Trans PPI</text>
+<rect x="152" y="480" width="186.2" height="16" rx="2.5" fill="#009E73" />
+<text x="343.2" y="491" class="val">78.9% (N=796)</text>
+<rect x="40" y="531" width="394" height="56" rx="5" fill="#F0F9FF" stroke="#BAE6FD" />
+<text x="48" y="546" class="val" fill="#0369A1">Trans-Chromosomal Chemical-FM &lt;-&gt; Genetic-CRISPR Mantel (5k perms):</text>
+<text x="48" y="562" class="tiny">CellGemma V3 (de-texted live) &lt;-&gt; Chronos GLS: r = 0.0040, z = +2.11 (Auto-Ess z = +3.66)</text>
+<text x="48" y="576" class="tiny">CellGemma V1 (static L0) &lt;-&gt; Chronos GLS: r = 0.0494, z = +22.27 (p = 2.0e-04)</text>
+<rect x="466" y="62" width="540" height="548" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="478" y="83" class="panel-title">B. Prospective Orthogonal Audit: 16 Unanimous v2 + 4 Spotlights*</text>
+<text x="480" y="102" class="hdr">Gene (Chr)</text>
+<text x="561" y="102" class="hdr">Frozen v2</text>
+<text x="653.0" y="102" text-anchor="middle" class="hdr">CG-v2 z</text>
+<text x="709.0" y="102" text-anchor="middle" class="hdr">CRISPR z</text>
+<text x="765.0" y="102" text-anchor="middle" class="hdr">Tx max z</text>
+<text x="802" y="102" class="hdr">IF / PPI</text>
+<text x="874" y="102" class="hdr">Orthogonal Verdict</text>
+<line x1="478" y1="107" x2="994" y2="107" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="480" y="126.0" class="gene">TMEM258</text>
+<text x="561" y="126.0" class="tiny">OXPHOS</text>
+<rect x="628" y="114.0" width="50" height="17" rx="3" fill="#93C5FD" />
+<text x="653.0" y="125.5" text-anchor="middle" class="cell" fill="#0F172A">+2.42</text>
+<rect x="684" y="114.0" width="50" height="17" rx="3" fill="#3898D0" />
+<text x="709.0" y="125.5" text-anchor="middle" class="cell" fill="#FFFFFF">+3.23</text>
+<rect x="740" y="114.0" width="50" height="17" rx="3" fill="#0072B2" />
+<text x="765.0" y="125.5" text-anchor="middle" class="cell" fill="#FFFFFF">+7.10</text>
+<text x="802" y="126.0" class="pill" fill="#0072B2">PPI:OST</text>
+<rect x="874" y="114.0" width="118" height="17" rx="8" fill="#DCFCE7" />
+<text x="933" y="125.5" text-anchor="middle" class="pill" fill="#065F46">T1 Confirmed</text>
+<rect x="476" y="134.0" width="520" height="21.0" rx="2" fill="#FFFFFF" opacity="0.7" />
+<text x="480" y="148.0" class="gene">TMEM14C</text>
+<text x="561" y="148.0" class="tiny">OXPHOS</text>
+<rect x="628" y="136.0" width="50" height="17" rx="3" fill="#93C5FD" />
+<text x="653.0" y="147.5" text-anchor="middle" class="cell" fill="#0F172A">+2.41</text>
+<rect x="684" y="136.0" width="50" height="17" rx="3" fill="#F1F5F9" />
+<text x="709.0" y="147.5" text-anchor="middle" class="cell" fill="#475569">-0.85</text>
+<rect x="740" y="136.0" width="50" height="17" rx="3" fill="#DBEAFE" />
+<text x="765.0" y="147.5" text-anchor="middle" class="cell" fill="#1E293B">+1.88</text>
+<text x="802" y="148.0" class="pill" fill="#94A3B8">--</text>
+<rect x="874" y="136.0" width="118" height="17" rx="8" fill="#F1F5F9" />
+<text x="933" y="147.5" text-anchor="middle" class="pill" fill="#475569">T4 Clean Null</text>
+<text x="480" y="170.0" class="gene">TMEM140</text>
+<text x="561" y="170.0" class="tiny">IFN-ISG</text>
+<rect x="628" y="158.0" width="50" height="17" rx="3" fill="#93C5FD" />
+<text x="653.0" y="169.5" text-anchor="middle" class="cell" fill="#0F172A">+2.34</text>
+<rect x="684" y="158.0" width="50" height="17" rx="3" fill="#F1F5F9" />
+<text x="709.0" y="169.5" text-anchor="middle" class="cell" fill="#475569">+0.29</text>
+<rect x="740" y="158.0" width="50" height="17" rx="3" fill="#0072B2" />
+<text x="765.0" y="169.5" text-anchor="middle" class="cell" fill="#FFFFFF">+5.29</text>
+<text x="802" y="170.0" class="pill" fill="#94A3B8">--</text>
+<rect x="874" y="158.0" width="118" height="17" rx="8" fill="#DBEAFE" />
+<text x="933" y="169.5" text-anchor="middle" class="pill" fill="#1E40AF">T2 Co-Expr</text>
+<rect x="476" y="178.0" width="520" height="21.0" rx="2" fill="#FFFFFF" opacity="0.7" />
+<text x="480" y="192.0" class="gene">C20ORF203</text>
+<text x="561" y="192.0" class="tiny">Melanoc.</text>
+<rect x="628" y="180.0" width="50" height="17" rx="3" fill="#93C5FD" />
+<text x="653.0" y="191.5" text-anchor="middle" class="cell" fill="#0F172A">+2.19</text>
+<rect x="684" y="180.0" width="50" height="17" rx="3" fill="#E2E8F0" />
+<text x="709.0" y="191.5" text-anchor="middle" class="cell" fill="#64748B">n/a</text>
+<rect x="740" y="180.0" width="50" height="17" rx="3" fill="#3898D0" />
+<text x="765.0" y="191.5" text-anchor="middle" class="cell" fill="#FFFFFF">+3.15</text>
+<text x="802" y="192.0" class="pill" fill="#64748B">PPI:1</text>
+<rect x="874" y="180.0" width="118" height="17" rx="8" fill="#DBEAFE" />
+<text x="933" y="191.5" text-anchor="middle" class="pill" fill="#1E40AF">T2 Co-Expr</text>
+<text x="480" y="214.0" class="gene">C19ORF53</text>
+<text x="561" y="214.0" class="tiny">OXPHOS</text>
+<rect x="628" y="202.0" width="50" height="17" rx="3" fill="#93C5FD" />
+<text x="653.0" y="213.5" text-anchor="middle" class="cell" fill="#0F172A">+2.07</text>
+<rect x="684" y="202.0" width="50" height="17" rx="3" fill="#FDBA74" />
+<text x="709.0" y="213.5" text-anchor="middle" class="cell" fill="#7C2D12">-1.71</text>
+<rect x="740" y="202.0" width="50" height="17" rx="3" fill="#0072B2" />
+<text x="765.0" y="213.5" text-anchor="middle" class="cell" fill="#FFFFFF">+7.68</text>
+<text x="802" y="214.0" class="pill" fill="#D55E00">IF:Nuc</text>
+<rect x="874" y="202.0" width="118" height="17" rx="8" fill="#FFEDD5" />
+<text x="933" y="213.5" text-anchor="middle" class="pill" fill="#9A3412">T3 -&gt; Ribos.</text>
+<rect x="476" y="222.0" width="520" height="21.0" rx="2" fill="#FFFFFF" opacity="0.7" />
+<text x="480" y="236.0" class="gene">TMEM158</text>
+<text x="561" y="236.0" class="tiny">MMP/ECM</text>
+<rect x="628" y="224.0" width="50" height="17" rx="3" fill="#93C5FD" />
+<text x="653.0" y="235.5" text-anchor="middle" class="cell" fill="#0F172A">+1.98</text>
+<rect x="684" y="224.0" width="50" height="17" rx="3" fill="#FDBA74" />
+<text x="709.0" y="235.5" text-anchor="middle" class="cell" fill="#7C2D12">-1.59</text>
+<rect x="740" y="224.0" width="50" height="17" rx="3" fill="#0072B2" />
+<text x="765.0" y="235.5" text-anchor="middle" class="cell" fill="#FFFFFF">+7.32</text>
+<text x="802" y="236.0" class="pill" fill="#94A3B8">--</text>
+<rect x="874" y="224.0" width="118" height="17" rx="8" fill="#DBEAFE" />
+<text x="933" y="235.5" text-anchor="middle" class="pill" fill="#1E40AF">T2 Co-Expr</text>
+<text x="480" y="258.0" class="gene">C4ORF33</text>
+<text x="561" y="258.0" class="tiny">IFN-ISG</text>
+<rect x="628" y="246.0" width="50" height="17" rx="3" fill="#93C5FD" />
+<text x="653.0" y="257.5" text-anchor="middle" class="cell" fill="#0F172A">+1.98</text>
+<rect x="684" y="246.0" width="50" height="17" rx="3" fill="#F1F5F9" />
+<text x="709.0" y="257.5" text-anchor="middle" class="cell" fill="#475569">-0.50</text>
+<rect x="740" y="246.0" width="50" height="17" rx="3" fill="#93C5FD" />
+<text x="765.0" y="257.5" text-anchor="middle" class="cell" fill="#0F172A">+2.02</text>
+<text x="802" y="258.0" class="pill" fill="#64748B">PPI:1</text>
+<rect x="874" y="246.0" width="118" height="17" rx="8" fill="#DBEAFE" />
+<text x="933" y="257.5" text-anchor="middle" class="pill" fill="#1E40AF">T2 Co-Expr</text>
+<rect x="476" y="266.0" width="520" height="21.0" rx="2" fill="#FFFFFF" opacity="0.7" />
+<text x="480" y="280.0" class="gene">C17ORF58</text>
+<text x="561" y="280.0" class="tiny">Mitosis</text>
+<rect x="628" y="268.0" width="50" height="17" rx="3" fill="#93C5FD" />
+<text x="653.0" y="279.5" text-anchor="middle" class="cell" fill="#0F172A">+1.96</text>
+<rect x="684" y="268.0" width="50" height="17" rx="3" fill="#F1F5F9" />
+<text x="709.0" y="279.5" text-anchor="middle" class="cell" fill="#475569">+0.44</text>
+<rect x="740" y="268.0" width="50" height="17" rx="3" fill="#F1F5F9" />
+<text x="765.0" y="279.5" text-anchor="middle" class="cell" fill="#475569">-0.18</text>
+<text x="802" y="280.0" class="pill" fill="#94A3B8">--</text>
+<rect x="874" y="268.0" width="118" height="17" rx="8" fill="#F1F5F9" />
+<text x="933" y="279.5" text-anchor="middle" class="pill" fill="#475569">T4 Clean Null</text>
+<text x="480" y="302.0" class="gene">FAM177B</text>
+<text x="561" y="302.0" class="tiny">IFN-ISG</text>
+<rect x="628" y="290.0" width="50" height="17" rx="3" fill="#DBEAFE" />
+<text x="653.0" y="301.5" text-anchor="middle" class="cell" fill="#1E293B">+1.95</text>
+<rect x="684" y="290.0" width="50" height="17" rx="3" fill="#F1F5F9" />
+<text x="709.0" y="301.5" text-anchor="middle" class="cell" fill="#475569">-0.43</text>
+<rect x="740" y="290.0" width="50" height="17" rx="3" fill="#3898D0" />
+<text x="765.0" y="301.5" text-anchor="middle" class="cell" fill="#FFFFFF">+4.09</text>
+<text x="802" y="302.0" class="pill" fill="#94A3B8">--</text>
+<rect x="874" y="290.0" width="118" height="17" rx="8" fill="#FFEDD5" />
+<text x="933" y="301.5" text-anchor="middle" class="pill" fill="#9A3412">T3 -&gt; OXPHOS</text>
+<rect x="476" y="310.0" width="520" height="21.0" rx="2" fill="#FFFFFF" opacity="0.7" />
+<text x="480" y="324.0" class="gene">C4ORF51</text>
+<text x="561" y="324.0" class="tiny">Melanoc.</text>
+<rect x="628" y="312.0" width="50" height="17" rx="3" fill="#DBEAFE" />
+<text x="653.0" y="323.5" text-anchor="middle" class="cell" fill="#1E293B">+1.90</text>
+<rect x="684" y="312.0" width="50" height="17" rx="3" fill="#FDBA74" />
+<text x="709.0" y="323.5" text-anchor="middle" class="cell" fill="#7C2D12">-1.68</text>
+<rect x="740" y="312.0" width="50" height="17" rx="3" fill="#DBEAFE" />
+<text x="765.0" y="323.5" text-anchor="middle" class="cell" fill="#1E293B">+1.53</text>
+<text x="802" y="324.0" class="pill" fill="#94A3B8">--</text>
+<rect x="874" y="312.0" width="118" height="17" rx="8" fill="#FFEDD5" />
+<text x="933" y="323.5" text-anchor="middle" class="pill" fill="#9A3412">T3 -&gt; Ag-Pres</text>
+<text x="480" y="346.0" class="gene">C9ORF78</text>
+<text x="561" y="346.0" class="tiny">OXPHOS</text>
+<rect x="628" y="334.0" width="50" height="17" rx="3" fill="#DBEAFE" />
+<text x="653.0" y="345.5" text-anchor="middle" class="cell" fill="#1E293B">+1.81</text>
+<rect x="684" y="334.0" width="50" height="17" rx="3" fill="#FDBA74" />
+<text x="709.0" y="345.5" text-anchor="middle" class="cell" fill="#7C2D12">-1.19</text>
+<rect x="740" y="334.0" width="50" height="17" rx="3" fill="#0072B2" />
+<text x="765.0" y="345.5" text-anchor="middle" class="cell" fill="#FFFFFF">+6.65</text>
+<text x="802" y="346.0" class="pill" fill="#D55E00">PPI:Spl</text>
+<rect x="874" y="334.0" width="118" height="17" rx="8" fill="#FFEDD5" />
+<text x="933" y="345.5" text-anchor="middle" class="pill" fill="#9A3412">T3 -&gt; Splice.</text>
+<rect x="476" y="354.0" width="520" height="21.0" rx="2" fill="#FFFFFF" opacity="0.7" />
+<text x="480" y="368.0" class="gene">C6ORF226</text>
+<text x="561" y="368.0" class="tiny">Ag-Pres</text>
+<rect x="628" y="356.0" width="50" height="17" rx="3" fill="#DBEAFE" />
+<text x="653.0" y="367.5" text-anchor="middle" class="cell" fill="#1E293B">+1.74</text>
+<rect x="684" y="356.0" width="50" height="17" rx="3" fill="#F1F5F9" />
+<text x="709.0" y="367.5" text-anchor="middle" class="cell" fill="#475569">+0.38</text>
+<rect x="740" y="356.0" width="50" height="17" rx="3" fill="#F1F5F9" />
+<text x="765.0" y="367.5" text-anchor="middle" class="cell" fill="#475569">+0.42</text>
+<text x="802" y="368.0" class="pill" fill="#E69F00">PPI:Pex</text>
+<rect x="874" y="356.0" width="118" height="17" rx="8" fill="#FFEDD5" />
+<text x="933" y="367.5" text-anchor="middle" class="pill" fill="#9A3412">T3 -&gt; Apopt.</text>
+<text x="480" y="390.0" class="gene">C19ORF33</text>
+<text x="561" y="390.0" class="tiny">OXPHOS</text>
+<rect x="628" y="378.0" width="50" height="17" rx="3" fill="#DBEAFE" />
+<text x="653.0" y="389.5" text-anchor="middle" class="cell" fill="#1E293B">+1.68</text>
+<rect x="684" y="378.0" width="50" height="17" rx="3" fill="#F1F5F9" />
+<text x="709.0" y="389.5" text-anchor="middle" class="cell" fill="#475569">+0.59</text>
+<rect x="740" y="378.0" width="50" height="17" rx="3" fill="#0072B2" />
+<text x="765.0" y="389.5" text-anchor="middle" class="cell" fill="#FFFFFF">+6.58</text>
+<text x="802" y="390.0" class="pill" fill="#94A3B8">--</text>
+<rect x="874" y="378.0" width="118" height="17" rx="8" fill="#DBEAFE" />
+<text x="933" y="389.5" text-anchor="middle" class="pill" fill="#1E40AF">T2 Co-Expr</text>
+<rect x="476" y="398.0" width="520" height="21.0" rx="2" fill="#FFFFFF" opacity="0.7" />
+<text x="480" y="412.0" class="gene">C2ORF15</text>
+<text x="561" y="412.0" class="tiny">Melanoc.</text>
+<rect x="628" y="400.0" width="50" height="17" rx="3" fill="#DBEAFE" />
+<text x="653.0" y="411.5" text-anchor="middle" class="cell" fill="#1E293B">+1.62</text>
+<rect x="684" y="400.0" width="50" height="17" rx="3" fill="#F1F5F9" />
+<text x="709.0" y="411.5" text-anchor="middle" class="cell" fill="#475569">-0.54</text>
+<rect x="740" y="400.0" width="50" height="17" rx="3" fill="#F1F5F9" />
+<text x="765.0" y="411.5" text-anchor="middle" class="cell" fill="#475569">-0.62</text>
+<text x="802" y="412.0" class="pill" fill="#94A3B8">--</text>
+<rect x="874" y="400.0" width="118" height="17" rx="8" fill="#F1F5F9" />
+<text x="933" y="411.5" text-anchor="middle" class="pill" fill="#475569">T4 Clean Null</text>
+<text x="480" y="434.0" class="gene">TMEM123</text>
+<text x="561" y="434.0" class="tiny">IFN-ISG</text>
+<rect x="628" y="422.0" width="50" height="17" rx="3" fill="#DBEAFE" />
+<text x="653.0" y="433.5" text-anchor="middle" class="cell" fill="#1E293B">+1.37</text>
+<rect x="684" y="422.0" width="50" height="17" rx="3" fill="#F1F5F9" />
+<text x="709.0" y="433.5" text-anchor="middle" class="cell" fill="#475569">-0.79</text>
+<rect x="740" y="422.0" width="50" height="17" rx="3" fill="#DBEAFE" />
+<text x="765.0" y="433.5" text-anchor="middle" class="cell" fill="#1E293B">+1.46</text>
+<text x="802" y="434.0" class="pill" fill="#64748B">PPI:1</text>
+<rect x="874" y="422.0" width="118" height="17" rx="8" fill="#F1F5F9" />
+<text x="933" y="433.5" text-anchor="middle" class="pill" fill="#475569">T4 Clean Null</text>
+<rect x="476" y="442.0" width="520" height="21.0" rx="2" fill="#FFFFFF" opacity="0.7" />
+<text x="480" y="456.0" class="gene">FAM219A</text>
+<text x="561" y="456.0" class="tiny">Apopt.</text>
+<rect x="628" y="444.0" width="50" height="17" rx="3" fill="#DBEAFE" />
+<text x="653.0" y="455.5" text-anchor="middle" class="cell" fill="#1E293B">+1.33</text>
+<rect x="684" y="444.0" width="50" height="17" rx="3" fill="#FDBA74" />
+<text x="709.0" y="455.5" text-anchor="middle" class="cell" fill="#7C2D12">-1.87</text>
+<rect x="740" y="444.0" width="50" height="17" rx="3" fill="#DBEAFE" />
+<text x="765.0" y="455.5" text-anchor="middle" class="cell" fill="#1E293B">+1.03</text>
+<text x="802" y="456.0" class="pill" fill="#64748B">PPI:6</text>
+<rect x="874" y="444.0" width="118" height="17" rx="8" fill="#F1F5F9" />
+<text x="933" y="455.5" text-anchor="middle" class="pill" fill="#475569">T4 Clean Null</text>
+<line x1="478" y1="462.0" x2="994" y2="462.0" stroke="#94A3B8" stroke-dasharray="3,2" stroke-width="1.0" />
+<text x="480" y="478.0" class="gene">TMEM106B*</text>
+<text x="561" y="478.0" class="tiny">Lysos.</text>
+<rect x="628" y="466.0" width="50" height="17" rx="3" fill="#DBEAFE" />
+<text x="653.0" y="477.5" text-anchor="middle" class="cell" fill="#1E293B">+1.95</text>
+<rect x="684" y="466.0" width="50" height="17" rx="3" fill="#F1F5F9" />
+<text x="709.0" y="477.5" text-anchor="middle" class="cell" fill="#475569">+0.28</text>
+<rect x="740" y="466.0" width="50" height="17" rx="3" fill="#3898D0" />
+<text x="765.0" y="477.5" text-anchor="middle" class="cell" fill="#FFFFFF">+3.14</text>
+<text x="802" y="478.0" class="pill" fill="#009E73">IF:Lyso</text>
+<rect x="874" y="466.0" width="118" height="17" rx="8" fill="#DCFCE7" />
+<text x="933" y="477.5" text-anchor="middle" class="pill" fill="#065F46">T1 Confirmed</text>
+<rect x="476" y="486.0" width="520" height="21.0" rx="2" fill="#FFFFFF" opacity="0.7" />
+<text x="480" y="500.0" class="gene">TMEM223*</text>
+<text x="561" y="500.0" class="tiny">OXPHOS</text>
+<rect x="628" y="488.0" width="50" height="17" rx="3" fill="#DBEAFE" />
+<text x="653.0" y="499.5" text-anchor="middle" class="cell" fill="#1E293B">+1.57</text>
+<rect x="684" y="488.0" width="50" height="17" rx="3" fill="#FDBA74" />
+<text x="709.0" y="499.5" text-anchor="middle" class="cell" fill="#7C2D12">-1.36</text>
+<rect x="740" y="488.0" width="50" height="17" rx="3" fill="#0072B2" />
+<text x="765.0" y="499.5" text-anchor="middle" class="cell" fill="#FFFFFF">+7.07</text>
+<text x="802" y="500.0" class="pill" fill="#009E73">IF:Mito</text>
+<rect x="874" y="488.0" width="118" height="17" rx="8" fill="#DCFCE7" />
+<text x="933" y="499.5" text-anchor="middle" class="pill" fill="#065F46">T1 Confirmed</text>
+<text x="480" y="522.0" class="gene">C19ORF85*</text>
+<text x="561" y="522.0" class="tiny">OXPHOS</text>
+<rect x="628" y="510.0" width="50" height="17" rx="3" fill="#DBEAFE" />
+<text x="653.0" y="521.5" text-anchor="middle" class="cell" fill="#1E293B">+1.84</text>
+<rect x="684" y="510.0" width="50" height="17" rx="3" fill="#E2E8F0" />
+<text x="709.0" y="521.5" text-anchor="middle" class="cell" fill="#64748B">n/a</text>
+<rect x="740" y="510.0" width="50" height="17" rx="3" fill="#FDBA74" />
+<text x="765.0" y="521.5" text-anchor="middle" class="cell" fill="#7C2D12">-7.62</text>
+<text x="802" y="522.0" class="pill" fill="#94A3B8">--</text>
+<rect x="874" y="510.0" width="118" height="17" rx="8" fill="#F1F5F9" />
+<text x="933" y="521.5" text-anchor="middle" class="pill" fill="#475569">T4 Clean Null</text>
+<rect x="476" y="530.0" width="520" height="21.0" rx="2" fill="#FFFFFF" opacity="0.7" />
+<text x="480" y="544.0" class="gene">FAM72A*</text>
+<text x="561" y="544.0" class="tiny">Mitosis</text>
+<rect x="628" y="532.0" width="50" height="17" rx="3" fill="#DBEAFE" />
+<text x="653.0" y="543.5" text-anchor="middle" class="cell" fill="#1E293B">+1.86</text>
+<rect x="684" y="532.0" width="50" height="17" rx="3" fill="#E2E8F0" />
+<text x="709.0" y="543.5" text-anchor="middle" class="cell" fill="#64748B">n/a</text>
+<rect x="740" y="532.0" width="50" height="17" rx="3" fill="#0072B2" />
+<text x="765.0" y="543.5" text-anchor="middle" class="cell" fill="#FFFFFF">+10.04</text>
+<text x="802" y="544.0" class="pill" fill="#94A3B8">--</text>
+<rect x="874" y="532.0" width="118" height="17" rx="8" fill="#DBEAFE" />
+<text x="933" y="543.5" text-anchor="middle" class="pill" fill="#1E40AF">T2 Co-Expr</text>
+<rect x="478" y="562.0" width="516" height="42" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
+<text x="486" y="577.0" class="val">Cohort Enrichment (16 Unanimous vs 659 Non-Unanimous dark_broad): z = +3.49 vs +2.79 (MWU p = 1.76e-01)</text>
+<text x="486" y="593.0" class="tiny">* = Wave 5 v1-&gt;v2 Boundary Spotlight | T1 (3): Genetic/IF | T2 (6): Co-Expr | T3 (5): Divergent Resolved | T4 (6): Clean Null</text>
+<rect x="1018" y="62" width="402" height="548" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="1030" y="83" class="panel-title">C. Protocol 1 Thyroid Genetics &amp; GRCh38 Bench Kit</text>
+<rect x="1030" y="96" width="378" height="248" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+<text x="1038" y="112" class="sec-title">DepMap 24Q4 Chronos: Thyroid (N=11) vs Lung (N=126)</text>
+<line x1="1134.9" y1="124" x2="1134.9" y2="289" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="1134.9" y="301" text-anchor="middle" class="tiny">-2.0</text>
+<line x1="1185.9" y1="124" x2="1185.9" y2="289" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="1185.9" y="301" text-anchor="middle" class="tiny">-1.5</text>
+<line x1="1237.0" y1="124" x2="1237.0" y2="289" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="1237.0" y="301" text-anchor="middle" class="tiny">-1.0</text>
+<line x1="1288.1" y1="124" x2="1288.1" y2="289" stroke="#D55E00" stroke-dasharray="3,2" stroke-width="1.1" />
+<text x="1288.1" y="301" text-anchor="middle" class="tiny">-0.5</text>
+<line x1="1339.1" y1="124" x2="1339.1" y2="289" stroke="#0F172A" stroke-width="1.1" />
+<text x="1339.1" y="301" text-anchor="middle" class="tiny">+0.0</text>
+<text x="1284.1" y="122" text-anchor="end" class="tiny" fill="#D55E00">Essential (&lt;-0.5)</text>
+<text x="1088" y="141" text-anchor="end" class="gene">BCL2L1</text>
+<rect x="1206.9" y="132" width="132.3" height="12" rx="2" fill="#0072B2" opacity="0.88" />
+<polygon points="1184.8,133 1188.8,138 1184.8,143 1180.8,138" fill="#0F172A" />
+<circle cx="1100.9" cy="138" r="3.2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" />
+<polygon points="1224.6,131 1228.1,137 1221.1,137" fill="#64748B" />
+<text x="1384" y="141" class="tiny">-1.29</text>
+<text x="1088" y="164" text-anchor="end" class="gene">BRAF</text>
+<rect x="1289.1" y="155" width="50.0" height="12" rx="2" fill="#56B4E9" opacity="0.88" />
+<polygon points="1232.7,156 1236.7,161 1232.7,166 1228.7,161" fill="#0F172A" />
+<circle cx="1337.4" cy="161" r="3.2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" />
+<polygon points="1339.0,154 1342.5,160 1335.5,160" fill="#64748B" />
+<text x="1384" y="164" class="tiny">-0.49</text>
+<text x="1088" y="187" text-anchor="end" class="gene">BIRC2</text>
+<rect x="1313.1" y="178" width="26.0" height="12" rx="2" fill="#009E73" opacity="0.88" />
+<polygon points="1312.5,179 1316.5,184 1312.5,189 1308.5,184" fill="#0F172A" />
+<circle cx="1281.8" cy="184" r="3.2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" />
+<polygon points="1325.7,177 1329.2,183 1322.2,183" fill="#64748B" />
+<text x="1384" y="187" class="tiny">-0.25</text>
+<text x="1088" y="210" text-anchor="end" class="gene">BIRC3</text>
+<rect x="1339.1" y="201" width="3.7" height="12" rx="2" fill="#009E73" opacity="0.88" />
+<polygon points="1342.6,202 1346.6,207 1342.6,212 1338.6,207" fill="#0F172A" />
+<circle cx="1345.8" cy="207" r="3.2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" />
+<polygon points="1343.1,200 1346.6,206 1339.6,206" fill="#64748B" />
+<text x="1384" y="210" class="tiny">+0.04</text>
+<text x="1088" y="233" text-anchor="end" class="gene">EPHA2</text>
+<rect x="1333.8" y="224" width="5.3" height="12" rx="2" fill="#E69F00" opacity="0.88" />
+<polygon points="1325.5,225 1329.5,230 1325.5,235 1321.5,230" fill="#0F172A" />
+<circle cx="1343.0" cy="230" r="3.2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" />
+<polygon points="1332.2,223 1335.7,229 1328.7,229" fill="#64748B" />
+<text x="1384" y="233" class="tiny">-0.05</text>
+<text x="1088" y="256" text-anchor="end" class="gene">GPNMB</text>
+<rect x="1339.1" y="247" width="2.0" height="12" rx="2" fill="#CC79A7" opacity="0.88" />
+<polygon points="1340.9,248 1344.9,253 1340.9,258 1336.9,253" fill="#0F172A" />
+<circle cx="1339.4" cy="253" r="3.2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" />
+<polygon points="1338.0,246 1341.5,252 1334.5,252" fill="#64748B" />
+<text x="1384" y="256" class="tiny">+0.01</text>
+<text x="1088" y="279" text-anchor="end" class="gene">SYK</text>
+<rect x="1339.1" y="270" width="2.0" height="12" rx="2" fill="#D55E00" opacity="0.88" />
+<polygon points="1339.6,271 1343.6,276 1339.6,281 1335.6,276" fill="#0F172A" />
+<circle cx="1337.2" cy="276" r="3.2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" />
+<polygon points="1340.8,269 1344.3,275 1337.3,275" fill="#64748B" />
+<text x="1384" y="279" class="tiny">+0.00</text>
+<text x="1038" y="309" class="tiny">Bar = Thyroid mean | Diamond = B-CPAP | Circle = FTC-133 | Tri = Lung</text>
+<text x="1038" y="324" class="val" fill="#0072B2">BCL2L1 (90.9% ess.) vs SYK (0.0% ess.): MWU p = 4.1e-05</text>
+<rect x="1030" y="356" width="378" height="242" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+<text x="1038" y="373" class="sec-title">Turnkey GRCh38 Wet-Lab Reagent &amp; Automated Gate Kit</text>
+<rect x="1038" y="383" width="362" height="45" rx="5" fill="#F8FAFC" stroke="#E2E8F0" />
+<rect x="1038" y="383" width="4.5" height="45" rx="2" fill="#0072B2" />
+<text x="1049" y="397" class="val">1. dCas9-KRAB Dual-Guide CRISPRi Oligos (pCRISPRia-v2)</text>
+<text x="1049" y="410" class="tiny" fill="#0F172A">38 GRCh38 BstXI/BlpI oligos (18 targets + 2 published NT)</text>
+<text x="1049" y="422" class="tiny">0 TTTT | 0 internal BstXI/BlpI | 100% unique 12-bp seeds | &gt;=20 bp span</text>
+<rect x="1038" y="435" width="362" height="45" rx="5" fill="#F8FAFC" stroke="#E2E8F0" />
+<rect x="1038" y="435" width="4.5" height="45" rx="2" fill="#009E73" />
+<text x="1049" y="449" class="val">2. Exon-Junction RT-qPCR Knockdown &amp; Marker Primers</text>
+<text x="1049" y="462" class="tiny" fill="#0F172A">34 GRCh38 pairs (32 junction-spanning + 2 DNase-flagged)</text>
+<text x="1049" y="474" class="tiny">SantaLucia NN Tm 58.6-60.5 C | max |dTm| 0.43 C | 77-163 bp</text>
+<rect x="1038" y="487" width="362" height="45" rx="5" fill="#F8FAFC" stroke="#E2E8F0" />
+<rect x="1038" y="487" width="4.5" height="45" rx="2" fill="#E69F00" />
+<text x="1049" y="501" class="val">3. Evaporation-Guarded Randomized 96-Well Maps (seed=42)</text>
+<text x="1049" y="514" class="tiny" fill="#0F172A">P1 Flow: 36 moat/60 assay | P2A XFe96: 4 corner/92 assay</text>
+<text x="1049" y="526" class="tiny">P2B LysoTracker: 36 moat/60 assay (Basal / BafA1 / Torin-1)</text>
+<rect x="1038" y="539" width="362" height="45" rx="5" fill="#F8FAFC" stroke="#E2E8F0" />
+<rect x="1038" y="539" width="4.5" height="45" rx="2" fill="#CC79A7" />
+<text x="1049" y="553" class="val">4. Executable Pre-Registered Gate CLI (analyze_wetlab_readouts.py)</text>
+<text x="1049" y="566" class="tiny" fill="#0F172A">Holm-Sidak + Dunnett engine verified 7/7 (100%) on synthetic fixtures</text>
+<text x="1049" y="578" class="tiny">Pass + Null-Falsified + GS-9973 Hazard Inversion | 0 PyTorch | Manifest #18</text>
+</svg>
