@@ -1,6 +1,6 @@
 {
   "all_passed": true,
-  "elapsed_seconds": 15.64,
+  "elapsed_seconds": 18.04,
   "gate1_archives_pre": {
     "manifests_verified": 10,
     "total_files": 982,
@@ -75,50 +75,60 @@
   },
   "gate2_markdown_cleanups": {
     "passed": true,
-    "md_files_checked": 31,
+    "md_files_checked": 32,
     "root_md_file_url_hits": {},
     "encyclopedia_v1_1_pointer": true,
     "readme_preprint_links": true
   },
   "gate3_macros_ascii_bibtex": {
     "passed": true,
-    "macro_count": 793,
+    "macro_count": 809,
     "macro_missing": [],
     "macro_extra": [],
     "macro_mismatches": {},
     "non_ascii_files": {},
-    "bib_entries": 30,
+    "bib_entries": 42,
     "unused_bib_keys": [],
     "undefined_cite_keys": [],
     "abstract_words": 248,
     "per_manuscript": {
       "master_monograph": {
         "passed": true,
-        "bib_entries": 30,
+        "bib_entries": 42,
         "unused_bib_keys": [],
         "undefined_cite_keys": [],
-        "abstract_words": 248
+        "abstract_words": 248,
+        "abstract_plain_chars": 1767
       },
       "venue_ml_geometry": {
         "passed": true,
-        "bib_entries": 21,
+        "bib_entries": 26,
         "unused_bib_keys": [],
         "undefined_cite_keys": [],
-        "abstract_words": 226
+        "abstract_words": 229,
+        "abstract_plain_chars": 1745
       },
       "venue_compbio_cellgemma": {
         "passed": true,
-        "bib_entries": 15,
+        "bib_entries": 24,
         "unused_bib_keys": [],
         "undefined_cite_keys": [],
-        "abstract_words": 236
+        "abstract_words": 249,
+        "abstract_plain_chars": 1817
+      },
+      "venue_ml_geometry_anonymous_bib": {
+        "passed": true,
+        "bib_entries": 25,
+        "unused_bib_keys": [],
+        "undefined_cite_keys": [],
+        "casella_keys": []
       }
     }
   },
   "gate4_pdf_typography": {
     "passed": true,
-    "pages": 45,
-    "pdf_bytes": 1074404,
+    "pages": 47,
+    "pdf_bytes": 1117749,
     "pdf_valid_header": true,
     "figures": {
       "fig1_depth_and_substrates.pdf": {
@@ -151,7 +161,7 @@
       },
       "fig8_cellgemma_42layer_and_dark_genes.pdf": {
         "exists_and_pdf": true,
-        "bytes": 41781
+        "bytes": 73188
       },
       "fig9_multiset_elements_09_12.pdf": {
         "exists_and_pdf": true,
@@ -163,11 +173,11 @@
       },
       "fig11_orthogonal_crispr_and_bench_kit.pdf": {
         "exists_and_pdf": true,
-        "bytes": 45873
+        "bytes": 45998
       },
       "fig12_within_model_search_and_abort_control.pdf": {
         "exists_and_pdf": true,
-        "bytes": 37328
+        "bytes": 41431
       }
     },
     "latex_errors": [],
@@ -179,8 +189,8 @@
       "master_monograph": {
         "passed": true,
         "stem": "main",
-        "pages": 45,
-        "pdf_bytes": 1074404,
+        "pages": 47,
+        "pdf_bytes": 1117749,
         "pdf_valid_header": true,
         "latex_errors": [],
         "undefined_refs": [],
@@ -191,15 +201,15 @@
       "venue_ml_geometry": {
         "passed": true,
         "stem": "ml_geometry_main",
-        "pages": 14,
-        "pdf_bytes": 649914,
+        "pages": 15,
+        "pdf_bytes": 665600,
         "pdf_valid_header": true,
         "latex_errors": [],
         "undefined_refs": [],
         "undefined_cites": [],
         "bibtex_warnings_or_errors": [],
         "overfull_gt_8pt": [],
-        "main_body_end_page": 7,
+        "main_body_end_page": 8,
         "main_body_max_pages": 9,
         "main_body_page_cap_ok": true
       },
@@ -207,7 +217,7 @@
         "passed": true,
         "stem": "cellgemma_mri_main",
         "pages": 17,
-        "pdf_bytes": 589313,
+        "pdf_bytes": 633982,
         "pdf_valid_header": true,
         "latex_errors": [],
         "undefined_refs": [],
@@ -218,22 +228,23 @@
       "venue_ml_geometry_anonymous": {
         "passed": true,
         "stem": "ml_geometry_anonymous",
-        "pages": 14,
-        "pdf_bytes": 648713,
+        "pages": 15,
+        "pdf_bytes": 663087,
         "pdf_valid_header": true,
         "latex_errors": [],
         "undefined_refs": [],
         "undefined_cites": [],
         "bibtex_warnings_or_errors": [],
         "overfull_gt_8pt": [],
-        "main_body_end_page": 7,
+        "main_body_end_page": 8,
         "main_body_max_pages": 9,
         "main_body_page_cap_ok": true,
         "double_blind_check": {
           "deidentified": true,
           "leak_counts": {
             "casella": 0,
-            "scasella": 0
+            "scasella": 0,
+            "sjcasella": 0
           },
           "has_anonymous_author_marker": true
         }
@@ -243,13 +254,13 @@
   "gate5_arxiv_roundtrip": {
     "passed": true,
     "bundle": "/Users/scasella/Downloads/manifold-anna/paper/arxiv_submission.tar.gz",
-    "pages": 45,
-    "pdf_bytes": 1074310,
+    "pages": 47,
+    "pdf_bytes": 1117666,
     "subdirs": [],
     "undefined_refs": 0,
     "undefined_cites": 0,
     "overfull_gt_8pt": 0,
-    "bundle_bytes": 505410,
+    "bundle_bytes": 540473,
     "members": [
       "main.tex",
       "main.bbl",
@@ -268,17 +279,18 @@
       "fig9_multiset_elements_09_12.pdf"
     ],
     "pages_match_gate4": true,
+    "has_pdfoutput_line1": true,
     "per_manuscript": {
       "master_monograph": {
         "passed": true,
         "bundle": "/Users/scasella/Downloads/manifold-anna/paper/arxiv_submission.tar.gz",
-        "pages": 45,
-        "pdf_bytes": 1074310,
+        "pages": 47,
+        "pdf_bytes": 1117666,
         "subdirs": [],
         "undefined_refs": 0,
         "undefined_cites": 0,
         "overfull_gt_8pt": 0,
-        "bundle_bytes": 505410,
+        "bundle_bytes": 540473,
         "members": [
           "main.tex",
           "main.bbl",
@@ -296,18 +308,19 @@
           "fig8_cellgemma_42layer_and_dark_genes.pdf",
           "fig9_multiset_elements_09_12.pdf"
         ],
-        "pages_match_gate4": true
+        "pages_match_gate4": true,
+        "has_pdfoutput_line1": true
       },
       "venue_ml_geometry": {
         "passed": true,
         "bundle": "/Users/scasella/Downloads/manifold-anna/paper/venue_ml_geometry/arxiv_ml_geometry.tar.gz",
-        "pages": 14,
-        "pdf_bytes": 649856,
+        "pages": 15,
+        "pdf_bytes": 665535,
         "subdirs": [],
         "undefined_refs": 0,
         "undefined_cites": 0,
         "overfull_gt_8pt": 0,
-        "bundle_bytes": 302968,
+        "bundle_bytes": 309375,
         "members": [
           "main.tex",
           "main.bbl",
@@ -321,18 +334,19 @@
           "fig7_bivector_reasoning.pdf",
           "fig9_multiset_elements_09_12.pdf"
         ],
-        "pages_match_gate4": true
+        "pages_match_gate4": true,
+        "has_pdfoutput_line1": true
       },
       "venue_compbio_cellgemma": {
         "passed": true,
         "bundle": "/Users/scasella/Downloads/manifold-anna/paper/venue_compbio_cellgemma/arxiv_cellgemma_mri.tar.gz",
         "pages": 17,
-        "pdf_bytes": 589270,
+        "pdf_bytes": 633942,
         "subdirs": [],
         "undefined_refs": 0,
         "undefined_cites": 0,
         "overfull_gt_8pt": 0,
-        "bundle_bytes": 180322,
+        "bundle_bytes": 212712,
         "members": [
           "main.tex",
           "main.bbl",
@@ -342,7 +356,55 @@
           "fig6_cellgemma_and_closed_loop.pdf",
           "fig8_cellgemma_42layer_and_dark_genes.pdf"
         ],
-        "pages_match_gate4": true
+        "pages_match_gate4": true,
+        "has_pdfoutput_line1": true
+      },
+      "venue_ml_geometry_anonymous": {
+        "passed": true,
+        "bundle": "/Users/scasella/Downloads/manifold-anna/paper/venue_ml_geometry/anonymous_conference_bundle.tar.gz",
+        "pages": 15,
+        "pdf_bytes": 663023,
+        "subdirs": [],
+        "undefined_refs": 0,
+        "undefined_cites": 0,
+        "overfull_gt_8pt": 0,
+        "bundle_bytes": 308671,
+        "members": [
+          "main.tex",
+          "main.bbl",
+          "references.bib",
+          "fig10_wild_cot_triad_and_dark_v2.pdf",
+          "fig12_within_model_search_and_abort_control.pdf",
+          "fig1_depth_and_substrates.pdf",
+          "fig2_cross_species_transfer.pdf",
+          "fig3_periodic_table_and_counter_torque.pdf",
+          "fig5_wild_and_discovery_atlas.pdf",
+          "fig7_bivector_reasoning.pdf",
+          "fig9_multiset_elements_09_12.pdf"
+        ],
+        "pages_match_gate4": true,
+        "tarball_deidentification": {
+          "deidentified": true,
+          "has_pdfoutput_line1": true,
+          "leak_counts": {
+            "casella": 0,
+            "scasella": 0,
+            "sjcasella": 0
+          },
+          "members_checked": [
+            "main.tex",
+            "main.bbl",
+            "references.bib",
+            "fig10_wild_cot_triad_and_dark_v2.pdf",
+            "fig12_within_model_search_and_abort_control.pdf",
+            "fig1_depth_and_substrates.pdf",
+            "fig2_cross_species_transfer.pdf",
+            "fig3_periodic_table_and_counter_torque.pdf",
+            "fig5_wild_and_discovery_atlas.pdf",
+            "fig7_bivector_reasoning.pdf",
+            "fig9_multiset_elements_09_12.pdf"
+          ]
+        }
       }
     }
   },
@@ -350,8 +412,8 @@
     "passed": true,
     "docs_dir": "/Users/scasella/Downloads/manifold-anna/docs",
     "n_files": 29,
-    "total_bytes": 3084279,
-    "total_mb": 2.94,
+    "total_bytes": 3188023,
+    "total_mb": 3.04,
     "pdfs_copied": [
       "ml_geometry_main.pdf",
       "cellgemma_mri_main.pdf",

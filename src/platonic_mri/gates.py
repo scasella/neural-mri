@@ -3,20 +3,22 @@
 Self-contained NumPy + SciPy audit suite exposing all five statistical falsification gates
 developed across Neural MRI v4--v6:
 
-  1. ``audit_gate1_topk_clifford_torus`` — Exact Top-K chi2_4-tail norm-gated null vs. naive
-     unconditional 4D Gaussian null (exposes the Top-K Origin-Void Clifford Torus Trap).
+  1. ``audit_gate1_topk_clifford_torus`` — Quantile-threshold ``chi2_4``-tail conditional
+     surrogate (``||z||^2 > F^{-1}_{chi2_4}(1 - k/G)``) vs. naive unconditional 4D Gaussian
+     null (exposes the Top-K Origin-Void Clifford Torus Trap).
   2. ``audit_gate2_isotropic_skew`` — Operator antisymmetric Frobenius share ``||M_skew||_F / ||M||_F``
-     against the analytical isotropic random-matrix baseline ``sqrt((d - 1) / (2d))`` plus
-     exact paired-row permutation or Monte Carlo calibration.
+     against the analytical RMS skew share ``sqrt((d - 1) / (2d))`` plus paired row-permutation
+     or isotropic Gaussian Monte Carlo testing.
   3. ``audit_gate3_signed_order_triad`` — Sign-gated sequential order-asymmetry decomposition
-     partitioning 100% of order variance into ``recency_overwrite = max(0, -r)^2``,
-     ``cliff_primacy = max(0, +r)^2``, and ``nonlinear_interaction = 1 - r^2`` with
-     episode-cluster bootstrap confidence intervals.
+     partitioning linear ``r^2`` by sign into ``recency_overwrite = max(0, -r)^2`` and
+     ``cliff_primacy = max(0, +r)^2`` plus non-additive / unexplained order residual
+     ``1 - r^2``, with episode-cluster bootstrap confidence intervals.
   4. ``audit_gate4_trans_chromosomal_gls`` — Wainberg-style GLS sample-covariance whitening
      (``Sigma^{-1/2}``) and cis-chromosome vs. trans-chromosome tail inflation audit.
   5. ``audit_gate5_brownian_bivector_scaling`` — Two-sided variable-length exterior bivector
-     scaling audit contrasting raw ``O(m^2)`` all-pairs, ``O(sqrt(m-1))`` adjacent, naive
-     ``1/(m-1)`` ``O(1/sqrt(m-1))`` over-division, and Brownian ``1/sqrt(m-1)`` + ``LEACE``.
+     scaling audit contrasting raw all-pairs, adjacent ``Theta(sqrt(m-1))``, naive ``1/(m-1)``
+     ``Theta(1/sqrt(m-1))`` decay, and Brownian ``1/sqrt(m-1)`` + orthogonal cross-covariance
+     erasure.
 """
 
 from __future__ import annotations
@@ -228,7 +230,10 @@ def audit_gate1_topk_clifford_torus(
     n_o4_rotations: int = 32,
     seed: int = 42,
 ) -> Gate1CliffordTorusResult:
-    """Gate #1: Audit 4D feature clouds against both naive Gaussian and exact Top-K chi2_4-tail nulls.
+    """Gate #1: Audit 4D feature clouds against naive Gaussian and quantile-threshold chi2_4-tail surrogates.
+
+    Uses the quantile-threshold conditional surrogate ``||z||^2 > F^{-1}_{chi2_4}(1 - k/G)``
+    with Benjamini-Hochberg FDR control.
 
     Parameters
     ----------
@@ -396,7 +401,7 @@ def audit_gate2_isotropic_skew(
     n_perm: int = 1000,
     seed: int = 42,
 ) -> Gate2IsotropicSkewResult:
-    """Gate #2: Audit operator skew share ``||M_skew||_F / ||M||_F`` against ``sqrt((d-1)/(2d))``.
+    """Gate #2: Audit operator skew share ``||M_skew||_F / ||M||_F`` against analytical RMS share ``sqrt((d-1)/(2d))``.
 
     Parameters
     ----------
@@ -536,11 +541,12 @@ def audit_gate3_signed_order_triad(
 ) -> Gate3SignedOrderTriadResult:
     """Gate #3: Sign-gated sequential order-asymmetry triad decomposition.
 
-    Defines ``h = loss_uv - loss_vu`` and ``r_delta = benefit_v - benefit_u`` and computes
-    exact mutually exclusive variance shares summing to ``1.0`` within ``< 1e-12``:
+    Defines ``h = loss_uv - loss_vu`` and ``r_delta = benefit_v - benefit_u`` and partitions
+    linear ``r^2`` by sign alongside the non-additive / unexplained order residual ``1 - r^2``
+    (summing to ``1.0`` within ``< 1e-12``):
       - ``recency_overwrite_share     = max(0, -r)^2``
       - ``cliff_primacy_share         = max(0, +r)^2``
-      - ``nonlinear_interaction_share = 1 - r^2``
+      - ``nonlinear_interaction_share = 1 - r^2`` (non-additive / unexplained order residual)
     """
     l_uv = np.asarray(loss_uv, dtype=np.float64).ravel()
     l_vu = np.asarray(loss_vu, dtype=np.float64).ravel()

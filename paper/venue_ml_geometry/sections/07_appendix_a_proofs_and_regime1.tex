@@ -1,35 +1,40 @@
 \section{Formal Proofs and Regime I Distillation Benchmarks}
 \label{app:proofs}
 
-\subsection{Proof of Proposition~\ref{prop:swap_cca} ($M$-Species Bitwise Swap-Invariant MAXVAR CCA)}
+\subsection{Proof of Proposition~\ref{prop:swap_cca} ($M$-Species Swap-Invariant MAXVAR CCA)}
 
 \begin{proof}
-Let $\{(u_i, v_i)\}_{i=1}^n$ be paired representations across $M \ge 2$ views, and let $\sigma_i \in \{+1,-1\}$ denote an arbitrary binary swap mask flipping $(u_i, v_i) \mapsto (v_i, u_i)$ whenever $\sigma_i = -1$. In IEEE-754 floating-point arithmetic, addition is strictly commutative, so the pair midpoints $\mu_i^{(m)} = \tfrac{1}{2}(\tilde{\vect{x}}_{u_i}^{(m)} + \tilde{\vect{x}}_{v_i}^{(m)})$ and their grand mean $\bar{\mu}^{(m)} = \frac{1}{n}\sum_i \mu_i^{(m)}$ are bit-for-bit invariant under any $\sigma \in \{+1,-1\}^n$. Similarly, subtraction obeys exact sign-bit negation: $\tilde{\vect{x}}_{v_i}^{(m)} - \tilde{\vect{x}}_{u_i}^{(m)} = -(\tilde{\vect{x}}_{u_i}^{(m)} - \tilde{\vect{x}}_{v_i}^{(m)})$ with zero mantissa rounding difference. Because the canonical orientation rule selects the first view $m^*(i)$ with a nonzero entry and its first nonzero index $j^*(i)$, flipping $(u_i, v_i)$ leaves $(m^*(i), j^*(i))$ unchanged while inverting the sign of the entry at $(m^*(i), j^*(i))$, hence inverting $s_i \mapsto -s_i$ identically across all $M$ views. Consequently, $\vect{d}_i^{(m)} = s_i \cdot \tfrac{1}{2}(\tilde{\vect{x}}_{u_i}^{(m)} - \tilde{\vect{x}}_{v_i}^{(m)})$ is bit-for-bit identical for every $(i, m)$ before and after any subset of swaps. Because the regularized PCA whiteners $W_m$, the concatenated whitened matrix $Z_{\mathrm{cat}} = [D^{(1)}W_1,\dots,D^{(M)}W_M]$, its thin SVD, and the deterministic view-0 sign anchors depend solely on the identical floating-point arrays $\{D^{(m)}\}_{m=1}^M$, every canonical projection $A_m$ is bit-for-bit invariant ($0.00$ max absolute difference).
+Let $\{(u_i, v_i)\}_{i=1}^n$ be paired representations across $M \ge 2$ views, and let $\sigma_i \in \{+1,-1\}$ denote an arbitrary binary swap mask flipping $(u_i, v_i) \mapsto (v_i, u_i)$ whenever $\sigma_i = -1$. In IEEE-754 floating-point arithmetic, addition is commutative, so the pair midpoints $\mu_i^{(m)} = \tfrac{1}{2}(\tilde{\vect{x}}_{u_i}^{(m)} + \tilde{\vect{x}}_{v_i}^{(m)})$ and their grand mean $\bar{\mu}^{(m)} = \frac{1}{n}\sum_i \mu_i^{(m)}$ are invariant under any $\sigma \in \{+1,-1\}^n$. Similarly, subtraction obeys exact sign-bit negation on nonzero entries: $\tilde{\vect{x}}_{v_i}^{(m)} - \tilde{\vect{x}}_{u_i}^{(m)} = -(\tilde{\vect{x}}_{u_i}^{(m)} - \tilde{\vect{x}}_{v_i}^{(m)})$. Because the canonical orientation rule selects the first view $m^*(i)$ with a nonzero entry and its first nonzero index $j^*(i)$, flipping $(u_i, v_i)$ leaves $(m^*(i), j^*(i))$ unchanged while inverting $s_i \mapsto -s_i$ identically across all $M$ views; applying $\mathrm{canon}_0(-0.0 \mapsto +0.0)$ removes any IEEE-754 signed-zero sign-bit discrepancy when $\tilde{x}_{u_i,j}^{(m)} = \tilde{x}_{v_i,j}^{(m)}$. Consequently, every canonicalized array $D^{(m)}$ is bit-for-bit identical before and after any subset of swaps. The ridge-whitened projections $W_m = V_m(\Lambda_m + \lambda_m I)^{-1/2}$ and top-$K$ right singular blocks of $Z_{\mathrm{cat}} = [D^{(1)}W_1,\dots,D^{(M)}W_M]$ solve $M$-view regularized \code{MAXVAR} generalized CCA \citep{kettenring1971canonical}, reducing to classical 2-view Hotelling CCA \citep{hotelling1936relations} on the retained top-$k_m$ PCA subspaces as $\lambda_m \to 0$. Under distinct positive singular values of $Z_{\mathrm{cat}}$ on the retained top-$K$ modes, each singular subspace is unique up to sign, and the deterministic view-0 sign anchor fixes every canonical projection $A_m$ identically across any swap mask ($0.00$ max absolute difference across all tested datasets).
 \end{proof}
 
-\subsection{Proof of Gate~\#5 Two-Sided Brownian Scaling Theorem}
+\subsection{Proof of Gate~\#5 Root-Mean-Square Step-Count Scaling Theorem}
 
-\begin{theorem}[Two-Sided Step-Count Scaling of Exterior Bivectors]
+\begin{theorem}[Root-Mean-Square Step-Count Scaling of Adjacent Exterior Bivectors]
 \label{thm:brownian}
-Let $\{\vect{u}_t\}_{t=1}^m \subset S^{K-1}$ be a variable-length unit-sphere trajectory with bounded step covariance and weakly dependent increments $\Delta \vect{u}_t = \vect{u}_{t+1}-\vect{u}_t$ of typical angular scale $\delta > 0$, so that $\E[\vect{u}_t \wedge \vect{u}_{t+1}] = \vect{0}$ under a neutral (directionless) random walk and $\Var(\vect{u}_t \wedge \vect{u}_{t+1}) = \sigma^2 > 0$. Then:
+Let $\{\vect{u}_t\}_{t=1}^m \subset S^{K-1}$ be a variable-length unit-sphere trajectory, and let $\vect{\xi}_t = \vect{u}_t \wedge \vect{u}_{t+1} \in \Lambda^2(\R^K)$ denote its adjacent exterior increments ($t=1,\dots,m-1$). First, by contrast, raw all-pairs wedge sums $\Omega^{\mathrm{all}} = \sum_{1\le s<t\le m}\vect{u}_s\wedge\vect{u}_t$ contain $\binom{m}{2}$ terms with deterministic upper bound $\|\Omega^{\mathrm{all}}\|_F = O(m^2)$ attained under coherent planar drift, and already grow in root-mean-square as $\sqrt{\E[\|\Omega^{\mathrm{all}}\|_F^2]} = \Theta(m)$ for centered i.i.d.\ uniform draws on $S^{K-1}$, inducing severe verbose bias. Now assume $\E[\vect{\xi}_t] = \vect{0}$, weak stationarity with absolutely summable lag autocovariances $\sum_{h=1}^\infty |\E[\inner{\vect{\xi}_1}{\vect{\xi}_{1+h}}]| < \infty$, and strictly positive long-run variance
+\[
+  c_0 \;=\; \frac{1}{4}\E\bigl[\|\vect{\xi}_1\|_F^2\bigr] + \frac{1}{2}\sum_{h=1}^\infty \E\bigl[\inner{\vect{\xi}_1}{\vect{\xi}_{1+h}}\bigr] \;>\; 0.
+\]
+Then as $m \to \infty$:
 \begin{enumerate}
-  \item Raw all-pairs wedge sums $\Omega^{\mathrm{all}} = \sum_{1\le s<t\le m} \vect{u}_s \wedge \vect{u}_t$ have $\binom{m}{2}$ correlated terms and grow as $\E[\|\Omega^{\mathrm{all}}\|_F] = \Theta(m^2)$ along coherent drift or $\Theta(m^{3/2})$ under diffusion, creating severe verbose false positives.
-  \item Raw adjacent sums $\Omega^{\mathrm{adj}} = \frac{1}{2}\sum_{t=1}^{m-1} \vect{u}_t \wedge \vect{u}_{t+1}$ accumulate $(m-1)$ zero-mean increments, giving $\E[\|\Omega^{\mathrm{adj}}\|_F^2] = \Theta(m-1)$ and $\E[\|\Omega^{\mathrm{adj}}\|_F] = \Theta(\sqrt{m-1})$.
-  \item Naive per-step averaging $\Omega^{\mathrm{step}} = \frac{1}{m-1}\Omega^{\mathrm{adj}}$ divides a $\Theta(\sqrt{m-1})$ sum by $(m-1)$, forcing $\E[\|\Omega^{\mathrm{step}}\|_F] = \Theta(1/\sqrt{m-1}) \to 0$ as $m$ grows and inverting the bias into a terse-trace artifact.
-  \item Brownian variance-stabilized scaling $\Omega^{\mathrm{Brown}} = \frac{1}{\sqrt{m-1}}\Omega^{\mathrm{adj}}$ satisfies $\E[\|\Omega^{\mathrm{Brown}}\|_F^2] = \Theta(1)$ across all $m \ge 2$; applying locked training-set causal \code{LEACE} orthogonal to $[m, \log m, \sqrt{m-1}]$ eliminates residual linear step-count covariance to $<10^{-14}$ without observing any token beyond step $m$.
+  \item Raw adjacent sums $\Omega^{\mathrm{adj}} = \frac{1}{2}\sum_{t=1}^{m-1} \vect{\xi}_t$ grow in root-mean-square as $\sqrt{\E[\|\Omega^{\mathrm{adj}}\|_F^2]} = \sqrt{c_0(m-1)}\,(1+o(1)) = \Theta(\sqrt{m-1})$.
+  \item Naive per-step averaging $\Omega^{\mathrm{step}} = \frac{1}{m-1}\Omega^{\mathrm{adj}}$ decays in root-mean-square as $\sqrt{\E[\|\Omega^{\mathrm{step}}\|_F^2]} = \sqrt{c_0/(m-1)}\,(1+o(1)) = \Theta(1/\sqrt{m-1}) \to 0$, inducing terse-trace bias.
+  \item Brownian variance-stabilized scaling $\Omega^{\mathrm{Brown}} = \frac{1}{\sqrt{m-1}}\Omega^{\mathrm{adj}}$ stabilizes the second moment at $\E[\|\Omega^{\mathrm{Brown}}\|_F^2] = c_0(1+o(1)) = \Theta(1)$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Write $\Omega^{\mathrm{adj}} = \frac{1}{2}\sum_{t=1}^{m-1} \vect{\xi}_t$ with $\vect{\xi}_t = \vect{u}_t \wedge \vect{u}_{t+1}$. Expanding the squared Frobenius norm yields
+Expanding the squared Frobenius norm of $\Omega^{\mathrm{adj}} = \frac{1}{2}\sum_{t=1}^{m-1}\vect{\xi}_t$ by weak stationarity gives
 \[
   \E\bigl[\|\Omega^{\mathrm{adj}}\|_F^2\bigr]
-  = \frac{1}{4}\sum_{t=1}^{m-1}\E\bigl[\|\vect{\xi}_t\|_F^2\bigr]
-  + \frac{1}{2}\sum_{1\le s<t\le m-1}\E\bigl[\inner{\vect{\xi}_s}{\vect{\xi}_t}\bigr]
-  = (m-1)c_0\bigl(1+o(1)\bigr),
+  = \frac{m-1}{4}\E\bigl[\|\vect{\xi}_1\|_F^2\bigr]
+  + \frac{1}{2}\sum_{h=1}^{m-2}(m-1-h)\,\E\bigl[\inner{\vect{\xi}_1}{\vect{\xi}_{1+h}}\bigr].
 \]
-for mixing increments with $c_0 = \frac{1}{4}\E[\|\vect{\xi}_1\|_F^2] + \frac{1}{2}\sum_{h=1}^\infty \E[\inner{\vect{\xi}_1}{\vect{\xi}_{1+h}}] > 0$. Dividing by $(m-1)$ scales the second moment by $(m-1)^{-1}$, giving root-mean-square norm $\sqrt{c_0/(m-1)} = \Theta(1/\sqrt{m-1})$; dividing instead by $\sqrt{m-1}$ cancels the $(m-1)$ factor identically, yielding $\E[\|\Omega^{\mathrm{Brown}}\|_F^2] = c_0(1+o(1)) = \Theta(1)$. Finally, because locked \code{LEACE} applies $P_\perp = I - Q Q^\top$ solely to the causal feature vector evaluated on steps $1\dots m$, zero future information beyond step $m$ enters the transform while training covariance with $[m,\log m,\sqrt{m-1}]$ vanishes to machine precision.
+Dividing both sides by $(m-1)$ yields $\frac{1}{4}\E[\|\vect{\xi}_1\|_F^2] + \frac{1}{2}\sum_{h=1}^{m-2}(1 - \frac{h}{m-1})\E[\inner{\vect{\xi}_1}{\vect{\xi}_{1+h}}]$, which converges to $c_0 > 0$ as $m\to\infty$ by dominated convergence since $\sum_{h=1}^\infty |\E[\inner{\vect{\xi}_1}{\vect{\xi}_{1+h}}]| < \infty$. Hence $\E[\|\Omega^{\mathrm{adj}}\|_F^2] = c_0(m-1)(1+o(1))$, establishing Claim~1 upon taking square roots. Rescaling $\Omega^{\mathrm{adj}}$ by $(m-1)^{-1}$ multiplies the second moment by $(m-1)^{-2}$, yielding $\sqrt{\E[\|\Omega^{\mathrm{step}}\|_F^2]} = \sqrt{c_0/(m-1)}(1+o(1)) = \Theta(1/\sqrt{m-1}) \to 0$ (Claim~2). Rescaling instead by $(m-1)^{-1/2}$ cancels the factor $(m-1)$ identically, yielding $\E[\|\Omega^{\mathrm{Brown}}\|_F^2] = c_0(1+o(1)) = \Theta(1)$ (Claim~3).
 \end{proof}
+
+\paragraph{Empirical Gate~\#5 Audit Remark.}
+In Wave~6B's empirical Gate~\#5 pipeline, following Brownian scaling with training-fit orthogonal cross-covariance erasure against $[m, \log m, \sqrt{m-1}]$ drives training cross-covariance to $<10^{-14}$ without observing any token beyond step $m$, and achieves held-out length neutrality ($r = \wSixBGateFiveCleanRSteps$, Parkinson's \wSixBGateFiveCleanParkPct\% at $\tau=0.50$).
 
 \subsection{Detailed Regime I Compilation Benchmarks and Study 4 Transfer}
 
@@ -60,6 +65,6 @@ Table~\ref{tab:app_regime1} consolidates the zero-AI Regime~I benchmarks (Python
 \begin{figure}[h]
   \centering
   \includegraphics[width=0.95\textwidth]{../figures/fig2_cross_species_transfer.pdf}
-  \caption{\textbf{Study 4 Zero-Shot Cross-Species Transfer in Shared Platonic Coordinates.} Closed-form \code{LEACE} + symmetrized within-OP CCA unlocks bilateral Q$\leftrightarrow$G transfer ($+\cmvQtoGDiffPP$\,pp vs.\ Non-Platonic, $p=\cmvQtoGPVal$) with \cmvSharedSameSign/\cmvSharedTerms\ independent sign agreement.}
+  \caption{\textbf{Study 4 Zero-Shot Cross-Species Transfer in Shared Platonic Coordinates.} Orthogonal cross-covariance projection + symmetrized within-OP CCA unlocks bilateral Q$\leftrightarrow$G transfer ($+\cmvQtoGDiffPP$\,pp vs.\ Non-Platonic, $p=\cmvQtoGPVal$) with \cmvSharedSameSign/\cmvSharedTerms\ independent sign agreement.}
   \label{fig:app_platonic}
 \end{figure}

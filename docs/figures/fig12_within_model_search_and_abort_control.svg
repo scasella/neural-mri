@@ -74,8 +74,8 @@
 <text x="458" y="500" text-anchor="end" class="val" fill="#009E73">42.6%</text>
 <text x="38" y="520" class="tiny">LEACE 8-confound max_cov: Q=3.4e-15, G=6.0e-16 (&lt; 1e-14)</text>
 <rect x="496" y="60" width="466" height="482" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
-<text x="508" y="81" class="panel-title">(b) Online Early-Abort Compute Pareto (Assay 3A)</text>
-<text x="510" y="99" class="sec-title">Tokens Saved (%) vs. Unseen OPTIMA Top-1 Solve Rate (N=33 pools)</text>
+<text x="508" y="81" class="panel-title">(b) Retrospective Prefix-Replay Pareto (Assay 3A)</text>
+<text x="510" y="99" class="sec-title">Est. Prefix Tokens Saved (%) vs. Unseen OPTIMA Top-1 (N=33 pools)</text>
 <rect x="556" y="140" width="386" height="305" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
 <line x1="556.0" y1="140" x2="556.0" y2="445" stroke="#F1F5F9" stroke-width="1" />
 <text x="556.0" y="459" text-anchor="middle" class="tiny">0%</text>

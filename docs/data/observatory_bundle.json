@@ -24,7 +24,7 @@
     },
     {
       "regime": "II. Open Prose & Search CoT",
-      "pipeline": "Closed-form LEACE + swap-invariant CCA + Gate #5 Brownian 1/sqrt(m-1) bivectors",
+      "pipeline": "Orthogonal cross-covariance projection + swap-invariant CCA + Gate #5 Brownian 1/sqrt(m-1) bivectors",
       "footprint": "Frozen encoder + 8-10 white-box weights (zero state lookahead)",
       "outcome": "CMV 60.05% (+14.11 pp Q->G); 100% same-gen search tau=0.50 65.5% (72.2% B-C); 20.5% tokens saved"
     },

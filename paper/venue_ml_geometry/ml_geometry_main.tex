@@ -10,7 +10,7 @@
 \input{../preamble}
 \input{../macros_metrics}
 
-% Official NeurIPS single-column conference page geometry (5.5 in x 9.0 in, 10pt)
+% Approximate NeurIPS-proportioned single-column preprint geometry (5.5 in x 9.0 in, 10pt)
 \geometry{letterpaper, textwidth=5.5in, textheight=9.0in, centering, headheight=13pt, footskip=22pt}
 \linespread{1.0}
 \captionsetup{font=footnotesize, labelfont={bf,color=slateink}, textfont=normalfont, skip=4pt}
@@ -65,13 +65,18 @@
 \else
 \author{%
   \textbf{Stephen Casella}\\[2pt]
+  \footnotesize Independent Researcher \quad \texttt{sjcasella@icloud.com}\\
   \footnotesize Code \& \code{platonic\_mri} Toolkit: \url{https://github.com/scasella/neural-mri}\\
   \footnotesize Interactive Observatory: \url{https://scasella.github.io/neural-mri/}\\
   \footnotesize Checksums: \archNineteenManifests/\archNineteenManifests\ SHA-256 Manifests Intact (\archNineteenFiles\ Locked Files)
 }
 \fi
 
-\date{\vspace{-1.6em}}
+\ifanonymous
+  \date{\vspace{-1.6em}}
+\else
+  \date{\small Preprint --- December 2026\vspace{-0.8em}}
+\fi
 
 \begin{document}
 \maketitle
@@ -94,13 +99,17 @@
 
 \section*{Impact and Reproducibility Statement}
 \ifanonymous
-All code, locked JSON summaries, zero-PyTorch offline pipelines, and the standalone \code{platonic\_mri} 5-gate audit library are supplied in [anonymized repository and interactive observatory supplied in supplementary material]. Every empirical figure and numeric macro in this manuscript compiles programmatically from \archNineteenManifests/\archNineteenManifests\ immutable SHA-256 manifests (\archNineteenFiles\ verified files) on CPU with zero PyTorch imports in seconds. This work studies representation-level diagnostics and falsification discipline in frozen open-weight language models and poses no novel misuse risks beyond standard model auditing.
+All 178 Git-tracked manifest paths (133 JSON summaries plus reagent CSVs, figures, and reports), zero-PyTorch offline pipelines, and the standalone \code{platonic\_mri} 5-gate audit library are supplied in [anonymized repository and interactive observatory supplied in supplementary material]; upstream \code{.npz} activation and atlas caches (\archNineteenFiles\ total local paths verified across \archNineteenManifests/\archNineteenManifests\ immutable SHA-256 manifests) are deterministically regenerated or fetched via the included harvest and fetch scripts with SHA-256 provenance digests. Every empirical figure and numeric macro in this manuscript compiles programmatically on CPU with zero PyTorch imports in seconds. This work studies representation-level diagnostics and falsification discipline in frozen open-weight language models and poses no novel misuse risks beyond standard model auditing.
 \else
-All code, locked JSON summaries, zero-PyTorch offline pipelines, and the standalone \code{platonic\_mri} 5-gate audit library are publicly available at \url{https://github.com/scasella/neural-mri} with a zero-backend interactive Observatory at \url{https://scasella.github.io/neural-mri/}. Every empirical figure and numeric macro compiles programmatically from \archNineteenManifests/\archNineteenManifests\ immutable SHA-256 manifests (\archNineteenFiles\ verified files) on CPU with zero PyTorch imports in seconds. This work advances falsification-first mechanistic interpretability and compute-saving prefix diagnostics without introducing novel misuse vectors.
+All 178 Git-tracked manifest paths (133 JSON summaries plus reagent CSVs, figures, and reports), zero-PyTorch offline pipelines, and the standalone \code{platonic\_mri} 5-gate audit library are available at \url{https://github.com/scasella/neural-mri} with a zero-backend interactive Observatory at \url{https://scasella.github.io/neural-mri/}; upstream \code{.npz} activation and atlas caches (\archNineteenFiles\ total local paths verified across \archNineteenManifests/\archNineteenManifests\ immutable SHA-256 manifests) are deterministically regenerated or fetched via the included harvest and fetch scripts with SHA-256 provenance digests. Every empirical figure and numeric macro compiles programmatically on CPU with zero PyTorch imports in seconds. Biological-foundation-model findings appear in a companion preprint \citep{casella2026cellgemma}. This work advances falsification-first mechanistic interpretability and compute-saving prefix diagnostics without introducing novel misuse vectors.
 \fi
 
 \bibliographystyle{plainnat}
-\bibliography{references}
+\ifanonymous
+  \bibliography{references_anonymous}
+\else
+  \bibliography{references}
+\fi
 
 \clearpage
 \appendix

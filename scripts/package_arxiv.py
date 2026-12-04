@@ -71,6 +71,7 @@ ANONYMOUS_MANUSCRIPT_SPEC: dict[str, Any] = {
     "key": "venue_ml_geometry_anonymous",
     "dir": PAPER_DIR / "venue_ml_geometry",
     "stem": "ml_geometry_anonymous",
+    "bundle": PAPER_DIR / "venue_ml_geometry" / "anonymous_conference_bundle.tar.gz",
     "min_pages": 11,
     "max_pages": 24,
     "main_body_max_pages": 9,
@@ -124,6 +125,8 @@ def compile_paper(paper_dir: Path = PAPER_DIR, *, stem: str = "main") -> dict[st
             env=env,
             capture_output=True,
             text=True,
+            encoding="latin-1",
+            errors="replace",
             check=False,
         )
         if proc.returncode != 0:
@@ -164,6 +167,8 @@ def build_arxiv_bundle(
         compile_paper(paper_dir, stem=stem)
 
     flat_tex = flatten_tex(entry_tex, paper_dir)
+    if not flat_tex.lstrip().startswith("\\pdfoutput=1"):
+        flat_tex = "\\pdfoutput=1\n" + flat_tex
     if not flat_tex.isascii():
         raise ValueError(f"Flattened {entry_tex.name} contains non-ASCII characters!")
     if "\\input{" in flat_tex:
@@ -238,6 +243,8 @@ def roundtrip_compile_bundle(bundle_path: Path = BUNDLE_PATH) -> dict[str, Any]:
                 env=env,
                 capture_output=True,
                 text=True,
+                encoding="latin-1",
+                errors="replace",
                 check=False,
             )
             if proc.returncode != 0:
@@ -278,8 +285,123 @@ def roundtrip_compile_bundle(bundle_path: Path = BUNDLE_PATH) -> dict[str, Any]:
         }
 
 
+def _resolve_anonymous_conditionals(tex: str) -> str:
+    """Statically resolve all \\ifanonymous blocks to their true branch and strip \\else branches."""
+    # Strip the top-level \def\MakeAnonymous{1} and \newif\ifanonymous ... \fi boilerplate
+    tex = re.sub(r"\\def\\MakeAnonymous\{1\}\s*\n?", "", tex)
+    tex = re.sub(
+        r"\\newif\\ifanonymous\s*\n\\ifdefined\\MakeAnonymous\s*\n\s*\\anonymoustrue\s*\n\\else\s*\n\s*\\anonymousfalse\s*\n\\fi\s*\n?",
+        "",
+        tex,
+    )
+    # Iteratively resolve innermost \ifanonymous ... [\else ...] \fi blocks
+    pat_if_else = re.compile(r"\\ifanonymous\b((?:(?!\\ifanonymous\b).)*?)\\else\b((?:(?!\\ifanonymous\b).)*?)\\fi\b", flags=re.DOTALL)
+    pat_if_only = re.compile(r"\\ifanonymous\b((?:(?!\\ifanonymous\b|\\else\b).)*?)\\fi\b", flags=re.DOTALL)
+    while True:
+        new_tex, n1 = pat_if_else.subn(lambda m: m.group(1), tex)
+        new_tex, n2 = pat_if_only.subn(lambda m: m.group(1), new_tex)
+        tex = new_tex
+        if n1 == 0 and n2 == 0:
+            break
+    if "\\ifanonymous" in tex:
+        raise RuntimeError("Unresolved \\ifanonymous conditional remained after static scrubbing")
+    # Point bibliography to flat references.bib inside the tarball
+    tex = tex.replace("\\bibliography{references_anonymous}", "\\bibliography{references}")
+    return tex
+
+
+def _strip_casella_bib_entries(bib_text: str) -> str:
+    """Remove any @type{casella..., ...} entries from a BibTeX string."""
+    kept: list[str] = []
+    for m in re.finditer(r"(@\w+\{([^,\s]+),.*?\n\})", bib_text, flags=re.DOTALL):
+        if m.group(2).lower().startswith("casella"):
+            continue
+        kept.append(m.group(1))
+    return "% Anonymized double-blind bibliography (pure ASCII, zero self-identifying entries)\n\n" + "\n\n".join(kept) + "\n"
+
+
+def build_anonymous_conference_bundle(
+    paper_dir: Path = PAPER_DIR / "venue_ml_geometry",
+    out_tar: Path = PAPER_DIR / "venue_ml_geometry" / "anonymous_conference_bundle.tar.gz",
+    *,
+    stem: str = "ml_geometry_anonymous",
+    figures_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Build a genuinely source-scrubbed double-blind conference .tar.gz with zero author leaks."""
+    entry_tex = paper_dir / f"{stem}.tex"
+    anon_bib = paper_dir / "references_anonymous.bib"
+    src_bib = anon_bib if anon_bib.is_file() else (paper_dir / "references.bib")
+
+    flat_tex = flatten_tex(entry_tex, paper_dir)
+    scrubbed_tex = _resolve_anonymous_conditionals(flat_tex)
+    if not scrubbed_tex.lstrip().startswith("\\pdfoutput=1"):
+        scrubbed_tex = "\\pdfoutput=1\n" + scrubbed_tex
+    if not scrubbed_tex.isascii():
+        raise ValueError("Scrubbed anonymous main.tex contains non-ASCII characters!")
+    if "\\input{" in scrubbed_tex:
+        raise ValueError("Unresolved \\input{} remains in scrubbed anonymous main.tex!")
+
+    clean_bib = _strip_casella_bib_entries(src_bib.read_text(encoding="ascii"))
+    fig_dir = figures_dir or (PAPER_DIR / "figures")
+    referenced_figs = sorted(set(_FIG_NAME_RE.findall(scrubbed_tex)))
+
+    # Compile a clean standalone main.bbl inside an isolated temporary directory
+    with tempfile.TemporaryDirectory(prefix="anon_bundle_build_") as tmpdir:
+        tmp = Path(tmpdir)
+        (tmp / "main.tex").write_text(scrubbed_tex, encoding="ascii")
+        (tmp / "references.bib").write_text(clean_bib, encoding="ascii")
+        for fname in referenced_figs:
+            src_fig = fig_dir / fname
+            if not src_fig.is_file():
+                raise FileNotFoundError(f"Missing PDF figure: {src_fig}")
+            shutil.copy2(src_fig, tmp / fname)
+        compile_paper(tmp, stem="main")
+        bbl_bytes = (tmp / "main.bbl").read_bytes()
+
+    # Hard source-scrubbing verification across main.tex, references.bib, and main.bbl
+    for label, payload in [
+        ("main.tex", scrubbed_tex.lower()),
+        ("references.bib", clean_bib.lower()),
+        ("main.bbl", bbl_bytes.decode("latin-1", errors="ignore").lower()),
+    ]:
+        for forbidden in ("casella", "scasella", "sjcasella"):
+            if forbidden in payload:
+                raise RuntimeError(f"Double-blind leak: found '{forbidden}' in scrubbed {label}")
+
+    members: list[str] = []
+    with tarfile.open(out_tar, "w:gz") as tar:
+        for arcname, data in [
+            ("main.tex", scrubbed_tex.encode("ascii")),
+            ("main.bbl", bbl_bytes),
+            ("references.bib", clean_bib.encode("ascii")),
+        ]:
+            info = tarfile.TarInfo(name=arcname)
+            info.size = len(data)
+            info.mtime = 0
+            tar.addfile(info, io.BytesIO(data))
+            members.append(arcname)
+
+        for fname in referenced_figs:
+            data = (fig_dir / fname).read_bytes()
+            info = tarfile.TarInfo(name=fname)
+            info.size = len(data)
+            info.mtime = 0
+            tar.addfile(info, io.BytesIO(data))
+            members.append(fname)
+
+    return {
+        "stem": stem,
+        "bundle_path": str(out_tar),
+        "bundle_bytes": out_tar.stat().st_size,
+        "members": members,
+        "figures_included": referenced_figs,
+        "flattened_tex_lines": len(scrubbed_tex.splitlines()),
+        "source_scrubbed_zero_leaks": True,
+    }
+
+
 def package_all_manuscripts() -> list[dict[str, Any]]:
-    """Compile all 4 PDFs (including double-blind anonymous) and round-trip verify all 3 arXiv bundles."""
+    """Compile all 4 PDFs (including double-blind anonymous) and round-trip verify all 4 bundles."""
     results: list[dict[str, Any]] = []
     for spec in MANUSCRIPT_SPECS:
         mdir: Path = spec["dir"]
@@ -293,9 +415,12 @@ def package_all_manuscripts() -> list[dict[str, Any]]:
         results.append({"key": spec["key"], "compile": comp, "bundle": bnd, "roundtrip": rt})
     anon_dir: Path = ANONYMOUS_MANUSCRIPT_SPEC["dir"]
     anon_stem: str = ANONYMOUS_MANUSCRIPT_SPEC["stem"]
+    anon_bundle: Path = ANONYMOUS_MANUSCRIPT_SPEC["bundle"]
     if (anon_dir / f"{anon_stem}.tex").is_file():
         comp_a = compile_paper(anon_dir, stem=anon_stem)
-        results.append({"key": ANONYMOUS_MANUSCRIPT_SPEC["key"], "compile": comp_a, "bundle": None, "roundtrip": None})
+        bnd_a = build_anonymous_conference_bundle(anon_dir, anon_bundle, stem=anon_stem)
+        rt_a = roundtrip_compile_bundle(anon_bundle)
+        results.append({"key": ANONYMOUS_MANUSCRIPT_SPEC["key"], "compile": comp_a, "bundle": bnd_a, "roundtrip": rt_a})
     return results
 
 

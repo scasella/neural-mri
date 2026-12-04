@@ -49,11 +49,12 @@
 }
 
 @techreport{wang2026cellgemma,
-  author      = {Wang, Yujie and others},
+  author      = {Wang, Eric and Mahmoudieh, Parsa and Zhou, Wei and others},
   title       = {Predicting Transcriptional Responses to Diverse Perturbations with {CellGemma}},
-  institution = {Google DeepMind and University of Pennsylvania},
+  institution = {Google DeepMind, Google Research, University of Pennsylvania, and University of Michigan},
+  month       = dec,
   year        = {2026},
-  note        = {Technical Report; model checkpoint \texttt{google/cellgemma-e4b}}
+  note        = {Technical Report; open-weight checkpoint \texttt{google/cellgemma-e4b}}
 }
 
 @article{shai2026factored,
@@ -79,32 +80,36 @@
 }
 
 @inproceedings{fel2025archetypal,
-  author    = {Fel, Thomas and Lubana, Ekdeep Singh and Prince, Jacob S. and Kowal, Matthew and Boutin, Victor and Papadimitriou, Isabel and Wang, Binxu and Wattenberg, Martin and Ba, Demba and Konkle, Talia},
+  author    = {Fel, Thomas and Lubana, Ekdeep Singh and Prince, Jacob S. and Kowal, Matthew and Boutin, Victor and Papadimitriou, Isabel and Wang, Binxu and Wattenberg, Martin and Ba, Demba E. and Konkle, Talia},
   title     = {Archetypal {SAE}: Adaptive and Stable Dictionary Learning for Concept Extraction in Large Vision Models},
   booktitle = {Proceedings of the 42nd International Conference on Machine Learning (ICML)},
+  volume    = {267},
+  series    = {PMLR},
+  pages     = {16543--16572},
   year      = {2025}
 }
 
-@techreport{michaud2026manifold,
-  author      = {Michaud, Eric J. and Ray, Kyle J. and Chaudhari, Pratik and Shai, Adam},
-  title       = {Coordinate-to-Forecast Representational Geometry and Conditional Nulls in Transformers},
-  institution = {Simplex Research},
-  month       = dec,
-  year        = {2026}
+@article{michaud2026manifold,
+  author  = {Michaud, Eric J. and Ray, Kyle J. and Chaudhari, Marmik and Shai, Adam},
+  title   = {What Does It Take to Find a Feature Manifold?},
+  journal = {Belief Updates (Simplex Blog)},
+  month   = dec,
+  year    = {2026},
+  note    = {\url{https://belief-updates.pub/character-counts/}}
 }
 
 @article{wainberg2021covarying,
-  author  = {Wainberg, Michael and Kamber, Roarke A. and Balsubramani, Akshay and Meyers, Robin M. and Sinnott-Armstrong, Nasa and Hornburg, Daniel and Jiang, Lihua and Chan, Joanne and Jian, Ruiqi and Gu, Mingxin and Shcherbina, Anna and Dubreuil, Marie M. and Spees, Kaitlyn and Meuleman, Wouter and Snyder, Michael P. and Bassik, Michael C. and Kundaje, Anshul},
+  author  = {Wainberg, Michael and Kamber, Roarke A. and Balsubramani, Akshay and Meyers, Robin M. and Sinnott-Armstrong, Nasa and Hornburg, Daniel and Jiang, Lihua and Chan, Joanne and Jian, Ruiqi and Gu, Mingxin and Shcherbina, Anna and Dubreuil, Michael M. and Spees, Kaitlyn and Meuleman, Wouter and Snyder, Michael P. and Bassik, Michael C. and Kundaje, Anshul},
   title   = {A Genome-Wide Atlas of Co-Essential Modules Assigns Function to Uncharacterized Genes},
   journal = {Nature Genetics},
   volume  = {53},
   number  = {5},
-  pages   = {679--689},
+  pages   = {638--649},
   year    = {2021}
 }
 
 @article{horlbeck2016compact,
-  author  = {Horlbeck, Max A. and Gilbert, Luke A. and Villalta, Jacqueline E. and Adamson, Britt and Pak, Ryan A. and Chen, Yuwen and Fields, Alexander P. and Park, Chong Y. and Corn, Jacob E. and Kampmann, Martin and Weissman, Jonathan S.},
+  author  = {Horlbeck, Max A. and Gilbert, Luke A. and Villalta, Jacqueline E. and Adamson, Britt and Pak, Ryan A. and Chen, Yuwen and Fields, Alexander P. and Park, Chong Yon and Corn, Jacob E. and Kampmann, Martin and Weissman, Jonathan S.},
   title   = {Compact and Highly Active Next-Generation Libraries for {CRISPR}-Mediated Gene Repression and Activation},
   journal = {eLife},
   volume  = {5},
@@ -113,11 +118,102 @@
 }
 
 @article{santalucia1998unified,
-  author  = {SantaLucia, John},
+  author  = {SantaLucia, Jr., John},
   title   = {A Unified View of Polymer, Dumbbell, and Oligonucleotide {DNA} Nearest-Neighbor Thermodynamics},
   journal = {Proceedings of the National Academy of Sciences},
   volume  = {95},
   number  = {4},
   pages   = {1460--1465},
   year    = {1998}
+}
+
+@article{benjamini1995controlling,
+  author  = {Benjamini, Yoav and Hochberg, Yosef},
+  title   = {Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing},
+  journal = {Journal of the Royal Statistical Society: Series B (Methodological)},
+  volume  = {57},
+  number  = {1},
+  pages   = {289--300},
+  year    = {1995}
+}
+
+@article{dunnett1955multiple,
+  author  = {Dunnett, Charles W.},
+  title   = {A Multiple Comparison Procedure for Comparing Several Treatments with a Control},
+  journal = {Journal of the American Statistical Association},
+  volume  = {50},
+  number  = {272},
+  pages   = {1096--1121},
+  year    = {1955}
+}
+
+@article{holm1979simple,
+  author  = {Holm, Sture},
+  title   = {A Simple Sequentially Rejective Multiple Test Procedure},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6},
+  number  = {2},
+  pages   = {65--70},
+  year    = {1979}
+}
+
+@article{phipson2010permutation,
+  author  = {Phipson, Belinda and Smyth, Gordon K.},
+  title   = {Permutation {P}-values Should Never Be Zero: Calculating Exact {P}-values When Permutations Are Randomly Drawn},
+  journal = {Statistical Applications in Genetics and Molecular Biology},
+  volume  = {9},
+  number  = {1},
+  pages   = {Article 39},
+  year    = {2010}
+}
+
+@article{tsherniak2017depmap,
+  author  = {Tsherniak, Aviad and Vazquez, Francisca and Montgomery, Phil G. and others},
+  title   = {Defining a Cancer Dependency Map},
+  journal = {Cell},
+  volume  = {170},
+  number  = {3},
+  pages   = {564--576},
+  year    = {2017},
+  note    = {Broad DepMap Public 24Q4 Chronos dependency dataset}
+}
+
+@article{uhlen2015proteomics,
+  author  = {Uhl{\'e}n, Mathias and Fagerberg, Linn and Hallstr{\"o}m, Bj{\"o}rn M. and others},
+  title   = {Tissue-Based Map of the Human Proteome},
+  journal = {Science},
+  volume  = {347},
+  number  = {6220},
+  pages   = {1260419},
+  year    = {2015},
+  note    = {Human Protein Atlas subcellular immunofluorescence and single-cell RNA resources}
+}
+
+@article{szklarczyk2023string,
+  author  = {Szklarczyk, Damian and Kirsch, Rebecca and Koutrouli, Mikaela and others},
+  title   = {The {STRING} Database in 2023: Protein--Protein Association Networks and Functional Enrichment Analyses for Any Sequenced Genome of Interest},
+  journal = {Nucleic Acids Research},
+  volume  = {51},
+  number  = {D1},
+  pages   = {D638--D646},
+  year    = {2023},
+  note    = {STRING v12 experimental protein--protein interaction links}
+}
+
+@article{klaeger2017target,
+  author  = {Klaeger, Susan and Heinzlmeir, Stephanie and Wilhelm, Mathias and others},
+  title   = {The Target Landscape of Clinical Kinase Drugs},
+  journal = {Science},
+  volume  = {358},
+  number  = {6367},
+  pages   = {eaan4368},
+  year    = {2017}
+}
+
+@misc{casella2026platonic,
+  author       = {Casella, Stephen},
+  title        = {Platonic Geometry, Exterior Reasoning Bivectors, and Context-Bilinear Control Laws in Frozen Language Models},
+  howpublished = {Preprint (companion manuscript; \url{https://github.com/scasella/neural-mri})},
+  month        = dec,
+  year         = {2026}
 }

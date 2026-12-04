@@ -1,4 +1,4 @@
-\begin{thebibliography}{30}
+\begin{thebibliography}{42}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -12,6 +12,13 @@ Nora Belrose, David Schneider-Joseph, Shauli Ravfogel, Ryan Cotterell, Edward
 \newblock {LEACE}: Perfect linear concept erasure in closed form.
 \newblock In \emph{Advances in Neural Information Processing Systems
   (NeurIPS)}, volume~36, 2023.
+
+\bibitem[Benjamini and Hochberg(1995)]{benjamini1995controlling}
+Yoav Benjamini and Yosef Hochberg.
+\newblock Controlling the false discovery rate: A practical and powerful
+  approach to multiple testing.
+\newblock \emph{Journal of the Royal Statistical Society: Series B
+  (Methodological)}, 57\penalty0 (1):\penalty0 289--300, 1995.
 
 \bibitem[Bricken et~al.(2023)Bricken, Templeton, Batson, Chen, Jermyn, Conerly,
   Turner, Anil, Denison, Askell, Lasenby, Wu, Kravec, Schiefer, Maxwell,
@@ -27,6 +34,28 @@ Trenton Bricken, Adly Templeton, Joshua Batson, Brian Chen, Adam Jermyn, Tom
   learning.
 \newblock \emph{Transformer Circuits Thread, Anthropic}, 2023.
 
+\bibitem[Casella(2026{\natexlab{a}})]{casella2026cellgemma}
+Stephen Casella.
+\newblock Mechanistic {MRI} of a 42-layer transcriptomic foundation model:
+  {KV}-sharing phase transitions, de-texted pulmonary safety triage, and a
+  3-way human dark-proteome atlas.
+\newblock Preprint (companion manuscript;
+  \url{https://github.com/scasella/neural-mri}), December 2026{\natexlab{a}}.
+
+\bibitem[Casella(2026{\natexlab{b}})]{casella2026platonic}
+Stephen Casella.
+\newblock Platonic geometry, exterior reasoning bivectors, and context-bilinear
+  control laws in frozen language models.
+\newblock Preprint (companion manuscript;
+  \url{https://github.com/scasella/neural-mri}), December 2026{\natexlab{b}}.
+
+\bibitem[Dunnett(1955)]{dunnett1955multiple}
+Charles~W. Dunnett.
+\newblock A multiple comparison procedure for comparing several treatments with
+  a control.
+\newblock \emph{Journal of the American Statistical Association}, 50\penalty0
+  (272):\penalty0 1096--1121, 1955.
+
 \bibitem[Engels et~al.(2025)Engels, Michaud, Liao, Gurnee, and
   Tegmark]{engels2025not}
 Joshua Engels, Eric~J. Michaud, Isaac Liao, Wes Gurnee, and Max Tegmark.
@@ -37,12 +66,12 @@ Joshua Engels, Eric~J. Michaud, Isaac Liao, Wes Gurnee, and Max Tegmark.
 \bibitem[Fel et~al.(2025)Fel, Lubana, Prince, Kowal, Boutin, Papadimitriou,
   Wang, Wattenberg, Ba, and Konkle]{fel2025archetypal}
 Thomas Fel, Ekdeep~Singh Lubana, Jacob~S. Prince, Matthew Kowal, Victor Boutin,
-  Isabel Papadimitriou, Binxu Wang, Martin Wattenberg, Demba Ba, and Talia
+  Isabel Papadimitriou, Binxu Wang, Martin Wattenberg, Demba~E. Ba, and Talia
   Konkle.
 \newblock Archetypal {SAE}: Adaptive and stable dictionary learning for concept
   extraction in large vision models.
 \newblock In \emph{Proceedings of the 42nd International Conference on Machine
-  Learning (ICML)}, 2025.
+  Learning (ICML)}, volume 267 of \emph{PMLR}, pages 16543--16572, 2025.
 
 \bibitem[Gao et~al.(2024)Gao, Dupr{\'e}~la Tour, Tillman, Goh, Troll, Radford,
   Sutskever, Leike, and Wu]{gao2024scaling}
@@ -57,16 +86,21 @@ Atticus Geiger, Hanson Lu, Thomas Icard, and Christopher Potts.
 \newblock In \emph{Advances in Neural Information Processing Systems
   (NeurIPS)}, volume~34, pages 9574--9586, 2021.
 
-\bibitem[{Goodfire AI Research}(2025)]{goodfire2025research}
-{Goodfire AI Research}.
-\newblock Geometric interpretability, biomarker discovery, and from
-  dictionaries to encyclopedias.
-\newblock Technical Research Notes, Goodfire AI, 2025.
+\bibitem[{Goodfire Research}(2026)]{goodfire2026alzheimers}
+{Goodfire Research}.
+\newblock Interpretability for {Alzheimer's} detection.
+\newblock Goodfire Research Technical Note, 2026.
+
+\bibitem[Holm(1979)]{holm1979simple}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0
+  65--70, 1979.
 
 \bibitem[Horlbeck et~al.(2016)Horlbeck, Gilbert, Villalta, Adamson, Pak, Chen,
   Fields, Park, Corn, Kampmann, and Weissman]{horlbeck2016compact}
 Max~A. Horlbeck, Luke~A. Gilbert, Jacqueline~E. Villalta, Britt Adamson,
-  Ryan~A. Pak, Yuwen Chen, Alexander~P. Fields, Chong~Y. Park, Jacob~E. Corn,
+  Ryan~A. Pak, Yuwen Chen, Alexander~P. Fields, Chong~Yon Park, Jacob~E. Corn,
   Martin Kampmann, and Jonathan~S. Weissman.
 \newblock Compact and highly active next-generation libraries for
   {CRISPR}-mediated gene repression and activation.
@@ -79,14 +113,26 @@ Harold Hotelling.
 
 \bibitem[Huh et~al.(2024)Huh, Cheung, Wang, and Isola]{huh2024platonic}
 Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola.
-\newblock The {Platonic} representation hypothesis.
+\newblock Position: The {Platonic} representation hypothesis.
 \newblock In \emph{Proceedings of the 41st International Conference on Machine
-  Learning (ICML)}, volume 235 of \emph{PMLR}, 2024.
+  Learning (ICML)}, volume 235 of \emph{PMLR}, pages 20617--20642, 2024.
 
 \bibitem[{IBM Granite Team}(2024)]{granite2024team}
 {IBM Granite Team}.
-\newblock Granite 3.0 language models.
+\newblock Granite 3.0 and 3.1 language models.
 \newblock Technical report, IBM Research, 2024.
+\newblock Checkpoint \texttt{ibm-granite/granite-3.1-2b-instruct}.
+
+\bibitem[Kettenring(1971)]{kettenring1971canonical}
+Jon~R. Kettenring.
+\newblock Canonical analysis of several sets of variables.
+\newblock \emph{Biometrika}, 58\penalty0 (3):\penalty0 433--451, 1971.
+
+\bibitem[Klaeger et~al.(2017)Klaeger, Heinzlmeir, Wilhelm,
+  et~al.]{klaeger2017target}
+Susan Klaeger, Stephanie Heinzlmeir, Mathias Wilhelm, et~al.
+\newblock The target landscape of clinical kinase drugs.
+\newblock \emph{Science}, 358\penalty0 (6367):\penalty0 eaan4368, 2017.
 
 \bibitem[Kriegeskorte et~al.(2008)Kriegeskorte, Mur, and
   Bandettini]{kriegeskorte2008representational}
@@ -107,6 +153,12 @@ Thomas~J. McCabe.
 \newblock \emph{IEEE Transactions on Software Engineering}, SE-2\penalty0
   (4):\penalty0 308--320, 1976.
 
+\bibitem[McNemar(1947)]{mcnemar1947note}
+Quinn McNemar.
+\newblock Note on the sampling error of the difference between correlated
+  proportions or percentages.
+\newblock \emph{Psychometrika}, 12\penalty0 (2):\penalty0 153--157, 1947.
+
 \bibitem[Meadows(2008)]{meadows2008thinking}
 Donella~H. Meadows.
 \newblock \emph{Thinking in Systems: A Primer}.
@@ -115,10 +167,10 @@ Donella~H. Meadows.
 
 \bibitem[Michaud et~al.(2026)Michaud, Ray, Chaudhari, and
   Shai]{michaud2026manifold}
-Eric~J. Michaud, Kyle~J. Ray, Pratik Chaudhari, and Adam Shai.
-\newblock Coordinate-to-forecast representational geometry and conditional
-  nulls in transformers.
-\newblock Technical report, Simplex Research, December 2026.
+Eric~J. Michaud, Kyle~J. Ray, Marmik Chaudhari, and Adam Shai.
+\newblock What does it take to find a feature manifold?
+\newblock \emph{Belief Updates (Simplex Blog)}, December 2026.
+\newblock \url{https://belief-updates.pub/character-counts/}.
 
 \bibitem[Otsuka et~al.(2026)Otsuka, Chijiwa, Okoshi, Fujiki, Takeuchi, and
   Motomura]{otsuka2026slth}
@@ -129,12 +181,14 @@ Hikari Otsuka, Daiki Chijiwa, Yasuyuki Okoshi, Daichi Fujiki, Susumu Takeuchi,
 \newblock In \emph{Proceedings of the AAAI Conference on Artificial
   Intelligence (AAAI-26)}, pages 24639--24647, 2026.
 
-\bibitem[Pan et~al.(2024)Pan, Wang, Neubig, Jaitly, Ji, Suhr, and
+\bibitem[Pan et~al.(2025)Pan, Wang, Neubig, Jaitly, Ji, Suhr, and
   Zhang]{pan2024training}
 Jiayi Pan, Xingyao Wang, Graham Neubig, Navdeep Jaitly, Heng Ji, Alane Suhr,
   and Yizhe Zhang.
 \newblock Training software engineering agents and verifiers with {SWE-Gym}.
-\newblock \emph{arXiv preprint arXiv:2412.21139}, 2024.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning (ICML)}, volume 267 of \emph{PMLR}, 2025.
+\newblock arXiv:2412.21139.
 
 \bibitem[Park et~al.(2024)Park, Choe, and Veitch]{park2024linear}
 Kiho Park, Yo~Joong Choe, and Victor Veitch.
@@ -143,13 +197,15 @@ Kiho Park, Yo~Joong Choe, and Victor Veitch.
 \newblock In \emph{Proceedings of the 41st International Conference on Machine
   Learning (ICML)}, volume 235 of \emph{PMLR}, 2024.
 
-\bibitem[{Qwen Team}(2025)]{qwen2025technical}
-{Qwen Team}.
-\newblock Qwen3 technical report.
-\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+\bibitem[Phipson and Smyth(2010)]{phipson2010permutation}
+Belinda Phipson and Gordon~K. Smyth.
+\newblock Permutation {P}-values should never be zero: Calculating exact
+  {P}-values when permutations are randomly drawn.
+\newblock \emph{Statistical Applications in Genetics and Molecular Biology},
+  9\penalty0 (1):\penalty0 Article 39, 2010.
 
 \bibitem[SantaLucia(1998)]{santalucia1998unified}
-John SantaLucia.
+John SantaLucia, Jr.
 \newblock A unified view of polymer, dumbbell, and oligonucleotide {DNA}
   nearest-neighbor thermodynamics.
 \newblock \emph{Proceedings of the National Academy of Sciences}, 95\penalty0
@@ -168,6 +224,15 @@ Adam Shai, Loren Amdahl-Culleton, Casper~L. Christensen, Henry~R. Bigelow,
 \newblock Transformers learn factored representations.
 \newblock \emph{arXiv preprint arXiv:2602.02385}, 2026.
 
+\bibitem[Szklarczyk et~al.(2023)Szklarczyk, Kirsch, Koutrouli,
+  et~al.]{szklarczyk2023string}
+Damian Szklarczyk, Rebecca Kirsch, Mikaela Koutrouli, et~al.
+\newblock The {STRING} database in 2023: Protein--protein association networks
+  and functional enrichment analyses for any sequenced genome of interest.
+\newblock \emph{Nucleic Acids Research}, 51\penalty0 (D1):\penalty0 D638--D646,
+  2023.
+\newblock STRING v12 experimental protein--protein interaction links.
+
 \bibitem[Tan et~al.(2016)Tan, Niculae, Danescu-Niculescu-Mizil, and
   Lee]{tan2016winning}
 Chenhao Tan, Vlad Niculae, Cristian Danescu-Niculescu-Mizil, and Lillian Lee.
@@ -175,6 +240,13 @@ Chenhao Tan, Vlad Niculae, Cristian Danescu-Niculescu-Mizil, and Lillian Lee.
   good-faith online discussions.
 \newblock In \emph{Proceedings of the 25th International Conference on World
   Wide Web (WWW)}, pages 613--624, 2016.
+
+\bibitem[Tsherniak et~al.(2017)Tsherniak, Vazquez, Montgomery,
+  et~al.]{tsherniak2017depmap}
+Aviad Tsherniak, Francisca Vazquez, Phil~G. Montgomery, et~al.
+\newblock Defining a cancer dependency map.
+\newblock \emph{Cell}, 170\penalty0 (3):\penalty0 564--576, 2017.
+\newblock Broad DepMap Public 24Q4 Chronos dependency dataset.
 
 \bibitem[Tuci et~al.(2026)Tuci, Korkmaz, {\c{S}}im{\c{s}}ekli, and
   Birdal]{tuci2026edge}
@@ -188,17 +260,35 @@ Alexander~Matt Turner, Lisa Thiergart, Gavin Leech, David Udell, Juan~J.
   Vazquez, Ulisse Mini, and Monte MacDiarmid.
 \newblock Activation addition: Steering language models without optimization.
 \newblock \emph{arXiv preprint arXiv:2308.10248}, 2023.
+\newblock arXiv:2308.10248v4 (revised 2024).
+
+\bibitem[Uhl{\'e}n et~al.(2015)Uhl{\'e}n, Fagerberg, Hallstr{\"o}m,
+  et~al.]{uhlen2015proteomics}
+Mathias Uhl{\'e}n, Linn Fagerberg, Bj{\"o}rn~M. Hallstr{\"o}m, et~al.
+\newblock Tissue-based map of the human proteome.
+\newblock \emph{Science}, 347\penalty0 (6220):\penalty0 1260419, 2015.
+\newblock Human Protein Atlas subcellular immunofluorescence and single-cell
+  RNA resources.
 
 \bibitem[Wainberg et~al.(2021)Wainberg, Kamber, Balsubramani, Meyers,
   Sinnott-Armstrong, Hornburg, Jiang, Chan, Jian, Gu, Shcherbina, Dubreuil,
   Spees, Meuleman, Snyder, Bassik, and Kundaje]{wainberg2021covarying}
 Michael Wainberg, Roarke~A. Kamber, Akshay Balsubramani, Robin~M. Meyers, Nasa
   Sinnott-Armstrong, Daniel Hornburg, Lihua Jiang, Joanne Chan, Ruiqi Jian,
-  Mingxin Gu, Anna Shcherbina, Marie~M. Dubreuil, Kaitlyn Spees, Wouter
+  Mingxin Gu, Anna Shcherbina, Michael~M. Dubreuil, Kaitlyn Spees, Wouter
   Meuleman, Michael~P. Snyder, Michael~C. Bassik, and Anshul Kundaje.
 \newblock A genome-wide atlas of co-essential modules assigns function to
   uncharacterized genes.
-\newblock \emph{Nature Genetics}, 53\penalty0 (5):\penalty0 679--689, 2021.
+\newblock \emph{Nature Genetics}, 53\penalty0 (5):\penalty0 638--649, 2021.
+
+\bibitem[Wang et~al.(2026)Wang, Mahmoudieh, Zhou, et~al.]{wang2026cellgemma}
+Eric Wang, Parsa Mahmoudieh, Wei Zhou, et~al.
+\newblock Predicting transcriptional responses to diverse perturbations with
+  {CellGemma}.
+\newblock Technical report, Google DeepMind, Google Research, University of
+  Pennsylvania, and University of Michigan, December 2026.
+\newblock Technical Report; open-weight checkpoint
+  \texttt{google/cellgemma-e4b}.
 
 \bibitem[Wang et~al.(2025)Wang, Li, Song, Xu, Tang, Zhuge, Pan, Song, Li,
   Singh, Tran, Li, Ma, Zheng, Qian, Shao, Muennighoff, Zhang, Hui, Lin,
@@ -213,13 +303,11 @@ Xingyao Wang, Boxuan Li, Yufan Song, Frank~F. Xu, Xiangru Tang, Mingchen Zhuge,
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2025.
 
-\bibitem[Wang et~al.(2026)]{wang2026cellgemma}
-Yujie Wang et~al.
-\newblock Predicting transcriptional responses to diverse perturbations with
-  {CellGemma}.
-\newblock Technical report, Google DeepMind and University of Pennsylvania,
-  2026.
-\newblock Technical Report; model checkpoint \texttt{google/cellgemma-e4b}.
+\bibitem[Yang et~al.(2025)]{qwen2025technical}
+An~Yang et~al.
+\newblock Qwen3 technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+\newblock Checkpoint \texttt{Qwen/Qwen3-4B-Instruct-2507}.
 
 \bibitem[Zou et~al.(2023)Zou, Phan, Chen, Campbell, Guo, Ren, Pan, Yin,
   Mazeika, Dombrowski, Goel, Li, Byun, Wang, Mallen, Basart, Koyejo, Song,

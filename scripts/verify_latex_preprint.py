@@ -18,6 +18,7 @@ import json
 import re
 import shutil
 import sys
+import tarfile
 import time
 import zlib
 from pathlib import Path
@@ -163,6 +164,58 @@ def _count_rendered_abstract_words(abs_path: Path, macros: dict[str, str]) -> in
     return len(abs_txt.split())
 
 
+def _count_rendered_abstract_plain_chars(abs_path: Path, macros: dict[str, str]) -> int:
+    txt = abs_path.read_text(encoding="ascii")
+    txt = re.sub(r"\\begin\{abstract\}|\\end\{abstract\}", "", txt)
+    for k, v in macros.items():
+        txt = re.sub(rf"\\{k}\b", v, txt)
+    txt = re.sub(r"\\(?:code|emph|SO|textbf|mathrm|mathcal)\{([^}]*)\}", r"\1", txt)
+    txt = txt.replace(r"\%", "%").replace(r"\#", "#").replace(r"\,", " ").replace(r"\ ", " ").replace("~", " ")
+    txt = re.sub(r"\s+", " ", txt).strip()
+    return len(txt)
+
+
+def _check_tarball_deidentification(
+    bundle_path: Path,
+    forbidden_terms: tuple[str, ...] = ("casella", "scasella", "sjcasella"),
+) -> dict[str, Any]:
+    """Audit every extracted member of an anonymous source bundle for identifying leaks."""
+    counts = {term: 0 for term in forbidden_terms}
+    members_checked: list[str] = []
+    has_pdfoutput_line1 = False
+    with tarfile.open(bundle_path, "r:gz") as tar:
+        for member in tar.getmembers():
+            if not member.isfile():
+                continue
+            members_checked.append(member.name)
+            fh = tar.extractfile(member)
+            if fh is None:
+                continue
+            raw = fh.read()
+            if member.name == "main.tex":
+                first_line = raw.decode("ascii", errors="ignore").splitlines()[0].strip() if raw else ""
+                has_pdfoutput_line1 = (first_line == "\\pdfoutput=1")
+            if member.name.lower().endswith(".pdf"):
+                # Scan raw bytes + decompressed streams of figure PDFs
+                parts = [raw.decode("latin-1", errors="ignore")]
+                for st in re.findall(rb"stream\r?\n(.*?)\r?\nendstream", raw, flags=re.DOTALL):
+                    try:
+                        parts.append(zlib.decompress(st).decode("latin-1", errors="ignore"))
+                    except Exception:
+                        continue
+                blob = "\n".join(parts).lower()
+            else:
+                blob = raw.decode("latin-1", errors="ignore").lower()
+            for term in forbidden_terms:
+                counts[term] += blob.count(term.lower())
+    return {
+        "deidentified": all(v == 0 for v in counts.values()) and has_pdfoutput_line1,
+        "has_pdfoutput_line1": has_pdfoutput_line1,
+        "leak_counts": counts,
+        "members_checked": members_checked,
+    }
+
+
 def verify_macros_ascii_and_bibtex(root: Path = ROOT) -> dict[str, Any]:
     paper_dir = root / "paper"
     expected_macros = build_paper_assets.compute_metric_macros(root)
@@ -176,9 +229,9 @@ def verify_macros_ascii_and_bibtex(root: Path = ROOT) -> dict[str, Any]:
         if expected_macros[k] != actual_macros[k]
     }
 
-    # Check 100% ASCII across ALL paper/**/*.tex and paper/**/references.bib
+    # Check 100% ASCII across ALL paper/**/*.tex and paper/**/*.bib
     non_ascii_files: dict[str, list[int]] = {}
-    tex_and_bib = sorted(list(paper_dir.rglob("*.tex")) + list(paper_dir.rglob("references.bib")))
+    tex_and_bib = sorted(list(paper_dir.rglob("*.tex")) + list(paper_dir.rglob("*.bib")))
     for fp in tex_and_bib:
         raw = fp.read_bytes()
         bad_lines = [i + 1 for i, ln in enumerate(raw.splitlines()) if not ln.isascii()]
@@ -204,7 +257,8 @@ def verify_macros_ascii_and_bibtex(root: Path = ROOT) -> dict[str, Any]:
         unused_bib = sorted(bib_keys - cited_keys)
         undefined_cites = sorted(cited_keys - bib_keys)
         abs_words = _count_rendered_abstract_words(mdir / "sections" / "00_abstract.tex", actual_macros)
-        ok_ms = (not unused_bib) and (not undefined_cites) and (abs_words <= 250)
+        abs_chars = _count_rendered_abstract_plain_chars(mdir / "sections" / "00_abstract.tex", actual_macros)
+        ok_ms = (not unused_bib) and (not undefined_cites) and (abs_words <= 250) and (abs_chars < 1920)
         if not ok_ms:
             all_ms_ok = False
         per_manuscript[key] = {
@@ -213,6 +267,34 @@ def verify_macros_ascii_and_bibtex(root: Path = ROOT) -> dict[str, Any]:
             "unused_bib_keys": unused_bib,
             "undefined_cite_keys": undefined_cites,
             "abstract_words": abs_words,
+            "abstract_plain_chars": abs_chars,
+        }
+
+    # Verify anonymous bibliography bijection as well when present
+    anon_bib_path = paper_dir / "venue_ml_geometry" / "references_anonymous.bib"
+    if anon_bib_path.is_file():
+        abib_txt = anon_bib_path.read_text(encoding="ascii")
+        abib_keys = set(re.findall(r"@\w+\{([^,\s]+),", abib_txt))
+        acited: set[str] = set()
+        mdir_a = paper_dir / "venue_ml_geometry"
+        for tf in list(mdir_a.glob("*.tex")) + list((mdir_a / "sections").glob("*.tex")):
+            txt = re.sub(r"\\ifanonymous(.*?)\\else(.*?)\\fi", r"\1", tf.read_text(encoding="ascii"), flags=re.DOTALL)
+            for m in re.finditer(r"\\cite[a-zA-Z]*\*?(?:\[[^\]]*\])*\{([^}]+)\}", txt):
+                for ck in m.group(1).split(","):
+                    if ck.strip():
+                        acited.add(ck.strip())
+        a_unused = sorted(abib_keys - acited)
+        a_undef = sorted(acited - abib_keys)
+        a_casella = sorted(k for k in abib_keys if k.lower().startswith("casella"))
+        a_ok = (not a_unused) and (not a_undef) and (not a_casella)
+        if not a_ok:
+            all_ms_ok = False
+        per_manuscript["venue_ml_geometry_anonymous_bib"] = {
+            "passed": a_ok,
+            "bib_entries": len(abib_keys),
+            "unused_bib_keys": a_unused,
+            "undefined_cite_keys": a_undef,
+            "casella_keys": a_casella,
         }
 
     master_ms = per_manuscript["master_monograph"]
@@ -265,7 +347,10 @@ def _extract_pdf_searchable_text(pdf_path: Path) -> str:
     return "\n".join(parts).lower()
 
 
-def _check_pdf_deidentification(pdf_path: Path, forbidden_terms: tuple[str, ...] = ("casella", "scasella")) -> dict[str, Any]:
+def _check_pdf_deidentification(
+    pdf_path: Path,
+    forbidden_terms: tuple[str, ...] = ("casella", "scasella", "sjcasella"),
+) -> dict[str, Any]:
     """Scan raw PDF bytes, UTF-16BE metadata, and decompressed TJ-dekerned streams for author leaks."""
     blob = _extract_pdf_searchable_text(pdf_path)
     counts = {term: blob.count(term.lower()) for term in forbidden_terms}
@@ -426,10 +511,38 @@ def main() -> None:
         bnd = package_arxiv.build_arxiv_bundle(spec["dir"], spec["bundle"], stem=spec["stem"])
         rt = package_arxiv.roundtrip_compile_bundle(spec["bundle"])
         pages_match = rt["pages"] == g4["per_manuscript"][spec["key"]]["pages"]
-        ok = bool(rt["passed"] and pages_match)
+        with tarfile.open(spec["bundle"], "r:gz") as _tf:
+            _first_line = _tf.extractfile("main.tex").read().decode("ascii").splitlines()[0].strip()  # type: ignore[union-attr]
+        pdfoutput_ok = (_first_line == "\\pdfoutput=1")
+        ok = bool(rt["passed"] and pages_match and pdfoutput_ok)
         if not ok:
             g5_all_ok = False
-        g5_per_ms[spec["key"]] = {**rt, "bundle_bytes": bnd["bundle_bytes"], "members": bnd["members"], "pages_match_gate4": pages_match}
+        g5_per_ms[spec["key"]] = {
+            **rt,
+            "bundle_bytes": bnd["bundle_bytes"],
+            "members": bnd["members"],
+            "pages_match_gate4": pages_match,
+            "has_pdfoutput_line1": pdfoutput_ok,
+        }
+
+    # Build & verify genuinely source-scrubbed anonymous_conference_bundle.tar.gz
+    anon_spec = package_arxiv.ANONYMOUS_MANUSCRIPT_SPEC
+    anon_bnd = package_arxiv.build_anonymous_conference_bundle(
+        anon_spec["dir"], anon_spec["bundle"], stem=anon_spec["stem"]
+    )
+    anon_rt = package_arxiv.roundtrip_compile_bundle(anon_spec["bundle"])
+    anon_tar_audit = _check_tarball_deidentification(anon_spec["bundle"])
+    anon_pages_match = anon_rt["pages"] == g4["per_manuscript"][anon_spec["key"]]["pages"]
+    anon_g5_ok = bool(anon_rt["passed"] and anon_pages_match and anon_tar_audit["deidentified"])
+    if not anon_g5_ok:
+        g5_all_ok = False
+    g5_per_ms[anon_spec["key"]] = {
+        **anon_rt,
+        "bundle_bytes": anon_bnd["bundle_bytes"],
+        "members": anon_bnd["members"],
+        "pages_match_gate4": anon_pages_match,
+        "tarball_deidentification": anon_tar_audit,
+    }
 
     # Re-sync docs/papers/*.pdf with freshly verified PDFs via zero-PyTorch static exporter
     import export_static_observatory  # noqa: E402

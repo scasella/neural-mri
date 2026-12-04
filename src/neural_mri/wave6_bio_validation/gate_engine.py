@@ -52,7 +52,21 @@ def _to_float(val: Any) -> float | None:
     s = str(val).strip()
     if not s or s.upper() in ("NA", "NAN", "NONE", "NULL"):
         return None
-    return float(s)
+    out = float(s)
+    return out if math.isfinite(out) else None
+
+
+def _extract_non_null(recs: Sequence[dict[str, Any]], col: str) -> tuple[np.ndarray, int]:
+    """Extract all finite non-None numeric values without falsy-zero coercion."""
+    vals: list[float] = []
+    n_missing = 0
+    for r in recs:
+        v = _to_float(r.get(col))
+        if v is None:
+            n_missing += 1
+        else:
+            vals.append(v)
+    return np.array(vals, dtype=np.float64), n_missing
 
 
 def load_csv_rows(csv_path: Path) -> list[dict[str, str]]:
@@ -164,12 +178,17 @@ def analyze_protocol1_readouts(
     if dmso_key is None:
         raise ValueError("Protocol 1 readouts missing DMSO vehicle arm")
 
-    dmso_mfi = np.array(
-        [max(0.0, float(_to_float(r.get("gpnmb_mfi")) or 0.0) - isotype_bg) for r in by_arm_at2[dmso_key]],
-        dtype=np.float64,
-    )
+    incomplete_reasons: list[str] = []
+
+    dmso_raw, dmso_miss = _extract_non_null(by_arm_at2[dmso_key], "gpnmb_mfi")
+    if dmso_miss > 0 or dmso_raw.size < 2:
+        incomplete_reasons.append("missing_dmso_gpnmb_mfi")
+    if dmso_raw.size == 0:
+        raise ValueError("Protocol 1 DMSO arm has zero valid gpnmb_mfi values")
+    dmso_mfi = np.maximum(0.0, dmso_raw - isotype_bg)
     dmso_mean = float(np.mean(dmso_mfi))
-    assert dmso_mean > 0.0, "DMSO net GPNMB MFI must be positive"
+    if dmso_mean <= 0.0:
+        raise ValueError("DMSO net GPNMB MFI must be positive")
 
     # Identify NVP-BHG712 arms and GS-9973 hazard control arms
     nvp_arms = sorted(k for k in by_arm_at2 if "NVP-BHG712" in k.upper())
@@ -177,80 +196,158 @@ def analyze_protocol1_readouts(
     if not nvp_arms:
         raise ValueError("Protocol 1 readouts missing NVP-BHG712 arms")
 
-    # Pool or pick best (lowest MFI = strongest potential false rescue) GS-9973 arm for strict testing
-    gs_all_mfi = np.concatenate(
-        [
-            np.array(
-                [max(0.0, float(_to_float(r.get("gpnmb_mfi")) or 0.0) - isotype_bg) for r in by_arm_at2[ga]],
-                dtype=np.float64,
-            )
-            for ga in gs_arms
-        ]
-    ) if gs_arms else np.array([], dtype=np.float64)
+    if not any("+" in arm for arm in nvp_arms):
+        incomplete_reasons.append("missing_combination_arm")
+
+    # Pool GS-9973 comparator replicates without falsy-zero coercion
+    gs_parts: list[np.ndarray] = []
+    for ga in gs_arms:
+        ga_raw, ga_miss = _extract_non_null(by_arm_at2[ga], "gpnmb_mfi")
+        if ga_miss > 0:
+            incomplete_reasons.append("missing_gs9973_gpnmb_mfi")
+        if ga_raw.size > 0:
+            gs_parts.append(np.maximum(0.0, ga_raw - isotype_bg))
+    gs_all_mfi = np.concatenate(gs_parts) if gs_parts else np.array([], dtype=np.float64)
+    has_valid_gs = gs_all_mfi.size >= 2
+    if not has_valid_gs:
+        incomplete_reasons.append("missing_gs9973_comparator")
     gs_mean_mfi = float(np.mean(gs_all_mfi)) if gs_all_mfi.size else float("nan")
     gs_pct_drop = float(100.0 * (1.0 - gs_mean_mfi / dmso_mean)) if gs_all_mfi.size else 0.0
 
-    # Tumor cytolysis reference (by tumor line + sensitizer arm)
+    # Tumor cytolysis reference keyed by (cell_system, arm) with replicate completeness
     tumor_rows = [
         r for r in rows if str(r.get("cell_system", "")).strip().upper() in ("B-CPAP", "TPC-1")
     ]
-    tumor_cyto_by_arm: dict[str, list[float]] = {}
+    tumor_cyto_by_cs_arm: dict[tuple[str, str], list[float]] = {}
+    tumor_miss_by_cs_arm: dict[tuple[str, str], int] = {}
     for r in tumor_rows:
+        cs = str(r.get("cell_system", "")).strip().upper()
         arm = str(r.get("arm", "")).strip()
+        if not arm:
+            continue
         cv = _to_float(r.get("tumor_cytolysis_pct"))
-        if arm and cv is not None:
-            tumor_cyto_by_arm.setdefault(arm, []).append(cv)
+        if cv is not None:
+            tumor_cyto_by_cs_arm.setdefault((cs, arm), []).append(cv)
+        else:
+            tumor_miss_by_cs_arm[(cs, arm)] = tumor_miss_by_cs_arm.get((cs, arm), 0) + 1
 
-    def _sensitizer_ref_cyto(arm_name: str) -> float | None:
+    all_tumor_cs = sorted({cs for (cs, _) in set(tumor_cyto_by_cs_arm) | set(tumor_miss_by_cs_arm)})
+
+    def _eval_combo_cyto(arm_name: str) -> tuple[float | None, bool, bool]:
+        """Return (min_rel_pct_across_all_tumor_lines, complete_inputs, passes_ge80)."""
         up = arm_name.upper()
-        for partner in ("BIRINAPANT", "NAVITOCLAX", "A-1331852"):
-            if partner in up and "+" in up:
-                mono_k = next((k for k in tumor_cyto_by_arm if partner in k.upper() and "+" not in k), None)
-                if mono_k:
-                    return float(np.mean(tumor_cyto_by_arm[mono_k]))
-        dmso_t = next((k for k in tumor_cyto_by_arm if k.upper().startswith("DMSO")), None)
-        return float(np.mean(tumor_cyto_by_arm[dmso_t])) if dmso_t else None
+        partner_tag = next((p for p in ("BIRINAPANT", "NAVITOCLAX", "A-1331852") if p in up), None)
+        if partner_tag is None or not all_tumor_cs:
+            return None, False, False
+        rels: list[float] = []
+        for cs in all_tumor_cs:
+            vals = tumor_cyto_by_cs_arm.get((cs, arm_name), [])
+            miss = tumor_miss_by_cs_arm.get((cs, arm_name), 0)
+            if miss > 0 or len(vals) < 2:
+                return None, False, False
+            mono_k = next(
+                (
+                    a for (c2, a) in tumor_cyto_by_cs_arm
+                    if c2 == cs and partner_tag in a.upper() and "+" not in a
+                ),
+                None,
+            )
+            if mono_k is None:
+                return None, False, False
+            ref_vals = tumor_cyto_by_cs_arm.get((cs, mono_k), [])
+            ref_miss = tumor_miss_by_cs_arm.get((cs, mono_k), 0)
+            if ref_miss > 0 or len(ref_vals) < 2:
+                return None, False, False
+            ref_mu = float(np.mean(ref_vals))
+            if ref_mu <= 0.0:
+                return None, False, False
+            rels.append(float(100.0 * float(np.mean(vals)) / ref_mu))
+        min_rel = float(min(rels))
+        return min_rel, True, bool(min_rel >= 80.0)
+
+    def _eval_mono_cyto(arm_name: str) -> tuple[float | None, bool]:
+        """Optional monotherapy tumor cytolysis check when tumor rows are supplied for arm."""
+        matching_cs = sorted({cs for (cs, a) in set(tumor_cyto_by_cs_arm) | set(tumor_miss_by_cs_arm) if a == arm_name})
+        if not matching_cs:
+            return None, True
+        rels: list[float] = []
+        for cs in matching_cs:
+            vals = tumor_cyto_by_cs_arm.get((cs, arm_name), [])
+            miss = tumor_miss_by_cs_arm.get((cs, arm_name), 0)
+            if miss > 0 or len(vals) < 2:
+                return None, False
+            dmso_k = next((a for (c2, a) in tumor_cyto_by_cs_arm if c2 == cs and a.upper().startswith("DMSO")), None)
+            if dmso_k is not None and len(tumor_cyto_by_cs_arm[(cs, dmso_k)]) >= 2 and tumor_miss_by_cs_arm.get((cs, dmso_k), 0) == 0:
+                ref_mu = float(np.mean(tumor_cyto_by_cs_arm[(cs, dmso_k)]))
+                rels.append(float(100.0 * float(np.mean(vals)) / ref_mu) if ref_mu > 0.0 else 0.0)
+            else:
+                rels.append(float(np.mean(vals)))
+        min_rel = float(min(rels))
+        return min_rel, bool(min_rel >= 80.0)
 
     # Raw Welch p-values across all NVP arms (vs DMSO and vs GS-9973)
     raw_p_dmso: list[float] = []
     raw_p_gs: list[float] = []
     arm_data: dict[str, dict[str, Any]] = {}
+    arm_completeness: dict[str, dict[str, bool]] = {}
 
     for arm in nvp_arms:
         recs = by_arm_at2[arm]
-        mfi = np.array([max(0.0, float(_to_float(r.get("gpnmb_mfi")) or 0.0) - isotype_bg) for r in recs], dtype=np.float64)
-        viab = np.array([float(_to_float(r.get("viability_pct")) or 100.0) for r in recs], dtype=np.float64)
-        sftpc = np.array([float(_to_float(r.get("sftpc_log2fc")) or 0.0) for r in recs], dtype=np.float64)
-        lamp3 = np.array([float(_to_float(r.get("lamp3_log2fc")) or 0.0) for r in recs], dtype=np.float64)
+        mfi_raw, miss_mfi = _extract_non_null(recs, "gpnmb_mfi")
+        viab, miss_viab = _extract_non_null(recs, "viability_pct")
+        sftpc, miss_sftpc = _extract_non_null(recs, "sftpc_log2fc")
+        lamp3, miss_lamp3 = _extract_non_null(recs, "lamp3_log2fc")
 
-        p_dmso = _welch_p(mfi, dmso_mfi, alternative="less")
-        p_gs = _welch_p(mfi, gs_all_mfi, alternative="less") if gs_all_mfi.size >= 2 else 0.0
+        mfi_ok = (miss_mfi == 0 and mfi_raw.size >= 2)
+        viab_ok = (miss_viab == 0 and viab.size == len(recs) and viab.size > 0)
+        sftpc_ok = (miss_sftpc == 0 and sftpc.size == len(recs) and sftpc.size > 0)
+        lamp3_ok = (miss_lamp3 == 0 and lamp3.size == len(recs) and lamp3.size > 0)
+
+        if not mfi_ok:
+            incomplete_reasons.append("missing_nvp_gpnmb_mfi")
+        if not viab_ok:
+            incomplete_reasons.append("missing_at2_viability")
+        if not sftpc_ok:
+            incomplete_reasons.append("missing_at2_sftpc_log2fc")
+        if not lamp3_ok:
+            incomplete_reasons.append("missing_at2_lamp3_log2fc")
+
+        mfi = np.maximum(0.0, mfi_raw - isotype_bg)
+        p_dmso = _welch_p(mfi, dmso_mfi, alternative="less") if (mfi.size >= 2 and dmso_mfi.size >= 2) else 1.0
+        p_gs = _welch_p(mfi, gs_all_mfi, alternative="less") if (mfi.size >= 2 and has_valid_gs) else 1.0
         raw_p_dmso.append(p_dmso)
         raw_p_gs.append(p_gs)
 
-        pct_drop = float(100.0 * (1.0 - float(np.mean(mfi)) / dmso_mean))
-        cyto_vals = tumor_cyto_by_arm.get(arm, [])
-        ref_cyto = _sensitizer_ref_cyto(arm)
-        if cyto_vals and ref_cyto and ref_cyto > 0.0:
-            cyto_rel_pct = float(100.0 * float(np.mean(cyto_vals)) / ref_cyto)
-            cyto_pass = cyto_rel_pct >= 80.0
-        elif cyto_vals:
-            cyto_rel_pct = float(np.mean(cyto_vals))
-            cyto_pass = cyto_rel_pct >= 80.0
-        else:
-            cyto_rel_pct = None
-            cyto_pass = True  # Tumor co-culture optional when only AT2 plate is supplied
+        mean_mfi = float(np.mean(mfi)) if mfi.size > 0 else None
+        pct_drop = float(100.0 * (1.0 - mean_mfi / dmso_mean)) if mean_mfi is not None else None
+        mean_viab = float(np.mean(viab)) if viab.size > 0 else None
+        mean_sftpc = float(np.mean(sftpc)) if sftpc.size > 0 else None
+        mean_lamp3 = float(np.mean(lamp3)) if lamp3.size > 0 else None
 
+        is_combo = "+" in arm
+        if is_combo:
+            cyto_rel_pct, combo_cyto_complete, cyto_pass = _eval_combo_cyto(arm)
+            if not combo_cyto_complete:
+                incomplete_reasons.append("missing_combo_tumor_cytolysis")
+        else:
+            cyto_rel_pct, cyto_pass = _eval_mono_cyto(arm)
+
+        arm_completeness[arm] = {
+            "mfi_ok": mfi_ok,
+            "viab_ok": viab_ok,
+            "sftpc_ok": sftpc_ok,
+            "lamp3_ok": lamp3_ok,
+        }
         arm_data[arm] = {
             "arm": arm,
-            "is_combo": "+" in arm,
+            "is_combo": is_combo,
             "n_replicates": int(len(recs)),
-            "mean_net_gpnmb_mfi": _r4(float(np.mean(mfi))),
+            "mean_net_gpnmb_mfi": _r4(mean_mfi) if mean_mfi is not None else None,
             "sd_net_gpnmb_mfi": _r4(float(np.std(mfi, ddof=1))) if len(mfi) > 1 else 0.0,
-            "at2_mfi_reduction_pct": _r4(pct_drop),
-            "mean_viability_pct": _r4(float(np.mean(viab))),
-            "mean_sftpc_log2fc": _r4(float(np.mean(sftpc))),
-            "mean_lamp3_log2fc": _r4(float(np.mean(lamp3))),
+            "at2_mfi_reduction_pct": _r4(pct_drop) if pct_drop is not None else None,
+            "mean_viability_pct": _r4(mean_viab) if mean_viab is not None else None,
+            "mean_sftpc_log2fc": _r4(mean_sftpc) if mean_sftpc is not None else None,
+            "mean_lamp3_log2fc": _r4(mean_lamp3) if mean_lamp3 is not None else None,
             "tumor_cytolysis_rel_pct": _r4(cyto_rel_pct) if cyto_rel_pct is not None else None,
             "p_raw_vs_dmso": float(f"{p_dmso:.6e}"),
             "p_raw_vs_gs9973": float(f"{p_gs:.6e}"),
@@ -267,18 +364,41 @@ def analyze_protocol1_readouts(
 
     for arm, p_hs_d, p_hs_g in zip(nvp_arms, adj_p_dmso, adj_p_gs):
         d = arm_data[arm]
+        comp = arm_completeness[arm]
         d["p_holm_sidak_vs_dmso"] = float(f"{p_hs_d:.6e}")
         d["p_holm_sidak_vs_gs9973"] = float(f"{p_hs_g:.6e}")
 
-        g_drop = d["at2_mfi_reduction_pct"] >= 30.0 and p_hs_d < 0.01
-        g_viab = d["mean_viability_pct"] >= 85.0
-        g_lin = abs(d["mean_sftpc_log2fc"]) < 0.5 and abs(d["mean_lamp3_log2fc"]) < 0.5
-        g_gs = (not gs_arms) or (d["mean_net_gpnmb_mfi"] < gs_mean_mfi and p_hs_g < 0.01)
+        g_drop = bool(
+            comp["mfi_ok"]
+            and d["at2_mfi_reduction_pct"] is not None
+            and d["at2_mfi_reduction_pct"] >= 30.0
+            and p_hs_d < 0.01
+        )
+        g_viab = bool(
+            comp["viab_ok"]
+            and d["mean_viability_pct"] is not None
+            and d["mean_viability_pct"] >= 85.0
+        )
+        g_lin = bool(
+            comp["sftpc_ok"]
+            and comp["lamp3_ok"]
+            and d["mean_sftpc_log2fc"] is not None
+            and d["mean_lamp3_log2fc"] is not None
+            and abs(d["mean_sftpc_log2fc"]) < 0.5
+            and abs(d["mean_lamp3_log2fc"]) < 0.5
+        )
+        g_gs = bool(
+            has_valid_gs
+            and comp["mfi_ok"]
+            and d["mean_net_gpnmb_mfi"] is not None
+            and d["mean_net_gpnmb_mfi"] < gs_mean_mfi
+            and p_hs_g < 0.01
+        )
         g_all = bool(g_drop and g_viab and g_lin and g_gs and d["gate_tumor_cytolysis_ge80"])
 
-        if d["mean_viability_pct"] < 75.0:
+        if d["mean_viability_pct"] is not None and d["mean_viability_pct"] < 75.0:
             any_viab_fail = True
-        if gs_arms and gs_mean_mfi <= d["mean_net_gpnmb_mfi"]:
+        if has_valid_gs and d["mean_net_gpnmb_mfi"] is not None and gs_mean_mfi <= d["mean_net_gpnmb_mfi"]:
             hazard_inversion_arms.append(arm)
 
         d["gates"] = {
@@ -295,15 +415,23 @@ def analyze_protocol1_readouts(
             else:
                 passing_mono.append(arm)
 
-    max_nvp_drop = max(d["at2_mfi_reduction_pct"] for d in arm_data.values())
-    gs_beats_best_nvp = bool(gs_arms and gs_pct_drop >= max_nvp_drop)
+    valid_drops = [
+        float(d["at2_mfi_reduction_pct"])
+        for d in arm_data.values()
+        if d["at2_mfi_reduction_pct"] is not None
+    ]
+    max_nvp_drop = max(valid_drops) if valid_drops else float("-inf")
+    gs_beats_best_nvp = bool(has_valid_gs and valid_drops and gs_pct_drop >= max_nvp_drop)
+    unique_incomplete = sorted(set(incomplete_reasons))
 
-    if gs_beats_best_nvp or (gs_arms and len(hazard_inversion_arms) == len(nvp_arms)):
+    if gs_beats_best_nvp or (has_valid_gs and len(hazard_inversion_arms) == len(nvp_arms)):
         verdict = "FALSIFIED_GS9973_HAZARD_INVERSION"
-    elif passing_mono and (passing_combo or not any(d["is_combo"] for d in arm_data.values())):
-        verdict = "PASS_PULMONARY_SHIELD_CONFIRMED"
-    elif max_nvp_drop < 15.0 or any_viab_fail:
+    elif any_viab_fail or (valid_drops and max_nvp_drop < 15.0):
         verdict = "FALSIFIED_SHIELD_REJECTED"
+    elif unique_incomplete:
+        verdict = "INCOMPLETE_ASSAY_INPUTS"
+    elif passing_mono and passing_combo:
+        verdict = "PASS_PULMONARY_SHIELD_CONFIRMED"
     else:
         verdict = "INCONCLUSIVE_BORDERLINE"
 
@@ -312,6 +440,7 @@ def analyze_protocol1_readouts(
         "protocol": "1_GPNMB_CART_Pulmonary_Shield",
         "zero_torch_verified": True,
         "verdict": verdict,
+        "incomplete_reasons": unique_incomplete,
         "isotype_background_mfi": _r4(isotype_bg),
         "dmso_mean_net_mfi": _r4(dmso_mean),
         "gs9973_arms": gs_arms,
@@ -391,49 +520,65 @@ def analyze_protocol2a_readouts(
         recs = by_sg[sg]
         g = sg_to_gene[sg]
         by_gene_sgs.setdefault(g, []).append(sg)
-        kd_vals = _extract_col(recs, "kd_efficiency_pct")
+        kd_vals, kd_miss = _extract_non_null(recs, "kd_efficiency_pct")
+        kd_complete = (kd_miss == 0 and kd_vals.size == len(recs) and kd_vals.size > 0)
         kd_mean = float(np.mean(kd_vals)) if kd_vals.size else 0.0
+        kd_pass = bool(kd_complete and kd_mean >= 70.0)
 
-        def _drop_pct(col: str) -> float:
-            arr = _extract_col(recs, col)
+        def _drop_pct(col: str) -> tuple[float | None, bool]:
+            arr, miss = _extract_non_null(recs, col)
             mu0 = nt_means[col]
-            if arr.size == 0 or not math.isfinite(mu0) or abs(mu0) < 1e-12:
-                return 0.0
-            return float(100.0 * (1.0 - float(np.mean(arr)) / mu0))
+            if miss > 0 or arr.size < 2 or not math.isfinite(mu0) or abs(mu0) < 1e-12:
+                return None, False
+            return float(100.0 * (1.0 - float(np.mean(arr)) / mu0)), True
 
-        basal_drop = _drop_pct("basal_ocr")
-        atp_drop = _drop_pct("atp_linked_ocr")
-        gal_drop = _drop_pct("gal_glu_fitness_ratio")
-        tmre_drop = _drop_pct("tmre_mfi")
+        basal_drop, basal_ok = _drop_pct("basal_ocr")
+        atp_drop, atp_ok = _drop_pct("atp_linked_ocr")
+        gal_drop, gal_ok = _drop_pct("gal_glu_fitness_ratio")
+        tmre_drop, tmre_ok = _drop_pct("tmre_mfi")
 
         p_basal = dunnett_less["basal_ocr"].get(sg, 1.0)
         p_atp = dunnett_less["atp_linked_ocr"].get(sg, 1.0)
         p_gal = dunnett_less["gal_glu_fitness_ratio"].get(sg, 1.0)
         p_tmre = dunnett_less["tmre_mfi"].get(sg, 1.0)
 
-        ocr_pass = (basal_drop >= 20.0 and p_basal < 0.01) or (atp_drop >= 20.0 and p_atp < 0.01)
-        gal_pass = gal_drop >= 25.0 and p_gal < 0.01
-        max_abs_shift = max(abs(basal_drop), abs(atp_drop), abs(gal_drop), abs(tmre_drop))
+        ocr_pass = (basal_ok and basal_drop is not None and basal_drop >= 20.0 and p_basal < 0.01) or (
+            atp_ok and atp_drop is not None and atp_drop >= 20.0 and p_atp < 0.01
+        )
+        gal_pass = bool(gal_ok and gal_drop is not None and gal_drop >= 25.0 and p_gal < 0.01)
+        primary_measured = bool(basal_ok and atp_ok and gal_ok)
+        all_offpathway_measured = bool(basal_ok and atp_ok and gal_ok)
+        measured_drops = [
+            abs(v) for v in (basal_drop, atp_drop, gal_drop, tmre_drop) if v is not None
+        ]
+        max_abs_shift = max(measured_drops) if measured_drops else None
 
         sg_results[sg] = {
             "sgrna_id": sg,
             "gene": g,
             "role": sg_to_role[sg],
             "n_replicates": int(len(recs)),
-            "kd_efficiency_pct": _r4(kd_mean),
-            "kd_pass_ge70": bool(kd_mean >= 70.0),
-            "basal_ocr_drop_pct": _r4(basal_drop),
-            "atp_ocr_drop_pct": _r4(atp_drop),
-            "gal_glu_drop_pct": _r4(gal_drop),
-            "tmre_drop_pct": _r4(tmre_drop),
+            "kd_efficiency_pct": _r4(kd_mean) if kd_vals.size else None,
+            "kd_pass_ge70": kd_pass,
+            "has_measured_outcomes": primary_measured,
+            "basal_ocr_drop_pct": _r4(basal_drop) if basal_drop is not None else None,
+            "atp_ocr_drop_pct": _r4(atp_drop) if atp_drop is not None else None,
+            "gal_glu_drop_pct": _r4(gal_drop) if gal_drop is not None else None,
+            "tmre_drop_pct": _r4(tmre_drop) if tmre_drop is not None else None,
             "dunnett_p_basal_ocr": float(f"{p_basal:.6e}"),
             "dunnett_p_atp_ocr": float(f"{p_atp:.6e}"),
             "dunnett_p_gal_glu": float(f"{p_gal:.6e}"),
             "dunnett_p_tmre": float(f"{p_tmre:.6e}"),
-            "guide_passes_oxphos_gate": bool(kd_mean >= 70.0 and (ocr_pass or gal_pass)),
-            "guide_max_abs_shift_pct": _r4(max_abs_shift),
+            "guide_passes_oxphos_gate": bool(kd_pass and (ocr_pass or gal_pass)),
+            "guide_max_abs_shift_pct": _r4(max_abs_shift) if max_abs_shift is not None else None,
             "guide_within_10pct_offpathway": bool(
-                abs(basal_drop) <= 10.0 and abs(atp_drop) <= 10.0 and abs(gal_drop) <= 10.0
+                all_offpathway_measured
+                and basal_drop is not None
+                and atp_drop is not None
+                and gal_drop is not None
+                and abs(basal_drop) <= 10.0
+                and abs(atp_drop) <= 10.0
+                and abs(gal_drop) <= 10.0
             ),
         }
 
@@ -449,16 +594,21 @@ def analyze_protocol2a_readouts(
         role = g_rows[0]["role"]
         n_kd_ok = sum(1 for r in g_rows if r["kd_pass_ge70"])
         n_pass = sum(1 for r in g_rows if r["guide_passes_oxphos_gate"])
-        max_shift_any = max(r["guide_max_abs_shift_pct"] for r in g_rows)
+        valid_shifts = [r["guide_max_abs_shift_pct"] for r in g_rows if r["guide_max_abs_shift_pct"] is not None]
+        max_shift_any = max(valid_shifts) if len(valid_shifts) == len(g_rows) else None
         all_kd_ok = len(g_rows) >= 2 and n_kd_ok == len(g_rows)
+        all_meas_ok = len(g_rows) >= 2 and all(r["has_measured_outcomes"] for r in g_rows)
 
         if role == "off_pathway_ctrl" or g == "TMEM140":
             within10 = all(r["guide_within_10pct_offpathway"] for r in g_rows)
-            off_pathway_ok = off_pathway_ok and within10
+            off_this_ok = bool(all_kd_ok and within10)
+            off_pathway_ok = off_pathway_ok and off_this_ok
             off_pathway_genes.append(g)
-            verdict = "PASS_OFF_PATHWAY_SPECIFICITY" if (all_kd_ok and within10) else "QC_FAIL_OFF_PATHWAY_DRIFT"
+            verdict = "PASS_OFF_PATHWAY_SPECIFICITY" if off_this_ok else "QC_FAIL_OFF_PATHWAY_DRIFT"
         elif not all_kd_ok:
             verdict = "QC_FAIL_INSUFFICIENT_KNOCKDOWN"
+        elif not all_meas_ok or max_shift_any is None:
+            verdict = "QC_FAIL_MISSING_OUTCOME_MEASUREMENTS"
         elif n_pass == len(g_rows):
             verdict = "CONFIRMED_OXPHOS_HIT"
         elif max_shift_any < 15.0:
@@ -472,7 +622,7 @@ def analyze_protocol2a_readouts(
             "n_sgrnas": len(g_rows),
             "n_kd_ge70": n_kd_ok,
             "n_sgrnas_passing_gate": n_pass,
-            "max_abs_shift_pct": _r4(max_shift_any),
+            "max_abs_shift_pct": _r4(max_shift_any) if max_shift_any is not None else None,
             "verdict": verdict,
             "guides": g_rows,
         }
@@ -480,8 +630,12 @@ def analyze_protocol2a_readouts(
         if role == "positive_ctrl":
             pos_ctrl_results.append(rec)
 
-    pos_ctrl_pass = bool(all(r["verdict"] == "CONFIRMED_OXPHOS_HIT" for r in pos_ctrl_results)) if pos_ctrl_results else True
-    nom_verdicts = [r for r in gene_verdicts if r["role"] == "dark_nomination"]
+    pos_ctrl_pass = bool(len(pos_ctrl_results) >= 1 and all(r["verdict"] == "CONFIRMED_OXPHOS_HIT" for r in pos_ctrl_results))
+    if len(off_pathway_genes) == 0:
+        off_pathway_ok = False
+    nom_verdicts = [
+        r for r in gene_verdicts if r["role"] in ("dark_nomination", "dark_boundary_spotlight")
+    ]
     n_confirmed = sum(1 for r in nom_verdicts if r["verdict"] == "CONFIRMED_OXPHOS_HIT")
     n_falsified = sum(1 for r in nom_verdicts if r["verdict"] == "FALSIFIED_MANIFOLD_FALSE_POSITIVE")
 
@@ -538,6 +692,7 @@ def analyze_protocol2b_readouts(
     sg_to_gene: dict[str, str] = {}
     sg_to_role: dict[str, str] = {}
     sg_kd_vals: dict[str, list[float]] = {}
+    sg_kd_missing: dict[str, int] = {}
 
     for cond in conditions:
         c_rows = [r for r in rows if str(r.get("condition", "Basal")).strip() == cond]
@@ -561,19 +716,28 @@ def analyze_protocol2b_readouts(
             kv = _to_float(r.get("kd_efficiency_pct"))
             if kv is not None:
                 sg_kd_vals.setdefault(sg, []).append(kv)
+            else:
+                sg_kd_missing[sg] = sg_kd_missing.get(sg, 0) + 1
 
         for metric in ("lysotracker_mfi", "lc3_flux_ratio"):
             ctrl_v = np.array([v for v in (_to_float(r.get(metric)) for r in nt_c) if v is not None], dtype=np.float64)
             if ctrl_v.size < 2:
                 continue
             ctrl_mu = float(np.mean(ctrl_v))
-            gmap = {
-                sg: np.array([v for v in (_to_float(r.get(metric)) for r in recs) if v is not None], dtype=np.float64)
-                for sg, recs in by_sg_c.items()
-            }
-            p_two = _run_dunnett_map(ctrl_v, {k: v for k, v in gmap.items() if v.size >= 2}, alternative="two-sided", seed=seed)
+            gmap: dict[str, np.ndarray] = {}
+            gmiss: dict[str, int] = {}
+            for sg, recs in by_sg_c.items():
+                vals_m, miss_m = _extract_non_null(recs, metric)
+                gmap[sg] = vals_m
+                gmiss[sg] = miss_m
+            p_two = _run_dunnett_map(
+                ctrl_v,
+                {k: v for k, v in gmap.items() if v.size >= 2 and gmiss.get(k, 0) == 0},
+                alternative="two-sided",
+                seed=seed,
+            )
             for sg, arr in gmap.items():
-                if arr.size == 0 or abs(ctrl_mu) < 1e-12:
+                if arr.size < 2 or gmiss.get(sg, 0) > 0 or abs(ctrl_mu) < 1e-12:
                     continue
                 pct_shift = float(100.0 * (float(np.mean(arr)) - ctrl_mu) / ctrl_mu)
                 sg_cond_stats.setdefault(sg, {})[f"{cond}:{metric}"] = {
@@ -585,12 +749,18 @@ def analyze_protocol2b_readouts(
                     "passes_ge25_p001": bool(abs(pct_shift) >= 25.0 and p_two.get(sg, 1.0) < 0.01),
                 }
 
+    basal_conds = [c for c in conditions if "BASAL" in c.upper()]
+    flux_conds = [c for c in conditions if any(t in c.upper() for t in ("BAFILOMYCIN", "TORIN"))]
+
     by_gene_sgs: dict[str, list[str]] = {}
     sg_results: dict[str, dict[str, Any]] = {}
     for sg in sorted(sg_to_gene):
         g = sg_to_gene[sg]
         by_gene_sgs.setdefault(g, []).append(sg)
-        kd_m = float(np.mean(sg_kd_vals.get(sg, [0.0])))
+        kd_list = sg_kd_vals.get(sg, [])
+        kd_complete = (len(kd_list) > 0 and sg_kd_missing.get(sg, 0) == 0)
+        kd_m = float(np.mean(kd_list)) if kd_list else 0.0
+        kd_pass = bool(kd_complete and kd_m >= 70.0)
         cstats = sg_cond_stats.get(sg, {})
         # Primary pass: Basal lysotracker OR Bafilomycin/Torin LC3-II flux >= 25% at Dunnett p < 0.01
         primary_hits = [
@@ -602,16 +772,20 @@ def analyze_protocol2b_readouts(
                 or len(conditions) == 1
             )
         ]
-        max_abs = max((v["abs_pct_shift"] for v in cstats.values()), default=0.0)
+        basal_ok_2b = bool(basal_conds) and all(f"{c}:lysotracker_mfi" in cstats for c in basal_conds)
+        flux_ok_2b = bool(flux_conds) and all(f"{c}:lc3_flux_ratio" in cstats for c in flux_conds)
+        has_outcomes = bool(len(cstats) > 0 and basal_ok_2b and flux_ok_2b)
+        max_abs = max((v["abs_pct_shift"] for v in cstats.values())) if has_outcomes else None
         sg_results[sg] = {
             "sgrna_id": sg,
             "gene": g,
             "role": sg_to_role[sg],
-            "kd_efficiency_pct": _r4(kd_m),
-            "kd_pass_ge70": bool(kd_m >= 70.0),
+            "kd_efficiency_pct": _r4(kd_m) if kd_list else None,
+            "kd_pass_ge70": kd_pass,
+            "has_measured_outcomes": has_outcomes,
             "primary_passing_readouts": primary_hits,
-            "guide_passes_lyso_gate": bool(kd_m >= 70.0 and len(primary_hits) > 0),
-            "guide_max_abs_shift_pct": _r4(max_abs),
+            "guide_passes_lyso_gate": bool(kd_pass and len(primary_hits) > 0),
+            "guide_max_abs_shift_pct": _r4(max_abs) if max_abs is not None else None,
             "condition_metrics": cstats,
         }
 
@@ -622,12 +796,28 @@ def analyze_protocol2b_readouts(
         role = g_rows[0]["role"]
         n_kd = sum(1 for r in g_rows if r["kd_pass_ge70"])
         n_pass = sum(1 for r in g_rows if r["guide_passes_lyso_gate"])
-        max_shift = max(r["guide_max_abs_shift_pct"] for r in g_rows)
+        valid_shifts_2b = [r["guide_max_abs_shift_pct"] for r in g_rows if r["guide_max_abs_shift_pct"] is not None]
+        max_shift = max(valid_shifts_2b) if len(valid_shifts_2b) == len(g_rows) else None
         all_kd = len(g_rows) >= 2 and n_kd == len(g_rows)
+        all_meas_2b = len(g_rows) >= 2 and all(r["has_measured_outcomes"] for r in g_rows)
+
+        # Require directional sign concordance on at least one shared primary passing readout
+        concordant_primary: list[str] = []
+        if len(g_rows) >= 2 and n_pass == len(g_rows):
+            shared_keys = set(g_rows[0]["primary_passing_readouts"])
+            for r in g_rows[1:]:
+                shared_keys &= set(r["primary_passing_readouts"])
+            for k in sorted(shared_keys):
+                shifts = [float(r["condition_metrics"][k]["pct_shift_vs_nt"]) for r in g_rows]
+                if all(s > 0.0 for s in shifts) or all(s < 0.0 for s in shifts):
+                    concordant_primary.append(k)
+        directional_concordant = len(concordant_primary) > 0
 
         if not all_kd:
             verdict = "QC_FAIL_INSUFFICIENT_KNOCKDOWN"
-        elif n_pass == len(g_rows):
+        elif not all_meas_2b or max_shift is None:
+            verdict = "QC_FAIL_MISSING_OUTCOME_MEASUREMENTS"
+        elif n_pass == len(g_rows) and directional_concordant:
             verdict = "CONFIRMED_LYSOSOME_AUTOPHAGY_HIT"
         elif max_shift < 15.0:
             verdict = "FALSIFIED_MANIFOLD_FALSE_POSITIVE"
@@ -640,7 +830,9 @@ def analyze_protocol2b_readouts(
             "n_sgrnas": len(g_rows),
             "n_kd_ge70": n_kd,
             "n_sgrnas_passing_gate": n_pass,
-            "max_abs_shift_pct": _r4(max_shift),
+            "directional_concordant": directional_concordant,
+            "concordant_primary_readouts": concordant_primary,
+            "max_abs_shift_pct": _r4(max_shift) if max_shift is not None else None,
             "verdict": verdict,
             "guides": g_rows,
         }
@@ -648,8 +840,8 @@ def analyze_protocol2b_readouts(
         if role == "positive_ctrl":
             pos_ctrls.append(rec)
 
-    pos_ok = bool(all(r["verdict"] == "CONFIRMED_LYSOSOME_AUTOPHAGY_HIT" for r in pos_ctrls)) if pos_ctrls else True
-    noms = [r for r in gene_verdicts if r["role"] == "dark_nomination"]
+    pos_ok = bool(len(pos_ctrls) >= 1 and all(r["verdict"] == "CONFIRMED_LYSOSOME_AUTOPHAGY_HIT" for r in pos_ctrls))
+    noms = [r for r in gene_verdicts if r["role"] in ("dark_nomination", "dark_boundary_spotlight")]
     n_conf = sum(1 for r in noms if r["verdict"] == "CONFIRMED_LYSOSOME_AUTOPHAGY_HIT")
     n_fals = sum(1 for r in noms if r["verdict"] == "FALSIFIED_MANIFOLD_FALSE_POSITIVE")
 

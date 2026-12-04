@@ -705,6 +705,7 @@ def compute_metric_macros(root: Path = ROOT) -> dict[str, str]:
             "wFourPlePreRsa": f"{float(b1_ple['adj_rsa_l21_to_l22']):.4f}",
             "wFourPleJumpRsa": f"{float(b1_ple['adj_rsa_l23_to_l24']):.4f}",
             "wFourPleJumpX": f"{float(b1_ple['jump_ratio_l23_24_vs_l21_22']):.2f}",
+            "wFourPleJumpPrevX": f"{float(b1_ple['jump_ratio_l23_24_vs_l22_23']):.2f}",
             "wFourPlePeakLayer": str(int(b1_ple["peak_l0_zsig_realignment_layer"])),
             "wFourPlePeakRsa": f"{float(b1_ple['peak_l0_zsig_realignment_rsa']):.4f}",
             "wFourMhaPeakLayer": str(int(b1_mha["peak_positive_layer"])),
@@ -910,6 +911,18 @@ def compute_metric_macros(root: Path = ROOT) -> dict[str, str]:
         qp6 = w6_b["rt_qpcr_kit"]
         ge6 = w6_b["gate_engine_verification"]
         e_by_g = {e["gene"]: e for e in w6_a["entries"]}
+        tc_unam6 = w6_a["tier_counts_unanimous_16"]
+        tc_spot6 = w6_a["tier_counts_boundary_4"]
+        thy_detail6 = p1_6["thyroid_lines_detail"]
+        n_thy_conc6 = sum(1 for row in thy_detail6 if float(row["BCL2L1"]) < float(row["SYK"]))
+        n_thy_tot6 = len(thy_detail6)
+        from scipy.stats import binomtest as _binomtest
+
+        p_thy_paired6 = float(
+            _binomtest(n_thy_conc6, max(1, n_thy_tot6), p=0.5, alternative="greater").pvalue
+        )
+        mantel_v3_6 = br6["mantel_cellgemma_v3_vs_chronos_gls_trans"]
+        chr_loo6 = br6["depmap_chronos_gls_trans_loo"]
 
         macros.update(
             {
@@ -964,12 +977,24 @@ def compute_metric_macros(root: Path = ROOT) -> dict[str, str]:
                 "wSixMantelVOneR": f"{float(hl6['mantel_v1_chronos_r']):.4f}",
                 "wSixMantelVOneZ": f"{float(hl6['mantel_v1_chronos_z']):+.2f}",
                 "wSixMantelVOneP": _fmt_sci(float(hl6["mantel_v1_chronos_p"]), 2),
+                "wSixMantelNGenes": f"{int(mantel_v3_6['n_genes']):,}",
+                "wSixMantelNPairs": f"{int(mantel_v3_6['n_trans_pairs']):,}",
+                "wSixChronosUniqueRefGenes": f"{int(mantel_v3_6['n_genes']):,}",
+                "wSixChronosRefMemberships": f"{int(chr_loo6['n_evaluated_memberships']):,}",
                 # Prospective 20-Gene Dark-Proteome Audit
                 "wSixTierOneAll": str(int(hl6["n_tier1_all20"])),
                 "wSixTierTwoAll": str(int(hl6["n_tier2_all20"])),
                 "wSixTierThreeAll": str(int(hl6["n_tier3_all20"])),
                 "wSixTierFourAll": str(int(hl6["n_tier4_all20"])),
                 "wSixTierCorrobAll": str(int(hl6["n_tier1_all20"]) + int(hl6["n_tier2_all20"])),
+                "wSixTierCorrobUnam": str(
+                    int(tc_unam6["TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED"])
+                    + int(tc_unam6["TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION"])
+                ),
+                "wSixTierCorrobSpot": str(
+                    int(tc_spot6["TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED"])
+                    + int(tc_spot6["TIER_2_LINEAGE_OR_EXTRINSIC_COEXPRESSION"])
+                ),
                 "wSixTierOneUnam": str(int(hl6["n_tier1_unam16"])),
                 "wSixTierTwoUnam": str(int(hl6["n_tier2_unam16"])),
                 "wSixTierThreeUnam": str(int(hl6["n_tier3_unam16"])),
@@ -997,6 +1022,8 @@ def compute_metric_macros(root: Path = ROOT) -> dict[str, str]:
                 "wSixSykThyMean": f"{float(p1c6['syk_thyroid_mean']):+.3f}",
                 "wSixSykThyEssPct": _fmt_pct(float(p1c6["syk_thyroid_essential_frac"]), 1),
                 "wSixBclVsSykP": _fmt_sci(float(p1c6["bcl2l1_vs_syk_in_thyroid_mwu_p"]), 2),
+                "wSixBclVsSykPairedP": _fmt_sci(p_thy_paired6, 2),
+                "wSixThyConcordantN": str(int(n_thy_conc6)),
                 "wSixEphaThyMean": f"{float(p1c6['epha2_thyroid_mean']):+.3f}",
                 "wSixBircTwoThyMean": f"{float(p1c6['birc2_thyroid_mean']):+.3f}",
                 # Phase 3 Turnkey Bench-Execution Kit
@@ -1025,10 +1052,16 @@ def compute_metric_macros(root: Path = ROOT) -> dict[str, str]:
         w6b_m = _load_json(root, "artifacts/wave6_search_cot/wave6b_master_summary.json") if w6b_mst_p.is_file() else {}
         from neural_mri.wave3_archives import NINETEENTH_MANIFEST, verify_all_19_archives
 
-        arch19 = (
-            verify_all_19_archives(root, full_hash=False)
-            if NINETEENTH_MANIFEST.is_file()
-            else {"manifests_verified": 19, "total_files_verified": 1082}
+        if not NINETEENTH_MANIFEST.is_file():
+            raise FileNotFoundError(f"Missing required Manifest #19 file: {NINETEENTH_MANIFEST}")
+        arch19 = verify_all_19_archives(root, full_hash=False)
+        w6b_pools = _load_json(root, "artifacts/wave6_search_cot/search_cot_pools.json")
+        n_unique_opt_pool_probs = len(
+            {
+                str(p["problem_id"])
+                for p in w6b_pools.get("candidate_pools", [])
+                if p.get("split") == "optima"
+            }
         )
         hl6b = w6b_c["headlines"]
         g5 = w6b_c["part1_conditional_null_gate5"]
@@ -1058,6 +1091,7 @@ def compute_metric_macros(root: Path = ROOT) -> dict[str, str]:
                 "wSixBNOptimaGran": str(int(hl6b["n_optima_granite_pairs"])),
                 "wSixBNPark": str(int(hl6b["n_parkinsons_pairs"])),
                 "wSixBNOptPools": str(int(hl6b["n_optima_pools"])),
+                "wSixBNUniquePoolProbs": str(int(n_unique_opt_pool_probs)),
                 "wSixBSameGenPct": _fmt_pct(float(hl6b["same_generator_fraction"]), 1),
                 "wSixBMeanSteps": f"{float(hl6b['mean_steps_per_trace']):.2f}",
                 "wSixBWcRatio": f"{float(w6b_h['corpus_audit']['main_mean_wc_ratio_pos_over_neg']):.3f}",
@@ -1111,6 +1145,8 @@ def compute_metric_macros(root: Path = ROOT) -> dict[str, str]:
                 "wSixBTopoFiftyParkPct": _fmt_pct(float(hl6b["topo50_park_wr"]), 1),
                 "wSixBTopoFiftyVsTfidfPP": f"{float(pt6b['optima_topo050_vs_tfidf']['lift_pp']):+.1f}",
                 "wSixBTopoFiftyVsTfidfP": f"{float(pt6b['optima_topo050_vs_tfidf']['p_mcnemar_two_sided']):.3f}",
+                "wSixBOptVsTfidfMcNemarP": f"{float(pt6b['optima_topo050_vs_tfidf']['p_mcnemar_two_sided']):.3f}",
+                "wSixBBcVsTfidfMcNemarP": f"{float(pt6b['optima_bc_topo050_vs_tfidf']['p_mcnemar_two_sided']):.3f}",
                 "wSixBTopoFiftyBCVsEndPP": f"{float(pt6b['optima_bc_topo050_vs_endpoint']['lift_pp']):+.1f}",
                 "wSixBTopoFiftyBCVsEndP": f"{float(pt6b['optima_bc_topo050_vs_endpoint']['p_mcnemar_two_sided']):.3f}",
                 "wSixBTopoSevFiveOptPct": _fmt_pct(float(hl6b["topo75_optima_cons_wr"]), 1),
@@ -1131,7 +1167,9 @@ def compute_metric_macros(root: Path = ROOT) -> dict[str, str]:
                 "wSixBTopoFullGtoQPct": _fmt_pct(float(hl6b["topo100_optima_g2q_wr"]), 1),
                 # Part 3 Causal Online Early-Abort & Iso-Compute
                 "wSixBAbortSavePct": f"{float(hl6b['abort50_tokens_saved_pct']):.1f}",
+                "wSixBAbortPFiveSelfSavePct": f"{float(a3a50['P5_Single_Encoder_Self']['tokens_saved_pct']):.1f}",
                 "wSixBAbortPOneSavePct": f"{float(a3a50['P1_Random_Abort']['tokens_saved_pct']):.1f}",
+                "wSixBAbortPOneMajPct": _fmt_pct(float(a3a50["P1_Random_Abort"]["survivor_majority_solve_rate"]), 1),
                 "wSixBAbortPTwoSavePct": f"{float(a3a50['P2_Confidence_Entropy_LogProb_Guard']['tokens_saved_pct']):.1f}",
                 "wSixBAbortPThreeSavePct": f"{float(a3a50['P3_Surface_Length_Repetition_Guard']['tokens_saved_pct']):.1f}",
                 "wSixBAbortPFourSavePct": f"{float(a3a50['P4_Platonic_Prefix_State_Guard']['tokens_saved_pct']):.1f}",
@@ -1171,6 +1209,8 @@ def compute_metric_macros(root: Path = ROOT) -> dict[str, str]:
                 "wSixBIsoGtoQPct": _fmt_pct(float(a3b50["P5_G_to_Q_Zero_Shot_All"]["iso_compute_solve_rate"]), 1),
                 "wSixBIsoPFiveVsPZeroPP": f"{float(apt6b['assay3b_iso_p5_vs_p0_unpruned']['lift_pp']):+.2f}",
                 "wSixBIsoPFiveVsPZeroP": f"{float(apt6b['assay3b_iso_p5_vs_p0_unpruned']['p_wilcoxon_two_sided']):.3f}",
+                "wSixBIsoPvsPZeroWilcP": f"{float(apt6b['assay3b_iso_p5_vs_p0_unpruned']['p_wilcoxon_two_sided']):.3f}",
+                "wSixBIsoPSelfVsPZeroWilcP": f"{float(apt6b['assay3b_iso_p5_self_vs_p0']['p_wilcoxon_two_sided']):.3f}",
             }
         )
 
@@ -2350,19 +2390,38 @@ def build_fig8_pdf(root: Path, out_path: Path) -> None:
     fig, axes = plt.subplots(1, 3, figsize=(12.2, 4.0), gridspec_kw={"wspace": 0.30})
     ax_a, ax_b, ax_c = axes
 
-    # (a) 42x42 PLE Relational Similarity Heatmap (RSA_42)
+    # (a) 42x42 PLE Relational Similarity Heatmap (RSA_42) — 100% crisp vector pcolormesh
     R42 = np.array(ple["rsa_42_matrix"], dtype=np.float64)
-    np.fill_diagonal(R42, 0.30)
-    im = ax_a.imshow(R42, cmap="viridis", vmin=0.0, vmax=0.30, origin="upper", aspect="equal")
-    ax_a.axvline(23.5, color=OI_VERMILION, linestyle="--", lw=1.3)
-    ax_a.axhline(23.5, color=OI_VERMILION, linestyle="--", lw=1.3)
-    ax_a.set_xticks([0, 11, 23, 35, 41])
+    R42_masked = np.ma.masked_where(np.eye(42, dtype=bool), R42)
+    cmap_rsa = plt.get_cmap("viridis").copy()
+    cmap_rsa.set_bad(color="#E2E8F0")
+    im = ax_a.pcolormesh(
+        R42_masked,
+        cmap=cmap_rsa,
+        vmin=0.0,
+        vmax=0.30,
+        edgecolors="none",
+        linewidth=0.0,
+        antialiased=False,
+        rasterized=False,
+    )
+    ax_a.set_aspect("equal")
+    ax_a.invert_yaxis()
+    ax_a.axvline(24.0, color=OI_VERMILION, linestyle="--", lw=1.3)
+    ax_a.axhline(24.0, color=OI_VERMILION, linestyle="--", lw=1.3)
+    ax_a.set_xlim(0.0, 42.0)
+    ax_a.set_ylim(42.0, 0.0)
+    ax_a.set_xticks([0.5, 11.5, 23.5, 35.5, 41.5])
     ax_a.set_xticklabels(["L0", "L11", "L23", "L35", "L41"], fontsize=7.6)
-    ax_a.set_yticks([0, 11, 23, 35, 41])
+    ax_a.set_yticks([0.5, 11.5, 23.5, 35.5, 41.5])
     ax_a.set_yticklabels(["L0", "L11", "L23", "L35", "L41"], fontsize=7.6)
-    ax_a.set_xlabel(f"L23->L24 Jump {ple['jump_ratio_l23_24_vs_l21_22']:.1f}x; L0 Peak L{ple['peak_l0_zsig_realignment_layer']}")
-    ax_a.set_title("(a) 42x42 LEACE-Cleaned PLE RSA", loc="left", pad=8)
+    ax_a.set_xlabel(
+        f"L23->L24: {ple['jump_ratio_l23_24_vs_l21_22']:.1f}x vs L21-22 ({ple['jump_ratio_l23_24_vs_l22_23']:.1f}x prev); L0 Peak L{ple['peak_l0_zsig_realignment_layer']}",
+        fontsize=6.9,
+    )
+    ax_a.set_title("(a) 42x42 PLE RSA [0, 0.30] (diag=1 masked)", loc="left", pad=8)
     cb_ax = fig.colorbar(im, ax=ax_a, fraction=0.044, pad=0.03)
+    cb_ax.solids.set_rasterized(False)
     cb_ax.ax.tick_params(labelsize=6.8)
 
     # (b) 42-Layer MHA W_VO Block-Ising Mantel Curve + Top-K Clifford Null Callout
@@ -2634,8 +2693,8 @@ def build_fig11_pdf(root: Path, out_path: Path) -> None:
         "Ribosome": "Ribos.",
     }
 
-    fig = plt.figure(figsize=(13.6, 5.05))
-    gs = fig.add_gridspec(1, 3, width_ratios=[1.14, 1.42, 1.06], wspace=0.28)
+    fig = plt.figure(figsize=(14.2, 5.55))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.10, 1.56, 1.06], wspace=0.25)
     ax_a = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[0, 1])
     ax_c = fig.add_subplot(gs[0, 2])
@@ -2690,18 +2749,18 @@ def build_fig11_pdf(root: Path, out_path: Path) -> None:
     )
 
     # (b) Prospective Orthogonal Audit Matrix (All 20 Frozen Wave 5 Hypotheses)
-    ax_b.set_xlim(0.0, 10.2)
-    ax_b.set_ylim(-1.3, 21.3)
+    ax_b.set_xlim(0.0, 10.6)
+    ax_b.set_ylim(-1.35, 21.45)
     ax_b.invert_yaxis()
     ax_b.axis("off")
     ax_b.set_title("(b) Prospective Audit: 16 Unanimous + 4 Spotlights*", loc="left", pad=8)
 
-    ax_b.text(0.02, -0.55, "Gene (Hyp.)", fontsize=6.5, fontweight="bold", color="#475569", va="center")
-    ax_b.text(3.65, -0.55, "CG-v2", fontsize=6.4, fontweight="bold", color="#475569", ha="center", va="center")
-    ax_b.text(4.92, -0.55, "CRISPR", fontsize=6.4, fontweight="bold", color="#475569", ha="center", va="center")
-    ax_b.text(6.18, -0.55, "Tx max", fontsize=6.4, fontweight="bold", color="#475569", ha="center", va="center")
-    ax_b.text(8.52, -0.55, "Tier Verdict", fontsize=6.5, fontweight="bold", color="#475569", ha="center", va="center")
-    ax_b.plot([0.0, 10.15], [0.0, 0.0], color="#CBD5E1", lw=0.8)
+    ax_b.text(0.02, -0.58, "Gene (Hyp.)", fontsize=7.2, fontweight="bold", color="#475569", va="center")
+    ax_b.text(4.02, -0.58, "CG-v2", fontsize=7.0, fontweight="bold", color="#475569", ha="center", va="center")
+    ax_b.text(5.26, -0.58, "CRISPR", fontsize=7.0, fontweight="bold", color="#475569", ha="center", va="center")
+    ax_b.text(6.50, -0.58, "Tx max", fontsize=7.0, fontweight="bold", color="#475569", ha="center", va="center")
+    ax_b.text(8.90, -0.58, "Tier Verdict", fontsize=7.2, fontweight="bold", color="#475569", ha="center", va="center")
+    ax_b.plot([0.0, 10.55], [0.0, 0.0], color="#CBD5E1", lw=0.8)
 
     def _tile_colors(zv: float | None) -> tuple[str, str]:
         if zv is None:
@@ -2722,24 +2781,24 @@ def build_fig11_pdf(root: Path, out_path: Path) -> None:
     for idx, e in enumerate(entries):
         y = idx + 0.55
         if idx == 16:
-            ax_b.plot([0.0, 10.15], [idx + 0.04, idx + 0.04], color="#64748B", ls="--", lw=0.75)
+            ax_b.plot([0.0, 10.55], [idx + 0.04, idx + 0.04], color="#64748B", ls="--", lw=0.75)
         g_lbl = e["gene"] + ("" if e["is_unanimous_v2"] else "*")
         hyp_s = pw_short.get(e["nominated_pathway"], e["nominated_pathway"][:6])
-        ax_b.text(0.02, y, f"{g_lbl} ({hyp_s})", fontsize=5.8, fontweight="bold", color="#0F172A", va="center")
+        ax_b.text(0.02, y, f"{g_lbl} ({hyp_s})", fontsize=6.7, fontweight="bold", color="#0F172A", va="center")
 
         cg_z = float(e["cellgemma_v2_geomean_z"])
         cr_z = float(e["chronos_nom_z"]) if e["chronos_trans_measured"] else None
         tx_vals = [float(v) for v in (e.get("expr_nom_z"), e.get("hpa_sc_nom_z")) if v is not None]
         tx_z = max(tx_vals) if tx_vals else None
 
-        for xc, zv in ((3.65, cg_z), (4.92, cr_z), (6.18, tx_z)):
+        for xc, zv in ((4.02, cg_z), (5.26, cr_z), (6.50, tx_z)):
             bg, fg = _tile_colors(zv)
             ax_b.add_patch(mpatches.FancyBboxPatch(
-                (xc - 0.54, y - 0.35), 1.08, 0.70,
+                (xc - 0.53, y - 0.36), 1.06, 0.72,
                 boxstyle="round,pad=0.04", facecolor=bg, edgecolor="none",
             ))
             txt = f"{zv:+.1f}" if zv is not None else "n/a"
-            ax_b.text(xc, y, txt, fontsize=5.7, fontweight="bold", color=fg, ha="center", va="center")
+            ax_b.text(xc, y, txt, fontsize=6.4, fontweight="bold", color=fg, ha="center", va="center")
 
         tier = e["orthogonal_tier"]
         if tier == "TIER_1_GENETIC_OR_PHYSICAL_CONFIRMED":
@@ -2752,17 +2811,17 @@ def build_fig11_pdf(root: Path, out_path: Path) -> None:
         else:
             t_lbl, t_bg, t_fg = "T4 Clean Null", "#F1F5F9", "#475569"
         ax_b.add_patch(mpatches.FancyBboxPatch(
-            (6.98, y - 0.35), 3.12, 0.70,
+            (7.28, y - 0.36), 3.22, 0.72,
             boxstyle="round,pad=0.05", facecolor=t_bg, edgecolor="none",
         ))
-        ax_b.text(8.54, y, t_lbl, fontsize=5.75, fontweight="bold", color=t_fg, ha="center", va="center")
+        ax_b.text(8.89, y, t_lbl, fontsize=6.45, fontweight="bold", color=t_fg, ha="center", va="center")
 
     coh_b = w6_a["cohort_enrichment"]["dark_broad"]
     ax_b.text(
-        5.1, 20.80,
+        5.3, 20.92,
         f"Tiers: {hl['n_tier1_all20']} T1 / {hl['n_tier2_all20']} T2 / {hl['n_tier3_all20']} T3 / {hl['n_tier4_all20']} T4  |  "
-        f"16 Unam vs 659 Broad z={coh_b['unanimous_mean_max_orth_z']:+.2f} vs {coh_b['non_unanimous_mean_max_orth_z']:+.2f} (p={coh_b['mwu_p']:.1e})",
-        fontsize=5.7, color="#334155", ha="center", va="center",
+        f"16 Unam vs 636 Meas. Broad z={coh_b['unanimous_mean_max_orth_z']:+.2f} vs {coh_b['non_unanimous_mean_max_orth_z']:+.2f} (p={coh_b['mwu_p']:.2f})",
+        fontsize=6.2, color="#334155", ha="center", va="center",
     )
 
     # (c) Protocol 1 Thyroid Genetics (DepMap 24Q4) + Turnkey GRCh38 Bench Kit
@@ -2924,9 +2983,9 @@ def build_fig12_pdf(root: Path, out_path: Path) -> None:
 
     ax_b.set_xlim(-1.5, 32.0)
     ax_b.set_ylim(30.0, 68.0)
-    ax_b.set_xlabel("Reasoning Tokens Saved vs. Unpruned (%)")
+    ax_b.set_xlabel("Estimated Prefix Tokens Saved vs. Unpruned (%)")
     ax_b.set_ylabel("Unseen OPTIMA Top-1 Solve Rate (%)")
-    ax_b.set_title(f"(b) Online Early-Abort Pareto ({hl['n_optima_pools']} Pools)", loc="left", pad=8)
+    ax_b.set_title(f"(b) Retrospective Prefix-Replay Pareto ({hl['n_optima_pools']} Pools)", loc="left", pad=8)
     ax_b.legend(loc="lower left", fontsize=5.65, ncol=2, frameon=True, facecolor="white", edgecolor="#CBD5E1", columnspacing=0.8, handlelength=1.8)
 
     # (c) Assay 3B Iso-Compute Solve Rate (B = 2x) + Bilateral Zero-Shot Online Guard AUROC
@@ -2955,8 +3014,8 @@ def build_fig12_pdf(root: Path, out_path: Path) -> None:
     ax_c.invert_yaxis()
     ax_c.set_xlim(0.0, 74.0)
     ax_c.set_ylim(10.05, -0.58)
-    ax_c.set_xlabel("Iso-Compute Solve Rate (%) @ Budget B = 2x")
-    ax_c.set_title("(c) Iso-Compute Control & 0-Shot Guards", loc="left", pad=8)
+    ax_c.set_xlabel("2x Budget-Replay Solve Rate (%)")
+    ax_c.set_title("(c) 2x Budget-Replay & 0-Shot Guards", loc="left", pad=8)
     ax_c.text(
         0.02, 0.015,
         f"S7 Bivector Cons.: r_QG={hl['optima_s7_mean_r']:.3f} (z={hl['optima_s7_z']:+.1f}); OP0 z={hl['optima_op0_z']:+.1f}\n"

@@ -1,13 +1,13 @@
 \section{Formal Proofs}
 \label{app:proofs}
 
-\subsection{Proof of Proposition~\ref{prop:leace_cca} (Exact LEACE Erasure and Symmetrized CCA Invariance)}
+\subsection{Proof of Proposition~\ref{prop:leace_cca} (Orthogonal Cross-Covariance Erasure and Symmetrized CCA Invariance)}
 \label{app:proof_prop1}
 
 \begin{proof}
 We establish both parts directly from linear algebra without distributional assumptions.
 
-\emph{Part 1 (Exact Closed-Form LEACE Covariance Annihilation).}
+\emph{Part 1 (Orthogonal Cross-Covariance Annihilation).}
 Assume without loss of generality that the columns of $X \in \R^{N \times d}$ and $Z \in \R^{N \times q}$ are sample-centered ($\vect{1}_N^\top X = \vect{0}$, $\vect{1}_N^\top Z = \vect{0}$). The empirical cross-covariance matrix is $C_{XZ} = \tfrac{1}{N} X^\top Z \in \R^{d \times q}$ with rank $r \le \min(d, q)$. Computing a thin QR factorization $C_{XZ} = Q_C R_C$ yields $Q_C \in \R^{d \times r}$ with $Q_C^\top Q_C = I_r$ and $C_{XZ} = Q_C R_C$. Under the orthogonal projector $P_\perp = I_d - Q_C Q_C^\top$, the cleaned representations $X^{\mathrm{clean}} = X P_\perp$ remain centered and satisfy
 \begin{align}
   \Cov(X^{\mathrm{clean}}, Z)
@@ -24,17 +24,8 @@ Now consider any linear predictor $\hat{z} = X^{\mathrm{clean}}\vect{\beta}$ tar
 \end{equation}
 so $R^2 = 1 - \norm{z - X^{\mathrm{clean}}\vect{\beta}}_2^2 / \norm{z}_2^2 = -\norm{X^{\mathrm{clean}}\vect{\beta}}_2^2 / \norm{z}_2^2 \le 0$, independently of the conditioning or anisotropy of $\Cov(X)$. Notice that unlike unnormalized ridge subtraction, the thin-QR projector requires no inversion of $\Cov(X)$ and therefore never suffers ill-conditioning blow-up on narrow residual cones \citep{belrose2023leace}.
 
-\emph{Part 2 (Bitwise Label-Swap Invariance of Symmetrized Within-Group CCA).}
-Let $\vect{d}_i^{(A)} = \vect{x}_{i,1}^{(A)} - \vect{x}_{i,2}^{(A)}$ and $\vect{d}_i^{(B)} = \vect{x}_{i,1}^{(B)} - \vect{x}_{i,2}^{(B)}$ for $i = 1, \dots, M$. Stacking both signs gives
-\begin{equation}
-  D^{(A)} = \bigl[\vect{d}_1^{(A)},\, -\vect{d}_1^{(A)},\, \dots,\, \vect{d}_M^{(A)},\, -\vect{d}_M^{(A)}\bigr]^\top \in \R^{2M \times d_A},
-\end{equation}
-and analogously for $D^{(B)}$. Notice first that the column means of $D^{(A)}$ and $D^{(B)}$ are identically $\vect{0}$, because every $\vect{d}_i$ is paired with $-\vect{d}_i$. Next, let $\vect{s} \in \{-1, +1\}^M$ be any arbitrary vector of per-pair label swaps transforming $\vect{d}_i^{(A)} \mapsto s_i \vect{d}_i^{(A)}$ and $\vect{d}_i^{(B)} \mapsto s_i \vect{d}_i^{(B)}$ simultaneously. Because $s_i^2 = 1$ for every $i$, all three second-moment matrices entering regularized CCA \citep{hotelling1936relations} are identically invariant:
-\begin{align}
-  (D^{(A)}_{\vect{s}})^\top D^{(A)}_{\vect{s}} &= 2 \sum_{i=1}^M s_i^2 \vect{d}_i^{(A)} (\vect{d}_i^{(A)})^\top = 2 \sum_{i=1}^M \vect{d}_i^{(A)} (\vect{d}_i^{(A)})^\top, \\
-  (D^{(A)}_{\vect{s}})^\top D^{(B)}_{\vect{s}} &= 2 \sum_{i=1}^M s_i^2 \vect{d}_i^{(A)} (\vect{d}_i^{(B)})^\top = 2 \sum_{i=1}^M \vect{d}_i^{(A)} (\vect{d}_i^{(B)})^\top,
-\end{align}
-and identically for $(D^{(B)}_{\vect{s}})^\top D^{(B)}_{\vect{s}}$. Hence the generalized singular-value decomposition defining the canonical pairs $(\vect{u}_k, \vect{v}_k)$ is identical up to an overall $\pm 1$ sign ambiguity per mode. Fixing the sign of each mode deterministically via a permutation-invariant hash over unordered pair endpoints (e.g., orienting $\vect{u}_k$ against the sum of unordered pair averages $\sum_i (\vect{x}_{i,1}^{(A)} + \vect{x}_{i,2}^{(A)})$) removes the $\pm 1$ sign ambiguity independently of $\vect{s}$, yielding exact $0.00 \times 10^0$ bitwise invariance to arbitrary label swaps.
+\emph{Part 2 (Label-Swap Invariance of Symmetrized Within-Group CCA).}
+Let $\vect{d}_i^{(m)} = \mathrm{canon}_0\bigl(s_i \cdot \tfrac{1}{2}(\vect{x}_{i,1}^{(m)} - \vect{x}_{i,2}^{(m)})\bigr)$ across $M \ge 2$ views, where $s_i \in \{+1,-1\}$ is anchored to the first nonzero entry of view~0 (falling back sequentially to views $1,\dots,M-1$) and $\mathrm{canon}_0$ maps IEEE-754 $-0.0 \mapsto +0.0$. Flipping $(u_i, v_i) \mapsto (v_i, u_i)$ across all views negates every nonzero difference entry identically, inverting $s_i \mapsto -s_i$ and yielding bit-for-bit identical canonical difference arrays $D^{(m)}$ before and after any subset of swaps. For $M=2$ views, \code{fit\_symmetrized\_group\_cca} computes the SVD of the ridge-whitened cross-covariance $W_A^\top \Sigma_{AB} W_B$ on the retained top-$k_m$ PCA subspaces (recovering exact Hotelling CCA on those retained subspaces as $\lambda_m \to 0$, \citealt{hotelling1936relations}); for $M \ge 2$ views, \code{fit\_multiset\_symmetrized\_cca} takes the top-$K$ right singular blocks of $[D^{(1)}W_1,\dots,D^{(M)}W_M]$ to solve regularized \code{MAXVAR} generalized CCA \citep{kettenring1971canonical} (whose $M=2$ case shares the same canonical variates on the retained PCA subspaces as $\lambda_m \to 0$). Under distinct positive singular values on the retained top-$K$ modes, the deterministic view-0 sign anchor (plus canonical per-pair ordering prior to stacking in \code{PlatonicTransferEngine}) fixes every projection identically across any swap mask ($0.00 \times 10^0$ max difference across all tested datasets).
 \end{proof}
 
 \subsection{Proof of Proposition~\ref{prop:bilinear_neutrality} (Bilinear Counter-Torque Placebo Neutrality and Case-Shuffle Collapse)}
@@ -217,14 +208,14 @@ Table~\ref{tab:app_periodic_catalog} summarizes all 8 universal dynamical elemen
   \end{tabularx}
 \end{table}
 
-\section{Hardware Telemetry, Memory Ceilings, and 17-Manifest SHA-256 Audit}
+\section{Hardware Telemetry, Memory Ceilings, and 19-Manifest SHA-256 Audit}
 \label{app:telemetry}
 
-All eleven campaigns ran on a single Apple Silicon M4 Pro MacBook Pro (24\,GiB unified memory, macOS, PyTorch \code{mps}, Python 3.13.11) using frozen \code{bfloat16} checkpoints \code{Qwen3-4B} (commit \code{cdbee75f17c0}), \code{Granite-3.1-2B} (commit \code{bbc2aed595bd}), and \code{google/cellgemma-e4b} (commit \code{6212145e0131} in isolated sidecar \code{.venv\_cellgemma} via \code{CPUPLEEmbeddingProxy}). Table~\ref{tab:app_telemetry} logs measured runtime and peak unified memory across both GPU-harvest and zero-PyTorch discovery phases, alongside all \archSeventeenManifests\ immutable SHA-256 archive manifests (\archSeventeenFiles\ locked files).
+All thirteen campaigns ran on a single Apple Silicon M4 Pro MacBook Pro (24\,GiB unified memory, macOS, PyTorch \code{mps}, Python 3.13.11) using frozen \code{bfloat16} checkpoints \code{Qwen3-4B} (commit \code{cdbee75f17c0}), \code{Granite-3.1-2B} (commit \code{bbc2aed595bd}), and \code{google/cellgemma-e4b} (commit \code{6212145e0131} in isolated sidecar \code{.venv\_cellgemma} via \code{CPUPLEEmbeddingProxy}). Table~\ref{tab:app_telemetry} logs measured runtime and peak unified memory across both GPU-harvest and zero-PyTorch discovery phases, alongside all \archNineteenManifests\ immutable SHA-256 archive manifests (\archNineteenFiles\ local manifest paths; 178 Git-tracked manifest paths comprising 133 JSON summaries plus reagent CSVs, figures, and reports, alongside deterministically regenerable upstream \code{.npz} caches).
 
 \begin{table}[H]
   \centering
-  \caption{\textbf{Hardware telemetry and 17-manifest SHA-256 archive integrity across Studies 1--9 (Waves 1--5).} Zero-PyTorch scientific discovery pipelines reproduce all white-box laws, wild audits, empirical ablations, 42-layer circuits, 3-species elements, wild CoT bivectors, 16-pathway dark-proteome v2, and 240-episode RK4 tournaments in $<25$\,s and $\le 2.5$\,GB RAM with zero GPU requirement.}
+  \caption{\textbf{Hardware telemetry and 19-manifest SHA-256 archive integrity across Studies 1--11 (Waves 1--6).} Zero-PyTorch scientific discovery pipelines reproduce all white-box laws, wild audits, empirical ablations, 42-layer circuits, 3-species elements, wild/search CoT bivectors, 16-pathway dark-proteome v2, DepMap/HPA/STRING validation, GRCh38 reagent kits, and 240-episode RK4 tournaments in $<25$\,s and $\le 2.5$\,GB RAM with zero GPU requirement.}
   \label{tab:app_telemetry}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
@@ -247,8 +238,10 @@ All eleven campaigns ran on a single Apple Silicon M4 Pro MacBook Pro (24\,GiB u
     Study 8 (Wave~4): CoT, 120-Prompt Dark-Proteome \& 3-Species \code{wild\_v2} Harvests & Apple \code{mps} + CPU PLE & 3 isolated runs & 78.2\,MB \code{.npz}\textsuperscript{\ddag} \\
     Study 8 (Wave~4): Unified Offline Discovery Suite (Campaigns A, B, C + 3 SVGs) & \textbf{Zero-PyTorch CPU} & \textbf{\wFourElapsedSec\,s} & \textbf{\wFourPeakRSS} \\
     Study 9 (Wave~5): Wild CoT Rollouts, Signed ODE Triad \& 16-Pathway Dark v2 Suite & \textbf{Zero-PyTorch CPU} & \textbf{\wFiveElapsedSec\,s} & \textbf{\wFivePeakRSS} \\
+    Study 10 (Wave~6A): Orthogonal DepMap/HPA/STRING Audit \& GRCh38 Bench Kit & \textbf{Zero-PyTorch CPU} & \textbf{\wSixElapsedSec\,s} & \textbf{\wSixPeakRSSMB\,MB} \\
+    Study 11 (Wave~6B): 100\% Within-Model Search CoT, Gate~\#5 \& Pool Replay & \textbf{Zero-PyTorch CPU} & \textbf{\wSixBElapsedSec\,s} & \textbf{\wSixBPeakRSSMB\,MB} \\
     \midrule
-    \multicolumn{4}{@{}p{\textwidth}@{}}{\textbf{Immutable Archive Checksums:} \archSeventeenManifests/\archSeventeenManifests\ canonical SHA-256 manifests verified intact (\textbf{\archSeventeenFiles\ locked files}, 0 bytes mutated): {\scriptsize (1--10) Historical Studies~1--5 \code{v1} (982 files: \code{v2\_1} 56, \code{v2\_2} 70, \code{v2\_3} 51, \code{telescope} 59, \code{distill} 24, \code{traj\_distill} 621, \code{belief\_kinematics} 35, \code{platonic} 30, \code{synthesis} 7, \code{system\_atlas\_v1} 29); (11) \code{archive\_system\_atlas\_v1\_1.sha256} (7); (12) \code{archive\_discovery\_probe.sha256} (7); (13) \code{archive\_cellgemma\_wave1.sha256} (7); (14) \code{archive\_wave2\_and\_wild.sha256} (24); (15) \code{archive\_wave3\_and\_wetlab.sha256} (13); (16) \code{archive\_wave4\_discovery.sha256} (16); (17) \code{archive\_wave5\_publication.sha256} (8). \textsuperscript{\dag}Includes MPS pool. \textsuperscript{\ddag}Flat 9.39\,GB MPS alloc via \code{CPUPLEEmbeddingProxy}.}} \\
+    \multicolumn{4}{@{}p{\textwidth}@{}}{\textbf{Immutable Archive Checksums:} \archNineteenManifests/\archNineteenManifests\ canonical SHA-256 manifests verified intact (\textbf{\archNineteenFiles\ locked files}, 0 bytes mutated): {\scriptsize (1--10) Historical Studies~1--5 \code{v1} (982 files: \code{v2\_1} 56, \code{v2\_2} 70, \code{v2\_3} 51, \code{telescope} 59, \code{distill} 24, \code{traj\_distill} 621, \code{belief\_kinematics} 35, \code{platonic} 30, \code{synthesis} 7, \code{system\_atlas\_v1} 29); (11) \code{archive\_system\_atlas\_v1\_1.sha256} (7); (12) \code{archive\_discovery\_probe.sha256} (7); (13) \code{archive\_cellgemma\_wave1.sha256} (7); (14) \code{archive\_wave2\_and\_wild.sha256} (24); (15) \code{archive\_wave3\_and\_wetlab.sha256} (13); (16) \code{archive\_wave4\_discovery.sha256} (16); (17) \code{archive\_wave5\_publication.sha256} (8); (18) \code{archive\_wave6\_bio\_validation.sha256} (12); (19) \code{archive\_wave6\_search\_cot.sha256} (6). \textsuperscript{\dag}Includes MPS pool. \textsuperscript{\ddag}Flat 9.39\,GB MPS alloc via \code{CPUPLEEmbeddingProxy}.}} \\
     \bottomrule
   \end{tabularx}
 \end{table}

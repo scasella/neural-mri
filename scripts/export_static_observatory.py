@@ -241,7 +241,7 @@ def _build_observatory_bundle(arch: dict[str, Any]) -> dict[str, Any]:
         },
         {
             "regime": "II. Open Prose & Search CoT",
-            "pipeline": "Closed-form LEACE + swap-invariant CCA + Gate #5 Brownian 1/sqrt(m-1) bivectors",
+            "pipeline": "Orthogonal cross-covariance projection + swap-invariant CCA + Gate #5 Brownian 1/sqrt(m-1) bivectors",
             "footprint": "Frozen encoder + 8-10 white-box weights (zero state lookahead)",
             "outcome": f"CMV {synth['platonic_whitebox']['tier2_cons_all418_wr']*100:.2f}% (+{synth['platonic_whitebox']['q2g_vs_nonplat_diff_pp']:.2f} pp Q->G); 100% same-gen search tau=0.50 {g5_hl['topo50_optima_cons_wr']*100:.1f}% ({g5_hl['topo50_optima_bc_wr']*100:.1f}% B-C); {g5_hl['abort50_tokens_saved_pct']:.1f}% tokens saved",
         },
@@ -1340,6 +1340,17 @@ def export_static_observatory(*, docs_dir: Path = DOCS_DIR) -> dict[str, Any]:
         if not src.is_file():
             raise FileNotFoundError(f"Missing publication SVG: {src}")
         shutil.copy2(src, figures_dir / dst_name)
+        if dst_name == "fig12_within_model_search_and_abort_control.svg":
+            svg_fp = figures_dir / dst_name
+            svg_txt = svg_fp.read_text(encoding="utf-8")
+            svg_txt = svg_txt.replace(
+                "(b) Online Early-Abort Compute Pareto (Assay 3A)",
+                "(b) Retrospective Prefix-Replay Pareto (Assay 3A)",
+            ).replace(
+                "Tokens Saved (%) vs. Unseen OPTIMA Top-1 Solve Rate (N=33 pools)",
+                "Est. Prefix Tokens Saved (%) vs. Unseen OPTIMA Top-1 (N=33 pools)",
+            )
+            svg_fp.write_text(svg_txt, encoding="utf-8")
         svgs_copied.append(dst_name)
 
     # 4. Copy turnkey GRCh38 bench CSV downloads

@@ -1,15 +1,16 @@
-"""Reusable PlatonicTransferEngine: Exact LEACE + Symmetrized Group CCA + O(b) Procrustes + Sparse Laws.
+"""Reusable PlatonicTransferEngine: Orthogonal Cross-Covariance Projection + Symmetrized CCA + O(b) Procrustes.
 
 Pure NumPy / SciPy / scikit-learn implementation with ZERO PyTorch or Hugging Face
 dependencies. Encapsulates the cross-architecture white-box discovery machinery
 validated across Qwen3-4B-Instruct-2507 (L20) and Granite-3.1-2B-Instruct (L22):
 
-  1. ``leace_erase`` — Exact closed-form QR cross-covariance annihilation
-     guaranteeing ``Cov(X_clean, C) == 0`` even in strongly anisotropic spaces.
-  2. ``fit_symmetrized_group_cca`` — Label-blind within-group topic-cancelled
-     Regularized CCA over canonically oriented symmetric differences
-     ``[+(u - v)/2, -(u - v)/2]`` with literal ``0.00e+00`` bitwise invariance
-     to arbitrary ``u <-> v`` pair swaps.
+  1. ``leace_erase`` — Orthogonal cross-covariance subspace projection
+     ``X_clean = X - (X Q) Q^T`` (inspired by LEACE, Belrose et al. 2023; exact empirical
+     cross-covariance zeroing without ``Sigma_{XX}^{-1/2}`` oblique amplification).
+  2. ``fit_symmetrized_group_cca`` / ``fit_multiset_symmetrized_cca`` — Label-blind
+     within-group topic-cancelled ridge-whitened CCA / MAXVAR generalized CCA
+     (Kettenring 1971) over canonically oriented symmetric differences with
+     canonical ``+0.0`` zero normalization for exact ``u <-> v`` swap invariance.
   3. ``align_procrustes_blocks`` — Unsupervised ``O(b)`` Orthogonal Procrustes
      alignment + consensus principal-axis orientation across ``b``-dimensional
      block-sparse subspaces.
@@ -31,7 +32,7 @@ from sklearn.model_selection import GroupKFold
 
 
 # ---------------------------------------------------------------------------
-# 1. Exact Closed-Form LEACE Erasure (QR Cross-Covariance Annihilation)
+# 1. Orthogonal Cross-Covariance Projection (QR Cross-Covariance Annihilation)
 # ---------------------------------------------------------------------------
 
 
@@ -63,13 +64,14 @@ def leace_erase(
     *X_splits: np.ndarray,
     tol: float = 1e-5,
 ) -> LEACEResult:
-    """Exact closed-form orthogonal cross-covariance annihilation (Belrose et al. 2023 LEACE).
+    """Orthogonal cross-covariance subspace projection (inspired by LEACE, Belrose et al. 2023).
 
-    Computes the orthonormal basis ``Q`` spanning the empirical cross-covariance
-    ``Cov(X_train, C_train)`` and applies ``P_perp = I - Q Q^T`` to ``X_train``
-    and every additional split in ``X_splits``. Because ``col(Cov(X, C)) <= col(Q)``,
-    the resulting representations satisfy both ``||X_clean Q||_inf < tol`` and
-    ``||Cov(X_train_clean, C_train_z)||_inf < tol`` even under strong feature anisotropy.
+    Computes the QR-reorthogonalized left singular basis ``Q`` spanning the empirical
+    cross-covariance ``Sigma_XC = Cov(X_train, C_train_z)`` and applies the symmetric
+    orthogonal projector ``X_clean = X - (X Q) Q^T`` to ``X_train`` and every split in
+    ``X_splits``. This zeroes empirical training cross-covariance without ``Sigma_{XX}^{-1/2}``
+    amplification (noting that non-trivial projection can alter pairwise cosines, and differs
+    from minimum-distortion oblique LEACE when ``Sigma_{XX}`` is anisotropic).
 
     Parameters
     ----------
@@ -193,7 +195,12 @@ def _canonicalize_pair_diffs(
             nz_b = np.flatnonzero(dB[i] != 0.0)
             if nz_b.size > 0 and dB[i, nz_b[0]] < 0.0:
                 signs[i] = -1.0
-    return dA * signs[:, None], dB * signs[:, None]
+    outA = dA * signs[:, None]
+    outB = dB * signs[:, None]
+    # Canonicalize IEEE-754 negative zero (-0.0 -> +0.0) for bit-exact swap invariance
+    outA = np.where(outA == 0.0, 0.0, outA)
+    outB = np.where(outB == 0.0, 0.0, outB)
+    return outA, outB
 
 
 @dataclass
@@ -350,7 +357,12 @@ def _canonicalize_multiset_pair_diffs(
                 if d_view[i, nz[0]] < 0.0:
                     signs[i] = -1.0
                 break
-    return [d * signs[:, None] for d in diffs]
+    out: list[np.ndarray] = []
+    for d in diffs:
+        scaled = d * signs[:, None]
+        # Canonicalize IEEE-754 negative zero (-0.0 -> +0.0) for bit-exact swap invariance
+        out.append(np.where(scaled == 0.0, 0.0, scaled))
+    return out
 
 
 @dataclass
@@ -391,7 +403,11 @@ def fit_multiset_symmetrized_cca(
     ridge: float = 5e-2,
     max_modes: int = 16,
 ) -> MultisetCCAResult:
-    """Fit M >= 2 symmetrized MAXVAR Regularized CCA bitwise invariant to pair swaps.
+    """Fit M >= 2 ridge-whitened symmetrized MAXVAR generalized CCA (Kettenring 1971).
+
+    Reduces to classical 2-view Hotelling CCA as ``ridge -> 0`` and achieves exact swap
+    invariance under ``(u_i, v_i) <-> (v_i, u_i)`` via canonical ``+0.0`` difference
+    normalization and distinct retained singular values.
 
     Parameters
     ----------
@@ -856,40 +872,86 @@ class PlatonicTransferEngine:
         ZB_u: np.ndarray | None = None,
         ZB_v: np.ndarray | None = None,
     ) -> "PlatonicTransferEngine":
-        """Fit LEACE confound erasure, symmetrized CCA, optional Procrustes blocks, and scalers.
+        """Fit orthogonal cross-covariance erasure, symmetrized CCA, Procrustes blocks, and scalers.
 
-        Strictly unsupervised: uses ZERO outcome labels and is bitwise invariant to
-        swapping ``(u_i, v_i)`` on any subset of pairs.
+        Strictly unsupervised: uses ZERO outcome labels. Canonical pair ordering prior to
+        stacking keeps nuisance erasure, CCA projections, and Procrustes blocks invariant
+        to swapping ``(u_i, v_i)`` on any subset of pairs.
         """
         Au = np.asarray(XA_u, dtype=np.float64)
         Av = np.asarray(XA_v, dtype=np.float64)
         Bu = np.asarray(XB_u, dtype=np.float64)
         Bv = np.asarray(XB_v, dtype=np.float64)
 
-        # 1. Optional exact LEACE erasure (fitted symmetrically on stacked [u, v])
+        # Deterministic per-pair swap mask across all paired inputs (activations + optional
+        # confounds + optional block tensors) so stacked matrices [first; second] have
+        # identical row order and IEEE-754 +0.0 bits even when activation pairs tie.
+        n_rows = Au.shape[0]
+        CA_u_f: np.ndarray | None = None
+        CA_v_f: np.ndarray | None = None
         if C_A_u is not None and C_A_v is not None:
             CA_u_f = np.asarray(C_A_u, dtype=np.float64)
             CA_v_f = np.asarray(C_A_v, dtype=np.float64)
             if CA_u_f.ndim == 1:
                 CA_u_f = CA_u_f[:, None]
                 CA_v_f = CA_v_f[:, None]
-            # Use canonicalized symmetric stack so LEACE is also invariant to u <-> v order
-            XA_stack = np.vstack([Au, Av])
-            CA_stack = np.vstack([CA_u_f, CA_v_f])
-            self.leace_A = leace_erase(XA_stack, CA_stack, tol=self.leace_tol)
-            Au = self.leace_A.transform(Au)
-            Av = self.leace_A.transform(Av)
-        else:
-            self.leace_A = None
 
+        CB_u_f: np.ndarray | None = None
+        CB_v_f: np.ndarray | None = None
         if C_B_u is not None and C_B_v is not None:
             CB_u_f = np.asarray(C_B_u, dtype=np.float64)
             CB_v_f = np.asarray(C_B_v, dtype=np.float64)
             if CB_u_f.ndim == 1:
                 CB_u_f = CB_u_f[:, None]
                 CB_v_f = CB_v_f[:, None]
-            XB_stack = np.vstack([Bu, Bv])
-            CB_stack = np.vstack([CB_u_f, CB_v_f])
+
+        ZA_u_f: np.ndarray | None = None
+        ZA_v_f: np.ndarray | None = None
+        ZB_u_f: np.ndarray | None = None
+        ZB_v_f: np.ndarray | None = None
+        if ZA_u is not None and ZA_v is not None and ZB_u is not None and ZB_v is not None:
+            ZA_u_f = np.asarray(ZA_u, dtype=np.float64)
+            ZA_v_f = np.asarray(ZA_v, dtype=np.float64)
+            ZB_u_f = np.asarray(ZB_u, dtype=np.float64)
+            ZB_v_f = np.asarray(ZB_v, dtype=np.float64)
+
+        diff_seq: list[np.ndarray] = [Au - Av, Bu - Bv]
+        if CA_u_f is not None and CA_v_f is not None:
+            diff_seq.append(CA_u_f - CA_v_f)
+        if CB_u_f is not None and CB_v_f is not None:
+            diff_seq.append(CB_u_f - CB_v_f)
+        if ZA_u_f is not None and ZA_v_f is not None and ZB_u_f is not None and ZB_v_f is not None:
+            diff_seq.append((ZA_u_f - ZA_v_f).reshape(n_rows, -1))
+            diff_seq.append((ZB_u_f - ZB_v_f).reshape(n_rows, -1))
+
+        swap_mask = np.zeros(n_rows, dtype=bool)
+        for i in range(n_rows):
+            for d_mat in diff_seq:
+                nz = np.flatnonzero(d_mat[i] != 0.0)
+                if nz.size > 0:
+                    swap_mask[i] = bool(d_mat[i, nz[0]] < 0.0)
+                    break
+
+        def _canon_stack(U_arr: np.ndarray, V_arr: np.ndarray) -> np.ndarray:
+            sel = swap_mask.reshape((n_rows,) + (1,) * (U_arr.ndim - 1))
+            first = np.where(sel, V_arr, U_arr)
+            second = np.where(sel, U_arr, V_arr)
+            stacked = np.concatenate([first, second], axis=0)
+            return np.where(stacked == 0.0, 0.0, stacked)
+
+        # 1. Optional orthogonal cross-covariance erasure (fitted on canonically ordered stack)
+        if CA_u_f is not None and CA_v_f is not None:
+            XA_stack = _canon_stack(Au, Av)
+            CA_stack = _canon_stack(CA_u_f, CA_v_f)
+            self.leace_A = leace_erase(XA_stack, CA_stack, tol=self.leace_tol)
+            Au = self.leace_A.transform(Au)
+            Av = self.leace_A.transform(Av)
+        else:
+            self.leace_A = None
+
+        if CB_u_f is not None and CB_v_f is not None:
+            XB_stack = _canon_stack(Bu, Bv)
+            CB_stack = _canon_stack(CB_u_f, CB_v_f)
             self.leace_B = leace_erase(XB_stack, CB_stack, tol=self.leace_tol)
             Bu = self.leace_B.transform(Bu)
             Bv = self.leace_B.transform(Bv)
@@ -902,9 +964,9 @@ class PlatonicTransferEngine:
         )
 
         # 3. Optional O(b) Procrustes alignment on block-sparse subspaces
-        if ZA_u is not None and ZA_v is not None and ZB_u is not None and ZB_v is not None:
-            ZA_stack = np.concatenate([np.asarray(ZA_u, dtype=np.float64), np.asarray(ZA_v, dtype=np.float64)], axis=0)
-            ZB_stack = np.concatenate([np.asarray(ZB_u, dtype=np.float64), np.asarray(ZB_v, dtype=np.float64)], axis=0)
+        if ZA_u_f is not None and ZA_v_f is not None and ZB_u_f is not None and ZB_v_f is not None:
+            ZA_stack = _canon_stack(ZA_u_f, ZA_v_f)
+            ZB_stack = _canon_stack(ZB_u_f, ZB_v_f)
             self.procrustes = align_procrustes_blocks(ZA_stack, ZB_stack)
         else:
             self.procrustes = None
