@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use Neural MRI or the platonic_mri toolkit in your research, please cite the companion preprints below."
+type: software
+title: "Neural MRI: Platonic Geometry, Exterior Reasoning Bivectors, and Transcriptomic Foundation-Model Interpretability"
+version: 6.0.0
+date-released: "2026-12-04"
+doi: "10.5281/zenodo.24849287"
+license: MIT
+repository-code: "https://github.com/scasella/neural-mri"
+url: "https://scasella.github.io/neural-mri/"
+authors:
+  - family-names: "Casella"
+    given-names: "Stephen"
+    affiliation: "Independent Researcher"
+    email: "sjcasella@icloud.com"
+preferred-citation:
+  type: article
+  title: "Platonic Geometry, Exterior Reasoning Bivectors, and Context-Bilinear Control Laws in Frozen Language Models"
+  authors:
+    - family-names: "Casella"
+      given-names: "Stephen"
+      affiliation: "Independent Researcher"
+  year: 2026
+  month: 12
+  doi: "10.5281/zenodo.24849287"
+  publisher:
+    name: "Zenodo"
+  url: "https://doi.org/10.5281/zenodo.24849287"
+references:
+  - type: article
+    title: "Mechanistic MRI of a 42-Layer Transcriptomic Foundation Model: KV-Sharing Phase Transitions, De-Texted Pulmonary Safety Triage, and a 3-Way Human Dark-Proteome Atlas"
+    authors:
+      - family-names: "Casella"
+        given-names: "Stephen"
+        affiliation: "Independent Researcher"
+    year: 2026
+    month: 12
+    doi: "10.5281/zenodo.24849374"
+    publisher:
+      name: "Zenodo"
+    url: "https://doi.org/10.5281/zenodo.24849374"

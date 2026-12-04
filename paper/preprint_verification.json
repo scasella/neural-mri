@@ -1,6 +1,6 @@
 {
   "all_passed": true,
-  "elapsed_seconds": 18.04,
+  "elapsed_seconds": 23.35,
   "gate1_archives_pre": {
     "manifests_verified": 10,
     "total_files": 982,
@@ -128,7 +128,7 @@
   "gate4_pdf_typography": {
     "passed": true,
     "pages": 47,
-    "pdf_bytes": 1117749,
+    "pdf_bytes": 1118106,
     "pdf_valid_header": true,
     "figures": {
       "fig1_depth_and_substrates.pdf": {
@@ -190,7 +190,7 @@
         "passed": true,
         "stem": "main",
         "pages": 47,
-        "pdf_bytes": 1117749,
+        "pdf_bytes": 1118106,
         "pdf_valid_header": true,
         "latex_errors": [],
         "undefined_refs": [],
@@ -202,7 +202,7 @@
         "passed": true,
         "stem": "ml_geometry_main",
         "pages": 15,
-        "pdf_bytes": 665600,
+        "pdf_bytes": 667748,
         "pdf_valid_header": true,
         "latex_errors": [],
         "undefined_refs": [],
@@ -217,7 +217,7 @@
         "passed": true,
         "stem": "cellgemma_mri_main",
         "pages": 17,
-        "pdf_bytes": 633982,
+        "pdf_bytes": 634793,
         "pdf_valid_header": true,
         "latex_errors": [],
         "undefined_refs": [],
@@ -255,12 +255,12 @@
     "passed": true,
     "bundle": "/Users/scasella/Downloads/manifold-anna/paper/arxiv_submission.tar.gz",
     "pages": 47,
-    "pdf_bytes": 1117666,
+    "pdf_bytes": 1118023,
     "subdirs": [],
     "undefined_refs": 0,
     "undefined_cites": 0,
     "overfull_gt_8pt": 0,
-    "bundle_bytes": 540473,
+    "bundle_bytes": 540570,
     "members": [
       "main.tex",
       "main.bbl",
@@ -285,12 +285,12 @@
         "passed": true,
         "bundle": "/Users/scasella/Downloads/manifold-anna/paper/arxiv_submission.tar.gz",
         "pages": 47,
-        "pdf_bytes": 1117666,
+        "pdf_bytes": 1118023,
         "subdirs": [],
         "undefined_refs": 0,
         "undefined_cites": 0,
         "overfull_gt_8pt": 0,
-        "bundle_bytes": 540473,
+        "bundle_bytes": 540570,
         "members": [
           "main.tex",
           "main.bbl",
@@ -315,12 +315,12 @@
         "passed": true,
         "bundle": "/Users/scasella/Downloads/manifold-anna/paper/venue_ml_geometry/arxiv_ml_geometry.tar.gz",
         "pages": 15,
-        "pdf_bytes": 665535,
+        "pdf_bytes": 667678,
         "subdirs": [],
         "undefined_refs": 0,
         "undefined_cites": 0,
         "overfull_gt_8pt": 0,
-        "bundle_bytes": 309375,
+        "bundle_bytes": 309470,
         "members": [
           "main.tex",
           "main.bbl",
@@ -341,12 +341,12 @@
         "passed": true,
         "bundle": "/Users/scasella/Downloads/manifold-anna/paper/venue_compbio_cellgemma/arxiv_cellgemma_mri.tar.gz",
         "pages": 17,
-        "pdf_bytes": 633942,
+        "pdf_bytes": 634758,
         "subdirs": [],
         "undefined_refs": 0,
         "undefined_cites": 0,
         "overfull_gt_8pt": 0,
-        "bundle_bytes": 212712,
+        "bundle_bytes": 212810,
         "members": [
           "main.tex",
           "main.bbl",
@@ -412,7 +412,7 @@
     "passed": true,
     "docs_dir": "/Users/scasella/Downloads/manifold-anna/docs",
     "n_files": 29,
-    "total_bytes": 3188023,
+    "total_bytes": 3191339,
     "total_mb": 3.04,
     "pdfs_copied": [
       "ml_geometry_main.pdf",
@@ -431,6 +431,6 @@
     "manifests_verified": 19,
     "files_verified": 1082,
     "zero_torch_verified": true,
-    "elapsed_seconds": 0.582
+    "elapsed_seconds": 1.219
   }
 }

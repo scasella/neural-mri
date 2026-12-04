@@ -3,6 +3,8 @@
     "version": "6.0.0",
     "author": "Stephen Casella",
     "repo_url": "https://github.com/scasella/neural-mri",
+    "doi_ml": "10.5281/zenodo.24849287",
+    "doi_compbio": "10.5281/zenodo.24849374",
     "pages_url": "https://scasella.github.io/neural-mri/",
     "manifests_verified": 19,
     "manifests_total": 19,
