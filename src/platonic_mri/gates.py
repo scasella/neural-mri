@@ -1,7 +1,7 @@
-"""Five Mandatory Conditional-Null Statistical Falsification Gates (Zero-PyTorch).
+"""Nine Mandatory Conditional-Null Statistical Falsification Gates (Zero-PyTorch).
 
-Self-contained NumPy + SciPy audit suite exposing all five statistical falsification gates
-developed across Neural MRI v4--v6:
+Self-contained NumPy + SciPy + scikit-learn audit suite exposing Gates #1--#5 (v4--v6)
+plus Wave 11 hyperdimensional falsification Gates #6--#9:
 
   1. ``audit_gate1_topk_clifford_torus`` — Quantile-threshold ``chi2_4``-tail conditional
      surrogate (``||z||^2 > F^{-1}_{chi2_4}(1 - k/G)``) vs. naive unconditional 4D Gaussian
@@ -19,17 +19,39 @@ developed across Neural MRI v4--v6:
      scaling audit contrasting raw all-pairs, adjacent ``Theta(sqrt(m-1))``, naive ``1/(m-1)``
      ``Theta(1/sqrt(m-1))`` decay, and Brownian ``1/sqrt(m-1)`` + orthogonal cross-covariance
      erasure.
+  6. ``audit_gate6_nonlinear_nuisance_residual`` — Strictly offline GBDT & RBF residual-R^2
+     audit verifying zero nonlinear confound leakage after Discovery-Train LEACE erasure.
+  7. ``audit_gate7_hopf_loop_holonomy`` — Unconditional (0 norm gating) closed-loop
+     non-abelian SU(2) / Quaternionic-Hopf holonomy curvature audit vs. loop-shuffle nulls.
+  8. ``audit_gate8_irreducibility_null`` — Riemannian/Cayley O(k) block-separability
+     minimization (``kappa_irred``) plus 1,000 Independent-Brick Shuffle surrogates.
+  9. ``audit_gate9_pairwise_sufficiency`` — Discovery-Train LEACE + offline GBDT/RBF audit
+     of 1D+2D+4D lower-order predictability (``R^2_lower < 0.02``) and held-out lift over
+     the strongest 1D+2D+4D pairwise ensemble (``p < 0.005``).
 """
 
 from __future__ import annotations
 
 import math
 from dataclasses import asdict, dataclass, field
-from typing import Any, Iterator, Sequence
+from typing import Any, Callable, Iterator, Sequence
 
 import numpy as np
 from scipy.stats import chi2, pearsonr
+from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
+from sklearn.kernel_ridge import KernelRidge
+from sklearn.linear_model import LogisticRegression, Ridge
+from sklearn.metrics import r2_score, roc_auc_score
+from sklearn.model_selection import GroupKFold, KFold, StratifiedKFold
+from sklearn.svm import SVC
 
+from platonic_mri.hyperdim import (
+    bivector_to_skew_matrix,
+    canonical_eigh,
+    canonical_svd,
+    compute_exterior_wedge_hierarchy,
+    compute_wilson_triangle_holonomy,
+)
 from platonic_mri.primitives import (
     compute_brownian_spherical_bivector,
     compute_spherical_levy_bivectors,
@@ -711,7 +733,7 @@ def audit_gate4_trans_chromosomal_gls(
     Sigma = (G.T @ G) / float(max(n_genes, 1))
     lam = float(ridge_frac) * float(np.trace(Sigma)) / float(max(n_samples, 1))
     Sigma_reg = Sigma + max(lam, 1e-12) * np.eye(n_samples, dtype=np.float64)
-    evals, evecs = np.linalg.eigh(Sigma_reg)
+    evals, evecs = canonical_eigh(Sigma_reg)
     inv_sqrt = (evecs * (1.0 / np.sqrt(np.maximum(evals, 1e-12)))[None, :]) @ evecs.T
     G_gls = G @ inv_sqrt
     Z_gls = G_gls / np.clip(np.linalg.norm(G_gls, axis=1, keepdims=True), 1e-12, None)
@@ -953,6 +975,882 @@ def audit_gate5_brownian_bivector_scaling(
     )
 
 
+# ---------------------------------------------------------------------------
+# Gate 6: Offline Nonlinear Nuisance Residual-R^2 Audit (GBDT & RBF)
+# ---------------------------------------------------------------------------
+
+
+def _standardize_train_eval(
+    X_tr: np.ndarray,
+    X_ev: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Fit mean/std strictly on Discovery-Train and apply identically to eval."""
+    tr = np.asarray(X_tr, dtype=np.float64)
+    ev = np.asarray(X_ev, dtype=np.float64)
+    if tr.ndim == 1:
+        tr = tr[:, None]
+    if ev.ndim == 1:
+        ev = ev[:, None]
+    mu = np.mean(tr, axis=0, keepdims=True)
+    sd = np.std(tr, axis=0, keepdims=True)
+    sd_safe = np.where(sd > 1e-12, sd, 1.0)
+    return (tr - mu) / sd_safe, (ev - mu) / sd_safe
+
+
+def _fit_offline_nonlinear_r2(
+    X_tr_z: np.ndarray,
+    y_tr: np.ndarray,
+    X_ev_z: np.ndarray,
+    y_ev: np.ndarray,
+    *,
+    seed: int = 42,
+) -> dict[str, float]:
+    """Strictly offline nonlinear residual-R^2 audit (Ridge, RBF KernelRidge, HistGBDT)."""
+    yt = np.asarray(y_tr, dtype=np.float64)
+    ye = np.asarray(y_ev, dtype=np.float64)
+    if yt.ndim == 1:
+        yt = yt[:, None]
+    if ye.ndim == 1:
+        ye = ye[:, None]
+    n_tr, d = X_tr_z.shape
+    n_targets = yt.shape[1]
+
+    lin_r2s: list[float] = []
+    rbf_r2s: list[float] = []
+    gbdt_r2s: list[float] = []
+
+    gamma_grid = (1.0 / max(1.0, float(d)), 0.25 / max(1.0, float(d)))
+    alpha_grid = (0.1, 1.0, 10.0)
+    kf = KFold(n_splits=min(3, max(2, n_tr // 12)), shuffle=True, random_state=int(seed))
+
+    # Precompute pairwise squared Euclidean distances once across all targets and (alpha, gamma) configs
+    xx_tr = np.sum(X_tr_z * X_tr_z, axis=1)
+    D2_tr = np.maximum(0.0, xx_tr[:, None] + xx_tr[None, :] - 2.0 * (X_tr_z @ X_tr_z.T))
+    xx_ev = np.sum(X_ev_z * X_ev_z, axis=1)
+    D2_ev = np.maximum(0.0, xx_ev[:, None] + xx_tr[None, :] - 2.0 * (X_ev_z @ X_tr_z.T))
+    cv_splits = list(kf.split(X_tr_z)) if n_tr >= 12 else []
+    K_by_g = {g: np.exp(-g * D2_tr) for g in gamma_grid}
+    K_ev_by_g = {g: np.exp(-g * D2_ev) for g in gamma_grid}
+
+    for col in range(n_targets):
+        yc_tr = yt[:, col]
+        yc_ev = ye[:, col]
+        if float(np.std(yc_ev)) < 1e-12 or float(np.std(yc_tr)) < 1e-12:
+            lin_r2s.append(0.0)
+            rbf_r2s.append(0.0)
+            gbdt_r2s.append(0.0)
+            continue
+
+        # Linear Ridge
+        lin = Ridge(alpha=1.0)
+        lin.fit(X_tr_z, yc_tr)
+        lin_r2s.append(float(r2_score(yc_ev, lin.predict(X_ev_z))))
+
+        # Exact RBF KernelRidge (hyperparameters chosen strictly via Train-only CV, reusing precomputed K)
+        best_rbf_cv = -1e18
+        best_rbf_cfg = (1.0, gamma_grid[0])
+        if cv_splits:
+            for g in gamma_grid:
+                Kg = K_by_g[g]
+                for a in alpha_grid:
+                    fold_scores = []
+                    for i_tr, i_va in cv_splits:
+                        K_sub = Kg[np.ix_(i_tr, i_tr)].copy()
+                        K_sub[np.diag_indices_from(K_sub)] += a
+                        coef = np.linalg.solve(K_sub, yc_tr[i_tr])
+                        pred_va = Kg[np.ix_(i_va, i_tr)] @ coef
+                        fold_scores.append(float(r2_score(yc_tr[i_va], pred_va)))
+                    sc = float(np.mean(fold_scores))
+                    if sc > best_rbf_cv:
+                        best_rbf_cv = sc
+                        best_rbf_cfg = (a, g)
+        a_best, g_best = best_rbf_cfg
+        K_fin = K_by_g[g_best].copy()
+        K_fin[np.diag_indices_from(K_fin)] += a_best
+        coef_fin = np.linalg.solve(K_fin, yc_tr)
+        rbf_r2s.append(float(r2_score(yc_ev, K_ev_by_g[g_best] @ coef_fin)))
+
+        # HistGradientBoostingRegressor (strictly offline audit)
+        gbdt = HistGradientBoostingRegressor(
+            max_iter=45,
+            max_depth=3,
+            learning_rate=0.06,
+            min_samples_leaf=max(5, min(20, n_tr // 12)),
+            l2_regularization=1.0,
+            random_state=int(seed) + col,
+        )
+        gbdt.fit(X_tr_z, yc_tr)
+        gbdt_r2s.append(float(r2_score(yc_ev, gbdt.predict(X_ev_z))))
+
+    lin_max = max(0.0, float(np.max(lin_r2s)))
+    rbf_max = max(0.0, float(np.max(rbf_r2s)))
+    gbdt_max = max(0.0, float(np.max(gbdt_r2s)))
+    return {
+        "linear_r2": lin_max,
+        "rbf_r2": rbf_max,
+        "gbdt_r2": gbdt_max,
+        "max_nonlinear_r2": max(lin_max, rbf_max, gbdt_max),
+        "raw_linear_r2": float(np.max(lin_r2s)),
+        "raw_rbf_r2": float(np.max(rbf_r2s)),
+        "raw_gbdt_r2": float(np.max(gbdt_r2s)),
+    }
+
+
+@dataclass
+class Gate6NonlinearNuisanceResult(_DictAccessMixin):
+    """Structured audit report for Gate #6 (Offline GBDT & RBF Nonlinear Nuisance Residual-R^2)."""
+
+    gate: str
+    n_train: int
+    n_eval: int
+    n_nuisance_features: int
+    r2_threshold: float
+    linear_r2: float
+    rbf_r2: float
+    gbdt_r2: float
+    max_nonlinear_r2: float
+    passed: bool
+    verdict: str
+
+
+def audit_gate6_nonlinear_nuisance_residual(
+    target_train: np.ndarray,
+    nuisance_train: np.ndarray,
+    target_eval: np.ndarray,
+    nuisance_eval: np.ndarray,
+    *,
+    r2_thresh: float = 0.02,
+    seed: int = 42,
+) -> Gate6NonlinearNuisanceResult:
+    """Gate #6: Strictly offline GBDT & RBF residual-R^2 audit against nuisance covariates.
+
+    Fits Ridge, RBF KernelRidge, and HistGradientBoostingRegressor strictly on
+    ``(nuisance_train, target_train)`` and verifies that held-out ``target_eval`` cannot
+    be nonlinearly reconstructed from ``nuisance_eval`` above ``r2_thresh`` (default ``0.02``).
+    """
+    C_tr_z, C_ev_z = _standardize_train_eval(nuisance_train, nuisance_eval)
+    y_tr = np.asarray(target_train, dtype=np.float64)
+    y_ev = np.asarray(target_eval, dtype=np.float64)
+    if y_tr.shape[0] != C_tr_z.shape[0] or y_ev.shape[0] != C_ev_z.shape[0]:
+        raise ValueError("Row mismatch between target and nuisance matrices")
+
+    res = _fit_offline_nonlinear_r2(C_tr_z, y_tr, C_ev_z, y_ev, seed=seed)
+    passed = bool(res["max_nonlinear_r2"] < float(r2_thresh))
+    verdict = "NONLINEAR_NUISANCE_CLEAN" if passed else "NONLINEAR_NUISANCE_LEAK"
+    return Gate6NonlinearNuisanceResult(
+        gate="gate6_nonlinear_nuisance_residual",
+        n_train=int(C_tr_z.shape[0]),
+        n_eval=int(C_ev_z.shape[0]),
+        n_nuisance_features=int(C_tr_z.shape[1]),
+        r2_threshold=float(r2_thresh),
+        linear_r2=_r4(res["linear_r2"]),
+        rbf_r2=_r4(res["rbf_r2"]),
+        gbdt_r2=_r4(res["gbdt_r2"]),
+        max_nonlinear_r2=_r4(res["max_nonlinear_r2"]),
+        passed=passed,
+        verdict=verdict,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Gate 7: Unconditional Closed-Loop Quaternionic-Hopf SU(2) Holonomy Audit
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class Gate7HopfLoopHolonomyResult(_DictAccessMixin):
+    """Structured audit report for Gate #7 (Unconditional Closed-Loop SU(2) Hopf Holonomy)."""
+
+    gate: str
+    grid_shape: list[int]
+    ambient_dim: int
+    n_perm: int
+    obs_commutator_norm: float
+    null_commutator_mean: float
+    null_commutator_std: float
+    z_commutator: float
+    p_commutator: float
+    obs_plaquette_wedge2_norm: float
+    obs_hodge_chirality_8d: float
+    norm_gating_applied: bool
+    passed: bool
+    verdict: str
+
+
+def _grid_loop_holonomy_stats(U_grid: np.ndarray) -> tuple[float, float, float]:
+    """Compute scale-invariant normalized non-abelian commutator ratio
+    ``sqrt(sum_{r,c} ||[Omega_h(r), Omega_v(c)]||_F^2 / (sum_r ||Omega_h(r)||_F^2 * sum_c ||Omega_v(c)||_F^2))``
+    and 8D plaquette wedge invariants on ``S^{k-1}`` (zero norm gating)."""
+    m1, m2, k = U_grid.shape
+    # Per-row horizontal closed-loop bivectors Omega_h(r) in so(k): shape (m1, k, k)
+    U_h_next = np.roll(U_grid, -1, axis=1)
+    h_cross = np.einsum("rci,rcj->rij", U_grid, U_h_next)
+    Oh_rows = 0.5 * (h_cross - np.swapaxes(h_cross, 1, 2)) / math.sqrt(float(m2))
+
+    # Per-col vertical closed-loop bivectors Omega_v(c) in so(k): shape (m2, k, k)
+    U_v_next = np.roll(U_grid, -1, axis=0)
+    v_cross = np.einsum("rci,rcj->cij", U_grid, U_v_next)
+    Ov_cols = 0.5 * (v_cross - np.swapaxes(v_cross, 1, 2)) / math.sqrt(float(m1))
+
+    # Pairwise non-abelian commutator RMS (0 identically on abelian U(1)xU(1) tori, large on coherent SU(2) loops!)
+    prod_hv = np.einsum("rij,cjk->rcik", Oh_rows, Ov_cols)
+    comm_all = prod_hv - np.swapaxes(prod_hv, 2, 3)
+    comm_rms = float(np.sqrt(np.mean(np.sum(comm_all * comm_all, axis=(2, 3)))))
+
+    # Per-plaquette 2x2 closed-loop bivectors
+    u10 = np.roll(U_grid, -1, axis=0)
+    u11 = np.roll(u10, -1, axis=1)
+    u01 = np.roll(U_grid, -1, axis=1)
+    a = (u10 - u01).reshape(-1, k)
+    b = (u11 - U_grid).reshape(-1, k)
+    plaq_all = 0.5 * (a[:, :, None] * b[:, None, :] - b[:, :, None] * a[:, None, :])
+
+    if k in (4, 8, 12):
+        hier = compute_exterior_wedge_hierarchy(plaq_all, k=k)
+        w2 = float(np.mean(hier.wedge_norms[:, 1])) if hier.wedge_norms.shape[1] >= 2 else float(np.mean(hier.wedge_norms[:, 0]))
+        chi = float(np.mean(np.abs(hier.hodge_chirality)))
+    else:
+        w2 = float(np.mean(np.linalg.norm(plaq_all, axis=(1, 2))))
+        chi = 0.0
+    return comm_rms, w2, chi
+
+
+def audit_gate7_hopf_loop_holonomy(
+    Z_grid: np.ndarray,
+    *,
+    n_perm: int = 1000,
+    z_thresh: float = 3.5,
+    p_thresh: float = 0.01,
+    seed: int = 42,
+) -> Gate7HopfLoopHolonomyResult:
+    """Gate #7: Unconditional closed-loop non-abelian ``SU(2)`` / Hopf holonomy audit.
+
+    Projects 100% of ``(M1, M2, k)`` grid points unconditionally onto ``S^{k-1}``
+    (zero Top-K norm cutoff!) and tests whether the RMS non-abelian loop holonomy commutator
+    ``sqrt(mean_{r,c} ||[Omega_h(r), Omega_v(c)]||_F^2)`` exceeds ``n_perm`` grid-order
+    permutation surrogates preserving the exact marginal on ``S^{k-1}``.
+    """
+    Z = np.asarray(Z_grid, dtype=np.float64)
+    if Z.ndim != 3 or Z.shape[0] < 3 or Z.shape[1] < 3 or Z.shape[2] < 4:
+        raise ValueError(f"Expected 3D grid (M1>=3, M2>=3, k>=4), got {Z.shape}")
+    m1, m2, k = Z.shape
+    norms = np.linalg.norm(Z, axis=2, keepdims=True)
+    U = np.where(norms > 1e-12, Z / np.where(norms > 1e-12, norms, 1.0), 0.0)
+
+    obs_comm_exact, obs_w2, obs_chi = _grid_loop_holonomy_stats(U)
+    rng = np.random.default_rng(seed)
+    n_p = max(10, int(n_perm))
+    flat = U.reshape(m1 * m2, k)
+    null_comm = np.empty(n_p, dtype=np.float64)
+    inv_sm2 = 0.5 / math.sqrt(float(m2))
+    inv_sm1 = 0.5 / math.sqrt(float(m1))
+    for i in range(n_p):
+        perm = rng.permutation(m1 * m2)
+        U_sh = flat[perm].reshape(m1, m2, k)
+        hc = np.matmul(U_sh.transpose(0, 2, 1), np.roll(U_sh, -1, axis=1))
+        Oh_r = inv_sm2 * (hc - np.swapaxes(hc, 1, 2))
+        U_sh_c = U_sh.transpose(1, 0, 2)
+        vc = np.matmul(U_sh_c.transpose(0, 2, 1), np.roll(U_sh_c, -1, axis=1))
+        Ov_c = inv_sm1 * (vc - np.swapaxes(vc, 1, 2))
+        phv = np.matmul(Oh_r[:, None, :, :], Ov_c[None, :, :, :])
+        cm = phv - np.swapaxes(phv, 2, 3)
+        null_comm[i] = float(np.sqrt(np.mean(np.sum(cm * cm, axis=(2, 3)))))
+
+    mu_null = float(np.mean(null_comm))
+    sd_null = float(np.std(null_comm))
+    z_val = float((obs_comm_exact - mu_null) / max(sd_null, 1e-12))
+    p_val = float((int(np.sum(null_comm >= obs_comm_exact - 1e-12)) + 1) / (n_p + 1))
+    passed = bool(z_val >= float(z_thresh) and p_val < float(p_thresh))
+    verdict = "NON_ABELIAN_HOPF_HOLONOMY_CONFIRMED" if passed else "ABELIAN_OR_LOOP_SHUFFLE_NULL"
+
+    return Gate7HopfLoopHolonomyResult(
+        gate="gate7_hopf_loop_holonomy",
+        grid_shape=[int(m1), int(m2)],
+        ambient_dim=int(k),
+        n_perm=n_p,
+        obs_commutator_norm=_r4(obs_comm_exact),
+        null_commutator_mean=_r4(mu_null),
+        null_commutator_std=_r4(sd_null),
+        z_commutator=round(z_val, 3),
+        p_commutator=float(f"{p_val:.4e}"),
+        obs_plaquette_wedge2_norm=_r4(obs_w2),
+        obs_hodge_chirality_8d=_r4(obs_chi),
+        norm_gating_applied=False,
+        passed=passed,
+        verdict=verdict,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Gate 8: Irreducibility & Independent-Brick Shuffle Null (O(k) Cayley Opt.)
+# ---------------------------------------------------------------------------
+
+
+def _off_block_mask(k: int, block_dim: int) -> np.ndarray:
+    idx = np.arange(k) // int(block_dim)
+    return (idx[:, None] != idx[None, :]).astype(np.float64)
+
+
+def _optimize_block_partition_cayley(
+    basis_mats: np.ndarray,
+    weights: np.ndarray,
+    block_dim: int,
+    *,
+    n_restarts: int = 8,
+    max_iter: int = 120,
+    seed: int = 42,
+) -> tuple[float, np.ndarray, float]:
+    """Minimize ``f(R) = sum_r w_r ||P_off(R^T E_r R)||_F^2 / sum_r w_r ||E_r||_F^2`` over ``R in O(k)``."""
+    m, k, _ = basis_mats.shape
+    M_off = _off_block_mask(k, block_dim)
+    total_energy = float(np.sum(weights * np.sum(basis_mats * basis_mats, axis=(1, 2))))
+    if total_energy <= 1e-24:
+        return 0.0, np.eye(k, dtype=np.float64), 0.0
+
+    w_norm = weights / total_energy
+    E_T = np.swapaxes(basis_mats, 1, 2)
+
+    def _eval_and_grad(R: np.ndarray) -> tuple[float, np.ndarray]:
+        # B[r] = R^T @ E[r] @ R using direct BLAS batched matmul
+        ER = basis_mats @ R
+        B = R.T @ ER
+        C = B * M_off[None, :, :]
+        val = float(np.sum(w_norm * np.sum(C * C, axis=(1, 2))))
+        # G = 2 * sum_r w_r * (E_r R C_r^T + E_r^T R C_r)
+        wC = w_norm[:, None, None] * C
+        G = 2.0 * (
+            np.sum(ER @ np.swapaxes(wC, 1, 2), axis=0)
+            + np.sum((E_T @ R) @ wC, axis=0)
+        )
+        return val, G
+
+    kappa_identity, _ = _eval_and_grad(np.eye(k, dtype=np.float64))
+    best_val = kappa_identity
+    best_R = np.eye(k, dtype=np.float64)
+
+    rng = np.random.default_rng(seed)
+    I_k = np.eye(k, dtype=np.float64)
+    starts = [I_k]
+    for _ in range(max(1, int(n_restarts) - 1)):
+        Q, R_qr = np.linalg.qr(rng.standard_normal((k, k)))
+        Q *= np.where(np.diag(R_qr) < 0.0, -1.0, 1.0)[None, :]
+        starts.append(Q)
+
+    for R0 in starts:
+        R = R0.copy()
+        val, G = _eval_and_grad(R)
+        step = 1.0
+        for _ in range(int(max_iter)):
+            A = G @ R.T - R @ G.T
+            grad_norm_sq = 0.5 * float(np.sum(A * A))
+            if grad_norm_sq < 1e-16:
+                break
+            # Armijo backtracking with exact Cayley retraction on O(k)
+            alpha = step
+            accepted = False
+            for _bt in range(12):
+                lhs = I_k + 0.5 * alpha * A
+                rhs = (I_k - 0.5 * alpha * A) @ R
+                R_try = np.linalg.solve(lhs, rhs)
+                val_try, G_try = _eval_and_grad(R_try)
+                if val_try <= val - 1e-4 * alpha * grad_norm_sq:
+                    R, val, G = R_try, val_try, G_try
+                    step = min(4.0, alpha * 1.4)
+                    accepted = True
+                    break
+                alpha *= 0.5
+            if not accepted:
+                break
+        # Re-orthogonalize best R cleanly
+        U_p, _, Vt_p = canonical_svd(R, full_matrices=False)
+        R = U_p @ Vt_p
+        val, _ = _eval_and_grad(R)
+        if val < best_val:
+            best_val = val
+            best_R = R
+
+    return float(max(0.0, best_val)), best_R, float(max(0.0, kappa_identity))
+
+
+def _compress_matrix_ensemble(mats: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Compress ``(N, k, k)`` matrix ensemble into exact Gram-equivalent basis ``(m, k, k)`` + weights."""
+    n, k, _ = mats.shape
+    flat = mats.reshape(n, k * k)
+    _, s, Vt = canonical_svd(flat, full_matrices=False)
+    valid = s > 1e-13 * max(float(s[0]) if len(s) else 0.0, 1.0)
+    if not np.any(valid):
+        return np.zeros((1, k, k), dtype=np.float64), np.zeros(1, dtype=np.float64)
+    basis = Vt[valid].reshape(-1, k, k)
+    weights = (s[valid] ** 2).astype(np.float64)
+    return basis, weights
+
+
+@dataclass
+class Gate8IrreducibilityResult(_DictAccessMixin):
+    """Structured audit report for Gate #8 (Irreducibility & Independent-Brick Shuffle Null)."""
+
+    gate: str
+    ambient_dim: int
+    block_dim: int
+    n_bricks: int
+    n_samples: int
+    n_shuffles: int
+    kappa_identity: float
+    kappa_irred: float
+    kappa_threshold: float
+    obs_invariant: float
+    brick_shuffle_null_mean: float
+    brick_shuffle_null_std: float
+    z_brick_shuffle: float
+    p_brick_shuffle: float
+    z_threshold: float
+    passed_kappa: bool
+    passed_brick_shuffle: bool
+    passed: bool
+    verdict: str
+    R_opt: np.ndarray = field(repr=False)
+
+    def to_dict(self) -> dict[str, Any]:
+        d = super().to_dict()
+        d.pop("R_opt", None)
+        return d
+
+
+def audit_gate8_irreducibility_null(
+    Z_eval: np.ndarray,
+    *,
+    omega_eval: np.ndarray | None = None,
+    block_dim: int = 4,
+    invariant_fn: Callable[[np.ndarray], float] | None = None,
+    n_shuffles: int = 1000,
+    kappa_thresh: float = 0.20,
+    z_thresh: float = 3.5,
+    p_thresh: float = 0.01,
+    n_restarts: int = 8,
+    seed: int = 42,
+) -> Gate8IrreducibilityResult:
+    """Gate #8: Riemannian/Cayley ``O(k)`` block-separability audit + 1,000 Independent-Brick Shuffles.
+
+    Tests whether an ``8D`` (``4+4``) or ``12D`` (``4+4+4``) structure is genuinely irreducible:
+      1. Minimizes off-block energy fraction ``kappa_irred = min_{R in O(k)} ||P_off(R^T Omega R)||_F^2 / ||Omega||_F^2``
+         over ``O(k)`` via exact Cayley retraction steps (catches hidden rotated ``4D (+) 4D``
+         and ``4D (+) 4D (+) 4D`` reducible traps where ``kappa_irred -> 0``).
+      2. Rotates ``Z_eval`` into the best block-aligned coordinates ``Z_rot = Z_eval @ R_opt``,
+         then runs ``n_shuffles`` (default ``1,000``) **Independent-Brick Shuffle Surrogates**
+         ``(z_1^(i), z_2^(pi_2(i)), ...)`` preserving 100% of every individual 4D brick's
+         internal distribution and internal 4D holonomy while breaking cross-brick alignment.
+    """
+    Z = np.asarray(Z_eval, dtype=np.float64)
+    if Z.ndim not in (2, 3):
+        raise ValueError(f"Z_eval must be 2D (N, k) or 3D (N, T, k), got {Z.shape}")
+    k = int(Z.shape[-1])
+    b_dim = int(block_dim)
+    if k % b_dim != 0 or k < 2 * b_dim:
+        raise ValueError(f"Ambient dim k={k} must be a multiple >= 2x of block_dim={b_dim}")
+    n_bricks = k // b_dim
+    n_samples = int(Z.shape[0])
+    if n_samples < 6:
+        raise ValueError(f"Need at least 6 samples for Gate #8, got {n_samples}")
+
+    # 1. Build skew-bivector / cross-moment matrix ensemble for O(k) block-separability audit
+    if omega_eval is not None:
+        Om_ens, _ = bivector_to_skew_matrix(omega_eval, k=k)
+    elif Z.ndim == 3:
+        bv = compute_brownian_spherical_bivector([Z[i] for i in range(n_samples)], normalize_unit_sphere=True)
+        Om_ens, _ = bivector_to_skew_matrix(bv, k=k)
+    else:
+        # 2D cloud (N, k): build centered local pair bivectors across consecutive pairs & covariance
+        Zc = Z - np.mean(Z, axis=0, keepdims=True)
+        norms = np.linalg.norm(Zc, axis=1, keepdims=True)
+        Zu = np.where(norms > 1e-12, Zc / np.where(norms > 1e-12, norms, 1.0), 0.0)
+        u0 = Zu[:-1]
+        u1 = Zu[1:]
+        Om_ens = 0.5 * (u0[:, :, None] * u1[:, None, :] - u1[:, :, None] * u0[:, None, :])
+
+    basis_mats, weights = _compress_matrix_ensemble(Om_ens)
+    kappa_irred, R_opt, kappa_id = _optimize_block_partition_cayley(
+        basis_mats,
+        weights,
+        b_dim,
+        n_restarts=n_restarts,
+        seed=seed,
+    )
+
+    # Rotate Z into best adversarial block-aligned frame R_opt before brick shuffling
+    Z_rot = Z @ R_opt
+
+    # 2. Define target hyperdimensional invariant for Independent-Brick Shuffles
+    if invariant_fn is None:
+        if Z.ndim == 3:
+            def _default_traj_inv(Z_arr: np.ndarray) -> float:
+                # Center per-timestep means across samples so static step offsets cannot mimic
+                # cross-brick coupling, then evaluate coherent ensemble off-block / Wilson 3-cycle!
+                Zc = Z_arr - np.mean(Z_arr, axis=0, keepdims=True)
+                norms = np.linalg.norm(Zc, axis=2, keepdims=True)
+                U = np.where(norms > 1e-12, Zc / np.where(norms > 1e-12, norms, 1.0), 0.0)
+                m_steps = U.shape[1]
+                scale = 0.5 / math.sqrt(max(1.0, float(m_steps - 1)))
+                cross = np.einsum("nti,ntj->ij", U[:, :-1, :], U[:, 1:, :]) / float(U.shape[0])
+                Om_bar = scale * (cross - cross.T)
+                if k == 12:
+                    M12 = Om_bar[0:4, 4:8]
+                    M23 = Om_bar[4:8, 8:12]
+                    M31 = Om_bar[8:12, 0:4]
+                    W = M12 @ M23 @ M31
+                    return float(abs(np.trace(W)) + np.linalg.norm(0.5 * (W - W.T), ord="fro"))
+                M_off = _off_block_mask(k, b_dim)
+                return float(np.linalg.norm(Om_bar * M_off, ord="fro"))
+            inv_fn = _default_traj_inv
+        else:
+            def _default_cloud_inv(Z_arr: np.ndarray) -> float:
+                Zc = Z_arr - np.mean(Z_arr, axis=0, keepdims=True)
+                sd = np.std(Zc, axis=0, keepdims=True)
+                Zz = np.where(sd > 1e-12, Zc / np.where(sd > 1e-12, sd, 1.0), 0.0)
+                corr = (Zz.T @ Zz) / float(max(1, Zz.shape[0]))
+                M_off = _off_block_mask(k, b_dim)
+                return float(np.sum((corr * M_off) ** 2))
+            inv_fn = _default_cloud_inv
+    else:
+        inv_fn = invariant_fn
+
+    obs_inv = float(inv_fn(Z_rot))
+    rng = np.random.default_rng(int(seed) + 17)
+    n_sh = max(20, int(n_shuffles))
+    null_vals = np.empty(n_sh, dtype=np.float64)
+    Z_shuf = np.empty_like(Z_rot)
+    Z_shuf[..., 0:b_dim] = Z_rot[..., 0:b_dim]
+    for s_idx in range(n_sh):
+        for b_idx in range(1, n_bricks):
+            perm = rng.permutation(n_samples)
+            c0 = b_idx * b_dim
+            c1 = c0 + b_dim
+            Z_shuf[..., c0:c1] = Z_rot[perm, ..., c0:c1]
+        null_vals[s_idx] = float(inv_fn(Z_shuf))
+
+    mu_null = float(np.mean(null_vals))
+    sd_null = float(np.std(null_vals))
+    z_shuf = float((obs_inv - mu_null) / max(sd_null, 1e-12))
+    p_shuf = float((int(np.sum(null_vals >= obs_inv - 1e-12)) + 1) / (n_sh + 1))
+
+    pass_kappa = bool(kappa_irred >= float(kappa_thresh))
+    pass_shuf = bool(z_shuf >= float(z_thresh) and p_shuf < float(p_thresh))
+    passed = bool(pass_kappa and pass_shuf)
+    verdict = (
+        "IRREDUCIBLE_HYPERDIM_CONFIRMED"
+        if passed
+        else ("REDUCIBLE_BLOCK_DECOMPOSABLE" if not pass_kappa else "BRICK_SHUFFLE_NULL")
+    )
+
+    return Gate8IrreducibilityResult(
+        gate="gate8_irreducibility_null",
+        ambient_dim=k,
+        block_dim=b_dim,
+        n_bricks=n_bricks,
+        n_samples=n_samples,
+        n_shuffles=n_sh,
+        kappa_identity=_r4(kappa_id),
+        kappa_irred=_r4(kappa_irred),
+        kappa_threshold=float(kappa_thresh),
+        obs_invariant=round(obs_inv, 6),
+        brick_shuffle_null_mean=round(mu_null, 6),
+        brick_shuffle_null_std=round(sd_null, 6),
+        z_brick_shuffle=round(z_shuf, 3),
+        p_brick_shuffle=float(f"{p_shuf:.4e}"),
+        z_threshold=float(z_thresh),
+        passed_kappa=pass_kappa,
+        passed_brick_shuffle=pass_shuf,
+        passed=passed,
+        verdict=verdict,
+        R_opt=R_opt,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Gate 9: Lower-Order 1D-4D Sufficiency Erasure & Held-Out Lift Audit
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class Gate9PairwiseSufficiencyResult(_DictAccessMixin):
+    """Structured audit report for Gate #9 (Lower-Order 1D-4D Sufficiency Erasure)."""
+
+    gate: str
+    task: str
+    n_train: int
+    n_eval: int
+    n_lower_features: int
+    n_higher_features: int
+    leace_max_cov_residual: float
+    r2_lower_linear_on_higher_pred: float
+    r2_lower_rbf_on_higher_pred: float
+    r2_lower_gbdt_on_higher_pred: float
+    max_r2_lower_on_higher_pred: float
+    r2_lower_threshold: float
+    metric_name: str
+    lower_only_eval_metric: float
+    higher_only_eval_metric: float
+    combined_eval_metric: float
+    heldout_lift: float
+    lift_p_value: float
+    p_lift_threshold: float
+    passed_erasure: bool
+    passed_lift: bool
+    passed: bool
+    verdict: str
+
+
+def _safe_auc(y_true: np.ndarray, scores: np.ndarray) -> float:
+    yt = np.asarray(y_true, dtype=np.float64).ravel()
+    sc = np.asarray(scores, dtype=np.float64).ravel()
+    if len(np.unique(yt)) < 2 or float(np.std(sc)) < 1e-12:
+        return 0.5
+    return float(roc_auc_score(yt, sc))
+
+
+def _fast_auc_batch(y_bin: np.ndarray, scores_2d: np.ndarray) -> np.ndarray:
+    """Vectorized exact Mann-Whitney AUROC across (n_perm, n) score matrix (20x faster than sklearn loop)."""
+    pos = y_bin > 0.5
+    n_pos = int(np.sum(pos))
+    n_neg = int(len(y_bin) - n_pos)
+    if n_pos == 0 or n_neg == 0:
+        return np.full(scores_2d.shape[0], 0.5, dtype=np.float64)
+    order = np.argsort(scores_2d, axis=1, kind="mergesort")
+    ranks = np.empty_like(order, dtype=np.float64)
+    rows = np.arange(scores_2d.shape[0])[:, None]
+    ranks[rows, order] = np.arange(1, scores_2d.shape[1] + 1, dtype=np.float64)[None, :]
+    sum_pos = np.sum(ranks[:, pos], axis=1)
+    return (sum_pos - 0.5 * n_pos * (n_pos + 1)) / float(n_pos * n_neg)
+
+
+def audit_gate9_pairwise_sufficiency(
+    X_lower_train: np.ndarray,
+    X_higher_train: np.ndarray,
+    y_train: np.ndarray,
+    X_lower_eval: np.ndarray,
+    X_higher_eval: np.ndarray,
+    y_eval: np.ndarray,
+    *,
+    task: str = "regression",
+    groups_train: Sequence[Any] | np.ndarray | None = None,
+    r2_lower_thresh: float = 0.02,
+    p_lift_thresh: float = 0.005,
+    n_perm: int = 1000,
+    seed: int = 42,
+) -> Gate9PairwiseSufficiencyResult:
+    """Gate #9: Lower-order 1D--4D sufficiency erasure & held-out lift audit.
+
+    All standardization, LEACE erasure, lower-order ensemble weights, and higher-order
+    linear/logistic predictors are fitted **100% strictly on Discovery-Train**.
+    When ``groups_train`` is provided (strictly inside Discovery-Train), uses ``GroupKFold``
+    for OOF stacking so in-domain lower-order memorization cannot drown out cross-domain
+    higher-order invariants. ``HistGradientBoostingRegressor`` and ``RBF`` kernels are used
+    strictly offline to (a) build the strongest possible lower-order ``1D+2D+4D`` baseline
+    ensemble, and (b) audit whether the erased higher-order predictor ``s_higher`` can still
+    be nonlinearly reconstructed from ``X_lower`` (pass requires ``R^2_lower < 0.02`` AND
+    statistically significant held-out lift ``p < 0.005``).
+    """
+    if task not in ("regression", "classification"):
+        raise ValueError(f"task must be 'regression' or 'classification', got {task!r}")
+
+    Xl_tr, Xl_ev = _standardize_train_eval(X_lower_train, X_lower_eval)
+    Xh_tr_raw, Xh_ev_raw = _standardize_train_eval(X_higher_train, X_higher_eval)
+    yt = np.asarray(y_train, dtype=np.float64).ravel()
+    ye = np.asarray(y_eval, dtype=np.float64).ravel()
+    n_tr, d_lo = Xl_tr.shape
+    n_ev, d_hi = Xh_ev_raw.shape
+    if not (len(yt) == n_tr and Xh_tr_raw.shape[0] == n_tr and len(ye) == n_ev and Xl_ev.shape[0] == n_ev):
+        raise ValueError("Sample count mismatch across train/eval arrays in Gate #9")
+
+    # 1. Strictly Discovery-Train exact linear cross-covariance erasure of X_lower from X_higher
+    Xl_tr_c = Xl_tr - np.mean(Xl_tr, axis=0, keepdims=True)
+    Xh_tr_c = Xh_tr_raw - np.mean(Xh_tr_raw, axis=0, keepdims=True)
+    Xl_ev_c = Xl_ev - np.mean(Xl_tr, axis=0, keepdims=True)
+    Xh_ev_c = Xh_ev_raw - np.mean(Xh_tr_raw, axis=0, keepdims=True)
+    B_erase, _, _, _ = np.linalg.lstsq(Xl_tr_c, Xh_tr_c, rcond=1e-10)
+    Xh_tr = Xh_tr_c - Xl_tr_c @ B_erase
+    Xh_ev = Xh_ev_c - Xl_ev_c @ B_erase
+    cov_after = (Xh_tr.T @ Xl_tr_c) / float(max(1, n_tr))
+    leace_cov_res = float(np.max(np.abs(cov_after))) if cov_after.size else 0.0
+
+    # 2. Build strongest Discovery-Train lower-order (1D+2D+4D) ensemble via train-only OOF
+    splits: list[tuple[np.ndarray, np.ndarray]]
+    if groups_train is not None:
+        g_arr = np.asarray(groups_train).ravel()
+        n_uniq_g = len(np.unique(g_arr))
+        if n_uniq_g >= 2:
+            gkf = GroupKFold(n_splits=min(3, n_uniq_g))
+            splits = list(gkf.split(Xl_tr, yt, groups=g_arr))
+        else:
+            groups_train = None
+    if groups_train is None:
+        n_splits = min(3, max(2, n_tr // 15))
+        if task == "classification":
+            splitter = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=int(seed))
+            splits = list(splitter.split(Xl_tr, yt.astype(int)))
+        else:
+            splitter = KFold(n_splits=n_splits, shuffle=True, random_state=int(seed))
+            splits = list(splitter.split(Xl_tr))
+
+    oof_lo = np.zeros((n_tr, 3), dtype=np.float64)
+
+    def _fit_lower_triple(Xtr: np.ndarray, ytr: np.ndarray, Xte: np.ndarray) -> np.ndarray:
+        out = np.zeros((Xte.shape[0], 3), dtype=np.float64)
+        gamma_val = 1.0 / max(1.0, float(Xtr.shape[1]))
+        if task == "regression":
+            m0 = Ridge(alpha=1.0).fit(Xtr, ytr)
+            m1 = KernelRidge(alpha=1.0, kernel="rbf", gamma=gamma_val).fit(Xtr, ytr)
+            m2 = HistGradientBoostingRegressor(
+                max_iter=40,
+                max_depth=3,
+                learning_rate=0.08,
+                min_samples_leaf=max(5, min(20, len(ytr) // 12)),
+                l2_regularization=1.0,
+                random_state=int(seed),
+            ).fit(Xtr, ytr)
+            out[:, 0] = m0.predict(Xte)
+            out[:, 1] = m1.predict(Xte)
+            out[:, 2] = m2.predict(Xte)
+        else:
+            yint = ytr.astype(int)
+            m0 = LogisticRegression(C=0.5, max_iter=1000).fit(Xtr, yint)
+            m1 = SVC(C=1.0, kernel="rbf", gamma="scale").fit(Xtr, yint)
+            m2 = HistGradientBoostingClassifier(
+                max_iter=40,
+                max_depth=3,
+                learning_rate=0.08,
+                min_samples_leaf=max(5, min(20, len(ytr) // 12)),
+                l2_regularization=1.0,
+                random_state=int(seed),
+            ).fit(Xtr, yint)
+            out[:, 0] = m0.decision_function(Xte)
+            out[:, 1] = m1.decision_function(Xte)
+            out[:, 2] = m2.decision_function(Xte)
+        return out
+
+    for i_tr, i_va in splits:
+        oof_lo[i_va] = _fit_lower_triple(Xl_tr[i_tr], yt[i_tr], Xl_tr[i_va])
+    ev_lo = _fit_lower_triple(Xl_tr, yt, Xl_ev)
+
+    if task == "regression":
+        blend_lo = Ridge(alpha=1.0).fit(oof_lo, yt)
+        oof_lo_best = blend_lo.predict(oof_lo)
+        ev_lo_best = blend_lo.predict(ev_lo)
+        cand_oof = [oof_lo[:, 0], oof_lo[:, 1], oof_lo[:, 2], oof_lo_best]
+        cand_ev = [ev_lo[:, 0], ev_lo[:, 1], ev_lo[:, 2], ev_lo_best]
+        best_idx = int(np.argmax([float(r2_score(yt, c)) for c in cand_oof]))
+        lo_oof_pred = cand_oof[best_idx]
+        lo_ev_pred = cand_ev[best_idx]
+    else:
+        blend_lo = LogisticRegression(C=0.5, max_iter=1000).fit(oof_lo, yt.astype(int))
+        oof_lo_best = blend_lo.decision_function(oof_lo)
+        ev_lo_best = blend_lo.decision_function(ev_lo)
+        cand_oof = [oof_lo[:, 0], oof_lo[:, 1], oof_lo[:, 2], oof_lo_best]
+        cand_ev = [ev_lo[:, 0], ev_lo[:, 1], ev_lo[:, 2], ev_lo_best]
+        best_idx = int(np.argmax([_safe_auc(yt, c) for c in cand_oof]))
+        lo_oof_pred = cand_oof[best_idx]
+        lo_ev_pred = cand_ev[best_idx]
+
+    # 3. Live linear/logistic higher-order predictor fitted strictly on erased X_higher_train
+    oof_hi = np.zeros(n_tr, dtype=np.float64)
+    if task == "regression":
+        for i_tr, i_va in splits:
+            mh = Ridge(alpha=1.0).fit(Xh_tr[i_tr], yt[i_tr] - lo_oof_pred[i_tr])
+            oof_hi[i_va] = mh.predict(Xh_tr[i_va])
+        mh_full = Ridge(alpha=1.0).fit(Xh_tr, yt - lo_oof_pred)
+        s_hi_tr = mh_full.predict(Xh_tr)
+        s_hi_ev = mh_full.predict(Xh_ev)
+    else:
+        for i_tr, i_va in splits:
+            mh = LogisticRegression(C=0.5, max_iter=1000).fit(Xh_tr[i_tr], yt[i_tr].astype(int))
+            oof_hi[i_va] = mh.decision_function(Xh_tr[i_va])
+        mh_full = LogisticRegression(C=0.5, max_iter=1000).fit(Xh_tr, yt.astype(int))
+        s_hi_tr = mh_full.decision_function(Xh_tr)
+        s_hi_ev = mh_full.decision_function(Xh_ev)
+
+    # 4. Offline nonlinear residual-R^2 audit: can GBDT or RBF predict s_hi_eval from X_lower_eval?
+    nl_audit = _fit_offline_nonlinear_r2(Xl_tr, s_hi_tr, Xl_ev, s_hi_ev, seed=seed)
+
+    # 5. Strictly Discovery-Train standardized stacking of lower_best + higher_pred, evaluated blind on Eval
+    stack_oof_raw = np.column_stack([lo_oof_pred, oof_hi])
+    stack_ev_raw = np.column_stack([lo_ev_pred, s_hi_ev])
+    stack_oof, stack_ev = _standardize_train_eval(stack_oof_raw, stack_ev_raw)
+
+    if task == "regression":
+        stack_model = Ridge(alpha=1.0).fit(stack_oof_raw, yt)
+        comb_ev_pred = stack_model.predict(stack_ev_raw)
+        metric_name = "r2"
+        m_lo = float(r2_score(ye, lo_ev_pred))
+        m_hi = float(r2_score(ye, s_hi_ev))
+        m_comb = float(r2_score(ye, comb_ev_pred))
+        lift = m_comb - m_lo
+
+        sq_lo = (ye - lo_ev_pred) ** 2
+        sq_comb = (ye - comb_ev_pred) ** 2
+        obs_diff = float(np.mean(sq_lo - sq_comb))
+        rng = np.random.default_rng(int(seed) + 31)
+        n_p = max(100, int(n_perm))
+        d_vec = sq_lo - sq_comb
+        signs = rng.choice([-1.0, 1.0], size=(n_p, n_ev))
+        null_diffs = np.mean(signs * d_vec[None, :], axis=1)
+        p_lift = float((int(np.sum(null_diffs >= obs_diff - 1e-12)) + 1) / (n_p + 1))
+    else:
+        stack_model = LogisticRegression(C=0.5, max_iter=1000).fit(stack_oof, yt.astype(int))
+        comb_ev_pred = stack_model.decision_function(stack_ev)
+        metric_name = "auroc"
+        m_lo = _safe_auc(ye, lo_ev_pred)
+        m_hi = _safe_auc(ye, s_hi_ev)
+        m_comb = _safe_auc(ye, comb_ev_pred)
+        lift = m_comb - m_lo
+
+        rng = np.random.default_rng(int(seed) + 31)
+        n_p = max(100, int(n_perm))
+        w_lo = float(stack_model.coef_[0, 0])
+        w_hi = float(stack_model.coef_[0, 1])
+        b_st = float(stack_model.intercept_[0])
+        base_part = w_lo * stack_ev[:, 0] + b_st
+        hi_col = stack_ev[:, 1]
+        perms = np.empty((n_p, n_ev), dtype=np.float64)
+        for i in range(n_p):
+            perms[i] = base_part + w_hi * hi_col[rng.permutation(n_ev)]
+        null_aucs = _fast_auc_batch(ye, perms)
+        p_lift = float((int(np.sum(null_aucs >= m_comb - 1e-12)) + 1) / (n_p + 1))
+
+    pass_erasure = bool(nl_audit["max_nonlinear_r2"] < float(r2_lower_thresh))
+    pass_lift = bool(lift > 0.0 and p_lift < float(p_lift_thresh))
+    passed = bool(pass_erasure and pass_lift)
+    verdict = (
+        "IRREDUCIBLE_HIGHER_ORDER_LIFT"
+        if passed
+        else ("LOWER_ORDER_LEAK_DETECTED" if not pass_erasure else "PAIRWISE_SUFFICIENT_NULL")
+    )
+
+    return Gate9PairwiseSufficiencyResult(
+        gate="gate9_pairwise_sufficiency",
+        task=task,
+        n_train=n_tr,
+        n_eval=n_ev,
+        n_lower_features=d_lo,
+        n_higher_features=d_hi,
+        leace_max_cov_residual=leace_cov_res,
+        r2_lower_linear_on_higher_pred=_r4(nl_audit["linear_r2"]),
+        r2_lower_rbf_on_higher_pred=_r4(nl_audit["rbf_r2"]),
+        r2_lower_gbdt_on_higher_pred=_r4(nl_audit["gbdt_r2"]),
+        max_r2_lower_on_higher_pred=_r4(nl_audit["max_nonlinear_r2"]),
+        r2_lower_threshold=float(r2_lower_thresh),
+        metric_name=metric_name,
+        lower_only_eval_metric=_r4(m_lo),
+        higher_only_eval_metric=_r4(m_hi),
+        combined_eval_metric=_r4(m_comb),
+        heldout_lift=_r4(lift),
+        lift_p_value=float(f"{p_lift:.4e}"),
+        p_lift_threshold=float(p_lift_thresh),
+        passed_erasure=pass_erasure,
+        passed_lift=pass_lift,
+        passed=passed,
+        verdict=verdict,
+    )
+
+
 __all__ = [
     "Gate1CliffordTorusResult",
     "audit_gate1_topk_clifford_torus",
@@ -964,4 +1862,12 @@ __all__ = [
     "audit_gate4_trans_chromosomal_gls",
     "Gate5BrownianBivectorResult",
     "audit_gate5_brownian_bivector_scaling",
+    "Gate6NonlinearNuisanceResult",
+    "audit_gate6_nonlinear_nuisance_residual",
+    "Gate7HopfLoopHolonomyResult",
+    "audit_gate7_hopf_loop_holonomy",
+    "Gate8IrreducibilityResult",
+    "audit_gate8_irreducibility_null",
+    "Gate9PairwiseSufficiencyResult",
+    "audit_gate9_pairwise_sufficiency",
 ]

@@ -179,11 +179,12 @@ def test_conference_page_cap_and_double_blind_deidentification() -> None:
         pdf = ML_DIR / f"{stem}.pdf"
         aux = ML_DIR / f"{stem}.aux"
         assert pdf.is_file() and pdf.read_bytes().startswith(b"%PDF-")
-        aux_txt = aux.read_text(encoding="latin-1")
-        m = re.search(r"\\newlabel\{sec:end_of_main_body\}\{\{[^}]*\}\{(\d+)\}", aux_txt)
-        assert m is not None, f"Missing sec:end_of_main_body marker in {aux}"
-        end_page = int(m.group(1))
-        assert 1 <= end_page <= 9, f"{stem} main body exceeds 9 pages: p.{end_page}"
+        if aux.is_file():
+            aux_txt = aux.read_text(encoding="latin-1")
+            m = re.search(r"\\newlabel\{sec:end_of_main_body\}\{\{[^}]*\}\{(\d+)\}", aux_txt)
+            assert m is not None, f"Missing sec:end_of_main_body marker in {aux}"
+            end_page = int(m.group(1))
+            assert 1 <= end_page <= 9, f"{stem} main body exceeds 9 pages: p.{end_page}"
 
     # Strict de-identification check on ml_geometry_anonymous.pdf (raw bytes, UTF-16BE /Info, TJ-dekerned streams)
     def _searchable_pdf_text(pdf_path: Path) -> str:

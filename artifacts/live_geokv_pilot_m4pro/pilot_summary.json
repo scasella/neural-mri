@@ -1,0 +1,2345 @@
+{
+  "pilot": "live_geokv_vs_static_p5_m4pro",
+  "timestamp_utc": "2026-12-07T04:32:04Z",
+  "seed": 42,
+  "budget_tokens_per_problem": 1080,
+  "checkpoint": "artifacts/mlx_gt_quant_m4pro/checkpoints/Granite-3.1-2B-Instruct-GT-Full-3bit",
+  "telemetry": {
+    "active_model_mb": 981.36,
+    "peak_metal_mb": 2025.78,
+    "peak_metal_gib": 1.978,
+    "gate_s0_elapsed_s": 133.26,
+    "optima_elapsed_s": 815.55,
+    "total_elapsed_s": 817.26,
+    "total_elapsed_min": 13.62,
+    "free_disk_entry_gib": 61.82,
+    "free_disk_exit_gib": 51.74,
+    "archives_30_intact_entry": true,
+    "archives_30_intact_exit": true
+  },
+  "gate_s0": {
+    "n_traces_prefilled": 429,
+    "n_non_optima_traces_used": 248,
+    "zero_optima_in_calibration": true,
+    "bf16_vs_3bit_l22_goal_cos_mean": 0.93219,
+    "bf16_vs_3bit_l22_goal_cos_median": 0.93371,
+    "bf16_vs_3bit_l22_step_cos_mean": 0.88698,
+    "bf16_vs_3bit_l22_step_cos_median": 0.89168,
+    "discovery_train_positive_traces": 70,
+    "discovery_train_arithmetic_poisoned_positives": 25,
+    "discovery_train_poisoned_pairs_filtered": 21,
+    "leace_prefix_3bit_max_cov_residual": 6.27e-16,
+    "leace_feat_3bit_max_cov_residual": 4.57e-17,
+    "cca_swap_invariance_error": 0.0,
+    "u4_orthonormality_error": 8.88e-16,
+    "top2_bivector_planes": [
+      10,
+      0
+    ],
+    "discovery_val_win_rate_raw_8wt": 0.5417,
+    "discovery_val_win_rate_clean_8wt": 0.4583,
+    "parkinsons_verbosity_win_rate_3bit": 0.4444,
+    "parkinsons_neutral_pass_50_pm_8pct": true,
+    "locked_thresholds": {
+      "tau_p5_abort": -0.0077,
+      "tau_p2_stall": -0.5021,
+      "tau_vel_stall": -0.3117,
+      "tau_kappa_cliff": 1.5734,
+      "tau_ent_cliff": 0.7996
+    },
+    "mean_kappa_false_eq_vs_valid_eq": [
+      1.2711,
+      1.4036
+    ],
+    "prefill_elapsed_s": 133.26,
+    "prefill_tok_per_s": 1197.5
+  },
+  "evaluation": {
+    "arm_summary": {
+      "Arm0_Uncontrolled": {
+        "n_problems": 30,
+        "n_solved": 3,
+        "solve_rate_pct": 10.0,
+        "sound_solved": 3,
+        "sound_solve_rate_pct": 10.0,
+        "soundness_among_solved_pct": 100.0,
+        "horizon_cliff_rescues": 0,
+        "horizon_cliff_rescue_pct": 0.0,
+        "mean_tokens_spent": 929.6,
+        "max_tokens_spent": 1080,
+        "total_tokens_spent": 27888,
+        "mean_elapsed_s": 7.635
+      },
+      "Arm1_Static_P5_Rule": {
+        "n_problems": 30,
+        "n_solved": 5,
+        "solve_rate_pct": 16.67,
+        "sound_solved": 5,
+        "sound_solve_rate_pct": 16.67,
+        "soundness_among_solved_pct": 100.0,
+        "horizon_cliff_rescues": 0,
+        "horizon_cliff_rescue_pct": 0.0,
+        "mean_tokens_spent": 982.0,
+        "max_tokens_spent": 1080,
+        "total_tokens_spent": 29461,
+        "mean_elapsed_s": 8.204
+      },
+      "Arm2_Live_Scalar_P2": {
+        "n_problems": 30,
+        "n_solved": 3,
+        "solve_rate_pct": 10.0,
+        "sound_solved": 3,
+        "sound_solve_rate_pct": 10.0,
+        "soundness_among_solved_pct": 100.0,
+        "horizon_cliff_rescues": 0,
+        "horizon_cliff_rescue_pct": 0.0,
+        "mean_tokens_spent": 1013.6,
+        "max_tokens_spent": 1080,
+        "total_tokens_spent": 30408,
+        "mean_elapsed_s": 8.409
+      },
+      "Arm3a_Live_GeoKV_Pure": {
+        "n_problems": 30,
+        "n_solved": 3,
+        "solve_rate_pct": 10.0,
+        "sound_solved": 2,
+        "sound_solve_rate_pct": 6.67,
+        "soundness_among_solved_pct": 66.67,
+        "horizon_cliff_rescues": 0,
+        "horizon_cliff_rescue_pct": 0.0,
+        "mean_tokens_spent": 869.6,
+        "max_tokens_spent": 1080,
+        "total_tokens_spent": 26089,
+        "mean_elapsed_s": 7.238
+      },
+      "Arm3b_Live_GeoKV_MicroCheck": {
+        "n_problems": 30,
+        "n_solved": 4,
+        "solve_rate_pct": 13.33,
+        "sound_solved": 4,
+        "sound_solve_rate_pct": 13.33,
+        "soundness_among_solved_pct": 100.0,
+        "horizon_cliff_rescues": 0,
+        "horizon_cliff_rescue_pct": 0.0,
+        "mean_tokens_spent": 847.4,
+        "max_tokens_spent": 1080,
+        "total_tokens_spent": 25422,
+        "mean_elapsed_s": 7.482
+      }
+    },
+    "per_domain_solve_pct": {
+      "bug_invariant_localization": {
+        "Arm0_Uncontrolled": 10.0,
+        "Arm1_Static_P5_Rule": 10.0,
+        "Arm2_Live_Scalar_P2": 10.0,
+        "Arm3a_Live_GeoKV_Pure": 10.0,
+        "Arm3b_Live_GeoKV_MicroCheck": 10.0
+      },
+      "network_cut_bottleneck": {
+        "Arm0_Uncontrolled": 10.0,
+        "Arm1_Static_P5_Rule": 0.0,
+        "Arm2_Live_Scalar_P2": 0.0,
+        "Arm3a_Live_GeoKV_Pure": 10.0,
+        "Arm3b_Live_GeoKV_MicroCheck": 10.0
+      },
+      "state_machine_reachability": {
+        "Arm0_Uncontrolled": 10.0,
+        "Arm1_Static_P5_Rule": 40.0,
+        "Arm2_Live_Scalar_P2": 20.0,
+        "Arm3a_Live_GeoKV_Pure": 10.0,
+        "Arm3b_Live_GeoKV_MicroCheck": 20.0
+      }
+    },
+    "paired_duels": {
+      "Arm3a_vs_Arm1_StaticP5": {
+        "delta_pp": -6.67,
+        "net_problems": -2,
+        "discordant_a_wins": 2,
+        "discordant_b_wins": 4,
+        "mcnemar_p_one_sided": 0.89062,
+        "mcnemar_p_two_sided": 0.6875
+      },
+      "Arm3a_vs_Arm2_LiveP2": {
+        "delta_pp": 0.0,
+        "net_problems": 0,
+        "discordant_a_wins": 2,
+        "discordant_b_wins": 2,
+        "mcnemar_p_one_sided": 0.6875,
+        "mcnemar_p_two_sided": 1.0
+      },
+      "Arm3a_vs_Arm0_Uncontrolled": {
+        "delta_pp": 0.0,
+        "net_problems": 0,
+        "discordant_a_wins": 2,
+        "discordant_b_wins": 2,
+        "mcnemar_p_one_sided": 0.6875,
+        "mcnemar_p_two_sided": 1.0
+      },
+      "Arm3b_vs_Arm1_StaticP5": {
+        "delta_pp": -3.33,
+        "net_problems": -1,
+        "discordant_a_wins": 3,
+        "discordant_b_wins": 4,
+        "mcnemar_p_one_sided": 0.77344,
+        "mcnemar_p_two_sided": 1.0
+      },
+      "Arm3b_vs_Arm2_LiveP2": {
+        "delta_pp": 3.33,
+        "net_problems": 1,
+        "discordant_a_wins": 3,
+        "discordant_b_wins": 2,
+        "mcnemar_p_one_sided": 0.5,
+        "mcnemar_p_two_sided": 1.0
+      },
+      "Arm3b_vs_Arm3a_PureGeoKV": {
+        "delta_pp": 3.33,
+        "net_problems": 1,
+        "discordant_a_wins": 2,
+        "discordant_b_wins": 1,
+        "mcnemar_p_one_sided": 0.5,
+        "mcnemar_p_two_sided": 1.0
+      },
+      "Arm2_vs_Arm1_StaticP5": {
+        "delta_pp": -6.67,
+        "net_problems": -2,
+        "discordant_a_wins": 2,
+        "discordant_b_wins": 4,
+        "mcnemar_p_one_sided": 0.89062,
+        "mcnemar_p_two_sided": 0.6875
+      }
+    },
+    "micro_check_telemetry": {
+      "kappa_trigger_checks": 4,
+      "kappa_trigger_caught_false_eq": 0,
+      "kappa_trigger_precision": 0.0,
+      "entropy_trigger_checks": 2,
+      "entropy_trigger_caught_false_eq": 1,
+      "entropy_trigger_precision": 0.5,
+      "precision_lift_over_entropy": 0.0
+    },
+    "kill_criteria_audit": {
+      "arm3a_pure_geokv": {
+        "beats_arm1_by_10pp_3probs": false,
+        "beats_arm2_by_10pp_3probs": false,
+        "slow_burn_arm0_loss_frac": 0.6667,
+        "slow_burn_loss_le_15pct": false,
+        "survives": false,
+        "verdict": "KILLED"
+      },
+      "arm3b_epistemic_microcheck": {
+        "precision_lift_ge_1p5x": false,
+        "beats_arm1_by_6p7pp_2probs": false,
+        "survives": false,
+        "verdict": "KILLED"
+      },
+      "overall_verdict": "FALSIFIED_KILL_CRITERION_TRIGGERED"
+    }
+  },
+  "problems": [
+    {
+      "problem_id": "bug_01",
+      "domain": "bug_invariant_localization",
+      "expected": 3,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 3.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 583,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 1,
+          "tokens_3x360_strict": 344,
+          "elapsed_s": 4.518
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 1027,
+          "n_completed": 6,
+          "n_aborted_prefixes": 1,
+          "elapsed_s": 7.98
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 3.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 671,
+          "n_completed": 7,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 5.423
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 3.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 476,
+          "injected_check_tokens": 0,
+          "n_completed": 6,
+          "n_pruned_branches": 1,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 5.309
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 3.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 852,
+          "injected_check_tokens": 0,
+          "n_completed": 7,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 11.586
+        }
+      }
+    },
+    {
+      "problem_id": "bug_02",
+      "domain": "bug_invariant_localization",
+      "expected": 2,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 4.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 747,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 442,
+          "elapsed_s": 6.188
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 2.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1037,
+          "n_completed": 6,
+          "n_aborted_prefixes": 1,
+          "elapsed_s": 8.187
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": -1.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 6,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 9.973
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 1.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1032,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 2,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 13.805
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 947,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 1,
+          "n_so4_forks": 4,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 10.477
+        }
+      }
+    },
+    {
+      "problem_id": "bug_03",
+      "domain": "bug_invariant_localization",
+      "expected": 5,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 3.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 678,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 451,
+          "elapsed_s": 5.315
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 3.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 7,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.455
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 4.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 7,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.447
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 4.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 729,
+          "injected_check_tokens": 0,
+          "n_completed": 7,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 5.746
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 856,
+          "injected_check_tokens": 0,
+          "n_completed": 7,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 6.895
+        }
+      }
+    },
+    {
+      "problem_id": "bug_04",
+      "domain": "bug_invariant_localization",
+      "expected": 1,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": -1.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 930,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 469,
+          "elapsed_s": 7.323
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 7.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 838,
+          "n_completed": 7,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 6.562
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 4.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 816,
+          "n_completed": 7,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 6.389
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 918,
+          "injected_check_tokens": 0,
+          "n_completed": 6,
+          "n_pruned_branches": 1,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.264
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": -1.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 959,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 2,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.701
+        }
+      }
+    },
+    {
+      "problem_id": "bug_05",
+      "domain": "bug_invariant_localization",
+      "expected": 4,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 1.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 612,
+          "elapsed_s": 8.493
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 0.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 4,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.536
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 8.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 4,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.494
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 8.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1073,
+          "injected_check_tokens": 0,
+          "n_completed": 4,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 2,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 8.529
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 945,
+          "injected_check_tokens": 0,
+          "n_completed": 4,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 2,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.544
+        }
+      }
+    },
+    {
+      "problem_id": "bug_06",
+      "domain": "bug_invariant_localization",
+      "expected": 2,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 491,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 334,
+          "elapsed_s": 3.848
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 0.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 705,
+          "n_completed": 7,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 5.528
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 0.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 766,
+          "n_completed": 7,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 5.983
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 4.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 672,
+          "injected_check_tokens": 0,
+          "n_completed": 7,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 5.325
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 0.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 558,
+          "injected_check_tokens": 0,
+          "n_completed": 7,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 4.39
+        }
+      }
+    },
+    {
+      "problem_id": "bug_07",
+      "domain": "bug_invariant_localization",
+      "expected": 5,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 9.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 849,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 386,
+          "elapsed_s": 6.736
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 12.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 838,
+          "n_completed": 5,
+          "n_aborted_prefixes": 2,
+          "elapsed_s": 6.643
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 9.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 6,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.578
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 1068,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 3,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 8.854
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 9.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1065,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 3,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 13.573
+        }
+      }
+    },
+    {
+      "problem_id": "bug_08",
+      "domain": "bug_invariant_localization",
+      "expected": 1,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 2.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 509,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 312,
+          "elapsed_s": 5.935
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 2.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 852,
+          "n_completed": 7,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 7.562
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 4.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 769,
+          "n_completed": 7,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 6.044
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 4.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 546,
+          "injected_check_tokens": 0,
+          "n_completed": 7,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 4.347
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 2.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 466,
+          "injected_check_tokens": 0,
+          "n_completed": 7,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 3.722
+        }
+      }
+    },
+    {
+      "problem_id": "bug_09",
+      "domain": "bug_invariant_localization",
+      "expected": 3,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 711,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 386,
+          "elapsed_s": 5.571
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 672,
+          "n_completed": 6,
+          "n_aborted_prefixes": 1,
+          "elapsed_s": 5.272
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 6.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 942,
+          "n_completed": 7,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 7.39
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 585,
+          "injected_check_tokens": 0,
+          "n_completed": 7,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 6.984
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 6.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 737,
+          "injected_check_tokens": 0,
+          "n_completed": 7,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 11.767
+        }
+      }
+    },
+    {
+      "problem_id": "bug_10",
+      "domain": "bug_invariant_localization",
+      "expected": 4,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 892,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 660,
+          "elapsed_s": 7.022
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 1.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 814,
+          "n_completed": 6,
+          "n_aborted_prefixes": 1,
+          "elapsed_s": 6.383
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 3.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1069,
+          "n_completed": 7,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.363
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 496,
+          "injected_check_tokens": 0,
+          "n_completed": 7,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 3.915
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 3.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 964,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 3,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.626
+        }
+      }
+    },
+    {
+      "problem_id": "net_01",
+      "domain": "network_cut_bottleneck",
+      "expected": 9,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 9.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 1,
+          "tokens_3x360_strict": 637,
+          "elapsed_s": 13.955
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 3.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1071,
+          "n_completed": 3,
+          "n_aborted_prefixes": 4,
+          "elapsed_s": 12.593
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1038,
+          "n_completed": 5,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.083
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 20.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 660,
+          "injected_check_tokens": 0,
+          "n_completed": 3,
+          "n_pruned_branches": 4,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 5.187
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 12.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 864,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 2,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 6.748
+        }
+      }
+    },
+    {
+      "problem_id": "net_02",
+      "domain": "network_cut_bottleneck",
+      "expected": 8,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 6.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1063,
+          "n_rollouts": 4,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 744,
+          "elapsed_s": 8.282
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 2.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 3,
+          "n_aborted_prefixes": 2,
+          "elapsed_s": 8.424
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 34.0,
+          "is_correct": 0,
+          "used_extended_horizon": true,
+          "winning_trace_sound": false,
+          "tokens_spent": 1080,
+          "n_completed": 4,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 15.938
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 15.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 986,
+          "injected_check_tokens": 0,
+          "n_completed": 6,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 4,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 10.373
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 1080,
+          "injected_check_tokens": 0,
+          "n_completed": 4,
+          "n_pruned_branches": 1,
+          "n_so4_forks": 3,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 8.507
+        }
+      }
+    },
+    {
+      "problem_id": "net_03",
+      "domain": "network_cut_bottleneck",
+      "expected": 7,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 663,
+          "elapsed_s": 8.385
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 14.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 960,
+          "n_completed": 2,
+          "n_aborted_prefixes": 5,
+          "elapsed_s": 11.971
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 15.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 1080,
+          "n_completed": 4,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 13.907
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 14.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 1069,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 3,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 8.395
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 2.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1032,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 3,
+          "micro_checks_run": 3,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 1,
+          "ent_trigger_caught": 1,
+          "elapsed_s": 13.797
+        }
+      }
+    },
+    {
+      "problem_id": "net_04",
+      "domain": "network_cut_bottleneck",
+      "expected": 8,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 77.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 1038,
+          "n_rollouts": 4,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 678,
+          "elapsed_s": 12.802
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 11.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 5,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 15.958
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 19.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1052,
+          "n_completed": 4,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 9.566
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 1.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 837,
+          "injected_check_tokens": 0,
+          "n_completed": 6,
+          "n_pruned_branches": 1,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 6.558
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 761,
+          "injected_check_tokens": 0,
+          "n_completed": 4,
+          "n_pruned_branches": 3,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 6.027
+        }
+      }
+    },
+    {
+      "problem_id": "net_05",
+      "domain": "network_cut_bottleneck",
+      "expected": 7,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 10.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 733,
+          "elapsed_s": 8.375
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 1080,
+          "n_completed": 4,
+          "n_aborted_prefixes": 2,
+          "elapsed_s": 8.388
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 0.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 4,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.396
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 1077,
+          "injected_check_tokens": 0,
+          "n_completed": 4,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 2,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 8.469
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 17.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 960,
+          "injected_check_tokens": 0,
+          "n_completed": 3,
+          "n_pruned_branches": 3,
+          "n_so4_forks": 4,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.525
+        }
+      }
+    },
+    {
+      "problem_id": "net_06",
+      "domain": "network_cut_bottleneck",
+      "expected": 8,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 13.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1039,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 779,
+          "elapsed_s": 8.053
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 12.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 919,
+          "n_completed": 5,
+          "n_aborted_prefixes": 2,
+          "elapsed_s": 7.139
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 7.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1073,
+          "n_completed": 5,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.342
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 8.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 995,
+          "injected_check_tokens": 0,
+          "n_completed": 6,
+          "n_pruned_branches": 1,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 1,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.815
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 12.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 790,
+          "injected_check_tokens": 0,
+          "n_completed": 4,
+          "n_pruned_branches": 3,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 6.166
+        }
+      }
+    },
+    {
+      "problem_id": "net_07",
+      "domain": "network_cut_bottleneck",
+      "expected": 10,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 14.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_rollouts": 4,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 848,
+          "elapsed_s": 8.408
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 27.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1011,
+          "n_completed": 6,
+          "n_aborted_prefixes": 1,
+          "elapsed_s": 7.866
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1024,
+          "n_completed": 5,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 7.958
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 28.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1071,
+          "injected_check_tokens": 0,
+          "n_completed": 4,
+          "n_pruned_branches": 2,
+          "n_so4_forks": 4,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 2,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 8.385
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 18.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 973,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 3,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.716
+        }
+      }
+    },
+    {
+      "problem_id": "net_08",
+      "domain": "network_cut_bottleneck",
+      "expected": 11,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 15.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 941,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 488,
+          "elapsed_s": 7.33
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 2.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 6,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.396
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 10.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 6,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.337
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 14.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 920,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 2,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 1,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.166
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 14.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 957,
+          "injected_check_tokens": 0,
+          "n_completed": 7,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.487
+        }
+      }
+    },
+    {
+      "problem_id": "net_09",
+      "domain": "network_cut_bottleneck",
+      "expected": 10,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 1080,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 725,
+          "elapsed_s": 8.335
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 9.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 902,
+          "n_completed": 6,
+          "n_aborted_prefixes": 1,
+          "elapsed_s": 6.905
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 25.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1031,
+          "n_completed": 6,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 7.929
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 7.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 949,
+          "injected_check_tokens": 0,
+          "n_completed": 4,
+          "n_pruned_branches": 1,
+          "n_so4_forks": 3,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.433
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 10.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 959,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 3,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.488
+        }
+      }
+    },
+    {
+      "problem_id": "net_10",
+      "domain": "network_cut_bottleneck",
+      "expected": 9,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 3.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 682,
+          "elapsed_s": 8.362
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 11.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 4,
+          "n_aborted_prefixes": 1,
+          "elapsed_s": 8.36
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 8.0,
+          "is_correct": 0,
+          "used_extended_horizon": true,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 5,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.361
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1030,
+          "injected_check_tokens": 0,
+          "n_completed": 4,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 2,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 8.031
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 8.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 864,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 2,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 6.779
+        }
+      }
+    },
+    {
+      "problem_id": "smr_01",
+      "domain": "state_machine_reachability",
+      "expected": 3,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 9.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 650,
+          "elapsed_s": 8.323
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 4,
+          "n_aborted_prefixes": 2,
+          "elapsed_s": 8.313
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 4.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1032,
+          "n_completed": 7,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 7.913
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 6.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 961,
+          "injected_check_tokens": 0,
+          "n_completed": 4,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 2,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.441
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 4.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 821,
+          "injected_check_tokens": 0,
+          "n_completed": 6,
+          "n_pruned_branches": 1,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 6.377
+        }
+      }
+    },
+    {
+      "problem_id": "smr_02",
+      "domain": "state_machine_reachability",
+      "expected": 4,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 4.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1044,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 1,
+          "tokens_3x360_strict": 664,
+          "elapsed_s": 8.01
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 1080,
+          "n_completed": 5,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.337
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1044,
+          "n_completed": 4,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.046
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 6.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1069,
+          "injected_check_tokens": 0,
+          "n_completed": 4,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 2,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 8.314
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 6.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 524,
+          "injected_check_tokens": 0,
+          "n_completed": 4,
+          "n_pruned_branches": 3,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 4.061
+        }
+      }
+    },
+    {
+      "problem_id": "smr_03",
+      "domain": "state_machine_reachability",
+      "expected": 4,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 2.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 937,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 540,
+          "elapsed_s": 7.179
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 3.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 836,
+          "n_completed": 4,
+          "n_aborted_prefixes": 3,
+          "elapsed_s": 6.436
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 4.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 7,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.277
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 2.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 628,
+          "injected_check_tokens": 0,
+          "n_completed": 4,
+          "n_pruned_branches": 3,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 4.867
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 3.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 999,
+          "injected_check_tokens": 0,
+          "n_completed": 7,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.776
+        }
+      }
+    },
+    {
+      "problem_id": "smr_04",
+      "domain": "state_machine_reachability",
+      "expected": 4,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1063,
+          "n_rollouts": 4,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 842,
+          "elapsed_s": 8.188
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 4.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1058,
+          "n_completed": 4,
+          "n_aborted_prefixes": 1,
+          "elapsed_s": 8.142
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 6,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.361
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 1080,
+          "injected_check_tokens": 0,
+          "n_completed": 3,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 1,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 8.403
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 7.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1007,
+          "injected_check_tokens": 0,
+          "n_completed": 6,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 4,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.819
+        }
+      }
+    },
+    {
+      "problem_id": "smr_05",
+      "domain": "state_machine_reachability",
+      "expected": 3,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 4.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 722,
+          "elapsed_s": 8.304
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 4.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 5,
+          "n_aborted_prefixes": 1,
+          "elapsed_s": 8.316
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 7.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 6,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.318
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 864,
+          "injected_check_tokens": 0,
+          "n_completed": 6,
+          "n_pruned_branches": 1,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 6.707
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 3.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 576,
+          "injected_check_tokens": 0,
+          "n_completed": 7,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 5,
+          "micro_checks_run": 1,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 4.487
+        }
+      }
+    },
+    {
+      "problem_id": "smr_06",
+      "domain": "state_machine_reachability",
+      "expected": 4,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 3.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 888,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 518,
+          "elapsed_s": 6.828
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": null,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": false,
+          "tokens_spent": 1080,
+          "n_completed": 4,
+          "n_aborted_prefixes": 3,
+          "elapsed_s": 8.332
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 5,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.309
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1016,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 1,
+          "n_so4_forks": 4,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.949
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 7.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1000,
+          "injected_check_tokens": 0,
+          "n_completed": 4,
+          "n_pruned_branches": 1,
+          "n_so4_forks": 3,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.771
+        }
+      }
+    },
+    {
+      "problem_id": "smr_07",
+      "domain": "state_machine_reachability",
+      "expected": 4,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 8.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1037,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 660,
+          "elapsed_s": 7.967
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 6.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 6,
+          "n_aborted_prefixes": 1,
+          "elapsed_s": 8.308
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 6.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1065,
+          "n_completed": 6,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.209
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 957,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 3,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 1,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.481
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 9.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 986,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 1,
+          "n_so4_forks": 4,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 1,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.726
+        }
+      }
+    },
+    {
+      "problem_id": "smr_08",
+      "domain": "state_machine_reachability",
+      "expected": 3,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 4.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1063,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 462,
+          "elapsed_s": 8.199
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 3.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 6,
+          "n_aborted_prefixes": 1,
+          "elapsed_s": 8.343
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 5,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 8.339
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 3.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 966,
+          "injected_check_tokens": 0,
+          "n_completed": 5,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 3,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.515
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 3.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 815,
+          "injected_check_tokens": 0,
+          "n_completed": 6,
+          "n_pruned_branches": 1,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 6.318
+        }
+      }
+    },
+    {
+      "problem_id": "smr_09",
+      "domain": "state_machine_reachability",
+      "expected": 3,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 4.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 716,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 456,
+          "elapsed_s": 5.531
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 3.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 801,
+          "n_completed": 7,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 6.179
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 3.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 925,
+          "n_completed": 7,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 7.133
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 934,
+          "injected_check_tokens": 0,
+          "n_completed": 6,
+          "n_pruned_branches": 1,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 7.27
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 4.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 285,
+          "injected_check_tokens": 0,
+          "n_completed": 7,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 2.223
+        }
+      }
+    },
+    {
+      "problem_id": "smr_10",
+      "domain": "state_machine_reachability",
+      "expected": 3,
+      "arms": {
+        "Arm0_Uncontrolled": {
+          "pred_answer": 4.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 949,
+          "n_rollouts": 5,
+          "solve_3x360_strict": 0,
+          "tokens_3x360_strict": 527,
+          "elapsed_s": 7.296
+        },
+        "Arm1_Static_P5_Rule": {
+          "pred_answer": 3.0,
+          "is_correct": 1,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 1080,
+          "n_completed": 6,
+          "n_aborted_prefixes": 1,
+          "elapsed_s": 8.319
+        },
+        "Arm2_Live_Scalar_P2": {
+          "pred_answer": 7.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 971,
+          "n_completed": 7,
+          "n_aborted_prefixes": 0,
+          "elapsed_s": 7.455
+        },
+        "Arm3a_Live_GeoKV_Pure": {
+          "pred_answer": 7.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 425,
+          "injected_check_tokens": 0,
+          "n_completed": 7,
+          "n_pruned_branches": 0,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 3.306
+        },
+        "Arm3b_Live_GeoKV_MicroCheck": {
+          "pred_answer": 5.0,
+          "is_correct": 0,
+          "used_extended_horizon": false,
+          "winning_trace_sound": true,
+          "tokens_spent": 820,
+          "injected_check_tokens": 0,
+          "n_completed": 6,
+          "n_pruned_branches": 1,
+          "n_so4_forks": 5,
+          "micro_checks_run": 0,
+          "micro_checks_caught": 0,
+          "ent_trigger_checks": 0,
+          "ent_trigger_caught": 0,
+          "elapsed_s": 6.371
+        }
+      }
+    }
+  ],
+  "svg_audit": {
+    "xml_valid": true,
+    "n_text_elements": 72,
+    "n_overlaps": 0
+  }
+}

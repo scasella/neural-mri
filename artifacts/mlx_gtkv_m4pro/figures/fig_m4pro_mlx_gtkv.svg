@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 520" width="1380" height="520" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif">
+<rect width="1380" height="520" fill="#0b1120" rx="14"/>
+<text x="32" y="38" fill="#f8fafc" font-size="20" font-weight="700">MLX-GTKV on Apple M4 Pro (24 GB Unified Memory · Qwen3-4B-6bit · 4,096 KV Cap = 576 MiB)</text>
+<text x="32" y="60" fill="#94a3b8" font-size="12.5">Locked 8-weight Grassmann-Torque v1.2 + Strided Landmarks vs. Official mlx-lm RotatingKVCache, SnapKV, PyramidKV, and Full KVCache</text>
+<rect x="32" y="74" width="12" height="12" rx="3" fill="#ef4444"/>
+<text x="50" y="84" fill="#cbd5e1" font-size="11.5" font-weight="600">Full KVCache (100%)</text>
+<rect x="237" y="74" width="12" height="12" rx="3" fill="#94a3b8"/>
+<text x="255" y="84" fill="#cbd5e1" font-size="11.5" font-weight="600">mlx-lm RotatingKV (4K)</text>
+<rect x="442" y="74" width="12" height="12" rx="3" fill="#f59e0b"/>
+<text x="460" y="84" fill="#cbd5e1" font-size="11.5" font-weight="600">Chunked SnapKV (4K)</text>
+<rect x="647" y="74" width="12" height="12" rx="3" fill="#8b5cf6"/>
+<text x="665" y="84" fill="#cbd5e1" font-size="11.5" font-weight="600">Chunked PyramidKV (4K)</text>
+<rect x="852" y="74" width="12" height="12" rx="3" fill="#10b981"/>
+<text x="870" y="84" fill="#cbd5e1" font-size="11.5" font-weight="600">MLX-GTKV v1.2 (4K)</text>
+<rect x="30" y="100" width="414" height="406" fill="#111827" stroke="#1e293b" rx="10"/>
+<text x="46" y="120" fill="#f1f5f9" font-size="13.5" font-weight="700">1. Peak Metal GPU Memory (GB) — 4K to 96K</text>
+<line x1="54" y1="446" x2="424" y2="446" stroke="#1f2937" stroke-width="1"/>
+<text x="48" y="450" fill="#64748b" font-size="10" text-anchor="end">0G</text>
+<line x1="54" y1="379" x2="424" y2="379" stroke="#1f2937" stroke-width="1"/>
+<text x="48" y="383" fill="#64748b" font-size="10" text-anchor="end">4G</text>
+<line x1="54" y1="312" x2="424" y2="312" stroke="#1f2937" stroke-width="1"/>
+<text x="48" y="316" fill="#64748b" font-size="10" text-anchor="end">8G</text>
+<line x1="54" y1="244" x2="424" y2="244" stroke="#1f2937" stroke-width="1"/>
+<text x="48" y="248" fill="#64748b" font-size="10" text-anchor="end">12G</text>
+<line x1="54" y1="177" x2="424" y2="177" stroke="#1f2937" stroke-width="1"/>
+<text x="48" y="181" fill="#64748b" font-size="10" text-anchor="end">16G</text>
+<line x1="54" y1="183" x2="424" y2="183" stroke="#ef4444" stroke-dasharray="5,4" stroke-width="1.5"/>
+<text x="58" y="178" fill="#fca5a5" font-size="10" font-weight="600">M4 Pro 82% Safe Ceiling (15.6 GB)</text>
+<text x="64" y="464" fill="#94a3b8" font-size="10.5" text-anchor="middle">4K</text>
+<text x="134" y="464" fill="#94a3b8" font-size="10.5" text-anchor="middle">8K</text>
+<text x="204" y="464" fill="#94a3b8" font-size="10.5" text-anchor="middle">16K</text>
+<text x="274" y="464" fill="#94a3b8" font-size="10.5" text-anchor="middle">32K</text>
+<text x="344" y="464" fill="#94a3b8" font-size="10.5" text-anchor="middle">64K</text>
+<text x="414" y="464" fill="#94a3b8" font-size="10.5" text-anchor="middle">96K</text>
+<path d="M64,359 L134,341 L204,331 L274,289 L344,209" fill="none" stroke="#ef4444" stroke-width="2.0"/>
+<line x1="344" y1="209" x2="414" y2="147" stroke="#ef4444" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="408" y="140" fill="#fca5a5" font-size="9.5" text-anchor="end">OOM Guard (17.8G)</text>
+<circle cx="64" cy="359" r="3.2" fill="#ef4444" stroke="#0b1120" stroke-width="1"/>
+<circle cx="134" cy="341" r="3.2" fill="#ef4444" stroke="#0b1120" stroke-width="1"/>
+<circle cx="204" cy="331" r="3.2" fill="#ef4444" stroke="#0b1120" stroke-width="1"/>
+<circle cx="274" cy="289" r="3.2" fill="#ef4444" stroke="#0b1120" stroke-width="1"/>
+<circle cx="344" cy="209" r="3.2" fill="#ef4444" stroke="#0b1120" stroke-width="1"/>
+<circle cx="414" cy="147" r="3.2" fill="#ef4444" stroke="#0b1120" stroke-width="1"/>
+<path d="M64,349 L134,343 L204,353 L274,260 L344,179 L414,349" fill="none" stroke="#94a3b8" stroke-width="2.0"/>
+<circle cx="64" cy="349" r="3.2" fill="#94a3b8" stroke="#0b1120" stroke-width="1"/>
+<circle cx="134" cy="343" r="3.2" fill="#94a3b8" stroke="#0b1120" stroke-width="1"/>
+<circle cx="204" cy="353" r="3.2" fill="#94a3b8" stroke="#0b1120" stroke-width="1"/>
+<circle cx="274" cy="260" r="3.2" fill="#94a3b8" stroke="#0b1120" stroke-width="1"/>
+<circle cx="344" cy="179" r="3.2" fill="#94a3b8" stroke="#0b1120" stroke-width="1"/>
+<circle cx="414" cy="349" r="3.2" fill="#94a3b8" stroke="#0b1120" stroke-width="1"/>
+<path d="M64,349 L134,337 L204,336 L274,334 L344,332 L414,332" fill="none" stroke="#f59e0b" stroke-width="2.0"/>
+<circle cx="64" cy="349" r="3.2" fill="#f59e0b" stroke="#0b1120" stroke-width="1"/>
+<circle cx="134" cy="337" r="3.2" fill="#f59e0b" stroke="#0b1120" stroke-width="1"/>
+<circle cx="204" cy="336" r="3.2" fill="#f59e0b" stroke="#0b1120" stroke-width="1"/>
+<circle cx="274" cy="334" r="3.2" fill="#f59e0b" stroke="#0b1120" stroke-width="1"/>
+<circle cx="344" cy="332" r="3.2" fill="#f59e0b" stroke="#0b1120" stroke-width="1"/>
+<circle cx="414" cy="332" r="3.2" fill="#f59e0b" stroke="#0b1120" stroke-width="1"/>
+<path d="M64,349 L134,347 L204,347 L274,345 L344,343 L414,343" fill="none" stroke="#8b5cf6" stroke-width="2.0"/>
+<circle cx="64" cy="349" r="3.2" fill="#8b5cf6" stroke="#0b1120" stroke-width="1"/>
+<circle cx="134" cy="347" r="3.2" fill="#8b5cf6" stroke="#0b1120" stroke-width="1"/>
+<circle cx="204" cy="347" r="3.2" fill="#8b5cf6" stroke="#0b1120" stroke-width="1"/>
+<circle cx="274" cy="345" r="3.2" fill="#8b5cf6" stroke="#0b1120" stroke-width="1"/>
+<circle cx="344" cy="343" r="3.2" fill="#8b5cf6" stroke="#0b1120" stroke-width="1"/>
+<circle cx="414" cy="343" r="3.2" fill="#8b5cf6" stroke="#0b1120" stroke-width="1"/>
+<path d="M64,349 L134,345 L204,345 L274,341 L344,338 L414,338" fill="none" stroke="#10b981" stroke-width="3.0"/>
+<circle cx="64" cy="349" r="4.2" fill="#10b981" stroke="#0b1120" stroke-width="1"/>
+<circle cx="134" cy="345" r="4.2" fill="#10b981" stroke="#0b1120" stroke-width="1"/>
+<circle cx="204" cy="345" r="4.2" fill="#10b981" stroke="#0b1120" stroke-width="1"/>
+<circle cx="274" cy="341" r="4.2" fill="#10b981" stroke="#0b1120" stroke-width="1"/>
+<circle cx="344" cy="338" r="4.2" fill="#10b981" stroke="#0b1120" stroke-width="1"/>
+<circle cx="414" cy="338" r="4.2" fill="#10b981" stroke="#0b1120" stroke-width="1"/>
+<rect x="474" y="100" width="414" height="406" fill="#111827" stroke="#1e293b" rx="10"/>
+<text x="490" y="120" fill="#f1f5f9" font-size="13.5" font-weight="700">2. Autoregressive Decode Speed (tok/s · 64 tok)</text>
+<line x1="498" y1="446" x2="868" y2="446" stroke="#1f2937" stroke-width="1"/>
+<text x="492" y="450" fill="#64748b" font-size="10" text-anchor="end">0</text>
+<line x1="498" y1="366" x2="868" y2="366" stroke="#1f2937" stroke-width="1"/>
+<text x="492" y="370" fill="#64748b" font-size="10" text-anchor="end">15</text>
+<line x1="498" y1="286" x2="868" y2="286" stroke="#1f2937" stroke-width="1"/>
+<text x="492" y="290" fill="#64748b" font-size="10" text-anchor="end">30</text>
+<line x1="498" y1="206" x2="868" y2="206" stroke="#1f2937" stroke-width="1"/>
+<text x="492" y="210" fill="#64748b" font-size="10" text-anchor="end">45</text>
+<line x1="498" y1="126" x2="868" y2="126" stroke="#1f2937" stroke-width="1"/>
+<text x="492" y="130" fill="#64748b" font-size="10" text-anchor="end">60</text>
+<text x="508" y="464" fill="#94a3b8" font-size="10.5" text-anchor="middle">4K</text>
+<text x="578" y="464" fill="#94a3b8" font-size="10.5" text-anchor="middle">8K</text>
+<text x="648" y="464" fill="#94a3b8" font-size="10.5" text-anchor="middle">16K</text>
+<text x="718" y="464" fill="#94a3b8" font-size="10.5" text-anchor="middle">32K</text>
+<text x="788" y="464" fill="#94a3b8" font-size="10.5" text-anchor="middle">64K</text>
+<text x="858" y="464" fill="#94a3b8" font-size="10.5" text-anchor="middle">96K</text>
+<path d="M508,176 L578,221 L648,270 L718,326 L788,378" fill="none" stroke="#ef4444" stroke-width="2.0"/>
+<circle cx="508" cy="176" r="3.2" fill="#ef4444" stroke="#0b1120" stroke-width="1"/>
+<circle cx="578" cy="221" r="3.2" fill="#ef4444" stroke="#0b1120" stroke-width="1"/>
+<circle cx="648" cy="270" r="3.2" fill="#ef4444" stroke="#0b1120" stroke-width="1"/>
+<circle cx="718" cy="326" r="3.2" fill="#ef4444" stroke="#0b1120" stroke-width="1"/>
+<circle cx="788" cy="378" r="3.2" fill="#ef4444" stroke="#0b1120" stroke-width="1"/>
+<path d="M508,171 L578,173 L648,173 L718,176 L788,212 L858,191" fill="none" stroke="#94a3b8" stroke-width="2.0"/>
+<circle cx="508" cy="171" r="3.2" fill="#94a3b8" stroke="#0b1120" stroke-width="1"/>
+<circle cx="578" cy="173" r="3.2" fill="#94a3b8" stroke="#0b1120" stroke-width="1"/>
+<circle cx="648" cy="173" r="3.2" fill="#94a3b8" stroke="#0b1120" stroke-width="1"/>
+<circle cx="718" cy="176" r="3.2" fill="#94a3b8" stroke="#0b1120" stroke-width="1"/>
+<circle cx="788" cy="212" r="3.2" fill="#94a3b8" stroke="#0b1120" stroke-width="1"/>
+<circle cx="858" cy="191" r="3.2" fill="#94a3b8" stroke="#0b1120" stroke-width="1"/>
+<path d="M508,177 L578,177 L648,175 L718,176 L788,200 L858,197" fill="none" stroke="#f59e0b" stroke-width="2.0"/>
+<circle cx="508" cy="177" r="3.2" fill="#f59e0b" stroke="#0b1120" stroke-width="1"/>
+<circle cx="578" cy="177" r="3.2" fill="#f59e0b" stroke="#0b1120" stroke-width="1"/>
+<circle cx="648" cy="175" r="3.2" fill="#f59e0b" stroke="#0b1120" stroke-width="1"/>
+<circle cx="718" cy="176" r="3.2" fill="#f59e0b" stroke="#0b1120" stroke-width="1"/>
+<circle cx="788" cy="200" r="3.2" fill="#f59e0b" stroke="#0b1120" stroke-width="1"/>
+<circle cx="858" cy="197" r="3.2" fill="#f59e0b" stroke="#0b1120" stroke-width="1"/>
+<path d="M508,178 L578,179 L648,174 L718,195 L788,196 L858,197" fill="none" stroke="#8b5cf6" stroke-width="2.0"/>
+<circle cx="508" cy="178" r="3.2" fill="#8b5cf6" stroke="#0b1120" stroke-width="1"/>
+<circle cx="578" cy="179" r="3.2" fill="#8b5cf6" stroke="#0b1120" stroke-width="1"/>
+<circle cx="648" cy="174" r="3.2" fill="#8b5cf6" stroke="#0b1120" stroke-width="1"/>
+<circle cx="718" cy="195" r="3.2" fill="#8b5cf6" stroke="#0b1120" stroke-width="1"/>
+<circle cx="788" cy="196" r="3.2" fill="#8b5cf6" stroke="#0b1120" stroke-width="1"/>
+<circle cx="858" cy="197" r="3.2" fill="#8b5cf6" stroke="#0b1120" stroke-width="1"/>
+<path d="M508,178 L578,179 L648,176 L718,188 L788,186 L858,211" fill="none" stroke="#10b981" stroke-width="3.0"/>
+<circle cx="508" cy="178" r="4.2" fill="#10b981" stroke="#0b1120" stroke-width="1"/>
+<circle cx="578" cy="179" r="4.2" fill="#10b981" stroke="#0b1120" stroke-width="1"/>
+<circle cx="648" cy="176" r="4.2" fill="#10b981" stroke="#0b1120" stroke-width="1"/>
+<circle cx="718" cy="188" r="4.2" fill="#10b981" stroke="#0b1120" stroke-width="1"/>
+<circle cx="788" cy="186" r="4.2" fill="#10b981" stroke="#0b1120" stroke-width="1"/>
+<circle cx="858" cy="211" r="4.2" fill="#10b981" stroke="#0b1120" stroke-width="1"/>
+<rect x="914" y="100" width="452" height="406" fill="#111827" stroke="#1e293b" rx="10"/>
+<text x="928" y="120" fill="#f1f5f9" font-size="13.5" font-weight="700">3. Whole-Repo Multi-Depth Accuracy (16K–64K &amp; 96K)</text>
+<text x="1094" y="152" fill="#94a3b8" font-size="10.5" font-weight="600" text-anchor="middle">16K (4x)</text>
+<text x="1168" y="152" fill="#94a3b8" font-size="10.5" font-weight="600" text-anchor="middle">32K (8x)</text>
+<text x="1242" y="152" fill="#94a3b8" font-size="10.5" font-weight="600" text-anchor="middle">64K (16x)</text>
+<text x="1316" y="152" fill="#94a3b8" font-size="10.5" font-weight="600" text-anchor="middle">96K (24x)</text>
+<text x="1052" y="188" fill="#e2e8f0" font-size="11" font-weight="600" text-anchor="end">Full KVCache</text>
+<rect x="1060" y="162" width="68" height="44" rx="6" fill="#059669" stroke="#0b1120"/>
+<text x="1094" y="189" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">93%</text>
+<rect x="1134" y="162" width="68" height="44" rx="6" fill="#059669" stroke="#0b1120"/>
+<text x="1168" y="189" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">100%</text>
+<rect x="1208" y="162" width="68" height="44" rx="6" fill="#059669" stroke="#0b1120"/>
+<text x="1242" y="189" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">87%</text>
+<rect x="1282" y="162" width="68" height="44" rx="6" fill="#1e293b" stroke="#0b1120"/>
+<text x="1316" y="189" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">OOM</text>
+<text x="1052" y="242" fill="#e2e8f0" font-size="11" font-weight="600" text-anchor="end">mlx-lm RotatingKV</text>
+<rect x="1060" y="216" width="68" height="44" rx="6" fill="#991b1b" stroke="#0b1120"/>
+<text x="1094" y="243" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">7%</text>
+<rect x="1134" y="216" width="68" height="44" rx="6" fill="#991b1b" stroke="#0b1120"/>
+<text x="1168" y="243" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">7%</text>
+<rect x="1208" y="216" width="68" height="44" rx="6" fill="#991b1b" stroke="#0b1120"/>
+<text x="1242" y="243" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">0%</text>
+<rect x="1282" y="216" width="68" height="44" rx="6" fill="#991b1b" stroke="#0b1120"/>
+<text x="1316" y="243" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">0%</text>
+<text x="1052" y="296" fill="#e2e8f0" font-size="11" font-weight="600" text-anchor="end">Chunked SnapKV</text>
+<rect x="1060" y="270" width="68" height="44" rx="6" fill="#b45309" stroke="#0b1120"/>
+<text x="1094" y="297" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">33%</text>
+<rect x="1134" y="270" width="68" height="44" rx="6" fill="#991b1b" stroke="#0b1120"/>
+<text x="1168" y="297" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">13%</text>
+<rect x="1208" y="270" width="68" height="44" rx="6" fill="#991b1b" stroke="#0b1120"/>
+<text x="1242" y="297" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">0%</text>
+<rect x="1282" y="270" width="68" height="44" rx="6" fill="#991b1b" stroke="#0b1120"/>
+<text x="1316" y="297" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">0%</text>
+<text x="1052" y="350" fill="#e2e8f0" font-size="11" font-weight="600" text-anchor="end">Chunked PyramidKV</text>
+<rect x="1060" y="324" width="68" height="44" rx="6" fill="#b45309" stroke="#0b1120"/>
+<text x="1094" y="351" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">20%</text>
+<rect x="1134" y="324" width="68" height="44" rx="6" fill="#b45309" stroke="#0b1120"/>
+<text x="1168" y="351" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">20%</text>
+<rect x="1208" y="324" width="68" height="44" rx="6" fill="#991b1b" stroke="#0b1120"/>
+<text x="1242" y="351" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">0%</text>
+<rect x="1282" y="324" width="68" height="44" rx="6" fill="#991b1b" stroke="#0b1120"/>
+<text x="1316" y="351" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">0%</text>
+<text x="1052" y="404" fill="#e2e8f0" font-size="11" font-weight="600" text-anchor="end">MLX-GTKV v1.2</text>
+<rect x="1060" y="378" width="68" height="44" rx="6" fill="#059669" stroke="#0b1120"/>
+<text x="1094" y="405" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">93%</text>
+<rect x="1134" y="378" width="68" height="44" rx="6" fill="#059669" stroke="#0b1120"/>
+<text x="1168" y="405" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">93%</text>
+<rect x="1208" y="378" width="68" height="44" rx="6" fill="#10b981" stroke="#0b1120"/>
+<text x="1242" y="405" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">80%</text>
+<rect x="1282" y="378" width="68" height="44" rx="6" fill="#b45309" stroke="#0b1120"/>
+<text x="1316" y="405" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">40%</text>
+</svg>

@@ -1,0 +1,1256 @@
+[
+  {
+    "xenocard_id": "XC-W11.1-C2",
+    "candidate_id": "W11.1-C2",
+    "promoted": false,
+    "card_role": "DIAGNOSTIC_CLEANROOM_POSTMORTEM",
+    "blocking_gates": [
+      "Gate #8 irreducibility kappa=0.307, z=-0.94",
+      "Gate #9 lower-order sufficiency R^2_lo=0.0000, lift=-0.0547, p=9.98e-01",
+      "Parkinson's neutrality fail (Reg=63.3% (FAIL); OppSign=43/120 (35.8%); O(4)^3=2.0e-17)",
+      "BH-FDR q=1.00e+00 >= 0.01"
+    ],
+    "tier": "REJECTED_REDUCIBLE_OR_NULL",
+    "primary_substrate": "Tier2_Attn_QG_CCA",
+    "title": "12D Chiral Wilson 3-Cycle Orientation (T_fwd vs T_rev)",
+    "dim": "12D",
+    "layer1_algebraic_species": {
+      "cartan_eigenfrequencies_open_13step": [
+        0.478465,
+        0.175983,
+        0.088084,
+        0.037446,
+        0.011411,
+        0.001632
+      ],
+      "cartan_eigenfrequencies_ring_closed": [
+        0.561107,
+        0.218107,
+        0.101376,
+        0.036602,
+        0.008775,
+        0.0
+      ],
+      "wedge_norms_open": [
+        0.526422,
+        0.099024,
+        0.008722,
+        0.000315,
+        3e-06,
+        0.0
+      ],
+      "wedge_norms_ring": [
+        0.618948,
+        0.138992,
+        0.013389,
+        0.00047,
+        4e-06,
+        0.0
+      ],
+      "mean_abs_pfaffian_12d_open": 6.592e-09,
+      "mean_abs_hodge_chirality_12d_open": 0.00361,
+      "kappa_irred": 0.3071,
+      "gate8_z_brick_shuffle": -0.936,
+      "o4_cubed_gauge_err": 1.9949319973733282e-17,
+      "time_reversal_antisym_err": 0.0,
+      "s3_train_centroid_alignment": {
+        "Tier1_3Species_CCA": {
+          "biochemical_futile_cycles": {
+            "perm": [
+              0,
+              1,
+              2
+            ],
+            "parity": 1
+          },
+          "power_grid_ssr": {
+            "perm": [
+              0,
+              1,
+              2
+            ],
+            "parity": 1
+          },
+          "microbial_rps_ecology": {
+            "perm": [
+              1,
+              0,
+              2
+            ],
+            "parity": -1
+          }
+        },
+        "Tier2_Attn_QG_CCA": {
+          "biochemical_futile_cycles": {
+            "perm": [
+              0,
+              1,
+              2
+            ],
+            "parity": 1
+          },
+          "power_grid_ssr": {
+            "perm": [
+              0,
+              1,
+              2
+            ],
+            "parity": 1
+          },
+          "microbial_rps_ecology": {
+            "perm": [
+              1,
+              0,
+              2
+            ],
+            "parity": -1
+          }
+        }
+      }
+    },
+    "layer2_cross_domain_isomorphism": {
+      "domain_entropy_H": 0.8952,
+      "per_science_aucs": {
+        "algebraic_proof_loops": 0.3472,
+        "biochemical_futile_cycles": 0.5594,
+        "catalytic_reaction_networks": 0.3425,
+        "distributed_lock_deadlocks": 0.2756,
+        "microbial_rps_ecology": 0.0956,
+        "power_grid_ssr": 0.9931
+      },
+      "per_substrate_summary": {
+        "Tier1_3Species_CCA": {
+          "optima_auc": 0.1147,
+          "optima_p": 1.0,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.2792,
+          "gate8_z": 0.118,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": -0.1733,
+          "gate9_p": 1.0,
+          "gate9_pass": false,
+          "park_wr": 0.4333,
+          "park_pass": true,
+          "all_gates_pass": false
+        },
+        "Tier2_Attn_QG_CCA": {
+          "optima_auc": 0.3525,
+          "optima_p": 0.999,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3071,
+          "gate8_z": -0.936,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": -0.0547,
+          "gate9_p": 0.998,
+          "gate9_pass": false,
+          "park_wr": 0.6333,
+          "park_pass": false,
+          "all_gates_pass": false
+        },
+        "Q_plus_G_no_Mamba": {
+          "optima_auc": 0.2855,
+          "optima_p": 1.0,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3108,
+          "gate8_z": -0.14,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": -0.1778,
+          "gate9_p": 1.0,
+          "gate9_pass": false,
+          "park_wr": 0.5333,
+          "park_pass": true,
+          "all_gates_pass": false
+        },
+        "G_plus_M_no_Qwen3": {
+          "optima_auc": 0.0602,
+          "optima_p": 1.0,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.2503,
+          "gate8_z": 1.065,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": -0.2608,
+          "gate9_p": 1.0,
+          "gate9_pass": false,
+          "park_wr": 0.5667,
+          "park_pass": true,
+          "all_gates_pass": false
+        },
+        "Q_plus_M_no_Granite": {
+          "optima_auc": 0.3337,
+          "optima_p": 1.0,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.31,
+          "gate8_z": 0.327,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": -0.1966,
+          "gate9_p": 1.0,
+          "gate9_pass": false,
+          "park_wr": 0.5667,
+          "park_pass": true,
+          "all_gates_pass": false
+        },
+        "qwen3": {
+          "optima_auc": 0.5157,
+          "optima_p": 0.35165,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3476,
+          "gate8_z": 1.65,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": -0.1701,
+          "gate9_p": 1.0,
+          "gate9_pass": false,
+          "park_wr": 0.5667,
+          "park_pass": true,
+          "all_gates_pass": false
+        },
+        "granite": {
+          "optima_auc": 0.2227,
+          "optima_p": 1.0,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3091,
+          "gate8_z": -1.161,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0754,
+          "gate9_lift": -0.1632,
+          "gate9_p": 1.0,
+          "gate9_pass": false,
+          "park_wr": 0.6,
+          "park_pass": false,
+          "all_gates_pass": false
+        },
+        "mamba": {
+          "optima_auc": 0.482,
+          "optima_p": 0.67233,
+          "gate6_r2": 0.0066,
+          "gate6_pass": true,
+          "gate8_kappa": 0.2499,
+          "gate8_z": 2.081,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": -0.1317,
+          "gate9_p": 1.0,
+          "gate9_pass": false,
+          "park_wr": 0.6,
+          "park_pass": false,
+          "all_gates_pass": false
+        }
+      },
+      "resonant_twins": [
+        "Catalytic surface reaction cycles <-> Algebraic proof rewrite loops <-> Distributed lock deadlocks <-> Power-grid SSR <-> Biochemical futile cycles <-> Microbial RPS ecology"
+      ]
+    },
+    "layer3_tuning_fork_table": {
+      "T_fwd": "13-step tag-free lookahead-free closed loop [a,b,c]x4 + a (+4 turns, obs[12]==obs[0])",
+      "T_rev": "13-step tag-free lookahead-free closed loop [a,c,b]x4 + a (-4 turns, 100% identical multiset to T_fwd)",
+      "T_eq": "13-step stutter-free Thue-Morse [+1,-1,-1,+1] / [-1,+1,+1,-1] (0 winding, 0 1st moment, identical multiset)",
+      "T_hinge": "13-step stutter-free open 2-bridge oscillator omitting rotating bridge {c,a}/{a,b}/{b,c}",
+      "regime_stats_optima": {
+        "T_fwd": {
+          "n": 120,
+          "mean_I_cycle": -0.008457,
+          "mean_I_cycle_norm": -0.172757,
+          "mean_abs_I_cycle_norm": 0.213828,
+          "mean_bridges": [
+            0.33778,
+            0.46231,
+            0.29579
+          ],
+          "mean_w3_ring": 0.016022,
+          "mean_w3_open": 0.006648,
+          "mean_abs_pf12_open": 6.15e-09,
+          "mean_chi12_open": 0.00048,
+          "mean_cartan6_open": [
+            0.55973,
+            0.12648,
+            0.0756,
+            0.03942,
+            0.01236,
+            0.00192
+          ],
+          "mean_cartan6_ring": [
+            0.72294,
+            0.21264,
+            0.09512,
+            0.03891,
+            0.01041,
+            0.0
+          ]
+        },
+        "T_rev": {
+          "n": 120,
+          "mean_I_cycle": -0.002174,
+          "mean_I_cycle_norm": -0.055053,
+          "mean_abs_I_cycle_norm": 0.181305,
+          "mean_bridges": [
+            0.29561,
+            0.41319,
+            0.30738
+          ],
+          "mean_w3_ring": 0.014602,
+          "mean_w3_open": 0.006382,
+          "mean_abs_pf12_open": 6.01e-09,
+          "mean_chi12_open": -0.00055,
+          "mean_cartan6_open": [
+            0.54196,
+            0.1323,
+            0.07259,
+            0.03848,
+            0.01455,
+            0.00196
+          ],
+          "mean_cartan6_ring": [
+            0.69086,
+            0.21067,
+            0.09208,
+            0.03662,
+            0.01117,
+            0.0
+          ]
+        },
+        "T_eq": {
+          "n": 120,
+          "mean_I_cycle": -0.002191,
+          "mean_I_cycle_norm": -0.121092,
+          "mean_abs_I_cycle_norm": 0.194577,
+          "mean_bridges": [
+            0.23149,
+            0.3123,
+            0.2334
+          ],
+          "mean_w3_ring": 0.013768,
+          "mean_w3_open": 0.006045,
+          "mean_abs_pf12_open": 1.163e-08,
+          "mean_chi12_open": -0.00069,
+          "mean_cartan6_open": [
+            0.3272,
+            0.1637,
+            0.09006,
+            0.04593,
+            0.01651,
+            0.00269
+          ],
+          "mean_cartan6_ring": [
+            0.47703,
+            0.21146,
+            0.12016,
+            0.04993,
+            0.01462,
+            0.0
+          ]
+        },
+        "T_hinge": {
+          "n": 120,
+          "mean_I_cycle": 0.001562,
+          "mean_I_cycle_norm": 0.075124,
+          "mean_abs_I_cycle_norm": 0.215756,
+          "mean_bridges": [
+            0.27559,
+            0.23801,
+            0.17018
+          ],
+          "mean_w3_ring": 0.009419,
+          "mean_w3_open": 0.004465,
+          "mean_abs_pf12_open": 2.579e-09,
+          "mean_chi12_open": 0.00027,
+          "mean_cartan6_open": [
+            0.28662,
+            0.15366,
+            0.08337,
+            0.03973,
+            0.01104,
+            0.00141
+          ],
+          "mean_cartan6_ring": [
+            0.39171,
+            0.21278,
+            0.09887,
+            0.03745,
+            0.00715,
+            0.0
+          ]
+        }
+      }
+    },
+    "layer4_tomographic_visual": {
+      "svg_path": "artifacts/wave11_1_cleanroom_12d_cycles/figures/fig_wave11_1_cleanroom_12d_cycles.svg",
+      "panels": [
+        "Panel (a) 12D Wilson 3-Room Triangles (4 Clean-Room Topologies)",
+        "Panel (b) Wave 11 vs Wave 11.1 Clean-Room Gate & Substrate Scorecard",
+        "Panel (c) Unseen-Science OPTIMA ROC Curves & Full-Rank 6-Plane Cartan Spectrum"
+      ],
+      "zero_umap_tsne": true
+    },
+    "layer5_whitebox_symbolic_law": {
+      "n_weights": 1,
+      "feature_names": [
+        "I_cycle_norm_signed"
+      ],
+      "weights": [
+        0.40207
+      ],
+      "intercept": -0.00121,
+      "formula": "s(x) = +0.4021*I_cycle_norm_signed -0.0012",
+      "val_score": 0.2756,
+      "optima_score": 0.3525,
+      "optima_ci95": [
+        0.2809,
+        0.4112
+      ],
+      "optima_p": 0.999
+    }
+  },
+  {
+    "xenocard_id": "XC-W11.1-C3",
+    "candidate_id": "W11.1-C3",
+    "promoted": false,
+    "card_role": "DIAGNOSTIC_CLEANROOM_POSTMORTEM",
+    "blocking_gates": [
+      "Gate #8 irreducibility kappa=0.328, z=+1.30",
+      "Gate #9 lower-order sufficiency R^2_lo=0.0000, lift=+0.0000, p=1.00e+00",
+      "BH-FDR q=1.00e+00 >= 0.01"
+    ],
+    "tier": "REJECTED_REDUCIBLE_OR_NULL",
+    "primary_substrate": "Tier1_3Species_CCA",
+    "title": "12D Topological Triangle Closure ({T_fwd, T_rev} vs T_hinge)",
+    "dim": "12D",
+    "layer1_algebraic_species": {
+      "cartan_eigenfrequencies_open_13step": [
+        0.469581,
+        0.171097,
+        0.087588,
+        0.032757,
+        0.009931,
+        0.001359
+      ],
+      "cartan_eigenfrequencies_ring_closed": [
+        0.546837,
+        0.20805,
+        0.094872,
+        0.031657,
+        0.007229,
+        0.0
+      ],
+      "wedge_norms_open": [
+        0.518477,
+        0.093977,
+        0.008313,
+        0.000285,
+        3e-06,
+        0.0
+      ],
+      "wedge_norms_ring": [
+        0.602526,
+        0.127754,
+        0.011485,
+        0.00037,
+        3e-06,
+        0.0
+      ],
+      "mean_abs_pfaffian_12d_open": 3.273e-09,
+      "mean_abs_hodge_chirality_12d_open": 0.00262,
+      "kappa_irred": 0.3284,
+      "gate8_z_brick_shuffle": 1.3,
+      "o4_cubed_gauge_err": 2.7755575615628914e-17,
+      "time_reversal_antisym_err": 0.0,
+      "s3_train_centroid_alignment": {
+        "Tier1_3Species_CCA": {
+          "biochemical_futile_cycles": {
+            "perm": [
+              0,
+              1,
+              2
+            ],
+            "parity": 1
+          },
+          "power_grid_ssr": {
+            "perm": [
+              0,
+              1,
+              2
+            ],
+            "parity": 1
+          },
+          "microbial_rps_ecology": {
+            "perm": [
+              1,
+              0,
+              2
+            ],
+            "parity": -1
+          }
+        },
+        "Tier2_Attn_QG_CCA": {
+          "biochemical_futile_cycles": {
+            "perm": [
+              0,
+              1,
+              2
+            ],
+            "parity": 1
+          },
+          "power_grid_ssr": {
+            "perm": [
+              0,
+              1,
+              2
+            ],
+            "parity": 1
+          },
+          "microbial_rps_ecology": {
+            "perm": [
+              1,
+              0,
+              2
+            ],
+            "parity": -1
+          }
+        }
+      }
+    },
+    "layer2_cross_domain_isomorphism": {
+      "domain_entropy_H": 0.9918,
+      "per_science_aucs": {
+        "algebraic_proof_loops": 0.966,
+        "biochemical_futile_cycles": 0.9801,
+        "catalytic_reaction_networks": 0.9838,
+        "distributed_lock_deadlocks": 0.9746,
+        "microbial_rps_ecology": 0.7875,
+        "power_grid_ssr": 1.0
+      },
+      "per_substrate_summary": {
+        "Tier1_3Species_CCA": {
+          "optima_auc": 0.976,
+          "optima_p": 0.000999,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3284,
+          "gate8_z": 1.3,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": 0.0,
+          "gate9_p": 1.0,
+          "gate9_pass": false,
+          "park_wr": 0.5667,
+          "park_pass": true,
+          "all_gates_pass": false
+        },
+        "Tier2_Attn_QG_CCA": {
+          "optima_auc": 0.9689,
+          "optima_p": 0.000999,
+          "gate6_r2": 0.2829,
+          "gate6_pass": false,
+          "gate8_kappa": 0.3622,
+          "gate8_z": -1.014,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": 0.0,
+          "gate9_p": 1.0,
+          "gate9_pass": false,
+          "park_wr": 0.3,
+          "park_pass": false,
+          "all_gates_pass": false
+        },
+        "Q_plus_G_no_Mamba": {
+          "optima_auc": 0.9872,
+          "optima_p": 0.000999,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.358,
+          "gate8_z": 2.346,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": 0.0,
+          "gate9_p": 1.0,
+          "gate9_pass": false,
+          "park_wr": 0.6333,
+          "park_pass": false,
+          "all_gates_pass": false
+        },
+        "G_plus_M_no_Qwen3": {
+          "optima_auc": 0.9932,
+          "optima_p": 0.000999,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.2989,
+          "gate8_z": 1.526,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": 0.0,
+          "gate9_p": 1.0,
+          "gate9_pass": false,
+          "park_wr": 0.5333,
+          "park_pass": true,
+          "all_gates_pass": false
+        },
+        "Q_plus_M_no_Granite": {
+          "optima_auc": 0.9799,
+          "optima_p": 0.000999,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3368,
+          "gate8_z": -2.475,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": 0.0,
+          "gate9_p": 1.0,
+          "gate9_pass": false,
+          "park_wr": 0.4333,
+          "park_pass": true,
+          "all_gates_pass": false
+        },
+        "qwen3": {
+          "optima_auc": 0.9314,
+          "optima_p": 0.000999,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3839,
+          "gate8_z": -0.519,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": -0.0001,
+          "gate9_p": 0.997,
+          "gate9_pass": false,
+          "park_wr": 0.4667,
+          "park_pass": true,
+          "all_gates_pass": false
+        },
+        "granite": {
+          "optima_auc": 0.9834,
+          "optima_p": 0.000999,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3558,
+          "gate8_z": 1.623,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": 0.0,
+          "gate9_p": 1.0,
+          "gate9_pass": false,
+          "park_wr": 0.4333,
+          "park_pass": true,
+          "all_gates_pass": false
+        },
+        "mamba": {
+          "optima_auc": 0.9503,
+          "optima_p": 0.000999,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3082,
+          "gate8_z": 5.22,
+          "gate8_pass": true,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": 0.0,
+          "gate9_p": 1.0,
+          "gate9_pass": false,
+          "park_wr": 0.4,
+          "park_pass": false,
+          "all_gates_pass": false
+        }
+      },
+      "resonant_twins": [
+        "Catalytic surface reaction cycles <-> Algebraic proof rewrite loops <-> Distributed lock deadlocks <-> Power-grid SSR <-> Biochemical futile cycles <-> Microbial RPS ecology"
+      ]
+    },
+    "layer3_tuning_fork_table": {
+      "T_fwd": "13-step tag-free lookahead-free closed loop [a,b,c]x4 + a (+4 turns, obs[12]==obs[0])",
+      "T_rev": "13-step tag-free lookahead-free closed loop [a,c,b]x4 + a (-4 turns, 100% identical multiset to T_fwd)",
+      "T_eq": "13-step stutter-free Thue-Morse [+1,-1,-1,+1] / [-1,+1,+1,-1] (0 winding, 0 1st moment, identical multiset)",
+      "T_hinge": "13-step stutter-free open 2-bridge oscillator omitting rotating bridge {c,a}/{a,b}/{b,c}",
+      "regime_stats_optima": {
+        "T_fwd": {
+          "n": 120,
+          "mean_I_cycle": -0.011283,
+          "mean_I_cycle_norm": -0.245882,
+          "mean_abs_I_cycle_norm": 0.251975,
+          "mean_bridges": [
+            0.29861,
+            0.37945,
+            0.4142
+          ],
+          "mean_w3_ring": 0.012345,
+          "mean_w3_open": 0.006353,
+          "mean_abs_pf12_open": 3.216e-09,
+          "mean_chi12_open": -0.0002,
+          "mean_cartan6_open": [
+            0.63802,
+            0.12387,
+            0.06703,
+            0.03292,
+            0.01228,
+            0.00144
+          ],
+          "mean_cartan6_ring": [
+            0.75142,
+            0.19342,
+            0.07826,
+            0.03019,
+            0.00741,
+            0.0
+          ]
+        },
+        "T_rev": {
+          "n": 120,
+          "mean_I_cycle": 0.001227,
+          "mean_I_cycle_norm": 0.015011,
+          "mean_abs_I_cycle_norm": 0.117777,
+          "mean_bridges": [
+            0.28751,
+            0.36697,
+            0.41923
+          ],
+          "mean_w3_ring": 0.011877,
+          "mean_w3_open": 0.006722,
+          "mean_abs_pf12_open": 3.878e-09,
+          "mean_chi12_open": 0.00075,
+          "mean_cartan6_open": [
+            0.62978,
+            0.12874,
+            0.07016,
+            0.03173,
+            0.01106,
+            0.00185
+          ],
+          "mean_cartan6_ring": [
+            0.74398,
+            0.19414,
+            0.07614,
+            0.02777,
+            0.00784,
+            0.0
+          ]
+        },
+        "T_eq": {
+          "n": 120,
+          "mean_I_cycle": -0.000955,
+          "mean_I_cycle_norm": -0.069392,
+          "mean_abs_I_cycle_norm": 0.165999,
+          "mean_bridges": [
+            0.19837,
+            0.22792,
+            0.23109
+          ],
+          "mean_w3_ring": 0.008744,
+          "mean_w3_open": 0.004803,
+          "mean_abs_pf12_open": 4.642e-09,
+          "mean_chi12_open": 0.00108,
+          "mean_cartan6_open": [
+            0.28238,
+            0.16748,
+            0.08367,
+            0.03975,
+            0.01324,
+            0.002
+          ],
+          "mean_cartan6_ring": [
+            0.39467,
+            0.19946,
+            0.10157,
+            0.03609,
+            0.01088,
+            0.0
+          ]
+        },
+        "T_hinge": {
+          "n": 120,
+          "mean_I_cycle": 0.000427,
+          "mean_I_cycle_norm": 0.023326,
+          "mean_abs_I_cycle_norm": 0.165995,
+          "mean_bridges": [
+            0.20973,
+            0.20757,
+            0.20466
+          ],
+          "mean_w3_ring": 0.006255,
+          "mean_w3_open": 0.003749,
+          "mean_abs_pf12_open": 1.356e-09,
+          "mean_chi12_open": 0.00014,
+          "mean_cartan6_open": [
+            0.2943,
+            0.14401,
+            0.07529,
+            0.03122,
+            0.00986,
+            0.0013
+          ],
+          "mean_cartan6_ring": [
+            0.38131,
+            0.17407,
+            0.08338,
+            0.02672,
+            0.00527,
+            0.0
+          ]
+        }
+      }
+    },
+    "layer4_tomographic_visual": {
+      "svg_path": "artifacts/wave11_1_cleanroom_12d_cycles/figures/fig_wave11_1_cleanroom_12d_cycles.svg",
+      "panels": [
+        "Panel (a) 12D Wilson 3-Room Triangles (4 Clean-Room Topologies)",
+        "Panel (b) Wave 11 vs Wave 11.1 Clean-Room Gate & Substrate Scorecard",
+        "Panel (c) Unseen-Science OPTIMA ROC Curves & Full-Rank 6-Plane Cartan Spectrum"
+      ],
+      "zero_umap_tsne": true
+    },
+    "layer5_whitebox_symbolic_law": {
+      "n_weights": 4,
+      "feature_names": [
+        "wedge3_6form_ring",
+        "abs_I_cycle",
+        "wilson_fro_norm",
+        "abs_pfaffian_12d_open"
+      ],
+      "weights": [
+        1.32255,
+        1.1816,
+        1.16611,
+        0.5256
+      ],
+      "intercept": 1.51929,
+      "formula": "s(x) = +1.3226*wedge3_6form_ring +1.1816*abs_I_cycle +1.1661*wilson_fro_norm +0.5256*abs_pfaffian_12d_open +1.5193",
+      "val_score": 0.9746,
+      "optima_score": 0.976,
+      "optima_ci95": [
+        0.9634,
+        0.9868
+      ],
+      "optima_p": 0.000999
+    }
+  },
+  {
+    "xenocard_id": "XC-W11.1-C1",
+    "candidate_id": "W11.1-C1",
+    "promoted": false,
+    "card_role": "DIAGNOSTIC_CLEANROOM_POSTMORTEM",
+    "blocking_gates": [
+      "Gate #8 irreducibility kappa=0.333, z=+1.12",
+      "Gate #9 lower-order sufficiency R^2_lo=0.0463, lift=-0.0138, p=9.88e-01",
+      "Parkinson's neutrality fail (Reg=60.0% (FAIL); DryCyc>AlarmEq=93.3%)",
+      "BH-FDR q=1.00e+00 >= 0.01"
+    ],
+    "tier": "REJECTED_REDUCIBLE_OR_NULL",
+    "primary_substrate": "Tier1_3Species_CCA",
+    "title": "12D Stutter-Free Thue-Morse Detailed Balance ({T_fwd, T_rev} vs T_eq)",
+    "dim": "12D",
+    "layer1_algebraic_species": {
+      "cartan_eigenfrequencies_open_13step": [
+        0.469581,
+        0.171097,
+        0.087588,
+        0.032757,
+        0.009931,
+        0.001359
+      ],
+      "cartan_eigenfrequencies_ring_closed": [
+        0.546837,
+        0.20805,
+        0.094872,
+        0.031657,
+        0.007229,
+        0.0
+      ],
+      "wedge_norms_open": [
+        0.518477,
+        0.093977,
+        0.008313,
+        0.000285,
+        3e-06,
+        0.0
+      ],
+      "wedge_norms_ring": [
+        0.602526,
+        0.127754,
+        0.011485,
+        0.00037,
+        3e-06,
+        0.0
+      ],
+      "mean_abs_pfaffian_12d_open": 3.273e-09,
+      "mean_abs_hodge_chirality_12d_open": 0.00262,
+      "kappa_irred": 0.3326,
+      "gate8_z_brick_shuffle": 1.122,
+      "o4_cubed_gauge_err": 2.7755575615628914e-17,
+      "time_reversal_antisym_err": 0.0,
+      "s3_train_centroid_alignment": {
+        "Tier1_3Species_CCA": {
+          "biochemical_futile_cycles": {
+            "perm": [
+              0,
+              1,
+              2
+            ],
+            "parity": 1
+          },
+          "power_grid_ssr": {
+            "perm": [
+              0,
+              1,
+              2
+            ],
+            "parity": 1
+          },
+          "microbial_rps_ecology": {
+            "perm": [
+              1,
+              0,
+              2
+            ],
+            "parity": -1
+          }
+        },
+        "Tier2_Attn_QG_CCA": {
+          "biochemical_futile_cycles": {
+            "perm": [
+              0,
+              1,
+              2
+            ],
+            "parity": 1
+          },
+          "power_grid_ssr": {
+            "perm": [
+              0,
+              1,
+              2
+            ],
+            "parity": 1
+          },
+          "microbial_rps_ecology": {
+            "perm": [
+              1,
+              0,
+              2
+            ],
+            "parity": -1
+          }
+        }
+      }
+    },
+    "layer2_cross_domain_isomorphism": {
+      "domain_entropy_H": 0.985,
+      "per_science_aucs": {
+        "algebraic_proof_loops": 0.9978,
+        "biochemical_futile_cycles": 0.9553,
+        "catalytic_reaction_networks": 0.9987,
+        "distributed_lock_deadlocks": 0.9664,
+        "microbial_rps_ecology": 0.7326,
+        "power_grid_ssr": 1.0
+      },
+      "per_substrate_summary": {
+        "Tier1_3Species_CCA": {
+          "optima_auc": 0.9979,
+          "optima_p": 0.000999,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3326,
+          "gate8_z": 1.122,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0463,
+          "gate9_lift": -0.0138,
+          "gate9_p": 0.98801,
+          "gate9_pass": false,
+          "park_wr": 0.6,
+          "park_pass": false,
+          "all_gates_pass": false
+        },
+        "Tier2_Attn_QG_CCA": {
+          "optima_auc": 0.8766,
+          "optima_p": 0.000999,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3491,
+          "gate8_z": -0.096,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.3947,
+          "gate9_lift": -0.0003,
+          "gate9_p": 0.55145,
+          "gate9_pass": false,
+          "park_wr": 0.3667,
+          "park_pass": false,
+          "all_gates_pass": false
+        },
+        "Q_plus_G_no_Mamba": {
+          "optima_auc": 0.9947,
+          "optima_p": 0.000999,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3637,
+          "gate8_z": 2.515,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": -0.0105,
+          "gate9_p": 0.98002,
+          "gate9_pass": false,
+          "park_wr": 0.5333,
+          "park_pass": true,
+          "all_gates_pass": false
+        },
+        "G_plus_M_no_Qwen3": {
+          "optima_auc": 0.9935,
+          "optima_p": 0.000999,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3053,
+          "gate8_z": 3.872,
+          "gate8_pass": true,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": -0.0012,
+          "gate9_p": 0.41758,
+          "gate9_pass": false,
+          "park_wr": 0.5333,
+          "park_pass": true,
+          "all_gates_pass": false
+        },
+        "Q_plus_M_no_Granite": {
+          "optima_auc": 0.9568,
+          "optima_p": 0.000999,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3426,
+          "gate8_z": -1.657,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": -0.0035,
+          "gate9_p": 0.56344,
+          "gate9_pass": false,
+          "park_wr": 0.4667,
+          "park_pass": true,
+          "all_gates_pass": false
+        },
+        "qwen3": {
+          "optima_auc": 0.9265,
+          "optima_p": 0.000999,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3857,
+          "gate8_z": -0.492,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": 0.0185,
+          "gate9_p": 0.000999,
+          "gate9_pass": true,
+          "park_wr": 0.4667,
+          "park_pass": true,
+          "all_gates_pass": false
+        },
+        "granite": {
+          "optima_auc": 0.9859,
+          "optima_p": 0.000999,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3614,
+          "gate8_z": 1.264,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0,
+          "gate9_lift": -0.0281,
+          "gate9_p": 0.998,
+          "gate9_pass": false,
+          "park_wr": 0.4667,
+          "park_pass": true,
+          "all_gates_pass": false
+        },
+        "mamba": {
+          "optima_auc": 0.937,
+          "optima_p": 0.000999,
+          "gate6_r2": 0.0,
+          "gate6_pass": true,
+          "gate8_kappa": 0.3162,
+          "gate8_z": 1.176,
+          "gate8_pass": false,
+          "gate9_r2_lo": 0.0145,
+          "gate9_lift": -0.0024,
+          "gate9_p": 0.98202,
+          "gate9_pass": false,
+          "park_wr": 0.5,
+          "park_pass": true,
+          "all_gates_pass": false
+        }
+      },
+      "resonant_twins": [
+        "Catalytic surface reaction cycles <-> Algebraic proof rewrite loops <-> Distributed lock deadlocks <-> Power-grid SSR <-> Biochemical futile cycles <-> Microbial RPS ecology"
+      ]
+    },
+    "layer3_tuning_fork_table": {
+      "T_fwd": "13-step tag-free lookahead-free closed loop [a,b,c]x4 + a (+4 turns, obs[12]==obs[0])",
+      "T_rev": "13-step tag-free lookahead-free closed loop [a,c,b]x4 + a (-4 turns, 100% identical multiset to T_fwd)",
+      "T_eq": "13-step stutter-free Thue-Morse [+1,-1,-1,+1] / [-1,+1,+1,-1] (0 winding, 0 1st moment, identical multiset)",
+      "T_hinge": "13-step stutter-free open 2-bridge oscillator omitting rotating bridge {c,a}/{a,b}/{b,c}",
+      "regime_stats_optima": {
+        "T_fwd": {
+          "n": 120,
+          "mean_I_cycle": -0.011283,
+          "mean_I_cycle_norm": -0.245882,
+          "mean_abs_I_cycle_norm": 0.251975,
+          "mean_bridges": [
+            0.29861,
+            0.37945,
+            0.4142
+          ],
+          "mean_w3_ring": 0.012345,
+          "mean_w3_open": 0.006353,
+          "mean_abs_pf12_open": 3.216e-09,
+          "mean_chi12_open": -0.0002,
+          "mean_cartan6_open": [
+            0.63802,
+            0.12387,
+            0.06703,
+            0.03292,
+            0.01228,
+            0.00144
+          ],
+          "mean_cartan6_ring": [
+            0.75142,
+            0.19342,
+            0.07826,
+            0.03019,
+            0.00741,
+            0.0
+          ]
+        },
+        "T_rev": {
+          "n": 120,
+          "mean_I_cycle": 0.001227,
+          "mean_I_cycle_norm": 0.015011,
+          "mean_abs_I_cycle_norm": 0.117777,
+          "mean_bridges": [
+            0.28751,
+            0.36697,
+            0.41923
+          ],
+          "mean_w3_ring": 0.011877,
+          "mean_w3_open": 0.006722,
+          "mean_abs_pf12_open": 3.878e-09,
+          "mean_chi12_open": 0.00075,
+          "mean_cartan6_open": [
+            0.62978,
+            0.12874,
+            0.07016,
+            0.03173,
+            0.01106,
+            0.00185
+          ],
+          "mean_cartan6_ring": [
+            0.74398,
+            0.19414,
+            0.07614,
+            0.02777,
+            0.00784,
+            0.0
+          ]
+        },
+        "T_eq": {
+          "n": 120,
+          "mean_I_cycle": -0.000955,
+          "mean_I_cycle_norm": -0.069392,
+          "mean_abs_I_cycle_norm": 0.165999,
+          "mean_bridges": [
+            0.19837,
+            0.22792,
+            0.23109
+          ],
+          "mean_w3_ring": 0.008744,
+          "mean_w3_open": 0.004803,
+          "mean_abs_pf12_open": 4.642e-09,
+          "mean_chi12_open": 0.00108,
+          "mean_cartan6_open": [
+            0.28238,
+            0.16748,
+            0.08367,
+            0.03975,
+            0.01324,
+            0.002
+          ],
+          "mean_cartan6_ring": [
+            0.39467,
+            0.19946,
+            0.10157,
+            0.03609,
+            0.01088,
+            0.0
+          ]
+        },
+        "T_hinge": {
+          "n": 120,
+          "mean_I_cycle": 0.000427,
+          "mean_I_cycle_norm": 0.023326,
+          "mean_abs_I_cycle_norm": 0.165995,
+          "mean_bridges": [
+            0.20973,
+            0.20757,
+            0.20466
+          ],
+          "mean_w3_ring": 0.006255,
+          "mean_w3_open": 0.003749,
+          "mean_abs_pf12_open": 1.356e-09,
+          "mean_chi12_open": 0.00014,
+          "mean_cartan6_open": [
+            0.2943,
+            0.14401,
+            0.07529,
+            0.03122,
+            0.00986,
+            0.0013
+          ],
+          "mean_cartan6_ring": [
+            0.38131,
+            0.17407,
+            0.08338,
+            0.02672,
+            0.00527,
+            0.0
+          ]
+        }
+      }
+    },
+    "layer4_tomographic_visual": {
+      "svg_path": "artifacts/wave11_1_cleanroom_12d_cycles/figures/fig_wave11_1_cleanroom_12d_cycles.svg",
+      "panels": [
+        "Panel (a) 12D Wilson 3-Room Triangles (4 Clean-Room Topologies)",
+        "Panel (b) Wave 11 vs Wave 11.1 Clean-Room Gate & Substrate Scorecard",
+        "Panel (c) Unseen-Science OPTIMA ROC Curves & Full-Rank 6-Plane Cartan Spectrum"
+      ],
+      "zero_umap_tsne": true
+    },
+    "layer5_whitebox_symbolic_law": {
+      "n_weights": 6,
+      "feature_names": [
+        "abs_I_cycle",
+        "wilson_fro_norm",
+        "wedge3_6form_open",
+        "wilson_skew_circ",
+        "abs_I_cycle_norm",
+        "wedge3_6form_ring"
+      ],
+      "weights": [
+        3.85669,
+        3.13584,
+        1.06138,
+        0.18197,
+        -1.06313,
+        0.21554
+      ],
+      "intercept": 3.45362,
+      "formula": "s(x) = +3.8567*abs_I_cycle +3.1358*wilson_fro_norm +1.0614*wedge3_6form_open +0.1820*wilson_skew_circ -1.0631*abs_I_cycle_norm +0.2155*wedge3_6form_ring +3.4536",
+      "val_score": 0.9664,
+      "optima_score": 0.9979,
+      "optima_ci95": [
+        0.9959,
+        0.9997
+      ],
+      "optima_p": 0.000999
+    }
+  }
+]

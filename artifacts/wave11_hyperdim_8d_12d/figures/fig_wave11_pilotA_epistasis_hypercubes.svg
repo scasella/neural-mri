@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="560" viewBox="0 0 1480 560">
+<style>
+  .title { font: 700 16.5px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .sub { font: 400 10.8px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+  .panel-title { font: 700 12.2px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .sec-title { font: 700 10.4px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #1E293B; }
+  .lbl { font: 500 9.6px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #334155; }
+  .val { font: 700 9.4px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .tiny { font: 500 8.5px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+  .mono { font: 600 8.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0F172A; }
+</style>
+<rect x="0" y="0" width="1480" height="560" fill="#FFFFFF" />
+<text x="20" y="27" class="title">Wave 11 Pilot A: 8D &amp; 12D Protein Epistasis Hypercubes (ESM-2 Bidirectional vs. ProtGPT2 Causal)</text>
+<text x="20" y="45" class="sub">GB1 Wu-2016 Allele-Disjoint 150 Tesseracts (600 2^3 Cubes, 11/4/4 alleles) + External OPTIMA (80 HIS7/GFP 2^3 Cubes) | 0 Norm Gating | Offline Gate #8 &amp; Gate #9 Audit</text>
+<rect x="18" y="58" width="480" height="484" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="30" y="79" class="panel-title">(a) Gate #9 Held-Out Lift Over Best 1D-4D Ensemble</text>
+<rect x="32" y="90" width="10" height="9" rx="2" fill="#64748B" />
+<text x="46" y="98" class="tiny">Best 1D-4D Ensemble</text>
+<rect x="166" y="90" width="10" height="9" rx="2" fill="#0072B2" />
+<text x="180" y="98" class="tiny">+8D/12D Combined</text>
+<rect x="295" y="90" width="10" height="9" rx="2" fill="#009E73" />
+<text x="309" y="98" class="tiny">Gate #9 PASS (R2_lo&lt;0.02, p&lt;0.005)</text>
+<text x="30" y="130" class="lbl">A1: ESM-2 8D |y_ABC| (GB1 OPT)</text>
+<text x="30" y="143" class="tiny">R^2 | R2_lo=0.000 | p=1.0e-03</text>
+<text x="30" y="155" class="tiny" fill="#009E73">IRREDUCIBLE_HIGHER_ORDER_LIFT</text>
+<rect x="188" y="120" width="0.0" height="12" rx="2" fill="#64748B" opacity="0.80" />
+<text x="193.0" y="129" class="tiny">-0.101</text>
+<rect x="188" y="136" width="0.0" height="12" rx="2" fill="#009E73" />
+<text x="193.0" y="145" class="val">-0.097 (d=+0.004)</text>
+<line x1="28" y1="166" x2="486" y2="166" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="30" y="192" class="lbl">A1: ProtGPT2 8D |y_ABC| (GB1 OPT)</text>
+<text x="30" y="205" class="tiny">R^2 | R2_lo=0.000 | p=9.0e-03</text>
+<text x="30" y="217" class="tiny" fill="#D55E00">PAIRWISE_SUFFICIENT_NULL</text>
+<rect x="188" y="182" width="0.0" height="12" rx="2" fill="#64748B" opacity="0.80" />
+<text x="193.0" y="191" class="tiny">-0.151</text>
+<rect x="188" y="198" width="0.0" height="12" rx="2" fill="#0072B2" />
+<text x="193.0" y="207" class="val">-0.129 (d=+0.022)</text>
+<line x1="28" y1="228" x2="486" y2="228" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="30" y="254" class="lbl">A1: CCA 8D |y_ABC| (GB1 OPT)</text>
+<text x="30" y="267" class="tiny">R^2 | R2_lo=0.000 | p=8.9e-01</text>
+<text x="30" y="279" class="tiny" fill="#D55E00">PAIRWISE_SUFFICIENT_NULL</text>
+<rect x="188" y="244" width="0.0" height="12" rx="2" fill="#64748B" opacity="0.80" />
+<text x="193.0" y="253" class="tiny">-0.095</text>
+<rect x="188" y="260" width="0.0" height="12" rx="2" fill="#0072B2" />
+<text x="193.0" y="269" class="val">-0.101 (d=-0.006)</text>
+<line x1="28" y1="290" x2="486" y2="290" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="30" y="316" class="lbl">A1-Ext: ESM-2 8D (HIS7+GFP)</text>
+<text x="30" y="329" class="tiny">R^2 | R2_lo=0.000 | p=8.6e-01</text>
+<text x="30" y="341" class="tiny" fill="#D55E00">PAIRWISE_SUFFICIENT_NULL</text>
+<rect x="188" y="306" width="0.0" height="12" rx="2" fill="#64748B" opacity="0.80" />
+<text x="193.0" y="315" class="tiny">-0.598</text>
+<rect x="188" y="322" width="0.0" height="12" rx="2" fill="#0072B2" />
+<text x="193.0" y="331" class="val">-0.607 (d=-0.009)</text>
+<line x1="28" y1="352" x2="486" y2="352" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="30" y="378" class="lbl">A2: ESM-2 8D Rescue (GB1 OPT)</text>
+<text x="30" y="391" class="tiny">AUC | R2_lo=0.000 | p=1.1e-01</text>
+<text x="30" y="403" class="tiny" fill="#D55E00">PAIRWISE_SUFFICIENT_NULL</text>
+<rect x="188" y="368" width="170.2" height="12" rx="2" fill="#64748B" opacity="0.80" />
+<text x="363.2" y="377" class="tiny">+0.466</text>
+<rect x="188" y="384" width="177.4" height="12" rx="2" fill="#0072B2" />
+<text x="370.4" y="393" class="val">+0.486 (d=+0.020)</text>
+<line x1="28" y1="414" x2="486" y2="414" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="30" y="440" class="lbl">A3: ESM-2 12D 4th-Ord (GB1 OPT)</text>
+<text x="30" y="453" class="tiny">R^2 | R2_lo=0.013 | p=3.1e-01</text>
+<text x="30" y="465" class="tiny" fill="#D55E00">PAIRWISE_SUFFICIENT_NULL</text>
+<rect x="188" y="430" width="37.4" height="12" rx="2" fill="#64748B" opacity="0.80" />
+<text x="230.4" y="439" class="tiny">+0.102</text>
+<rect x="188" y="446" width="38.7" height="12" rx="2" fill="#0072B2" />
+<text x="231.7" y="455" class="val">+0.106 (d=+0.004)</text>
+<line x1="28" y1="476" x2="486" y2="476" stroke="#E2E8F0" stroke-width="0.8" />
+<rect x="512" y="58" width="468" height="484" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="524" y="79" class="panel-title">(b) Tier 1 vs. Tier 2 Contact-Range Dissociation</text>
+<rect x="568" y="126" width="384" height="210" fill="#FFFFFF" stroke="#E2E8F0" />
+<line x1="568" y1="336.0" x2="952" y2="336.0" stroke="#E2E8F0" stroke-dasharray="3,3" />
+<text x="534" y="339.0" class="tiny">0.00</text>
+<line x1="568" y1="283.5" x2="952" y2="283.5" stroke="#E2E8F0" stroke-dasharray="3,3" />
+<text x="534" y="286.5" class="tiny">0.25</text>
+<line x1="568" y1="231.0" x2="952" y2="231.0" stroke="#E2E8F0" stroke-dasharray="3,3" />
+<text x="534" y="234.0" class="tiny">0.50</text>
+<line x1="568" y1="178.5" x2="952" y2="178.5" stroke="#E2E8F0" stroke-dasharray="3,3" />
+<text x="534" y="181.5" class="tiny">0.75</text>
+<line x1="568" y1="126.0" x2="952" y2="126.0" stroke="#E2E8F0" stroke-dasharray="3,3" />
+<text x="534" y="129.0" class="tiny">1.00</text>
+<text x="610.0" y="352" text-anchor="middle" class="lbl">Local (39,40,41) r</text>
+<text x="710.0" y="352" text-anchor="middle" class="lbl">Long beta x54 r</text>
+<text x="810.0" y="352" text-anchor="middle" class="lbl">Rescue Local AUC</text>
+<text x="910.0" y="352" text-anchor="middle" class="lbl">Rescue Long AUC</text>
+<path d="M610.0,319.6 L710.0,323.9 L810.0,186.0 L910.0,254.5" fill="none" stroke="#0072B2" stroke-width="2.4" />
+<circle cx="610.0" cy="319.6" r="4.5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.2" />
+<text x="610.0" y="310.6" text-anchor="middle" class="tiny" style="fill:#0072B2">0.078</text>
+<circle cx="710.0" cy="323.9" r="4.5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.2" />
+<text x="710.0" y="314.9" text-anchor="middle" class="tiny" style="fill:#0072B2">0.058</text>
+<circle cx="810.0" cy="186.0" r="4.5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.2" />
+<text x="810.0" y="177.0" text-anchor="middle" class="tiny" style="fill:#0072B2">0.714</text>
+<circle cx="910.0" cy="254.5" r="4.5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.2" />
+<text x="910.0" y="245.5" text-anchor="middle" class="tiny" style="fill:#0072B2">0.388</text>
+<path d="M610.0,336.0 L710.0,336.0 L810.0,252.5 L910.0,224.0" fill="none" stroke="#D55E00" stroke-width="2.4" />
+<circle cx="610.0" cy="336.0" r="4.5" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.2" />
+<text x="610.0" y="317.0" text-anchor="middle" class="tiny" style="fill:#D55E00">0.000</text>
+<circle cx="710.0" cy="336.0" r="4.5" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.2" />
+<text x="710.0" y="317.0" text-anchor="middle" class="tiny" style="fill:#D55E00">0.000</text>
+<circle cx="810.0" cy="252.5" r="4.5" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.2" />
+<text x="810.0" y="266.5" text-anchor="middle" class="tiny" style="fill:#D55E00">0.398</text>
+<circle cx="910.0" cy="224.0" r="4.5" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.2" />
+<text x="910.0" y="238.0" text-anchor="middle" class="tiny" style="fill:#D55E00">0.533</text>
+<path d="M610.0,336.0 L710.0,336.0 L810.0,199.0 L910.0,199.7" fill="none" stroke="#009E73" stroke-width="2.4" />
+<circle cx="610.0" cy="336.0" r="4.5" fill="#009E73" stroke="#FFFFFF" stroke-width="1.2" />
+<text x="610.0" y="307.0" text-anchor="middle" class="tiny" style="fill:#009E73">0.000</text>
+<circle cx="710.0" cy="336.0" r="4.5" fill="#009E73" stroke="#FFFFFF" stroke-width="1.2" />
+<text x="710.0" y="307.0" text-anchor="middle" class="tiny" style="fill:#009E73">0.000</text>
+<circle cx="810.0" cy="199.0" r="4.5" fill="#009E73" stroke="#FFFFFF" stroke-width="1.2" />
+<text x="810.0" y="181.0" text-anchor="middle" class="tiny" style="fill:#009E73">0.652</text>
+<circle cx="910.0" cy="199.7" r="4.5" fill="#009E73" stroke="#FFFFFF" stroke-width="1.2" />
+<text x="910.0" y="181.7" text-anchor="middle" class="tiny" style="fill:#009E73">0.649</text>
+<rect x="532" y="374" width="12" height="9" rx="2" fill="#0072B2" />
+<text x="550" y="382" class="lbl">ESM-2 L16 (Bidirectional)</text>
+<rect x="532" y="393" width="12" height="9" rx="2" fill="#D55E00" />
+<text x="550" y="401" class="lbl">ProtGPT2 L18 (Causal)</text>
+<rect x="532" y="412" width="12" height="9" rx="2" fill="#009E73" />
+<text x="550" y="420" class="lbl">ESM-2 x ProtGPT2 CCA (Tier 1)</text>
+<rect x="528" y="438" width="436" height="88" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+<text x="538" y="455" class="sec-title">Gate #8 Irreducibility (O(8)/O(12) Cayley + 1,000 Brick Shuffles)</text>
+<text x="538" y="471" class="mono">ESM-2 8D:    kappa=0.315 | z_shuf=+1.49 | BRICK_SHUFFLE_NULL</text>
+<text x="538" y="485" class="mono">ProtGPT2 8D: kappa=0.257 | z_shuf=+0.97 | BRICK_SHUFFLE_NULL</text>
+<text x="538" y="499" class="mono">CCA 8D:      kappa=0.243 | z_shuf=-0.50 | BRICK_SHUFFLE_NULL</text>
+<text x="538" y="513" class="mono">ESM-2 12D:   kappa=0.439 | z_shuf=+8.25 | split-half r=0.946</text>
+<rect x="994" y="58" width="468" height="484" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="1006" y="79" class="panel-title">(c) Lossless 8D Cartan Ladder &amp; Rescue Cube Tomogram</text>
+<text x="1008" y="96" class="sec-title">Mean 8D Bianchi Twist Cartan Frequencies (lambda_1..lambda_4)</text>
+<rect x="1032" y="110" width="404" height="130" fill="#FFFFFF" stroke="#E2E8F0" />
+<rect x="1060" y="227.7" width="24" height="0.3" rx="2" fill="#0072B2" />
+<text x="1072" y="223.7" text-anchor="middle" class="tiny">9.166</text>
+<rect x="1090" y="139.3" width="24" height="88.7" rx="2" fill="#D55E00" />
+<text x="1102" y="135.3" text-anchor="middle" class="tiny">2633.888</text>
+<text x="1087" y="253" text-anchor="middle" class="lbl">lambda_1</text>
+<rect x="1154" y="227.9" width="24" height="0.1" rx="2" fill="#0072B2" />
+<text x="1166" y="223.9" text-anchor="middle" class="tiny">3.016</text>
+<rect x="1184" y="216.5" width="24" height="11.5" rx="2" fill="#D55E00" />
+<text x="1196" y="212.5" text-anchor="middle" class="tiny">342.091</text>
+<text x="1181" y="253" text-anchor="middle" class="lbl">lambda_2</text>
+<rect x="1248" y="228.0" width="24" height="0.0" rx="2" fill="#0072B2" />
+<text x="1260" y="224.0" text-anchor="middle" class="tiny">0.000</text>
+<rect x="1278" y="228.0" width="24" height="0.0" rx="2" fill="#D55E00" />
+<text x="1290" y="224.0" text-anchor="middle" class="tiny">0.000</text>
+<text x="1275" y="253" text-anchor="middle" class="lbl">lambda_3</text>
+<rect x="1342" y="228.0" width="24" height="0.0" rx="2" fill="#0072B2" />
+<text x="1354" y="224.0" text-anchor="middle" class="tiny">0.000</text>
+<rect x="1372" y="228.0" width="24" height="0.0" rx="2" fill="#D55E00" />
+<text x="1384" y="224.0" text-anchor="middle" class="tiny">0.000</text>
+<text x="1369" y="253" text-anchor="middle" class="lbl">lambda_4</text>
+<text x="1008" y="276" class="sec-title">Top Unseen-Allele OPTIMA Rescue Cube (GB1(V39Y:G41L:V54Y))</text>
+<text x="1008" y="291" class="tiny">y_ABC=-6.680 | ||delta_ABC||=2.232 | ||Bianchi||=4.254 | chi_8D=+0.000</text>
+<rect x="1008" y="300" width="440" height="226" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+<text x="1018" y="317" class="val">Corner</text>
+<text x="1084" y="317" class="val">Genotype</text>
+<text x="1164" y="317" class="val">Exp. Fitness</text>
+<text x="1256" y="317" class="val">||z_8D - z_WT||</text>
+<text x="1364" y="317" class="val">Role</text>
+<line x1="1014" y1="323" x2="1442" y2="323" stroke="#E2E8F0" />
+<text x="1018" y="340" class="mono">000</text>
+<text x="1084" y="340" class="mono">c000</text>
+<text x="1164" y="340" class="mono">+0.0010</text>
+<text x="1256" y="340" class="mono">0.0000</text>
+<text x="1364" y="340" class="tiny">WT</text>
+<text x="1018" y="363" class="mono">001</text>
+<text x="1084" y="363" class="mono">c001</text>
+<text x="1164" y="363" class="mono">-3.5225</text>
+<text x="1256" y="363" class="mono">3.8170</text>
+<text x="1364" y="363" class="tiny">+C</text>
+<text x="1018" y="386" class="mono">010</text>
+<text x="1084" y="386" class="mono">c010</text>
+<text x="1164" y="386" class="mono">-4.5310</text>
+<text x="1256" y="386" class="mono">4.4204</text>
+<text x="1364" y="386" class="tiny">+B</text>
+<text x="1018" y="409" class="mono">011</text>
+<text x="1084" y="409" class="mono">c011</text>
+<text x="1164" y="409" class="mono">-5.0878</text>
+<text x="1256" y="409" class="mono">6.3804</text>
+<text x="1364" y="409" class="tiny">+BC</text>
+<text x="1018" y="432" class="mono">100</text>
+<text x="1084" y="432" class="mono">c100</text>
+<text x="1164" y="432" class="mono">-2.6170</text>
+<text x="1256" y="432" class="mono">2.7294</text>
+<text x="1364" y="432" class="tiny">+A</text>
+<text x="1018" y="455" class="mono">101</text>
+<text x="1084" y="455" class="mono">c101</text>
+<text x="1164" y="455" class="mono">-2.7526</text>
+<text x="1256" y="455" class="mono">3.8539</text>
+<text x="1364" y="455" class="tiny">+AC</text>
+<rect x="1012" y="465" width="432" height="20" rx="3" fill="#FEE2E2" />
+<text x="1018" y="478" class="mono">110</text>
+<text x="1084" y="478" class="mono">c110</text>
+<text x="1164" y="478" class="mono">-1.1570</text>
+<text x="1256" y="478" class="mono">4.5939</text>
+<text x="1364" y="478" class="tiny">+AB(del)</text>
+<rect x="1012" y="488" width="432" height="20" rx="3" fill="#FEF3C7" />
+<text x="1018" y="501" class="mono">111</text>
+<text x="1084" y="501" class="mono">c111</text>
+<text x="1164" y="501" class="mono">-5.0061</text>
+<text x="1256" y="501" class="mono">6.4229</text>
+<text x="1364" y="501" class="tiny">+ABC(rescue)</text>
+</svg>

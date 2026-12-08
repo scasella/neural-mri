@@ -1,0 +1,550 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1020" viewBox="0 0 1560 1020">
+<style>
+  .title { font: 700 17px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .sub { font: 400 10.6px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+  .panel-title { font: 700 12.6px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .sec-title { font: 700 10.2px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #1E293B; }
+  .lbl { font: 500 9.4px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #334155; }
+  .val { font: 700 9.2px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .tiny { font: 500 8.3px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+  .mono { font: 600 8.2px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0F172A; }
+</style>
+<rect x="0" y="0" width="1560" height="1020" fill="#FFFFFF" />
+<text x="20" y="28" class="title">Wave 10: Clean-Room Discovery &amp; Falsification of 4D Dark Geometry in Pure Pre-Trained Base Models</text>
+<text x="20" y="46" class="sub">5 Ungated Pure Base Models (Qwen3-4B, Granite-3.1-2B, Pure Mamba-2.8B [0 Attn], ESM-2 650M, ProtGPT2) | 0 .generate(), 0 Top-K Cutoff, Un-Weakened Gates #1-#9 | Verdicts: Tier1=0, Tier2=0, Rejected=10</text>
+<rect x="20" y="62" width="750" height="464" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="34" y="84" class="panel-title">(a) Pillar 1: Unnamed 4D Dark Concepts (960 Passages, 3 Unseen OPTIMA Sciences)</text>
+<text x="34" y="100" class="tiny">Train-only LEACE + Nonlinear Erasure (TF-IDF/Meadows/NLL) | Bars: Unseen-Field CCA r &amp; Gate #8 | Right: Linear Plane-1 &amp; Plane-2 Tomography</text>
+<rect x="34" y="116" width="372" height="394" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="44" y="134" class="sec-title">Unseen-Field 4D Room Audit (0 Top-K, Gates #6/#8/#9)</text>
+<text x="44" y="162" class="lbl">T1 R1 (QGM)</text>
+<rect x="116" y="152" width="112" height="12" rx="3" fill="#E2E8F0" />
+<rect x="116" y="152" width="80.6" height="12" rx="3" fill="#0072B2" />
+<text x="234" y="162" class="val">r=0.72</text>
+<text x="292" y="162" class="mono" style="fill:#0072B2">G8 FAIL</text>
+<text x="44" y="177" class="tiny">SR=3.61 H12=1.00 |chi4|=0.26 k8=0.59(z=-0.0) G6=0.000</text>
+<text x="44" y="206" class="lbl">T1 R2 (QGM)</text>
+<rect x="116" y="196" width="112" height="12" rx="3" fill="#E2E8F0" />
+<rect x="116" y="196" width="77.6" height="12" rx="3" fill="#0072B2" />
+<text x="234" y="206" class="val">r=0.69</text>
+<text x="292" y="206" class="mono" style="fill:#0072B2">G8 FAIL</text>
+<text x="44" y="221" class="tiny">SR=3.43 H12=1.00 |chi4|=0.28 k8=0.63(z=+1.5) G6=0.000</text>
+<text x="44" y="250" class="lbl">T1 R3 (QGM)</text>
+<rect x="116" y="240" width="112" height="12" rx="3" fill="#E2E8F0" />
+<rect x="116" y="240" width="69.1" height="12" rx="3" fill="#0072B2" />
+<text x="234" y="250" class="val">r=0.62</text>
+<text x="292" y="250" class="mono" style="fill:#0072B2">G8 FAIL</text>
+<text x="44" y="265" class="tiny">SR=3.59 H12=1.00 |chi4|=0.30 k8=0.64(z=-0.6) G6=0.000</text>
+<text x="44" y="294" class="lbl">T1 R4 (QGM)</text>
+<rect x="116" y="284" width="112" height="12" rx="3" fill="#E2E8F0" />
+<rect x="116" y="284" width="63.9" height="12" rx="3" fill="#0072B2" />
+<text x="234" y="294" class="val">r=0.57</text>
+<text x="292" y="294" class="mono" style="fill:#0072B2">G8 FAIL</text>
+<text x="44" y="309" class="tiny">SR=3.47 H12=1.00 |chi4|=0.28 k8=0.64(z=+1.4) G6=0.001</text>
+<text x="44" y="338" class="lbl">T2 R1 (Q-G)</text>
+<rect x="116" y="328" width="112" height="12" rx="3" fill="#E2E8F0" />
+<rect x="116" y="328" width="86.7" height="12" rx="3" fill="#E69F00" />
+<text x="234" y="338" class="val">r=0.77</text>
+<text x="292" y="338" class="mono" style="fill:#D55E00">G8 FAIL</text>
+<text x="44" y="353" class="tiny">SR=3.34 H12=1.00 |chi4|=0.26 k8=0.63(z=+1.9) G6=0.028</text>
+<text x="44" y="382" class="lbl">T2 R2 (Q-G)</text>
+<rect x="116" y="372" width="112" height="12" rx="3" fill="#E2E8F0" />
+<rect x="116" y="372" width="82.7" height="12" rx="3" fill="#E69F00" />
+<text x="234" y="382" class="val">r=0.74</text>
+<text x="292" y="382" class="mono" style="fill:#0072B2">G8 FAIL</text>
+<text x="44" y="397" class="tiny">SR=3.17 H12=1.00 |chi4|=0.31 k8=0.61(z=+1.6) G6=0.014</text>
+<text x="44" y="426" class="lbl">T2 R3 (Q-G)</text>
+<rect x="116" y="416" width="112" height="12" rx="3" fill="#E2E8F0" />
+<rect x="116" y="416" width="77.2" height="12" rx="3" fill="#E69F00" />
+<text x="234" y="426" class="val">r=0.69</text>
+<text x="292" y="426" class="mono" style="fill:#D55E00">G8 FAIL</text>
+<text x="44" y="441" class="tiny">SR=3.24 H12=1.00 |chi4|=0.29 k8=0.63(z=-0.1) G6=0.025</text>
+<text x="44" y="470" class="lbl">T2 R4 (Q-G)</text>
+<rect x="116" y="460" width="112" height="12" rx="3" fill="#E2E8F0" />
+<rect x="116" y="460" width="73.0" height="12" rx="3" fill="#E69F00" />
+<text x="234" y="470" class="val">r=0.65</text>
+<text x="292" y="470" class="mono" style="fill:#0072B2">G8 FAIL</text>
+<text x="44" y="485" class="tiny">SR=3.46 H12=1.00 |chi4|=0.28 k8=0.59(z=+0.6) G6=0.002</text>
+<rect x="418" y="116" width="338" height="394" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="428" y="134" class="sec-title">Tier 1 Room R1 Exact Linear 4D Tomography (0 UMAP)</text>
+<text x="430" y="154" class="lbl">Plane 1 (Modes 0 vs 1) — Unseen Sciences</text>
+<rect x="442" y="160" width="290" height="138" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+<line x1="442" y1="229.0" x2="732" y2="229.0" stroke="#CBD5E1" stroke-dasharray="3,3" stroke-width="0.9" />
+<line x1="587.0" y1="160" x2="587.0" y2="298" stroke="#CBD5E1" stroke-dasharray="3,3" stroke-width="0.9" />
+<circle cx="540.6" cy="224.7" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="601.3" cy="213.6" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="621.3" cy="219.0" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="609.6" cy="229.1" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="573.8" cy="265.9" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="626.0" cy="239.7" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="583.3" cy="203.4" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="583.6" cy="219.0" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="561.1" cy="209.3" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="575.3" cy="246.9" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="591.2" cy="229.3" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="582.8" cy="226.3" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="626.3" cy="224.9" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="592.0" cy="257.2" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="583.6" cy="242.6" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="578.5" cy="218.6" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="596.6" cy="224.1" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="627.4" cy="229.3" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="575.6" cy="236.2" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="632.6" cy="238.7" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="571.6" cy="217.1" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="594.7" cy="225.9" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="585.7" cy="234.7" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="600.9" cy="214.9" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="578.7" cy="216.8" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="588.0" cy="230.6" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="613.2" cy="227.7" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="529.2" cy="218.7" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="610.0" cy="245.8" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="541.1" cy="257.4" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="565.5" cy="220.5" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="564.5" cy="231.4" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="568.5" cy="231.3" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="587.7" cy="245.0" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="613.4" cy="218.5" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="564.8" cy="252.4" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="583.9" cy="228.7" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="565.1" cy="238.1" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="563.0" cy="253.3" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="549.8" cy="233.2" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="586.9" cy="241.0" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="627.9" cy="210.9" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="590.7" cy="233.7" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="625.3" cy="242.0" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="591.1" cy="213.7" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="610.6" cy="243.3" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="548.6" cy="222.1" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="623.8" cy="204.5" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="703.0" cy="218.5" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="535.5" cy="231.0" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="597.6" cy="222.8" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="536.9" cy="232.7" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="639.7" cy="248.5" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="556.9" cy="207.3" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="556.8" cy="246.3" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="585.9" cy="218.9" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="531.1" cy="226.6" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="596.0" cy="223.2" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="631.0" cy="235.1" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="657.3" cy="227.6" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="616.1" cy="250.0" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="548.9" cy="242.8" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="609.7" cy="223.8" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="589.8" cy="236.1" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="570.6" cy="244.5" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="580.9" cy="215.1" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="553.1" cy="222.3" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="624.3" cy="229.7" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="560.7" cy="245.6" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="547.2" cy="210.5" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="618.7" cy="223.8" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="582.3" cy="251.6" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="651.7" cy="215.7" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="585.2" cy="217.8" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="569.3" cy="234.9" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="550.6" cy="237.8" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="581.3" cy="220.7" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="683.0" cy="223.4" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="592.7" cy="217.4" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="563.8" cy="235.0" r="3.4" fill="#009E73" opacity="0.72" />
+<text x="430" y="330" class="lbl">Plane 2 (Modes 2 vs 3) — Orthogonal Slice</text>
+<rect x="442" y="336" width="290" height="138" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+<line x1="442" y1="405.0" x2="732" y2="405.0" stroke="#CBD5E1" stroke-dasharray="3,3" stroke-width="0.9" />
+<line x1="587.0" y1="336" x2="587.0" y2="474" stroke="#CBD5E1" stroke-dasharray="3,3" stroke-width="0.9" />
+<circle cx="616.3" cy="410.4" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="604.4" cy="403.2" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="544.5" cy="379.8" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="545.4" cy="420.4" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="620.3" cy="438.8" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="580.6" cy="429.4" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="556.4" cy="434.2" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="541.7" cy="408.1" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="571.5" cy="440.5" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="635.8" cy="417.4" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="523.5" cy="425.6" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="551.7" cy="405.0" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="616.4" cy="409.4" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="549.3" cy="408.8" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="619.1" cy="409.5" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="557.5" cy="380.5" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="623.4" cy="422.5" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="552.4" cy="361.7" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="580.7" cy="460.2" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="553.5" cy="412.6" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="529.1" cy="411.1" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="636.6" cy="386.7" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="530.4" cy="453.8" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="525.0" cy="399.7" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="606.0" cy="427.2" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="637.8" cy="425.7" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="585.4" cy="411.4" r="3.4" fill="#0072B2" opacity="0.72" />
+<circle cx="556.2" cy="402.5" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="539.5" cy="404.1" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="585.1" cy="410.7" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="552.6" cy="380.0" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="586.8" cy="415.0" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="544.4" cy="403.1" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="555.5" cy="425.4" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="548.9" cy="363.3" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="598.8" cy="398.9" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="543.3" cy="406.5" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="555.4" cy="398.0" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="578.0" cy="420.9" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="589.7" cy="404.9" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="550.4" cy="402.3" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="580.7" cy="415.2" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="596.8" cy="444.1" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="560.2" cy="415.9" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="552.0" cy="390.4" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="563.4" cy="407.7" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="595.5" cy="369.7" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="565.5" cy="435.1" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="655.3" cy="425.8" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="550.9" cy="413.1" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="607.5" cy="442.1" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="590.5" cy="383.8" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="571.0" cy="400.6" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="580.0" cy="392.8" r="3.4" fill="#D55E00" opacity="0.72" />
+<circle cx="586.0" cy="411.2" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="649.1" cy="424.8" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="587.6" cy="419.7" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="634.3" cy="394.7" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="604.4" cy="395.7" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="622.7" cy="404.9" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="607.6" cy="379.9" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="608.8" cy="385.9" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="561.7" cy="407.1" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="587.7" cy="404.1" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="548.4" cy="405.5" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="608.2" cy="415.4" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="604.5" cy="415.3" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="578.1" cy="412.4" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="579.0" cy="379.0" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="599.5" cy="388.5" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="660.4" cy="415.9" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="613.0" cy="426.1" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="610.5" cy="401.8" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="556.9" cy="394.2" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="583.2" cy="411.7" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="531.5" cy="370.1" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="618.2" cy="426.0" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="535.9" cy="381.1" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="576.6" cy="410.8" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="591.2" cy="405.5" r="3.4" fill="#009E73" opacity="0.72" />
+<circle cx="434" cy="491" r="4" fill="#0072B2" />
+<text x="442" y="494" class="tiny">Power Grid</text>
+<circle cx="540" cy="491" r="4" fill="#D55E00" />
+<text x="548" y="494" class="tiny">Chem Kinetics</text>
+<circle cx="646" cy="491" r="4" fill="#009E73" />
+<text x="654" y="494" class="tiny">Epidemiology</text>
+<rect x="790" y="62" width="750" height="464" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="804" y="84" class="panel-title">(b) Assay 2A: 9-Depth Crystallization Phase Diagram (Attention vs 64L Pure Mamba SSM)</text>
+<text x="804" y="100" class="tiny">Unseen-field OPTIMA (N=180 passages x 5 steps) across z in {0.0, 0.125, ..., 1.0} | Left: Alignment &amp; SR | Right: 4D Chirality &amp; Gate #8</text>
+<rect x="804" y="116" width="354" height="394" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="814" y="134" class="sec-title">4D CCA Alignment &amp; Normalized Stable Rank SR/4</text>
+<rect x="846" y="146" width="296" height="300" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+<line x1="846" y1="446.0" x2="1142" y2="446.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="840" y="449.0" text-anchor="end" class="tiny">0.00</text>
+<line x1="846" y1="371.0" x2="1142" y2="371.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="840" y="374.0" text-anchor="end" class="tiny">0.25</text>
+<line x1="846" y1="296.0" x2="1142" y2="296.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="840" y="299.0" text-anchor="end" class="tiny">0.50</text>
+<line x1="846" y1="221.0" x2="1142" y2="221.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="840" y="224.0" text-anchor="end" class="tiny">0.75</text>
+<line x1="846" y1="146.0" x2="1142" y2="146.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="840" y="149.0" text-anchor="end" class="tiny">1.00</text>
+<line x1="846.0" y1="146" x2="846.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<text x="846.0" y="459" text-anchor="middle" class="tiny">0.00</text>
+<line x1="883.0" y1="146" x2="883.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<line x1="920.0" y1="146" x2="920.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<text x="920.0" y="459" text-anchor="middle" class="tiny">0.25</text>
+<line x1="957.0" y1="146" x2="957.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<line x1="994.0" y1="146" x2="994.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<text x="994.0" y="459" text-anchor="middle" class="tiny">0.50</text>
+<line x1="1031.0" y1="146" x2="1031.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<line x1="1068.0" y1="146" x2="1068.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<text x="1068.0" y="459" text-anchor="middle" class="tiny">0.75</text>
+<line x1="1105.0" y1="146" x2="1105.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<line x1="1142.0" y1="146" x2="1142.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<text x="1142.0" y="459" text-anchor="middle" class="tiny">1.00</text>
+<text x="994.0" y="472" text-anchor="middle" class="tiny">Relative Network Depth z = L / L_max</text>
+<line x1="846" y1="251.0" x2="1142" y2="251.0" stroke="#64748B" stroke-dasharray="4,3" stroke-width="1.0" />
+<polyline fill="none" stroke="#0072B2" stroke-width="2.2" points="846.0,149.5 883.0,156.6 920.0,160.0 957.0,160.7 994.0,163.4 1031.0,165.1 1068.0,169.0 1105.0,169.3 1142.0,186.1" />
+<circle cx="846.0" cy="149.5" r="3.1" fill="#0072B2" />
+<circle cx="883.0" cy="156.6" r="3.1" fill="#0072B2" />
+<circle cx="920.0" cy="160.0" r="3.1" fill="#0072B2" />
+<circle cx="957.0" cy="160.7" r="3.1" fill="#0072B2" />
+<circle cx="994.0" cy="163.4" r="3.1" fill="#0072B2" />
+<circle cx="1031.0" cy="165.1" r="3.1" fill="#0072B2" />
+<circle cx="1068.0" cy="169.0" r="3.1" fill="#0072B2" />
+<circle cx="1105.0" cy="169.3" r="3.1" fill="#0072B2" />
+<circle cx="1142.0" cy="186.1" r="3.1" fill="#0072B2" />
+<polyline fill="none" stroke="#D55E00" stroke-width="2.2" points="846.0,148.5 883.0,162.3 920.0,180.9 957.0,168.9 994.0,174.5 1031.0,173.4 1068.0,171.0 1105.0,170.6 1142.0,190.3" />
+<circle cx="846.0" cy="148.5" r="3.1" fill="#D55E00" />
+<circle cx="883.0" cy="162.3" r="3.1" fill="#D55E00" />
+<circle cx="920.0" cy="180.9" r="3.1" fill="#D55E00" />
+<circle cx="957.0" cy="168.9" r="3.1" fill="#D55E00" />
+<circle cx="994.0" cy="174.5" r="3.1" fill="#D55E00" />
+<circle cx="1031.0" cy="173.4" r="3.1" fill="#D55E00" />
+<circle cx="1068.0" cy="171.0" r="3.1" fill="#D55E00" />
+<circle cx="1105.0" cy="170.6" r="3.1" fill="#D55E00" />
+<circle cx="1142.0" cy="190.3" r="3.1" fill="#D55E00" />
+<polyline fill="none" stroke="#56B4E9" stroke-width="2.2" stroke-dasharray="4,2" points="846.0,308.9 883.0,291.7 920.0,304.0 957.0,226.7 994.0,248.7 1031.0,230.3 1068.0,225.9 1105.0,222.7 1142.0,237.9" />
+<circle cx="846.0" cy="308.9" r="3.1" fill="#56B4E9" />
+<circle cx="883.0" cy="291.7" r="3.1" fill="#56B4E9" />
+<circle cx="920.0" cy="304.0" r="3.1" fill="#56B4E9" />
+<circle cx="957.0" cy="226.7" r="3.1" fill="#56B4E9" />
+<circle cx="994.0" cy="248.7" r="3.1" fill="#56B4E9" />
+<circle cx="1031.0" cy="230.3" r="3.1" fill="#56B4E9" />
+<circle cx="1068.0" cy="225.9" r="3.1" fill="#56B4E9" />
+<circle cx="1105.0" cy="222.7" r="3.1" fill="#56B4E9" />
+<circle cx="1142.0" cy="237.9" r="3.1" fill="#56B4E9" />
+<polyline fill="none" stroke="#E69F00" stroke-width="2.2" stroke-dasharray="4,2" points="846.0,326.7 883.0,335.3 920.0,320.6 957.0,296.1 994.0,224.5 1031.0,261.4 1068.0,275.9 1105.0,284.5 1142.0,287.9" />
+<circle cx="846.0" cy="326.7" r="3.1" fill="#E69F00" />
+<circle cx="883.0" cy="335.3" r="3.1" fill="#E69F00" />
+<circle cx="920.0" cy="320.6" r="3.1" fill="#E69F00" />
+<circle cx="957.0" cy="296.1" r="3.1" fill="#E69F00" />
+<circle cx="994.0" cy="224.5" r="3.1" fill="#E69F00" />
+<circle cx="1031.0" cy="261.4" r="3.1" fill="#E69F00" />
+<circle cx="1068.0" cy="275.9" r="3.1" fill="#E69F00" />
+<circle cx="1105.0" cy="284.5" r="3.1" fill="#E69F00" />
+<circle cx="1142.0" cy="287.9" r="3.1" fill="#E69F00" />
+<line x1="818" y1="481" x2="836" y2="481" stroke="#0072B2" stroke-width="2.2" />
+<text x="841" y="484" class="tiny">Attn Q&lt;-&gt;G CCA r</text>
+<line x1="986" y1="481" x2="1004" y2="481" stroke="#D55E00" stroke-width="2.2" />
+<text x="1009" y="484" class="tiny">SSM (Q,G)&lt;-&gt;M CCA r</text>
+<line x1="818" y1="495" x2="836" y2="495" stroke="#56B4E9" stroke-width="2.2" stroke-dasharray="4,2" />
+<text x="841" y="498" class="tiny">Attn Q-G SR(z)/4</text>
+<line x1="986" y1="495" x2="1004" y2="495" stroke="#E69F00" stroke-width="2.2" stroke-dasharray="4,2" />
+<text x="1009" y="498" class="tiny">Mamba Solo SR(z)/4</text>
+<rect x="1172" y="116" width="354" height="394" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="1182" y="134" class="sec-title">4D |chi_Hodge(z)| &amp; Gate #8 kappa_irred(z)</text>
+<rect x="1214" y="146" width="296" height="300" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+<line x1="1214" y1="446.0" x2="1510" y2="446.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="1208" y="449.0" text-anchor="end" class="tiny">0.00</text>
+<line x1="1214" y1="371.0" x2="1510" y2="371.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="1208" y="374.0" text-anchor="end" class="tiny">0.20</text>
+<line x1="1214" y1="296.0" x2="1510" y2="296.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="1208" y="299.0" text-anchor="end" class="tiny">0.40</text>
+<line x1="1214" y1="221.0" x2="1510" y2="221.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="1208" y="224.0" text-anchor="end" class="tiny">0.60</text>
+<line x1="1214" y1="146.0" x2="1510" y2="146.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="1208" y="149.0" text-anchor="end" class="tiny">0.80</text>
+<line x1="1214.0" y1="146" x2="1214.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<text x="1214.0" y="459" text-anchor="middle" class="tiny">0.00</text>
+<line x1="1251.0" y1="146" x2="1251.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<line x1="1288.0" y1="146" x2="1288.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<text x="1288.0" y="459" text-anchor="middle" class="tiny">0.25</text>
+<line x1="1325.0" y1="146" x2="1325.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<line x1="1362.0" y1="146" x2="1362.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<text x="1362.0" y="459" text-anchor="middle" class="tiny">0.50</text>
+<line x1="1399.0" y1="146" x2="1399.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<line x1="1436.0" y1="146" x2="1436.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<text x="1436.0" y="459" text-anchor="middle" class="tiny">0.75</text>
+<line x1="1473.0" y1="146" x2="1473.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<line x1="1510.0" y1="146" x2="1510.0" y2="446" stroke="#E2E8F0" stroke-width="0.7" />
+<text x="1510.0" y="459" text-anchor="middle" class="tiny">1.00</text>
+<text x="1362.0" y="472" text-anchor="middle" class="tiny">Relative Network Depth z = L / L_max</text>
+<line x1="1214" y1="371.0" x2="1510" y2="371.0" stroke="#64748B" stroke-dasharray="4,3" stroke-width="1.0" />
+<polyline fill="none" stroke="#0072B2" stroke-width="2.2" points="1214.0,446.0 1251.0,408.4 1288.0,384.3 1325.0,359.1 1362.0,350.7 1399.0,338.9 1436.0,358.8 1473.0,359.0 1510.0,380.1" />
+<circle cx="1214.0" cy="446.0" r="3.1" fill="#0072B2" />
+<circle cx="1251.0" cy="408.4" r="3.1" fill="#0072B2" />
+<circle cx="1288.0" cy="384.3" r="3.1" fill="#0072B2" />
+<circle cx="1325.0" cy="359.1" r="3.1" fill="#0072B2" />
+<circle cx="1362.0" cy="350.7" r="3.1" fill="#0072B2" />
+<circle cx="1399.0" cy="338.9" r="3.1" fill="#0072B2" />
+<circle cx="1436.0" cy="358.8" r="3.1" fill="#0072B2" />
+<circle cx="1473.0" cy="359.0" r="3.1" fill="#0072B2" />
+<circle cx="1510.0" cy="380.1" r="3.1" fill="#0072B2" />
+<polyline fill="none" stroke="#009E73" stroke-width="2.2" points="1214.0,368.2 1251.0,385.1 1288.0,396.0 1325.0,374.6 1362.0,348.0 1399.0,346.2 1436.0,343.7 1473.0,354.5 1510.0,374.1" />
+<circle cx="1214.0" cy="368.2" r="3.1" fill="#009E73" />
+<circle cx="1251.0" cy="385.1" r="3.1" fill="#009E73" />
+<circle cx="1288.0" cy="396.0" r="3.1" fill="#009E73" />
+<circle cx="1325.0" cy="374.6" r="3.1" fill="#009E73" />
+<circle cx="1362.0" cy="348.0" r="3.1" fill="#009E73" />
+<circle cx="1399.0" cy="346.2" r="3.1" fill="#009E73" />
+<circle cx="1436.0" cy="343.7" r="3.1" fill="#009E73" />
+<circle cx="1473.0" cy="354.5" r="3.1" fill="#009E73" />
+<circle cx="1510.0" cy="374.1" r="3.1" fill="#009E73" />
+<polyline fill="none" stroke="#CC79A7" stroke-width="2.2" stroke-dasharray="4,2" points="1214.0,446.0 1251.0,267.5 1288.0,236.7 1325.0,223.2 1362.0,223.5 1399.0,225.5 1436.0,223.6 1473.0,226.8 1510.0,219.2" />
+<circle cx="1214.0" cy="446.0" r="3.1" fill="#CC79A7" />
+<circle cx="1251.0" cy="267.5" r="3.1" fill="#CC79A7" />
+<circle cx="1288.0" cy="236.7" r="3.1" fill="#CC79A7" />
+<circle cx="1325.0" cy="223.2" r="3.1" fill="#CC79A7" />
+<circle cx="1362.0" cy="223.5" r="3.1" fill="#CC79A7" />
+<circle cx="1399.0" cy="225.5" r="3.1" fill="#CC79A7" />
+<circle cx="1436.0" cy="223.6" r="3.1" fill="#CC79A7" />
+<circle cx="1473.0" cy="226.8" r="3.1" fill="#CC79A7" />
+<circle cx="1510.0" cy="219.2" r="3.1" fill="#CC79A7" />
+<polyline fill="none" stroke="#D55E00" stroke-width="2.2" stroke-dasharray="4,2" points="1214.0,249.8 1251.0,272.3 1288.0,295.9 1325.0,319.2 1362.0,215.5 1399.0,216.2 1436.0,223.0 1473.0,224.3 1510.0,222.6" />
+<circle cx="1214.0" cy="249.8" r="3.1" fill="#D55E00" />
+<circle cx="1251.0" cy="272.3" r="3.1" fill="#D55E00" />
+<circle cx="1288.0" cy="295.9" r="3.1" fill="#D55E00" />
+<circle cx="1325.0" cy="319.2" r="3.1" fill="#D55E00" />
+<circle cx="1362.0" cy="215.5" r="3.1" fill="#D55E00" />
+<circle cx="1399.0" cy="216.2" r="3.1" fill="#D55E00" />
+<circle cx="1436.0" cy="223.0" r="3.1" fill="#D55E00" />
+<circle cx="1473.0" cy="224.3" r="3.1" fill="#D55E00" />
+<circle cx="1510.0" cy="222.6" r="3.1" fill="#D55E00" />
+<line x1="1186" y1="481" x2="1204" y2="481" stroke="#0072B2" stroke-width="2.2" />
+<text x="1209" y="484" class="tiny">Attn Q-G |chi4|</text>
+<line x1="1354" y1="481" x2="1372" y2="481" stroke="#009E73" stroke-width="2.2" />
+<text x="1377" y="484" class="tiny">Univ QGM |chi4|</text>
+<line x1="1186" y1="495" x2="1204" y2="495" stroke="#CC79A7" stroke-width="2.2" stroke-dasharray="4,2" />
+<text x="1209" y="498" class="tiny">Attn Q-G kappa_irred</text>
+<line x1="1354" y1="495" x2="1372" y2="495" stroke="#D55E00" stroke-width="2.2" stroke-dasharray="4,2" />
+<text x="1377" y="498" class="tiny">Mamba Solo kappa_irred</text>
+<rect x="20" y="542" width="750" height="458" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="34" y="564" class="panel-title">(c) Assays 2B &amp; 2C: Clean-Room Berry Memory, 9-Step 4D Plaquettes &amp; Hopf vs Torus</text>
+<text x="34" y="580" class="tiny">Zero tags, zero lookahead, zero Top-K cutoff | Left: 2B Berry &amp; 9-Step Plaquettes | Right: 2C Exact Gauss |Link| &amp; Topology Discrimination</text>
+<rect x="34" y="594" width="368" height="390" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="44" y="612" class="sec-title">2B-i Terminal Berry Memory (Unseen Domains, 40 Pairs)</text>
+<text x="44" y="635" class="lbl">T1 Q&lt;-&gt;G</text>
+<rect x="108" y="626" width="118" height="11" rx="3" fill="#E2E8F0" />
+<rect x="108" y="626" width="32.4" height="11" rx="3" fill="#0072B2" />
+<text x="232" y="635" class="mono">cos=+0.275 z=+3.0</text>
+<text x="44" y="660" class="lbl">T1 Q&lt;-&gt;M</text>
+<rect x="108" y="651" width="118" height="11" rx="3" fill="#E2E8F0" />
+<rect x="108" y="651" width="8.0" height="11" rx="3" fill="#009E73" />
+<text x="232" y="660" class="mono">cos=+0.068 z=+0.5</text>
+<text x="44" y="685" class="lbl">T1 G&lt;-&gt;M</text>
+<rect x="108" y="676" width="118" height="11" rx="3" fill="#E2E8F0" />
+<rect x="108" y="676" width="2.0" height="11" rx="3" fill="#CC79A7" />
+<text x="232" y="685" class="mono">cos=+0.005 z=-0.4</text>
+<text x="44" y="710" class="lbl">T2 Q&lt;-&gt;G</text>
+<rect x="108" y="701" width="118" height="11" rx="3" fill="#E2E8F0" />
+<rect x="108" y="701" width="32.0" height="11" rx="3" fill="#E69F00" />
+<text x="232" y="710" class="mono">cos=+0.272 z=+3.4</text>
+<line x1="44" y1="730" x2="392" y2="730" stroke="#E2E8F0" stroke-width="1" />
+<text x="44" y="748" class="sec-title">2B-ii 9-Step 4D Plaquettes (Unseen OPTIMA, Full Rank 4)</text>
+<text x="44" y="773" class="lbl">T1 QGM</text>
+<rect x="100" y="763" width="110" height="8" rx="2" fill="#E2E8F0" />
+<rect x="100" y="763" width="60.2" height="8" rx="2" fill="#0072B2" />
+<line x1="155" y1="762" x2="155" y2="772" stroke="#475569" stroke-dasharray="2,1" stroke-width="0.9" />
+<text x="216" y="771" class="mono">Chiral=0.547 | Area=0.555</text>
+<text x="100" y="787" class="tiny">G7z=+0.5 G8(k=0.32,z=+2.4) G9p=7.7e-01</text>
+<text x="44" y="815" class="lbl">T2 Q-G</text>
+<rect x="100" y="805" width="110" height="8" rx="2" fill="#E2E8F0" />
+<rect x="100" y="805" width="56.4" height="8" rx="2" fill="#0072B2" />
+<line x1="155" y1="804" x2="155" y2="814" stroke="#475569" stroke-dasharray="2,1" stroke-width="0.9" />
+<text x="216" y="813" class="mono">Chiral=0.512 | Area=0.745</text>
+<text x="100" y="829" class="tiny">G7z=+1.7 G8(k=0.10,z=+5.1) G9p=7.6e-01</text>
+<text x="44" y="857" class="lbl">Qwen3</text>
+<rect x="100" y="847" width="110" height="8" rx="2" fill="#E2E8F0" />
+<rect x="100" y="847" width="54.5" height="8" rx="2" fill="#0072B2" />
+<line x1="155" y1="846" x2="155" y2="856" stroke="#475569" stroke-dasharray="2,1" stroke-width="0.9" />
+<text x="216" y="855" class="mono">Chiral=0.495 | Area=0.543</text>
+<text x="100" y="871" class="tiny">G7z=+1.4 G8(k=0.15,z=+5.7) G9p=7.7e-01</text>
+<text x="44" y="899" class="lbl">Granite</text>
+<rect x="100" y="889" width="110" height="8" rx="2" fill="#E2E8F0" />
+<rect x="100" y="889" width="70.7" height="8" rx="2" fill="#0072B2" />
+<line x1="155" y1="888" x2="155" y2="898" stroke="#475569" stroke-dasharray="2,1" stroke-width="0.9" />
+<text x="216" y="897" class="mono">Chiral=0.642 | Area=0.569</text>
+<text x="100" y="913" class="tiny">G7z=-0.6 G8(k=0.12,z=-0.2) G9p=4.0e-01</text>
+<text x="44" y="941" class="lbl">Mamba</text>
+<rect x="100" y="931" width="110" height="8" rx="2" fill="#E2E8F0" />
+<rect x="100" y="931" width="64.9" height="8" rx="2" fill="#0072B2" />
+<line x1="155" y1="930" x2="155" y2="940" stroke="#475569" stroke-dasharray="2,1" stroke-width="0.9" />
+<text x="216" y="939" class="mono">Chiral=0.590 | Area=0.476</text>
+<text x="100" y="955" class="tiny">G7z=-0.3 G8(k=0.21,z=+3.6) G9p=3.7e-01</text>
+<rect x="414" y="594" width="342" height="390" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="424" y="612" class="sec-title">2C Pole-Free 256-Grid: |Link| vs Analytic Benchmarks</text>
+<text x="424" y="639" class="lbl">Analytic Hopf</text>
+<rect x="510" y="630" width="140" height="11" rx="3" fill="#E2E8F0" />
+<rect x="510" y="630" width="140.0" height="11" rx="3" fill="#009E73" />
+<text x="656" y="639" class="val">|Lk|=1.000</text>
+<text x="424" y="654" class="tiny">RSA=1.00 G7z=+8.9</text>
+<text x="424" y="682" class="lbl">Analytic S2+S1</text>
+<rect x="510" y="673" width="140" height="11" rx="3" fill="#E2E8F0" />
+<rect x="510" y="673" width="2.0" height="11" rx="3" fill="#64748B" />
+<text x="656" y="682" class="val">|Lk|=0.000</text>
+<text x="424" y="697" class="tiny">k8=0.65 (Unlinked)</text>
+<text x="424" y="725" class="lbl">Analytic Torus</text>
+<rect x="510" y="716" width="140" height="11" rx="3" fill="#E2E8F0" />
+<rect x="510" y="716" width="2.0" height="11" rx="3" fill="#64748B" />
+<text x="656" y="725" class="val">|Lk|=0.000</text>
+<text x="424" y="740" class="tiny">k8=0.00 (Flat U1xU1)</text>
+<text x="424" y="768" class="lbl">T1 QGM</text>
+<rect x="510" y="759" width="140" height="11" rx="3" fill="#E2E8F0" />
+<rect x="510" y="759" width="140.0" height="11" rx="3" fill="#0072B2" />
+<text x="656" y="768" class="val">|Lk|=2.167</text>
+<text x="424" y="783" class="tiny">S2=0.21 S1=-0.06 k8=0.03 TOPOLOGICALLY_</text>
+<text x="424" y="811" class="lbl">T2 Q-G</text>
+<rect x="510" y="802" width="140" height="11" rx="3" fill="#E2E8F0" />
+<rect x="510" y="802" width="140.0" height="11" rx="3" fill="#E69F00" />
+<text x="656" y="811" class="val">|Lk|=1.308</text>
+<text x="424" y="826" class="tiny">S2=0.25 S1=-0.02 k8=0.05 TOPOLOGICALLY_</text>
+<text x="424" y="854" class="lbl">Qwen3</text>
+<rect x="510" y="845" width="140" height="11" rx="3" fill="#E2E8F0" />
+<rect x="510" y="845" width="82.8" height="11" rx="3" fill="#56B4E9" />
+<text x="656" y="854" class="val">|Lk|=0.592</text>
+<text x="424" y="869" class="tiny">S2=0.38 S1=-0.06 k8=0.36 TOPOLOGICALLY_</text>
+<text x="424" y="897" class="lbl">Granite</text>
+<rect x="510" y="888" width="140" height="11" rx="3" fill="#E2E8F0" />
+<rect x="510" y="888" width="32.7" height="11" rx="3" fill="#CC79A7" />
+<text x="656" y="897" class="val">|Lk|=0.233</text>
+<text x="424" y="912" class="tiny">S2=0.28 S1=-0.05 k8=0.25 TOPOLOGICALLY_</text>
+<text x="424" y="940" class="lbl">Mamba</text>
+<rect x="510" y="931" width="140" height="11" rx="3" fill="#E2E8F0" />
+<rect x="510" y="931" width="14.0" height="11" rx="3" fill="#D55E00" />
+<text x="656" y="940" class="val">|Lk|=0.100</text>
+<text x="424" y="955" class="tiny">S2=0.35 S1=0.00 k8=0.40 TOPOLOGICALLY_</text>
+<rect x="790" y="542" width="750" height="458" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="804" y="564" class="panel-title">(d) Pillar 3: Real ProteinGym Unseen-Protein LODO Distal Epistasis (|i - j| &gt;= 10)</text>
+<text x="804" y="580" class="tiny">N=2000 quartets | LODO Distal OPTIMA N=510 (3 unseen proteins) | Erased 41 linear+nonlinear C_bio confounds</text>
+<rect x="804" y="594" width="722" height="252" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="814" y="612" class="sec-title">LODO Distal |i-j|>=10 Scorecard: Gate #6-Clean 4D Diamond vs Gate #9 Lower-Order Baseline</text>
+<text x="1035.0" y="628" text-anchor="middle" class="tiny">Sign-Rescue AUROC (dashed 0.50)</text>
+<text x="1216" y="628" class="tiny">|Epi| rho / Gate #6 / Gate #8 / Gate #9 Lift</text>
+<text x="814" y="650" class="lbl">CCA ESM2xProtGPT2 R1</text>
+<rect x="960" y="640" width="150" height="12" rx="3" fill="#E2E8F0" />
+<rect x="960" y="640" width="81.2" height="12" rx="3" fill="#0072B2" />
+<line x1="1035.0" y1="639" x2="1035.0" y2="653" stroke="#475569" stroke-dasharray="2,2" stroke-width="0.9" />
+<circle cx="1005.1" cy="646" r="3.4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" />
+<text x="1116" y="650" class="val">0.541</text>
+<text x="1166" y="650" class="mono" style="font-size:7.6px">rho=-0.018 | G6=0.173 | G8=(0.58,z=+5.7) | G9: lo=0.300 d=-0.035(p=8.1e-01)</text>
+<text x="814" y="665" class="tiny">Reg G9: lo_R2=-0.110 -&gt; comb=-0.117 (p=8.9e-01) | G7_fro_z=+30.9</text>
+<text x="814" y="690" class="lbl">CCA ESM2xProtGPT2 R2</text>
+<rect x="960" y="680" width="150" height="12" rx="3" fill="#E2E8F0" />
+<rect x="960" y="680" width="109.9" height="12" rx="3" fill="#56B4E9" />
+<line x1="1035.0" y1="679" x2="1035.0" y2="693" stroke="#475569" stroke-dasharray="2,2" stroke-width="0.9" />
+<circle cx="1019.2" cy="686" r="3.4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" />
+<text x="1116" y="690" class="val">0.732</text>
+<text x="1166" y="690" class="mono" style="font-size:7.6px">rho=+0.068 | G6=0.012 | G8=(0.61,z=+0.6) | G9: lo=0.395 d=-0.080(p=9.0e-01)</text>
+<text x="814" y="705" class="tiny">Reg G9: lo_R2=-0.052 -&gt; comb=-0.048 (p=7.0e-03) | G7_fro_z=+33.6</text>
+<text x="814" y="730" class="lbl">ESM-2 650M (L16)</text>
+<rect x="960" y="720" width="150" height="12" rx="3" fill="#E2E8F0" />
+<rect x="960" y="720" width="92.7" height="12" rx="3" fill="#009E73" />
+<line x1="1035.0" y1="719" x2="1035.0" y2="733" stroke="#475569" stroke-dasharray="2,2" stroke-width="0.9" />
+<circle cx="1011.7" cy="726" r="3.4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" />
+<text x="1116" y="730" class="val">0.618</text>
+<text x="1166" y="730" class="mono" style="font-size:7.6px">rho=-0.025 | G6=0.100 | G8=(0.38,z=+4.9) | G9: lo=0.344 d=-0.040(p=8.9e-01)</text>
+<text x="814" y="745" class="tiny">Reg G9: lo_R2=-0.099 -&gt; comb=-0.091 (p=1.0e-03) | G7_fro_z=+31.6</text>
+<text x="814" y="770" class="lbl">ProtGPT2 (L18 BPE)</text>
+<rect x="960" y="760" width="150" height="12" rx="3" fill="#E2E8F0" />
+<rect x="960" y="760" width="117.4" height="12" rx="3" fill="#E69F00" />
+<line x1="1035.0" y1="759" x2="1035.0" y2="773" stroke="#475569" stroke-dasharray="2,2" stroke-width="0.9" />
+<circle cx="992.6" cy="766" r="3.4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" />
+<text x="1116" y="770" class="val">0.782</text>
+<text x="1166" y="770" class="mono" style="font-size:7.6px">rho=-0.028 | G6=0.318 | G8=(0.43,z=+4.8) | G9: lo=0.218 d=+0.001(p=6.3e-01)</text>
+<text x="814" y="785" class="tiny">Reg G9: lo_R2=-0.103 -&gt; comb=-0.120 (p=1.0e+00) | G7_fro_z=+32.5</text>
+<text x="814" y="810" class="lbl">Qwen3-4B Text Bridge</text>
+<rect x="960" y="800" width="150" height="12" rx="3" fill="#E2E8F0" />
+<rect x="960" y="800" width="70.2" height="12" rx="3" fill="#CC79A7" />
+<line x1="1035.0" y1="799" x2="1035.0" y2="813" stroke="#475569" stroke-dasharray="2,2" stroke-width="0.9" />
+<circle cx="999.1" cy="806" r="3.4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" />
+<text x="1116" y="810" class="val">0.468</text>
+<text x="1166" y="810" class="mono" style="font-size:7.6px">rho=-0.071 | G6=0.000 | G8=(0.35,z=+2.0) | G9: lo=0.260 d=-0.054(p=9.3e-01)</text>
+<text x="814" y="825" class="tiny">Reg G9: lo_R2=-0.077 -&gt; comb=-0.082 (p=7.0e-01) | G7_fro_z=+24.3</text>
+<rect x="804" y="858" width="722" height="126" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="814" y="876" class="sec-title">Cross-Species Protein Alignment, Zero-Shot ESM-2 -&gt; ProtGPT2 Transfer &amp; Qwen3 Text Bridge</text>
+<text x="816" y="896" class="mono" style="font-size:7.6px">1. Unseen LODO Proteins (RASK_HUMAN, SPG1_STRSG, SPTN1_CHICK): N=510 distal (|i-j|&gt;=10), 3 sign-rescue.</text>
+<text x="816" y="913" class="mono" style="font-size:7.6px">2. Cross-Species Mobius Alignment (ESM-2 &lt;-&gt; ProtGPT2): r=+0.0215 (z=+0.93, p=1.90e-01).</text>
+<text x="816" y="930" class="mono" style="font-size:7.6px">3. Cross-Modal Protein &lt;-&gt; Text (ESM-2 &lt;-&gt; Qwen3-4B): r=-0.0137 (z=-0.58, p=7.37e-01).</text>
+<text x="816" y="947" class="mono" style="font-size:7.6px">4. Zero-Shot ESM-2 -&gt; ProtGPT2 (0% fit): |Epi| r=+0.0334 (rho=-0.0021, p=2.28e-01) | Rescue AUC=0.3748.</text>
+<text x="816" y="964" class="mono" style="font-size:7.6px">5. Markers: hollow circle = Gate #9 lower-order 1D+2D+C_bio baseline; colored bar = Gate #6-clean 4D diamond law.</text>
+</svg>

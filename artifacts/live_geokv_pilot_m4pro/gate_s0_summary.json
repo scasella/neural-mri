@@ -1,0 +1,37 @@
+{
+  "n_traces_prefilled": 429,
+  "n_non_optima_traces_used": 248,
+  "zero_optima_in_calibration": true,
+  "bf16_vs_3bit_l22_goal_cos_mean": 0.93219,
+  "bf16_vs_3bit_l22_goal_cos_median": 0.93371,
+  "bf16_vs_3bit_l22_step_cos_mean": 0.88698,
+  "bf16_vs_3bit_l22_step_cos_median": 0.89168,
+  "discovery_train_positive_traces": 70,
+  "discovery_train_arithmetic_poisoned_positives": 25,
+  "discovery_train_poisoned_pairs_filtered": 21,
+  "leace_prefix_3bit_max_cov_residual": 6.27e-16,
+  "leace_feat_3bit_max_cov_residual": 4.57e-17,
+  "cca_swap_invariance_error": 0.0,
+  "u4_orthonormality_error": 8.88e-16,
+  "top2_bivector_planes": [
+    10,
+    0
+  ],
+  "discovery_val_win_rate_raw_8wt": 0.5417,
+  "discovery_val_win_rate_clean_8wt": 0.4583,
+  "parkinsons_verbosity_win_rate_3bit": 0.4444,
+  "parkinsons_neutral_pass_50_pm_8pct": true,
+  "locked_thresholds": {
+    "tau_p5_abort": -0.0077,
+    "tau_p2_stall": -0.5021,
+    "tau_vel_stall": -0.3117,
+    "tau_kappa_cliff": 1.5734,
+    "tau_ent_cliff": 0.7996
+  },
+  "mean_kappa_false_eq_vs_valid_eq": [
+    1.2711,
+    1.4036
+  ],
+  "prefill_elapsed_s": 133.26,
+  "prefill_tok_per_s": 1197.5
+}

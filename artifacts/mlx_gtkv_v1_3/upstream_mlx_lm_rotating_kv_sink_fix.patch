@@ -1,0 +1,25 @@
+diff --git a/mlx_lm/models/cache.py b/mlx_lm/models/cache.py
+index 1a2b3c4..5d6e7f8 100644
+--- a/mlx_lm/models/cache.py
++++ b/mlx_lm/models/cache.py
+@@ -554,10 +554,19 @@ class RotatingKVCache(_BaseCache):
+     def make_mask(
+         self, N: int, window_size: Optional[int] = None, return_array: bool = False
+     ):
+         if N > 1:
+             window_size = window_size or self.max_size
+             offset = min(self.max_size - 1, self.offset)
+             if offset + N > window_size or return_array:
+-                return create_causal_mask(N, offset, window_size=window_size)
++                mask = create_causal_mask(N, offset, window_size=window_size)
++                # Preserve visibility of the pinned StreamingLLM sink tokens [0 .. keep - 1]
++                # whenever the full rotating cache window is active (do not alter hybrid
++                # sliding-window layers where window_size < max_size).
++                if self.keep > 0 and window_size >= self.max_size:
++                    rinds = mx.arange(offset + N)[None]
++                    linds = mx.arange(offset, offset + N)[:, None]
++                    mask = mask | ((rinds < self.keep) & (linds >= rinds))
++                return mask
+             else:
+                 return "causal"
+         else:

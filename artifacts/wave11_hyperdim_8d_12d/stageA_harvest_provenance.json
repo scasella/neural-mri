@@ -1,0 +1,136 @@
+{
+  "gpu_name": "Tesla T4",
+  "bf16_supported": true,
+  "torch_version": "2.14.1+cu130",
+  "zero_generate_calls": true,
+  "zero_chat_templates": true,
+  "targets": {
+    "A": {
+      "target": "A_protein_epistasis",
+      "vault_file": "targetA_protein_epistasis.npz",
+      "vault_mb": 2.892,
+      "elapsed_s": 255.41,
+      "gb1_source": "SaProtHub/Dataset-GB1-fitness (n=149361)",
+      "external_sources": {
+        "HIS7_YEAST_Pokusaeva_2019": "OATML-Markslab/ProteinGym_v1:DMS_substitutions/train-00001-of-00005.parquet",
+        "GFP_AEQVI_Sarkisyan_2016": "OATML-Markslab/ProteinGym_v1:DMS_substitutions/train-00003-of-00005.parquet"
+      },
+      "n_gb1_tesseracts": 150,
+      "n_gb1_unique_seqs": 1272,
+      "n_external_cubes": 80,
+      "n_total_unique_seqs": 1763,
+      "subspace_info": {
+        "esm_site": {
+          "p_dim": 224,
+          "d_ambient": 1280,
+          "train_evr": 0.996382,
+          "orth_err": 1.1102230246251565e-15,
+          "all_evr": 0.409981,
+          "gb1_optima_evr": 0.680768
+        },
+        "esm_mean": {
+          "p_dim": 224,
+          "d_ambient": 1280,
+          "train_evr": 0.996485,
+          "orth_err": 1.1102230246251565e-15,
+          "all_evr": 0.555629,
+          "gb1_optima_evr": 0.910893
+        },
+        "pg_site": {
+          "p_dim": 224,
+          "d_ambient": 1280,
+          "train_evr": 0.995387,
+          "orth_err": 1.1102230246251565e-15,
+          "all_evr": 0.707043,
+          "gb1_optima_evr": 0.810718
+        },
+        "pg_mean": {
+          "p_dim": 224,
+          "d_ambient": 1280,
+          "train_evr": 0.99669,
+          "orth_err": 1.2212453270876722e-15,
+          "all_evr": 0.60899,
+          "gb1_optima_evr": 0.836574
+        }
+      }
+    },
+    "B": {
+      "target": "B_nonassoc_trees_hopf",
+      "vault_file": "targetB_nonassoc_trees_hopf.npz",
+      "vault_mb": 5.1,
+      "n_quartets": 480,
+      "n_hopf_items": 144,
+      "subspace_info": {
+        "qwen3": {
+          "p_dim": 160,
+          "d_ambient": 2560,
+          "train_evr": 0.945863,
+          "orth_err": 1.1102230246251565e-15,
+          "evr_close_all": 0.749796,
+          "evr_close_optima": 0.549542,
+          "evr_op_all": 0.714505,
+          "evr_hopf": 0.428436,
+          "q123_exact_tok_match": 1.0
+        },
+        "granite": {
+          "p_dim": 160,
+          "d_ambient": 2048,
+          "train_evr": 0.966956,
+          "orth_err": 8.881784197001252e-16,
+          "evr_close_all": 0.804742,
+          "evr_close_optima": 0.644468,
+          "evr_op_all": 0.759826,
+          "evr_hopf": 0.567371,
+          "q123_exact_tok_match": 1.0
+        },
+        "mamba": {
+          "p_dim": 160,
+          "d_ambient": 2560,
+          "train_evr": 0.924452,
+          "orth_err": 1.3322676295501878e-15,
+          "evr_close_all": 0.680703,
+          "evr_close_optima": 0.391625,
+          "evr_op_all": 0.656822,
+          "evr_hopf": 0.296674,
+          "q123_exact_tok_match": 1.0
+        }
+      }
+    },
+    "C": {
+      "target": "C_12d_wilson_3cycles",
+      "vault_file": "targetC_12d_wilson_3cycles.npz",
+      "vault_mb": 6.425,
+      "n_main_trajectories": 1080,
+      "n_parkinsons_trajectories": 60,
+      "elapsed_bc_total_s": 2264.09,
+      "subspace_info": {
+        "qwen3": {
+          "p_dim": 192,
+          "d_ambient": 2560,
+          "train_evr": 0.996901,
+          "orth_err": 8.881784197001252e-16,
+          "evr_all": 0.896475,
+          "evr_optima": 0.816465
+        },
+        "granite": {
+          "p_dim": 192,
+          "d_ambient": 2048,
+          "train_evr": 0.995897,
+          "orth_err": 8.881784197001252e-16,
+          "evr_all": 0.87737,
+          "evr_optima": 0.795302
+        },
+        "mamba": {
+          "p_dim": 192,
+          "d_ambient": 2560,
+          "train_evr": 0.994909,
+          "orth_err": 1.1102230246251565e-15,
+          "evr_all": 0.773793,
+          "evr_optima": 0.613075
+        }
+      }
+    }
+  },
+  "total_vault_mb": 14.416,
+  "within_40mb_cap": true
+}

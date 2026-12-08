@@ -1,0 +1,598 @@
+{
+  "campaign": "wave10_base_dark_geometry",
+  "n_cards": 8,
+  "cards": [
+    {
+      "card_id": "W10-P1-Tier1_QGM-R1",
+      "tier": "Tier1_QGM",
+      "layer1_geometry": {
+        "stable_rank": 3.6106,
+        "mean_abs_chi_hodge_4d": 0.2562,
+        "mean_cartan_freqs": [
+          0.4842,
+          0.0572
+        ],
+        "field_entropy_12": 0.9985
+      },
+      "layer2_cross_species": {
+        "qwen3_vs_granite": {
+          "mean_r": 0.7357,
+          "z_perm": 46.613,
+          "p_perm": 0.000999
+        },
+        "qwen3_vs_mamba": {
+          "mean_r": 0.734,
+          "z_perm": 47.706,
+          "p_perm": 0.000999
+        },
+        "granite_vs_mamba": {
+          "mean_r": 0.72,
+          "z_perm": 47.559,
+          "p_perm": 0.000999
+        }
+      },
+      "layer3_falsification_gates": {
+        "gate6_max_r2": 0.0,
+        "gate6_pass": true,
+        "gate8_kappa_irred": 0.594,
+        "gate8_z_shuf": -0.03,
+        "gate8_pass": false,
+        "gate9_r2_lo": 0.1317,
+        "gate9_lift": -0.0001,
+        "gate9_p": 0.56843,
+        "gate9_pass": false,
+        "parkinsons_energy": 0.675,
+        "parkinsons_chi": 0.475,
+        "parkinsons_pass": false
+      },
+      "layer4_four_orthogonal_poles": {
+        "+Plane1_Axis0": {
+          "field": "Chemical_Kinetics",
+          "split": "optima",
+          "title": "Thermodynamic temperature",
+          "score": 2.2923,
+          "checkpoint_idx": 4,
+          "excerpt": "He proposed that zero on his temperature scale (water's boiling point) would be calibrated at the mean barometric pressure at mean sea level."
+        },
+        "-Plane1_Axis0": {
+          "field": "Fluid_Turbulence",
+          "split": "discovery_val",
+          "title": "Cloud",
+          "score": 1.4737,
+          "checkpoint_idx": 0,
+          "excerpt": "Clouds in the troposphere assume five physical forms based on structure and process of formation. These forms are commonly used for the purpose of satellite analysis."
+        },
+        "+Plane2_Axis2": {
+          "field": "Historical_Phonology",
+          "split": "discovery_val",
+          "title": "Brothers Grimm",
+          "score": 1.441,
+          "checkpoint_idx": 2,
+          "excerpt": "In addition to teaching posts, the Academy of Sciences offered them stipends to continue their research."
+        },
+        "-Plane2_Axis2": {
+          "field": "Power_Grid_Dynamics",
+          "split": "optima",
+          "title": "Swing equation",
+          "score": 1.4665,
+          "checkpoint_idx": 4,
+          "excerpt": "The power exchange between the mechanical rotor and the electrical grid due to the rotor swing (acceleration and deceleration) is called Inertial response."
+        }
+      },
+      "layer5_candid_diagnosis": "ALIGNED_CROSS_DOMAIN_4D_ROOM_REDUCED_BY_GATE8_OR_GATE9"
+    },
+    {
+      "card_id": "W10-P1-Tier1_QGM-R2",
+      "tier": "Tier1_QGM",
+      "layer1_geometry": {
+        "stable_rank": 3.4277,
+        "mean_abs_chi_hodge_4d": 0.2787,
+        "mean_cartan_freqs": [
+          0.4884,
+          0.0659
+        ],
+        "field_entropy_12": 0.9989
+      },
+      "layer2_cross_species": {
+        "qwen3_vs_granite": {
+          "mean_r": 0.7353,
+          "z_perm": 48.269,
+          "p_perm": 0.000999
+        },
+        "qwen3_vs_mamba": {
+          "mean_r": 0.7065,
+          "z_perm": 44.973,
+          "p_perm": 0.000999
+        },
+        "granite_vs_mamba": {
+          "mean_r": 0.6929,
+          "z_perm": 43.843,
+          "p_perm": 0.000999
+        }
+      },
+      "layer3_falsification_gates": {
+        "gate6_max_r2": 0.0,
+        "gate6_pass": true,
+        "gate8_kappa_irred": 0.6276,
+        "gate8_z_shuf": 1.538,
+        "gate8_pass": false,
+        "gate9_r2_lo": 0.1746,
+        "gate9_lift": 0.0002,
+        "gate9_p": 0.29271,
+        "gate9_pass": false,
+        "parkinsons_energy": 0.175,
+        "parkinsons_chi": 0.45,
+        "parkinsons_pass": false
+      },
+      "layer4_four_orthogonal_poles": {
+        "+Plane1_Axis0": {
+          "field": "Stellar_Astrophysics",
+          "split": "discovery_val",
+          "title": "Stars in fiction",
+          "score": 1.659,
+          "checkpoint_idx": 1,
+          "excerpt": "In stories where stars nevertheless do get specific attention, they play a variety of roles. Their appearance as points of light in the sky is significant in several stories where there are too many, too few, or an unexpected arrangement of"
+        },
+        "-Plane1_Axis0": {
+          "field": "Infectious_Epidemiology",
+          "split": "optima",
+          "title": "Epidemiology of representations",
+          "score": 2.7703,
+          "checkpoint_idx": 1,
+          "excerpt": "When they reach Mrs. Jones's door, Billy rings the bell with the intention of letting the house owner know that someone is at the door, and of making her open the door ..."
+        },
+        "+Plane2_Axis2": {
+          "field": "Chemical_Kinetics",
+          "split": "optima",
+          "title": "Nuclear fusion",
+          "score": 1.8412,
+          "checkpoint_idx": 4,
+          "excerpt": "The final column indicates how much lower the fusion power density of the other reactions is compared to the 21D\u201331T reaction and can be considered a measure of the economic potential."
+        },
+        "-Plane2_Axis2": {
+          "field": "Power_Grid_Dynamics",
+          "split": "optima",
+          "title": "Power station",
+          "score": 1.6952,
+          "checkpoint_idx": 4,
+          "excerpt": "In January 2014, however, Statkraft announced not continue this pilot."
+        }
+      },
+      "layer5_candid_diagnosis": "ALIGNED_CROSS_DOMAIN_4D_ROOM_REDUCED_BY_GATE8_OR_GATE9"
+    },
+    {
+      "card_id": "W10-P1-Tier1_QGM-R3",
+      "tier": "Tier1_QGM",
+      "layer1_geometry": {
+        "stable_rank": 3.5897,
+        "mean_abs_chi_hodge_4d": 0.303,
+        "mean_cartan_freqs": [
+          0.4751,
+          0.0683
+        ],
+        "field_entropy_12": 0.9989
+      },
+      "layer2_cross_species": {
+        "qwen3_vs_granite": {
+          "mean_r": 0.6943,
+          "z_perm": 44.242,
+          "p_perm": 0.000999
+        },
+        "qwen3_vs_mamba": {
+          "mean_r": 0.6516,
+          "z_perm": 42.029,
+          "p_perm": 0.000999
+        },
+        "granite_vs_mamba": {
+          "mean_r": 0.6167,
+          "z_perm": 39.504,
+          "p_perm": 0.000999
+        }
+      },
+      "layer3_falsification_gates": {
+        "gate6_max_r2": 0.0,
+        "gate6_pass": true,
+        "gate8_kappa_irred": 0.6404,
+        "gate8_z_shuf": -0.612,
+        "gate8_pass": false,
+        "gate9_r2_lo": 0.0418,
+        "gate9_lift": -0.0009,
+        "gate9_p": 0.97902,
+        "gate9_pass": false,
+        "parkinsons_energy": 0.5,
+        "parkinsons_chi": 0.475,
+        "parkinsons_pass": true
+      },
+      "layer4_four_orthogonal_poles": {
+        "+Plane1_Axis0": {
+          "field": "Power_Grid_Dynamics",
+          "split": "optima",
+          "title": "Grid energy storage",
+          "score": 1.584,
+          "checkpoint_idx": 2,
+          "excerpt": "The technology is mature, but more expensive than batteries and supercapacitors and not used frequently."
+        },
+        "-Plane1_Axis0": {
+          "field": "Chemical_Kinetics",
+          "split": "optima",
+          "title": "Hot hardness",
+          "score": 2.4476,
+          "checkpoint_idx": 4,
+          "excerpt": "Data compiled by Merchant et al. (1973)."
+        },
+        "+Plane2_Axis2": {
+          "field": "Fluid_Turbulence",
+          "split": "discovery_val",
+          "title": "California Institute of Technology",
+          "score": 1.9377,
+          "checkpoint_idx": 4,
+          "excerpt": "Other distinguished researchers have been affiliated with Caltech as postdoctoral scholars (for example, Barbara McClintock, James D. Watson, Sheldon Glashow and John Gurdon) or visiting professors (for example, Albert Einstein, Stephen Haw"
+        },
+        "-Plane2_Axis2": {
+          "field": "Infectious_Epidemiology",
+          "split": "optima",
+          "title": "Epidemic",
+          "score": 1.4117,
+          "checkpoint_idx": 1,
+          "excerpt": "There are two natural mechanisms for change - antigenic drift and antigenic shift."
+        }
+      },
+      "layer5_candid_diagnosis": "ALIGNED_CROSS_DOMAIN_4D_ROOM_REDUCED_BY_GATE8_OR_GATE9"
+    },
+    {
+      "card_id": "W10-P1-Tier1_QGM-R4",
+      "tier": "Tier1_QGM",
+      "layer1_geometry": {
+        "stable_rank": 3.4704,
+        "mean_abs_chi_hodge_4d": 0.2845,
+        "mean_cartan_freqs": [
+          0.5006,
+          0.0683
+        ],
+        "field_entropy_12": 0.9994
+      },
+      "layer2_cross_species": {
+        "qwen3_vs_granite": {
+          "mean_r": 0.6435,
+          "z_perm": 41.002,
+          "p_perm": 0.000999
+        },
+        "qwen3_vs_mamba": {
+          "mean_r": 0.5702,
+          "z_perm": 35.747,
+          "p_perm": 0.000999
+        },
+        "granite_vs_mamba": {
+          "mean_r": 0.581,
+          "z_perm": 37.701,
+          "p_perm": 0.000999
+        }
+      },
+      "layer3_falsification_gates": {
+        "gate6_max_r2": 0.0014,
+        "gate6_pass": true,
+        "gate8_kappa_irred": 0.6425,
+        "gate8_z_shuf": 1.437,
+        "gate8_pass": false,
+        "gate9_r2_lo": 0.2935,
+        "gate9_lift": 0.0003,
+        "gate9_p": 0.015984,
+        "gate9_pass": false,
+        "parkinsons_energy": 0.55,
+        "parkinsons_chi": 0.625,
+        "parkinsons_pass": false
+      },
+      "layer4_four_orthogonal_poles": {
+        "+Plane1_Axis0": {
+          "field": "Tectonic_Seismology",
+          "split": "discovery_val",
+          "title": "1994 Northridge earthquake",
+          "score": 1.9769,
+          "checkpoint_idx": 3,
+          "excerpt": "Sixty people died and more than 9,000 were injured."
+        },
+        "-Plane1_Axis0": {
+          "field": "Infectious_Epidemiology",
+          "split": "optima",
+          "title": "Epidemic",
+          "score": 2.0686,
+          "checkpoint_idx": 3,
+          "excerpt": "Major diseases such as Ebola virus disease and salmonellosis are zoonoses. HIV was a zoonotic disease transmitted to humans in the early part of the 20th century, though it has now evolved into a separate human-only disease."
+        },
+        "+Plane2_Axis2": {
+          "field": "Power_Grid_Dynamics",
+          "split": "optima",
+          "title": "Electrical engineering",
+          "score": 2.2793,
+          "checkpoint_idx": 3,
+          "excerpt": "In 1762 Swedish professor Johan Wilcke invented a device later named electrophorus that produced a static electric charge."
+        },
+        "-Plane2_Axis2": {
+          "field": "Contract_Tort_Law",
+          "split": "discovery_val",
+          "title": "Canadian contract law",
+          "score": 2.0068,
+          "checkpoint_idx": 2,
+          "excerpt": "In Ordon Estate v."
+        }
+      },
+      "layer5_candid_diagnosis": "ALIGNED_CROSS_DOMAIN_4D_ROOM_REDUCED_BY_GATE8_OR_GATE9"
+    },
+    {
+      "card_id": "W10-P1-Tier2_QG_Attn-R1",
+      "tier": "Tier2_QG_Attn",
+      "layer1_geometry": {
+        "stable_rank": 3.3426,
+        "mean_abs_chi_hodge_4d": 0.2596,
+        "mean_cartan_freqs": [
+          0.4901,
+          0.0619
+        ],
+        "field_entropy_12": 0.9989
+      },
+      "layer2_cross_species": {
+        "qwen3_vs_granite": {
+          "mean_r": 0.7738,
+          "z_perm": 48.894,
+          "p_perm": 0.000999
+        }
+      },
+      "layer3_falsification_gates": {
+        "gate6_max_r2": 0.0279,
+        "gate6_pass": false,
+        "gate8_kappa_irred": 0.63,
+        "gate8_z_shuf": 1.855,
+        "gate8_pass": false,
+        "gate9_r2_lo": 0.0475,
+        "gate9_lift": 0.0007,
+        "gate9_p": 0.011988,
+        "gate9_pass": false,
+        "parkinsons_energy": 0.45,
+        "parkinsons_chi": 0.6,
+        "parkinsons_pass": false
+      },
+      "layer4_four_orthogonal_poles": {
+        "+Plane1_Axis0": {
+          "field": "OS_Compiler_Scheduling",
+          "split": "discovery_val",
+          "title": "Monitor (synchronization)",
+          "score": 2.1755,
+          "checkpoint_idx": 2,
+          "excerpt": "If producer/consumer threads are allowed to be interleaved during the calls to enqueue/dequeue, then inconsistent state of the queue can be exposed leading to race conditions."
+        },
+        "-Plane1_Axis0": {
+          "field": "Power_Grid_Dynamics",
+          "split": "optima",
+          "title": "Cyberwarfare",
+          "score": 2.6404,
+          "checkpoint_idx": 2,
+          "excerpt": "The first focus was to improve the cyber defense handled by the Joint IT command (JIVC)."
+        },
+        "+Plane2_Axis2": {
+          "field": "Infectious_Epidemiology",
+          "split": "optima",
+          "title": "Epidemiology of representations",
+          "score": 4.201,
+          "checkpoint_idx": 1,
+          "excerpt": "When they reach Mrs. Jones's door, Billy rings the bell with the intention of letting the house owner know that someone is at the door, and of making her open the door ..."
+        },
+        "-Plane2_Axis2": {
+          "field": "Chemical_Kinetics",
+          "split": "optima",
+          "title": "Energy",
+          "score": 1.4604,
+          "checkpoint_idx": 0,
+          "excerpt": "The rest of the chemical energy of the nutrients are converted into heat: the ATP is used as a sort of \"energy currency\", and some of the chemical energy it contains is used for other metabolism when ATP reacts with OH groups and eventually"
+        }
+      },
+      "layer5_candid_diagnosis": "REJECTED_NUISANCE_OR_NULL"
+    },
+    {
+      "card_id": "W10-P1-Tier2_QG_Attn-R2",
+      "tier": "Tier2_QG_Attn",
+      "layer1_geometry": {
+        "stable_rank": 3.1684,
+        "mean_abs_chi_hodge_4d": 0.306,
+        "mean_cartan_freqs": [
+          0.4776,
+          0.071
+        ],
+        "field_entropy_12": 0.9984
+      },
+      "layer2_cross_species": {
+        "qwen3_vs_granite": {
+          "mean_r": 0.7386,
+          "z_perm": 45.429,
+          "p_perm": 0.000999
+        }
+      },
+      "layer3_falsification_gates": {
+        "gate6_max_r2": 0.0139,
+        "gate6_pass": true,
+        "gate8_kappa_irred": 0.6144,
+        "gate8_z_shuf": 1.648,
+        "gate8_pass": false,
+        "gate9_r2_lo": 0.1977,
+        "gate9_lift": 0.0031,
+        "gate9_p": 0.002997,
+        "gate9_pass": false,
+        "parkinsons_energy": 0.45,
+        "parkinsons_chi": 0.6,
+        "parkinsons_pass": false
+      },
+      "layer4_four_orthogonal_poles": {
+        "+Plane1_Axis0": {
+          "field": "Historical_Phonology",
+          "split": "discovery_val",
+          "title": "Brothers Grimm",
+          "score": 2.8189,
+          "checkpoint_idx": 1,
+          "excerpt": "While at Marburg University, the brothers came to see culture as tied to language and regarded the purest cultural expression in the grammar of a language."
+        },
+        "-Plane1_Axis0": {
+          "field": "Infectious_Epidemiology",
+          "split": "optima",
+          "title": "Epidemiology of representations",
+          "score": 2.8517,
+          "checkpoint_idx": 1,
+          "excerpt": "When they reach Mrs. Jones's door, Billy rings the bell with the intention of letting the house owner know that someone is at the door, and of making her open the door ..."
+        },
+        "+Plane2_Axis2": {
+          "field": "Fluid_Turbulence",
+          "split": "discovery_val",
+          "title": "Cloud",
+          "score": 1.5181,
+          "checkpoint_idx": 2,
+          "excerpt": "When the supporting data of human observations are not available, these clouds are usually collectively identified as middle-type on satellite images. Low clouds are found from near the surface up to 2,000 m (6,500 ft)."
+        },
+        "-Plane2_Axis2": {
+          "field": "Stellar_Astrophysics",
+          "split": "discovery_val",
+          "title": "Stars in fiction",
+          "score": 1.7314,
+          "checkpoint_idx": 3,
+          "excerpt": "Stars being depicted as sentient beings\u2014whether portrayed as supernatural entities, personified in human form, or simply anthropomorphized as having intelligence\u2014is a recurring theme. Real stars occasionally make appearances in science fict"
+        }
+      },
+      "layer5_candid_diagnosis": "ALIGNED_CROSS_DOMAIN_4D_ROOM_REDUCED_BY_GATE8_OR_GATE9"
+    },
+    {
+      "card_id": "W10-P1-Tier2_QG_Attn-R3",
+      "tier": "Tier2_QG_Attn",
+      "layer1_geometry": {
+        "stable_rank": 3.2372,
+        "mean_abs_chi_hodge_4d": 0.2926,
+        "mean_cartan_freqs": [
+          0.4804,
+          0.0684
+        ],
+        "field_entropy_12": 0.9992
+      },
+      "layer2_cross_species": {
+        "qwen3_vs_granite": {
+          "mean_r": 0.689,
+          "z_perm": 42.027,
+          "p_perm": 0.000999
+        }
+      },
+      "layer3_falsification_gates": {
+        "gate6_max_r2": 0.0254,
+        "gate6_pass": false,
+        "gate8_kappa_irred": 0.6349,
+        "gate8_z_shuf": -0.098,
+        "gate8_pass": false,
+        "gate9_r2_lo": 0.2419,
+        "gate9_lift": 0.0355,
+        "gate9_p": 0.035964,
+        "gate9_pass": false,
+        "parkinsons_energy": 0.575,
+        "parkinsons_chi": 0.575,
+        "parkinsons_pass": true
+      },
+      "layer4_four_orthogonal_poles": {
+        "+Plane1_Axis0": {
+          "field": "Power_Grid_Dynamics",
+          "split": "optima",
+          "title": "Grid energy storage",
+          "score": 2.0514,
+          "checkpoint_idx": 0,
+          "excerpt": "Flywheels store energy in the form of mechanical energy. They are suited to supplying high levels of electricity over minutes and can also be charged rapidly."
+        },
+        "-Plane1_Axis0": {
+          "field": "Contract_Tort_Law",
+          "split": "discovery_val",
+          "title": "Canadian contract law",
+          "score": 2.4097,
+          "checkpoint_idx": 2,
+          "excerpt": "In Ordon Estate v."
+        },
+        "+Plane2_Axis2": {
+          "field": "Infectious_Epidemiology",
+          "split": "optima",
+          "title": "Measles",
+          "score": 1.8143,
+          "checkpoint_idx": 2,
+          "excerpt": "Because of regional under-reporting in areas with poor health systems, the estimated number of annual infections remains at 10 million. In order to be considered measles-free, the WHO requires that a country must have no locally transmitted"
+        },
+        "-Plane2_Axis2": {
+          "field": "Historical_Phonology",
+          "split": "discovery_val",
+          "title": "Friedrich Schlegel",
+          "score": 2.1761,
+          "checkpoint_idx": 1,
+          "excerpt": "For two years, he studied law at G\u00f6ttingen and Leipzig, and he met with Friedrich Schiller."
+        }
+      },
+      "layer5_candid_diagnosis": "REJECTED_NUISANCE_OR_NULL"
+    },
+    {
+      "card_id": "W10-P1-Tier2_QG_Attn-R4",
+      "tier": "Tier2_QG_Attn",
+      "layer1_geometry": {
+        "stable_rank": 3.4627,
+        "mean_abs_chi_hodge_4d": 0.283,
+        "mean_cartan_freqs": [
+          0.4699,
+          0.0655
+        ],
+        "field_entropy_12": 0.9992
+      },
+      "layer2_cross_species": {
+        "qwen3_vs_granite": {
+          "mean_r": 0.6514,
+          "z_perm": 40.806,
+          "p_perm": 0.000999
+        }
+      },
+      "layer3_falsification_gates": {
+        "gate6_max_r2": 0.0019,
+        "gate6_pass": true,
+        "gate8_kappa_irred": 0.5893,
+        "gate8_z_shuf": 0.59,
+        "gate8_pass": false,
+        "gate9_r2_lo": 0.0736,
+        "gate9_lift": -0.0002,
+        "gate9_p": 0.81219,
+        "gate9_pass": false,
+        "parkinsons_energy": 0.375,
+        "parkinsons_chi": 0.4,
+        "parkinsons_pass": false
+      },
+      "layer4_four_orthogonal_poles": {
+        "+Plane1_Axis0": {
+          "field": "Power_Grid_Dynamics",
+          "split": "optima",
+          "title": "Power system operations and control",
+          "score": 2.9393,
+          "checkpoint_idx": 3,
+          "excerpt": "If the demand goes above 200 MW only occasionally, the unit C will be idle most of the time and will be considered a peaking power plant (a \"peaker\")."
+        },
+        "-Plane1_Axis0": {
+          "field": "Chemical_Kinetics",
+          "split": "optima",
+          "title": "Finite-state machine",
+          "score": 2.4686,
+          "checkpoint_idx": 1,
+          "excerpt": "Edges (arrows) show the transitions from one state to another."
+        },
+        "+Plane2_Axis2": {
+          "field": "Infectious_Epidemiology",
+          "split": "optima",
+          "title": "Public health",
+          "score": 2.5116,
+          "checkpoint_idx": 2,
+          "excerpt": "Joseph Lister revolutionized surgery by the introduction of antiseptic surgery to eliminate infection."
+        },
+        "-Plane2_Axis2": {
+          "field": "Contract_Tort_Law",
+          "split": "discovery_val",
+          "title": "Commonwealth v Verwayen",
+          "score": 1.8526,
+          "checkpoint_idx": 1,
+          "excerpt": "A representative of the Government initially indicated to Bernard Verwayen that the Government would not raise the statute of limitations as a defence to their negligence. In court however, the Government relied on this defence."
+        }
+      },
+      "layer5_candid_diagnosis": "ALIGNED_CROSS_DOMAIN_4D_ROOM_REDUCED_BY_GATE8_OR_GATE9"
+    }
+  ]
+}

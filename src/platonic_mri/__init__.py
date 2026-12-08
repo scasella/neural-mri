@@ -10,7 +10,25 @@ Installable with pure NumPy / SciPy / scikit-learn (zero PyTorch, zero Hugging F
 
 from __future__ import annotations
 
-from platonic_mri import gates
+from platonic_mri import gates, hyperdim
+from platonic_mri.hyperdim import (
+    BilinearAssociatorResult,
+    BooleanCubeMobiusResult,
+    ExteriorWedgeHierarchyResult,
+    WilsonTriangleHolonomyResult,
+    bivector_to_skew_matrix,
+    canonical_eigh,
+    canonical_skew_schur,
+    canonical_svd,
+    canonicalize_column_signs,
+    compute_boolean_cube_mobius_tensor,
+    compute_exterior_wedge_hierarchy,
+    compute_wilson_triangle_holonomy,
+    fit_bilinear_associator_8d,
+    octonion_multiplication_tensor,
+    quaternion_pair_multiplication_tensor,
+    skew_matrix_to_bivector,
+)
 from platonic_mri.primitives import (
     LEACEResult,
     MultisetCCAResult,
@@ -34,6 +52,7 @@ __version__ = "6.0.0"
 __all__ = [
     "__version__",
     "gates",
+    "hyperdim",
     "LEACEResult",
     "leace_erase",
     "SymmetrizedCCAResult",
@@ -49,4 +68,20 @@ __all__ = [
     "compute_brownian_spherical_bivector",
     "SparseAntisymmetricLaw",
     "PlatonicTransferEngine",
+    "canonicalize_column_signs",
+    "canonical_eigh",
+    "canonical_svd",
+    "canonical_skew_schur",
+    "bivector_to_skew_matrix",
+    "skew_matrix_to_bivector",
+    "ExteriorWedgeHierarchyResult",
+    "compute_exterior_wedge_hierarchy",
+    "WilsonTriangleHolonomyResult",
+    "compute_wilson_triangle_holonomy",
+    "BooleanCubeMobiusResult",
+    "compute_boolean_cube_mobius_tensor",
+    "quaternion_pair_multiplication_tensor",
+    "octonion_multiplication_tensor",
+    "BilinearAssociatorResult",
+    "fit_bilinear_associator_8d",
 ]

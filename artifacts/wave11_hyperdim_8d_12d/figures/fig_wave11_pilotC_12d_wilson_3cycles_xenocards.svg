@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="560" viewBox="0 0 1480 560">
+<style>
+  .title { font: 700 16.5px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .sub { font: 400 10.8px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+  .panel-title { font: 700 12.2px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .sec-title { font: 700 10.4px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #1E293B; }
+  .lbl { font: 500 9.6px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #334155; }
+  .val { font: 700 9.4px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .tiny { font: 500 8.5px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+  .mono { font: 600 8.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0F172A; }
+</style>
+<rect x="0" y="0" width="1480" height="560" fill="#FFFFFF" />
+<text x="20" y="27" class="title">Wave 11 Pilot C: 12D Chiral Wilson 3-Cycles &amp; Broken-Detailed-Balance Universal Laws (6 Disjoint Sciences)</text>
+<text x="20" y="45" class="sub">N=360 Triads (1,080 6-Step Trajectories, 360 Unseen-Science OPTIMA) + 60 Parkinson&#x27;s Register Controls | O(4)^3 Invariant I_cycle = Tr(M_12 M_23 M_31) | 924-Comp 6-Form | Study 4 + 8D Sub-Block Erased</text>
+<rect x="18" y="58" width="480" height="484" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="30" y="79" class="panel-title">(a) 12D Fl(4,8,12) Wilson 3-Room Flux Triangles (OPTIMA)</text>
+<line x1="146.0" y1="128.0" x2="198.0" y2="218.0" stroke="#009E73" stroke-width="5.6" opacity="0.88" />
+<line x1="198.0" y1="218.0" x2="94.0" y2="218.0" stroke="#009E73" stroke-width="3.2" opacity="0.88" />
+<line x1="94.0" y1="218.0" x2="146.0" y2="128.0" stroke="#009E73" stroke-width="3.5" opacity="0.88" />
+<circle cx="146" cy="192" r="24" fill="#FFFFFF" stroke="#009E73" stroke-width="1.6" />
+<text x="146" y="190" text-anchor="middle" class="val" fill="#009E73">-0.004</text>
+<text x="146" y="202" text-anchor="middle" class="tiny">I_cycle</text>
+<circle cx="146.0" cy="128.0" r="18" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2" />
+<text x="146.0" y="131.0" text-anchor="middle" class="tiny">R1(4D)</text>
+<circle cx="198.0" cy="218.0" r="18" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2" />
+<text x="198.0" y="221.0" text-anchor="middle" class="tiny">R2(4D)</text>
+<circle cx="94.0" cy="218.0" r="18" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2" />
+<text x="94.0" y="221.0" text-anchor="middle" class="tiny">R3(4D)</text>
+<text x="146" y="102" text-anchor="middle" class="sec-title">T_fwd: 1-&gt;2-&gt;3-&gt;1-&gt;2-&gt;3 (+1)</text>
+<text x="146" y="274" text-anchor="middle" class="tiny">||w^(3)||=0.004 | chi_12D=+0.000</text>
+<line x1="370.0" y1="128.0" x2="422.0" y2="218.0" stroke="#D55E00" stroke-width="5.6" opacity="0.88" />
+<line x1="422.0" y1="218.0" x2="318.0" y2="218.0" stroke="#D55E00" stroke-width="3.5" opacity="0.88" />
+<line x1="318.0" y1="218.0" x2="370.0" y2="128.0" stroke="#D55E00" stroke-width="3.9" opacity="0.88" />
+<circle cx="370" cy="192" r="24" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.6" />
+<text x="370" y="190" text-anchor="middle" class="val" fill="#D55E00">+0.001</text>
+<text x="370" y="202" text-anchor="middle" class="tiny">I_cycle</text>
+<circle cx="370.0" cy="128.0" r="18" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2" />
+<text x="370.0" y="131.0" text-anchor="middle" class="tiny">R1(4D)</text>
+<circle cx="422.0" cy="218.0" r="18" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2" />
+<text x="422.0" y="221.0" text-anchor="middle" class="tiny">R2(4D)</text>
+<circle cx="318.0" cy="218.0" r="18" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2" />
+<text x="318.0" y="221.0" text-anchor="middle" class="tiny">R3(4D)</text>
+<text x="370" y="102" text-anchor="middle" class="sec-title">T_rev: 1-&gt;3-&gt;2-&gt;1-&gt;3-&gt;2 (-1)</text>
+<text x="370" y="274" text-anchor="middle" class="tiny">||w^(3)||=0.005 | chi_12D=-0.000</text>
+<line x1="258.0" y1="352.0" x2="310.0" y2="442.0" stroke="#64748B" stroke-width="5.6" opacity="0.88" />
+<line x1="310.0" y1="442.0" x2="206.0" y2="442.0" stroke="#64748B" stroke-width="3.4" opacity="0.88" />
+<line x1="206.0" y1="442.0" x2="258.0" y2="352.0" stroke="#64748B" stroke-width="4.1" opacity="0.88" />
+<circle cx="258" cy="416" r="24" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6" />
+<text x="258" y="414" text-anchor="middle" class="val" fill="#64748B">-0.002</text>
+<text x="258" y="426" text-anchor="middle" class="tiny">I_cycle</text>
+<circle cx="258.0" cy="352.0" r="18" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2" />
+<text x="258.0" y="355.0" text-anchor="middle" class="tiny">R1(4D)</text>
+<circle cx="310.0" cy="442.0" r="18" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2" />
+<text x="310.0" y="445.0" text-anchor="middle" class="tiny">R2(4D)</text>
+<circle cx="206.0" cy="442.0" r="18" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2" />
+<text x="206.0" y="445.0" text-anchor="middle" class="tiny">R3(4D)</text>
+<text x="258" y="326" text-anchor="middle" class="sec-title">T_eq: 1-&gt;2-&gt;3-&gt;3-&gt;2-&gt;1 (Eq)</text>
+<text x="258" y="498" text-anchor="middle" class="tiny">||w^(3)||=0.006 | chi_12D=+0.000</text>
+<rect x="512" y="58" width="466" height="484" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="524" y="79" class="panel-title">(b) 6-Plane Cartan Phase Carpet &amp; Wedge Ladder (12D)</text>
+<text x="526" y="96" class="sec-title">Exact Cartan Eigenfrequencies (lambda_1 .. lambda_6) Across Regimes</text>
+<text x="689.0" y="107" text-anchor="middle" class="tiny">lam_1</text>
+<text x="735.0" y="107" text-anchor="middle" class="tiny">lam_2</text>
+<text x="781.0" y="107" text-anchor="middle" class="tiny">lam_3</text>
+<text x="827.0" y="107" text-anchor="middle" class="tiny">lam_4</text>
+<text x="873.0" y="107" text-anchor="middle" class="tiny">lam_5</text>
+<text x="919.0" y="107" text-anchor="middle" class="tiny">lam_6</text>
+<text x="526" y="130" class="lbl">3-Sp T_fwd</text>
+<rect x="666" y="112" width="44" height="27" rx="3" fill="#0072b2" stroke="#E2E8F0" />
+<text x="688.0" y="129" text-anchor="middle" class="tiny" style="fill:#FFFFFF">0.533</text>
+<rect x="712" y="112" width="44" height="27" rx="3" fill="#b7d6e8" stroke="#E2E8F0" />
+<text x="734.0" y="129" text-anchor="middle" class="tiny" style="fill:#0F172A">0.127</text>
+<rect x="758" y="112" width="44" height="27" rx="3" fill="#d3e5f0" stroke="#E2E8F0" />
+<text x="780.0" y="129" text-anchor="middle" class="tiny" style="fill:#0F172A">0.067</text>
+<rect x="804" y="112" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="826.0" y="129" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="850" y="112" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="872.0" y="129" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="896" y="112" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="918.0" y="129" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<text x="526" y="160" class="lbl">3-Sp T_eq</text>
+<rect x="666" y="142" width="44" height="27" rx="3" fill="#107bb7" stroke="#E2E8F0" />
+<text x="688.0" y="159" text-anchor="middle" class="tiny" style="fill:#FFFFFF">0.496</text>
+<rect x="712" y="142" width="44" height="27" rx="3" fill="#97c4de" stroke="#E2E8F0" />
+<text x="734.0" y="159" text-anchor="middle" class="tiny" style="fill:#0F172A">0.199</text>
+<rect x="758" y="142" width="44" height="27" rx="3" fill="#d6e6f1" stroke="#E2E8F0" />
+<text x="780.0" y="159" text-anchor="middle" class="tiny" style="fill:#0F172A">0.060</text>
+<rect x="804" y="142" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="826.0" y="159" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="850" y="142" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="872.0" y="159" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="896" y="142" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="918.0" y="159" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<text x="526" y="190" class="lbl">Qwen3 T_fwd</text>
+<rect x="666" y="172" width="44" height="27" rx="3" fill="#177eb9" stroke="#E2E8F0" />
+<text x="688.0" y="189" text-anchor="middle" class="tiny" style="fill:#FFFFFF">0.483</text>
+<rect x="712" y="172" width="44" height="27" rx="3" fill="#a6cce3" stroke="#E2E8F0" />
+<text x="734.0" y="189" text-anchor="middle" class="tiny" style="fill:#0F172A">0.166</text>
+<rect x="758" y="172" width="44" height="27" rx="3" fill="#d2e4f0" stroke="#E2E8F0" />
+<text x="780.0" y="189" text-anchor="middle" class="tiny" style="fill:#0F172A">0.069</text>
+<rect x="804" y="172" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="826.0" y="189" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="850" y="172" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="872.0" y="189" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="896" y="172" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="918.0" y="189" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<text x="526" y="220" class="lbl">Qwen3 T_eq</text>
+<rect x="666" y="202" width="44" height="27" rx="3" fill="#1e82bb" stroke="#E2E8F0" />
+<text x="688.0" y="219" text-anchor="middle" class="tiny" style="fill:#FFFFFF">0.467</text>
+<rect x="712" y="202" width="44" height="27" rx="3" fill="#96c3de" stroke="#E2E8F0" />
+<text x="734.0" y="219" text-anchor="middle" class="tiny" style="fill:#0F172A">0.201</text>
+<rect x="758" y="202" width="44" height="27" rx="3" fill="#d4e5f0" stroke="#E2E8F0" />
+<text x="780.0" y="219" text-anchor="middle" class="tiny" style="fill:#0F172A">0.065</text>
+<rect x="804" y="202" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="826.0" y="219" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="850" y="202" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="872.0" y="219" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="896" y="202" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="918.0" y="219" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<text x="526" y="250" class="lbl">Granite T_fwd</text>
+<rect x="666" y="232" width="44" height="27" rx="3" fill="#1d82ba" stroke="#E2E8F0" />
+<text x="688.0" y="249" text-anchor="middle" class="tiny" style="fill:#FFFFFF">0.469</text>
+<rect x="712" y="232" width="44" height="27" rx="3" fill="#b7d5e8" stroke="#E2E8F0" />
+<text x="734.0" y="249" text-anchor="middle" class="tiny" style="fill:#0F172A">0.128</text>
+<rect x="758" y="232" width="44" height="27" rx="3" fill="#cee2ef" stroke="#E2E8F0" />
+<text x="780.0" y="249" text-anchor="middle" class="tiny" style="fill:#0F172A">0.078</text>
+<rect x="804" y="232" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="826.0" y="249" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="850" y="232" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="872.0" y="249" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="896" y="232" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="918.0" y="249" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<text x="526" y="280" class="lbl">Granite T_eq</text>
+<rect x="666" y="262" width="44" height="27" rx="3" fill="#2687bd" stroke="#E2E8F0" />
+<text x="688.0" y="279" text-anchor="middle" class="tiny" style="fill:#FFFFFF">0.448</text>
+<rect x="712" y="262" width="44" height="27" rx="3" fill="#a6cce3" stroke="#E2E8F0" />
+<text x="734.0" y="279" text-anchor="middle" class="tiny" style="fill:#0F172A">0.167</text>
+<rect x="758" y="262" width="44" height="27" rx="3" fill="#d0e3ef" stroke="#E2E8F0" />
+<text x="780.0" y="279" text-anchor="middle" class="tiny" style="fill:#0F172A">0.074</text>
+<rect x="804" y="262" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="826.0" y="279" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="850" y="262" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="872.0" y="279" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="896" y="262" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="918.0" y="279" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<text x="526" y="310" class="lbl">Mamba T_fwd</text>
+<rect x="666" y="292" width="44" height="27" rx="3" fill="#1a80ba" stroke="#E2E8F0" />
+<text x="688.0" y="309" text-anchor="middle" class="tiny" style="fill:#FFFFFF">0.476</text>
+<rect x="712" y="292" width="44" height="27" rx="3" fill="#b6d5e8" stroke="#E2E8F0" />
+<text x="734.0" y="309" text-anchor="middle" class="tiny" style="fill:#0F172A">0.131</text>
+<rect x="758" y="292" width="44" height="27" rx="3" fill="#d1e3ef" stroke="#E2E8F0" />
+<text x="780.0" y="309" text-anchor="middle" class="tiny" style="fill:#0F172A">0.072</text>
+<rect x="804" y="292" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="826.0" y="309" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="850" y="292" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="872.0" y="309" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="896" y="292" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="918.0" y="309" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<text x="526" y="340" class="lbl">Mamba T_eq</text>
+<rect x="666" y="322" width="44" height="27" rx="3" fill="#1b81ba" stroke="#E2E8F0" />
+<text x="688.0" y="339" text-anchor="middle" class="tiny" style="fill:#FFFFFF">0.473</text>
+<rect x="712" y="322" width="44" height="27" rx="3" fill="#97c4de" stroke="#E2E8F0" />
+<text x="734.0" y="339" text-anchor="middle" class="tiny" style="fill:#0F172A">0.199</text>
+<rect x="758" y="322" width="44" height="27" rx="3" fill="#d8e7f2" stroke="#E2E8F0" />
+<text x="780.0" y="339" text-anchor="middle" class="tiny" style="fill:#0F172A">0.056</text>
+<rect x="804" y="322" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="826.0" y="339" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="850" y="322" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="872.0" y="339" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="896" y="322" width="44" height="27" rx="3" fill="#f1f5f9" stroke="#E2E8F0" />
+<text x="918.0" y="339" text-anchor="middle" class="tiny" style="fill:#0F172A">0.000</text>
+<rect x="526" y="400" width="438" height="128" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+<text x="536" y="418" class="sec-title">Cross-Substrate Breakdown (Qwen3 vs. Granite vs. Mamba SSM)</text>
+<text x="536" y="434" class="mono">Tier1 3-Sp: Chir=0.750(I=0.764) | G8z=+11.5 | G9p=1.0e-03</text>
+<text x="536" y="448" class="mono">Tier2 QxG : Chir=0.586(I=0.577) | G8z=+12.3 | G9p=3.7e-02</text>
+<text x="536" y="462" class="mono">Qwen3-4B  : Chir=0.477(I=0.491) | G8z= +4.7 | G9p=1.6e-02</text>
+<text x="536" y="476" class="mono">Granite-2B: Chir=0.940(I=0.932) | G8z= +2.1 | G9p=1.0e-03</text>
+<text x="536" y="490" class="mono">Mamba-2.8B: Chir=0.704(I=0.741) | G8z= -0.9 | G9p=1.3e-01</text>
+<rect x="992" y="58" width="470" height="484" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="1004" y="79" class="panel-title">(c) Unseen-Science OPTIMA ROC &amp; Parkinson&#x27;s Register Audit</text>
+<rect x="1044" y="108" width="396" height="224" fill="#FFFFFF" stroke="#E2E8F0" />
+<line x1="1044" y1="332" x2="1440" y2="108" stroke="#94A3B8" stroke-dasharray="4,4" />
+<line x1="1044" y1="332.0" x2="1440" y2="332.0" stroke="#E2E8F0" stroke-width="0.7" />
+<text x="1016" y="335.0" class="tiny">0.00</text>
+<text x="1044.0" y="346" text-anchor="middle" class="tiny">0.00</text>
+<line x1="1044" y1="276.0" x2="1440" y2="276.0" stroke="#E2E8F0" stroke-width="0.7" />
+<text x="1016" y="279.0" class="tiny">0.25</text>
+<text x="1143.0" y="346" text-anchor="middle" class="tiny">0.25</text>
+<line x1="1044" y1="220.0" x2="1440" y2="220.0" stroke="#E2E8F0" stroke-width="0.7" />
+<text x="1016" y="223.0" class="tiny">0.50</text>
+<text x="1242.0" y="346" text-anchor="middle" class="tiny">0.50</text>
+<line x1="1044" y1="164.0" x2="1440" y2="164.0" stroke="#E2E8F0" stroke-width="0.7" />
+<text x="1016" y="167.0" class="tiny">0.75</text>
+<text x="1341.0" y="346" text-anchor="middle" class="tiny">0.75</text>
+<line x1="1044" y1="108.0" x2="1440" y2="108.0" stroke="#E2E8F0" stroke-width="0.7" />
+<text x="1016" y="111.0" class="tiny">1.00</text>
+<text x="1440.0" y="346" text-anchor="middle" class="tiny">1.00</text>
+<text x="1242.0" y="360" text-anchor="middle" class="lbl">False Positive Rate (Unseen OPTIMA Sciences)</text>
+<text x="1006" y="220.0" text-anchor="middle" transform="rotate(-90 1006 220.0)" class="lbl">True Positive Rate</text>
+<path d="M1044.0,332.0 L1047.3,332.0 L1110.0,332.0 L1110.0,201.3 L1169.4,201.3 L1169.4,199.5 L1176.0,199.5 L1176.0,145.3 L1189.2,145.3 L1189.2,141.6 L1192.5,141.6 L1192.5,139.7 L1195.8,139.7 L1195.8,134.1 L1199.1,134.1 L1199.1,132.3 L1202.4,132.3 L1202.4,130.4 L1205.7,130.4 L1205.7,126.7 L1212.3,126.7 L1212.3,122.9 L1215.6,122.9 L1215.6,119.2 L1218.9,119.2 L1218.9,115.5 L1222.2,115.5 L1222.2,113.6 L1228.8,113.6 L1228.8,111.7 L1242.0,111.7 L1242.0,108.0 L1440.0,108.0" fill="none" stroke="#009E73" stroke-width="2.2" />
+<rect x="1192" y="256" width="11" height="8" rx="2" fill="#009E73" />
+<text x="1208" y="264" class="tiny">Tier1 3-Sp Chiral Law (AUC=0.750)</text>
+<path d="M1044.0,332.0 L1044.0,330.1 L1044.0,199.5 L1047.3,199.5 L1047.3,197.6 L1073.7,197.6 L1073.7,195.7 L1077.0,195.7 L1077.0,193.9 L1080.3,193.9 L1080.3,152.8 L1086.9,152.8 L1086.9,149.1 L1090.2,149.1 L1090.2,141.6 L1093.5,141.6 L1093.5,139.7 L1096.8,139.7 L1106.7,134.1 L1106.7,130.4 L1113.3,130.4 L1113.3,128.5 L1133.1,128.5 L1133.1,126.7 L1146.3,126.7 L1146.3,121.1 L1149.6,121.1 L1149.6,119.2 L1152.9,119.2 L1152.9,117.3 L1176.0,117.3 L1176.0,113.6 L1182.6,113.6 L1182.6,109.9 L1189.2,109.9 L1440.0,108.0" fill="none" stroke="#0072B2" stroke-width="2.2" />
+<rect x="1192" y="273" width="11" height="8" rx="2" fill="#0072B2" />
+<text x="1208" y="281" class="tiny">Granite-2B Chiral Law (AUC=0.940)</text>
+<path d="M1044.0,332.0 L1044.0,230.3 L1053.9,229.3 L1073.7,228.4 L1077.0,226.5 L1110.0,208.8 L1119.9,207.9 L1129.8,202.3 L1133.1,201.3 L1136.4,200.4 L1143.0,190.1 L1146.3,178.0 L1172.7,177.1 L1176.0,175.2 L1182.6,173.3 L1185.9,172.4 L1199.1,171.5 L1212.3,169.6 L1215.6,164.9 L1218.9,162.1 L1222.2,161.2 L1248.6,160.3 L1258.5,157.5 L1271.7,156.5 L1281.6,151.9 L1284.9,150.9 L1298.1,149.1 L1304.7,148.1 L1308.0,146.3 L1314.6,145.3 L1341.0,130.4 L1347.6,128.5 L1360.8,127.6 L1370.7,125.7 L1400.4,123.9 L1440.0,108.0" fill="none" stroke="#CC79A7" stroke-width="2.2" />
+<rect x="1192" y="290" width="11" height="8" rx="2" fill="#CC79A7" />
+<text x="1208" y="298" class="tiny">Tier1 Pure |I_cycle| BDB (AUC=0.748)</text>
+<path d="M1044.0,332.0 L1044.0,294.7 L1080.3,292.8 L1090.2,290.9 L1103.4,287.2 L1106.7,281.6 L1113.3,279.7 L1119.9,274.1 L1123.2,272.3 L1133.1,266.7 L1146.3,262.9 L1149.6,261.1 L1152.9,253.6 L1159.5,244.3 L1162.8,229.3 L1166.1,223.7 L1176.0,220.0 L1179.3,192.0 L1182.6,180.8 L1185.9,178.9 L1189.2,175.2 L1192.5,167.7 L1195.8,164.0 L1205.7,162.1 L1209.0,160.3 L1215.6,150.9 L1238.7,145.3 L1245.3,143.5 L1248.6,141.6 L1258.5,136.0 L1265.1,128.5 L1268.4,124.8 L1271.7,115.5 L1278.3,113.6 L1284.9,111.7 L1440.0,108.0" fill="none" stroke="#D55E00" stroke-width="2.2" />
+<rect x="1192" y="307" width="11" height="8" rx="2" fill="#D55E00" />
+<text x="1208" y="315" class="tiny">Mamba-2.8B Chiral Law (AUC=0.704)</text>
+<rect x="1008" y="376" width="438" height="152" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+<text x="1018" y="394" class="sec-title">Parkinson's Register Neutrality &amp; Gate #8 / Gate #9 Scorecard</text>
+<text x="1018" y="412" class="mono">Flagship (Tier1_3Species_CCA): O(4)^3 err=8.7e-18 | T-rev err=0.0e+00</text>
+<text x="1018" y="427" class="mono">Unseen OPTIMA Opposite-Sign Rate: 100/120 = 83.3% (p=2.8e-14)</text>
+<text x="1018" y="442" class="mono">Gate #8 Chir:  kappa=0.335 | z_shuf=+11.54 (Q+G noM z=+6.09)</text>
+<text x="1018" y="457" class="mono">Gate #9 Chir:  R2_lo=0.000 | lo=0.582 -&gt; hi=0.733 (lift=+0.104, p=1.0e-03)</text>
+<text x="1018" y="472" class="mono">Gate #9 BDB:   lo=1.000 (self-step c-&gt;c trap caught! lift=+0.000)</text>
+<text x="1018" y="487" class="mono">Parkinson&#x27;s C2 Reg Neutrality (ideal 50%+-8%): 50.0% (PASS)</text>
+<text x="1018" y="502" class="mono">Parkinson&#x27;s Dry-Cyclic vs Alarm-Eq (|I|/|In|):  80.0% / 66.7%</text>
+</svg>

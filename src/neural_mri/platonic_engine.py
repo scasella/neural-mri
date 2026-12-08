@@ -32,6 +32,61 @@ from sklearn.model_selection import GroupKFold
 
 
 # ---------------------------------------------------------------------------
+# 0. Cross-BLAS Deterministic Sign Canonicalization (OpenBLAS vs Accelerate)
+# ---------------------------------------------------------------------------
+
+
+def _canonicalize_column_signs(
+    V: np.ndarray,
+    *,
+    tie_tol: float = 1e-9,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Deterministically orient each column v so v[idx] > 0 (smallest index within tie_tol of max)."""
+    arr = np.asarray(V, dtype=np.float64)
+    squeeze = arr.ndim == 1
+    M = arr[:, None].copy() if squeeze else arr.copy()
+    n_rows, n_cols = M.shape
+    signs = np.ones(n_cols, dtype=np.float64)
+    if n_rows > 0:
+        for j in range(n_cols):
+            col = M[:, j]
+            abs_col = np.abs(col)
+            mx = float(np.max(abs_col))
+            if mx <= 0.0:
+                continue
+            cand = np.flatnonzero(abs_col >= mx - float(tie_tol))
+            idx = int(cand[0])
+            if col[idx] < 0.0:
+                signs[j] = -1.0
+                M[:, j] = -col
+    M = np.where(M == 0.0, 0.0, M)
+    return (M[:, 0], signs) if squeeze else (M, signs)
+
+
+def _canonical_eigh(A: np.ndarray, *, tie_tol: float = 1e-9) -> tuple[np.ndarray, np.ndarray]:
+    evals, evecs = np.linalg.eigh(0.5 * (A + A.T))
+    evecs_c, _ = _canonicalize_column_signs(evecs, tie_tol=tie_tol)
+    return np.where(evals == 0.0, 0.0, evals), evecs_c
+
+
+def _canonical_svd(
+    A: np.ndarray,
+    *,
+    full_matrices: bool = False,
+    tie_tol: float = 1e-9,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    U, s, Vt = np.linalg.svd(A, full_matrices=full_matrices)
+    k = len(s)
+    U_c = U.copy()
+    Vt_c = Vt.copy()
+    if k > 0:
+        U_lead, signs = _canonicalize_column_signs(U_c[:, :k], tie_tol=tie_tol)
+        U_c[:, :k] = U_lead
+        Vt_c[:k, :] = np.where(Vt_c[:k, :] * signs[:, None] == 0.0, 0.0, Vt_c[:k, :] * signs[:, None])
+    return np.where(U_c == 0.0, 0.0, U_c), np.where(s == 0.0, 0.0, s), np.where(Vt_c == 0.0, 0.0, Vt_c)
+
+
+# ---------------------------------------------------------------------------
 # 1. Orthogonal Cross-Covariance Projection (QR Cross-Covariance Annihilation)
 # ---------------------------------------------------------------------------
 
@@ -123,12 +178,13 @@ def leace_erase(
     # Cross-covariance Sigma_XC in R^{d x k_valid}
     sigma_xc = (Xc.T @ Cz_valid) / max(1, n)
     # SVD extracts an exact orthonormal basis Q for col(Sigma_XC) even if confounds are collinear
-    U, s, _ = np.linalg.svd(sigma_xc, full_matrices=False)
+    U, s, _ = _canonical_svd(sigma_xc, full_matrices=False)
     rank = int(np.sum(s > 1e-12 * max(float(s[0]) if len(s) else 0.0, 1.0)))
     Q = np.ascontiguousarray(U[:, :rank], dtype=np.float64)
     # Re-orthonormalize via reduced QR for tightest float64 numerical residual
     if rank > 0:
         Q, _ = np.linalg.qr(Q, mode="reduced")
+        Q, _ = _canonicalize_column_signs(Q)
 
     X_tr_clean = X_tr - (X_tr @ Q) @ Q.T
     cleaned_splits = tuple(
@@ -266,7 +322,7 @@ def fit_symmetrized_group_cca(
         n_r, d_c = D.shape
         k = min(int(k_max), n_r, d_c)
         if n_r < d_c:
-            evals, evecs = np.linalg.eigh(D @ D.T)
+            evals, evecs = _canonical_eigh(D @ D.T)
             order = np.argsort(evals)[::-1][:k]
             ev_top = np.maximum(evals[order], 0.0)
             s_top = np.sqrt(ev_top)
@@ -275,10 +331,11 @@ def fit_symmetrized_group_cca(
             V = np.zeros((d_c, k), dtype=np.float64)
             if np.any(valid):
                 V[:, valid] = (D.T @ U_top[:, valid]) / s_top[valid][None, :]
+                V[:, valid], _ = _canonicalize_column_signs(V[:, valid])
             lam = ev_top / max(1, n_r)
         else:
-            _, S, Vt = np.linalg.svd(D, full_matrices=False)
-            V = Vt[:k].T
+            _, S, Vt = _canonical_svd(D, full_matrices=False)
+            V, _ = _canonicalize_column_signs(Vt[:k].T)
             lam = (S[:k] ** 2) / max(1, n_r)
         reg = float(ridge) * max(float(np.mean(lam)), 1e-12)
         return V / np.sqrt(lam + reg)[None, :], k
@@ -289,7 +346,7 @@ def fit_symmetrized_group_cca(
     Za = dA @ W_a
     Zb = dB @ W_b
     C_ab = (Za.T @ Zb) / max(1, n_p)
-    U, sig, Vt = np.linalg.svd(C_ab, full_matrices=False)
+    U, sig, Vt = _canonical_svd(C_ab, full_matrices=False)
 
     k_keep = min(int(max_modes), len(sig))
     A_axes = W_a @ U[:, :k_keep]
@@ -311,9 +368,9 @@ def fit_symmetrized_group_cca(
         if r < 0.0:
             B_axes[:, k] = -B_axes[:, k]
             r = -r
-        # Canonical sign anchor on A_axes[:, k] for deterministic reproducibility
-        idx_max = int(np.argmax(np.abs(A_axes[:, k])))
-        if A_axes[idx_max, k] < 0.0:
+        # Canonical sign anchor on A_axes[:, k] with deterministic 1e-9 near-tie smallest-index rule
+        _, s_anchor = _canonicalize_column_signs(A_axes[:, k])
+        if float(s_anchor[0]) < 0.0:
             A_axes[:, k] = -A_axes[:, k]
             B_axes[:, k] = -B_axes[:, k]
         corrs[k] = r
@@ -453,7 +510,7 @@ def fit_multiset_symmetrized_cca(
         if n < d_m:
             # Fast exact Gram eigendecomposition (n x n) instead of wide (2n x d_m) SVD
             G = D @ D.T
-            evals, evecs = np.linalg.eigh(G)
+            evals, evecs = _canonical_eigh(G)
             order = np.argsort(evals)[::-1][:k_m]
             ev_top = np.maximum(evals[order], 0.0)
             s_top = np.sqrt(ev_top)
@@ -462,10 +519,11 @@ def fit_multiset_symmetrized_cca(
             V_m = np.zeros((d_m, k_m), dtype=np.float64)
             if np.any(valid):
                 V_m[:, valid] = (D.T @ U_top[:, valid]) / s_top[valid][None, :]
+                V_m[:, valid], _ = _canonicalize_column_signs(V_m[:, valid])
             lam_m = ev_top / max(1, n)
         else:
-            _, S_m, Vt_m = np.linalg.svd(D, full_matrices=False)
-            V_m = Vt_m[:k_m].T
+            _, S_m, Vt_m = _canonical_svd(D, full_matrices=False)
+            V_m, _ = _canonicalize_column_signs(Vt_m[:k_m].T)
             lam_m = (S_m[:k_m] ** 2) / max(1, n)
         reg_m = float(ridge) * max(float(np.mean(lam_m)), 1e-12)
         W_m = V_m / np.sqrt(lam_m + reg_m)[None, :]
@@ -476,7 +534,7 @@ def fit_multiset_symmetrized_cca(
 
     # Exact ridge-regularized MAXVAR via thin SVD of concatenated whitened matrix [Z_1, ..., Z_M]
     Z_cat = np.hstack(Z_list)
-    _, s_cat, Vt_cat = np.linalg.svd(Z_cat / math.sqrt(max(1, n)), full_matrices=False)
+    _, s_cat, Vt_cat = _canonical_svd(Z_cat / math.sqrt(max(1, n)), full_matrices=False)
 
     k_keep = min(int(max_modes), len(s_cat), min(k_dims))
     maxvar_evals = (s_cat[:k_keep] ** 2).astype(np.float64)
@@ -513,9 +571,9 @@ def fit_multiset_symmetrized_cca(
                 axes_list[m][:, k] = -axes_list[m][:, k]
                 projs[m] = -projs[m]
 
-        # Deterministic sign anchor on view 0's largest-magnitude coordinate loading
-        idx_max = int(np.argmax(np.abs(axes_list[0][:, k])))
-        if axes_list[0][idx_max, k] < 0.0:
+        # Deterministic sign anchor on view 0's largest-magnitude coordinate loading (1e-9 tie rule)
+        _, s_anchor = _canonicalize_column_signs(axes_list[0][:, k])
+        if float(s_anchor[0]) < 0.0:
             for m in range(M):
                 axes_list[m][:, k] = -axes_list[m][:, k]
                 projs[m] = -projs[m]
@@ -687,7 +745,7 @@ def align_procrustes_blocks(
     A_rot = np.zeros_like(Ac)
     for p in range(P):
         M = Ac[:, p, :].T @ Bc[:, p, :]
-        U, _, Vt = np.linalg.svd(M, full_matrices=False)
+        U, _, Vt = _canonical_svd(M, full_matrices=False)
         Q = U @ Vt
         Q_blocks[p] = Q
         Ap_rot = Ac[:, p, :] @ Q
@@ -706,7 +764,7 @@ def align_procrustes_blocks(
     for p in range(P):
         Z_cons = 0.5 * (An[:, p, :] + Bn[:, p, :])
         cov = (Z_cons.T @ Z_cons) / max(1, n)
-        _, eigvecs = np.linalg.eigh(cov)
+        _, eigvecs = _canonical_eigh(cov)
         w = eigvecs[:, -1]
         sa = An[:, p, :] @ w
         sb = Bn[:, p, :] @ w

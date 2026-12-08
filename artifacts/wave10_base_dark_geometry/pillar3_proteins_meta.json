@@ -1,0 +1,131 @@
+{
+  "n_proteins": 10,
+  "n_quartets": 2000,
+  "n_train_quartets": 1200,
+  "n_val_quartets": 200,
+  "n_optima_quartets": 600,
+  "n_distal_optima_quartets": 510,
+  "max_cross_split_5mer_jaccard": 0.00893,
+  "proteins": [
+    {
+      "protein_idx": 0,
+      "dms_id": "POLG_PESV_Tsuboyama_2023_2MXD",
+      "split": "discovery_train",
+      "seq_len": 53,
+      "wt_score": -0.37905,
+      "wt_source": "neutral_blosum_median_anchor",
+      "n_quartets": 200,
+      "n_distal": 170,
+      "n_proximal": 30,
+      "n_sign_epistasis_rescue": 0
+    },
+    {
+      "protein_idx": 1,
+      "dms_id": "SPTN1_CHICK_Tsuboyama_2023_1TUD",
+      "split": "optima",
+      "seq_len": 60,
+      "wt_score": -0.60411,
+      "wt_source": "neutral_blosum_median_anchor",
+      "n_quartets": 200,
+      "n_distal": 170,
+      "n_proximal": 30,
+      "n_sign_epistasis_rescue": 2
+    },
+    {
+      "protein_idx": 2,
+      "dms_id": "MYO3_YEAST_Tsuboyama_2023_2BTT",
+      "split": "discovery_train",
+      "seq_len": 61,
+      "wt_score": -0.72086,
+      "wt_source": "neutral_blosum_median_anchor",
+      "n_quartets": 200,
+      "n_distal": 200,
+      "n_proximal": 0,
+      "n_sign_epistasis_rescue": 13
+    },
+    {
+      "protein_idx": 3,
+      "dms_id": "UBE4B_HUMAN_Tsuboyama_2023_3L1X",
+      "split": "discovery_train",
+      "seq_len": 69,
+      "wt_score": -0.62078,
+      "wt_source": "neutral_blosum_median_anchor",
+      "n_quartets": 200,
+      "n_distal": 200,
+      "n_proximal": 0,
+      "n_sign_epistasis_rescue": 26
+    },
+    {
+      "protein_idx": 4,
+      "dms_id": "HECD1_HUMAN_Tsuboyama_2023_3DKM",
+      "split": "discovery_train",
+      "seq_len": 72,
+      "wt_score": 0.0,
+      "wt_source": "zero_log_enrichment_anchor",
+      "n_quartets": 200,
+      "n_distal": 170,
+      "n_proximal": 30,
+      "n_sign_epistasis_rescue": 12
+    },
+    {
+      "protein_idx": 5,
+      "dms_id": "RASK_HUMAN_Weng_2022_abundance",
+      "split": "optima",
+      "seq_len": 188,
+      "wt_score": 0.0,
+      "wt_source": "zero_log_enrichment_anchor",
+      "n_quartets": 200,
+      "n_distal": 170,
+      "n_proximal": 30,
+      "n_sign_epistasis_rescue": 3
+    },
+    {
+      "protein_idx": 6,
+      "dms_id": "GRB2_HUMAN_Faure_2021",
+      "split": "discovery_train",
+      "seq_len": 217,
+      "wt_score": 0.0,
+      "wt_source": "zero_log_enrichment_anchor",
+      "n_quartets": 200,
+      "n_distal": 170,
+      "n_proximal": 30,
+      "n_sign_epistasis_rescue": 4
+    },
+    {
+      "protein_idx": 7,
+      "dms_id": "Q6WV12_9MAXI_Somermeyer_2022",
+      "split": "discovery_train",
+      "seq_len": 222,
+      "wt_score": 16087.94238,
+      "wt_source": "neutral_blosum_median_anchor",
+      "n_quartets": 200,
+      "n_distal": 170,
+      "n_proximal": 30,
+      "n_sign_epistasis_rescue": 1
+    },
+    {
+      "protein_idx": 8,
+      "dms_id": "SPG1_STRSG_Olson_2014",
+      "split": "optima",
+      "seq_len": 448,
+      "wt_score": 0.44563,
+      "wt_source": "neutral_blosum_median_anchor",
+      "n_quartets": 200,
+      "n_distal": 170,
+      "n_proximal": 30,
+      "n_sign_epistasis_rescue": 0
+    },
+    {
+      "protein_idx": 9,
+      "dms_id": "YAP1_HUMAN_Araya_2012",
+      "split": "discovery_val",
+      "seq_len": 504,
+      "wt_score": 0.0,
+      "wt_source": "published_proteingym_wt_anchor",
+      "n_quartets": 200,
+      "n_distal": 170,
+      "n_proximal": 30,
+      "n_sign_epistasis_rescue": 0
+    }
+  ]
+}

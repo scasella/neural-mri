@@ -1,0 +1,359 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1040" viewBox="0 0 1560 1040">
+<style>
+  .title { font: 700 17px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .sub { font: 400 10.4px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+  .panel-title { font: 700 12.4px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .sec-title { font: 700 10.0px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #1E293B; }
+  .lbl { font: 500 9.1px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #334155; }
+  .val { font: 700 9.0px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .tiny { font: 500 8.1px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+  .mono { font: 600 8.0px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0F172A; }
+</style>
+<rect x="0" y="0" width="1560" height="1040" fill="#FFFFFF" />
+<text x="20" y="28" class="title">Wave 10.1: Clean-Room 1D / 2D / 2D+2D Base-Model Architectural Laws &amp; Additive-Parallelogram Control</text>
+<text x="20" y="46" class="sub">Stage-B Zero-GPU / Zero-PyTorch Registration on Wave 10 Vaults (19.924 MiB, 0 .generate(), 0 Top-K, BH-FDR q &lt; 0.01) | Promoted: Tier1=3, Tier2=1, Controls Rejected=2 | Runtime=4.85s</text>
+<rect x="20" y="62" width="750" height="470" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="34" y="84" class="panel-title">(a) W10.1-L1 [TIER 1]: Pure-Pretraining Expand-Compress Depth Bottleneck (Assay 2A)</text>
+<text x="34" y="100" class="tiny">Unseen OPTIMA N=180 x 5 steps | Train-only LEACE per depth | Consensus dSR=+0.569 (97.8% pos, max p=3.74e-26, G6=0.0082)</text>
+<rect x="34" y="114" width="354" height="404" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="44" y="132" class="sec-title">Clean 96D Participation Ratio PR(z) on Unseen OPTIMA</text>
+<rect x="76" y="144" width="296" height="298" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+<line x1="76" y1="442.0" x2="372" y2="442.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="70" y="445.0" text-anchor="end" class="tiny">0</text>
+<line x1="76" y1="367.5" x2="372" y2="367.5" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="70" y="370.5" text-anchor="end" class="tiny">10</text>
+<line x1="76" y1="293.0" x2="372" y2="293.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="70" y="296.0" text-anchor="end" class="tiny">20</text>
+<line x1="76" y1="218.5" x2="372" y2="218.5" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="70" y="221.5" text-anchor="end" class="tiny">30</text>
+<line x1="76" y1="144.0" x2="372" y2="144.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="70" y="147.0" text-anchor="end" class="tiny">40</text>
+<line x1="76.0" y1="144" x2="76.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="76.0" y="455" text-anchor="middle" class="tiny">0.00</text>
+<line x1="113.0" y1="144" x2="113.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<line x1="150.0" y1="144" x2="150.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="150.0" y="455" text-anchor="middle" class="tiny">0.25</text>
+<line x1="187.0" y1="144" x2="187.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<line x1="224.0" y1="144" x2="224.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="224.0" y="455" text-anchor="middle" class="tiny">0.50</text>
+<line x1="261.0" y1="144" x2="261.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<line x1="298.0" y1="144" x2="298.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="298.0" y="455" text-anchor="middle" class="tiny">0.75</text>
+<line x1="335.0" y1="144" x2="335.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<line x1="372.0" y1="144" x2="372.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="372.0" y="455" text-anchor="middle" class="tiny">1.00</text>
+<text x="224.0" y="468" text-anchor="middle" class="tiny">Relative Network Depth z = L / L_max</text>
+<line x1="224.0" y1="144" x2="224.0" y2="442" stroke="#64748B" stroke-dasharray="4,3" stroke-width="1.0" />
+<polyline fill="none" stroke="#0072B2" stroke-width="2.2" points="76.0,417.7 113.0,309.2 150.0,234.3 187.0,257.1 224.0,268.6 261.0,219.9 298.0,275.7 335.0,300.3 372.0,349.7" />
+<circle cx="76.0" cy="417.7" r="3.1" fill="#0072B2" />
+<circle cx="113.0" cy="309.2" r="3.1" fill="#0072B2" />
+<circle cx="150.0" cy="234.3" r="3.1" fill="#0072B2" />
+<circle cx="187.0" cy="257.1" r="3.1" fill="#0072B2" />
+<circle cx="224.0" cy="268.6" r="3.1" fill="#0072B2" />
+<circle cx="261.0" cy="219.9" r="3.1" fill="#0072B2" />
+<circle cx="298.0" cy="275.7" r="3.1" fill="#0072B2" />
+<circle cx="335.0" cy="300.3" r="3.1" fill="#0072B2" />
+<circle cx="372.0" cy="349.7" r="3.1" fill="#0072B2" />
+<polyline fill="none" stroke="#E69F00" stroke-width="2.2" points="76.0,419.6 113.0,258.5 150.0,242.3 187.0,183.9 224.0,236.4 261.0,268.5 298.0,282.4 335.0,287.8 372.0,305.3" />
+<circle cx="76.0" cy="419.6" r="3.1" fill="#E69F00" />
+<circle cx="113.0" cy="258.5" r="3.1" fill="#E69F00" />
+<circle cx="150.0" cy="242.3" r="3.1" fill="#E69F00" />
+<circle cx="187.0" cy="183.9" r="3.1" fill="#E69F00" />
+<circle cx="224.0" cy="236.4" r="3.1" fill="#E69F00" />
+<circle cx="261.0" cy="268.5" r="3.1" fill="#E69F00" />
+<circle cx="298.0" cy="282.4" r="3.1" fill="#E69F00" />
+<circle cx="335.0" cy="287.8" r="3.1" fill="#E69F00" />
+<circle cx="372.0" cy="305.3" r="3.1" fill="#E69F00" />
+<polyline fill="none" stroke="#D55E00" stroke-width="2.2" points="76.0,395.7 113.0,296.7 150.0,303.1 187.0,246.8 224.0,180.3 261.0,215.8 298.0,283.0 335.0,293.8 372.0,387.4" />
+<circle cx="76.0" cy="395.7" r="3.1" fill="#D55E00" />
+<circle cx="113.0" cy="296.7" r="3.1" fill="#D55E00" />
+<circle cx="150.0" cy="303.1" r="3.1" fill="#D55E00" />
+<circle cx="187.0" cy="246.8" r="3.1" fill="#D55E00" />
+<circle cx="224.0" cy="180.3" r="3.1" fill="#D55E00" />
+<circle cx="261.0" cy="215.8" r="3.1" fill="#D55E00" />
+<circle cx="298.0" cy="283.0" r="3.1" fill="#D55E00" />
+<circle cx="335.0" cy="293.8" r="3.1" fill="#D55E00" />
+<circle cx="372.0" cy="387.4" r="3.1" fill="#D55E00" />
+<line x1="46" y1="479" x2="62" y2="479" stroke="#0072B2" stroke-width="2.2" />
+<text x="67" y="482" class="tiny">Qwen3-4B (36L Attn)</text>
+<line x1="218" y1="479" x2="234" y2="479" stroke="#E69F00" stroke-width="2.2" />
+<text x="239" y="482" class="tiny">Granite-2B (40L Attn)</text>
+<line x1="46" y1="493" x2="62" y2="493" stroke="#D55E00" stroke-width="2.2" />
+<text x="67" y="496" class="tiny">Mamba-2.8B (64L SSM)</text>
+<text x="46" y="510" class="mono">Mid-depth expansion (z=0-&gt;0.50) then readout collapse</text>
+<rect x="402" y="114" width="354" height="404" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="412" y="132" class="sec-title">Per-Passage 5-Step Trajectory Stable Rank SR(z)</text>
+<rect x="444" y="144" width="296" height="298" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+<line x1="444" y1="442.0" x2="740" y2="442.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="438" y="445.0" text-anchor="end" class="tiny">1.20</text>
+<line x1="444" y1="367.5" x2="740" y2="367.5" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="438" y="370.5" text-anchor="end" class="tiny">1.55</text>
+<line x1="444" y1="293.0" x2="740" y2="293.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="438" y="296.0" text-anchor="end" class="tiny">1.90</text>
+<line x1="444" y1="218.5" x2="740" y2="218.5" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="438" y="221.5" text-anchor="end" class="tiny">2.25</text>
+<line x1="444" y1="144.0" x2="740" y2="144.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="438" y="147.0" text-anchor="end" class="tiny">2.60</text>
+<line x1="444.0" y1="144" x2="444.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="444.0" y="455" text-anchor="middle" class="tiny">0.00</text>
+<line x1="481.0" y1="144" x2="481.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<line x1="518.0" y1="144" x2="518.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="518.0" y="455" text-anchor="middle" class="tiny">0.25</text>
+<line x1="555.0" y1="144" x2="555.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<line x1="592.0" y1="144" x2="592.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="592.0" y="455" text-anchor="middle" class="tiny">0.50</text>
+<line x1="629.0" y1="144" x2="629.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<line x1="666.0" y1="144" x2="666.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="666.0" y="455" text-anchor="middle" class="tiny">0.75</text>
+<line x1="703.0" y1="144" x2="703.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<line x1="740.0" y1="144" x2="740.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="740.0" y="455" text-anchor="middle" class="tiny">1.00</text>
+<text x="592.0" y="468" text-anchor="middle" class="tiny">Relative Network Depth z = L / L_max</text>
+<line x1="592.0" y1="144" x2="592.0" y2="442" stroke="#64748B" stroke-dasharray="4,3" stroke-width="1.0" />
+<polyline fill="none" stroke="#0072B2" stroke-width="2.2" points="444.0,442.0 481.0,288.0 518.0,235.6 555.0,215.4 592.0,213.9 629.0,222.0 666.0,277.8 703.0,303.5 740.0,354.4" />
+<circle cx="444.0" cy="442.0" r="3.1" fill="#0072B2" />
+<circle cx="481.0" cy="288.0" r="3.1" fill="#0072B2" />
+<circle cx="518.0" cy="235.6" r="3.1" fill="#0072B2" />
+<circle cx="555.0" cy="215.4" r="3.1" fill="#0072B2" />
+<circle cx="592.0" cy="213.9" r="3.1" fill="#0072B2" />
+<circle cx="629.0" cy="222.0" r="3.1" fill="#0072B2" />
+<circle cx="666.0" cy="277.8" r="3.1" fill="#0072B2" />
+<circle cx="703.0" cy="303.5" r="3.1" fill="#0072B2" />
+<circle cx="740.0" cy="354.4" r="3.1" fill="#0072B2" />
+<polyline fill="none" stroke="#E69F00" stroke-width="2.2" points="444.0,442.0 481.0,255.0 518.0,235.4 555.0,178.3 592.0,248.7 629.0,267.3 666.0,281.1 703.0,299.7 740.0,323.0" />
+<circle cx="444.0" cy="442.0" r="3.1" fill="#E69F00" />
+<circle cx="481.0" cy="255.0" r="3.1" fill="#E69F00" />
+<circle cx="518.0" cy="235.4" r="3.1" fill="#E69F00" />
+<circle cx="555.0" cy="178.3" r="3.1" fill="#E69F00" />
+<circle cx="592.0" cy="248.7" r="3.1" fill="#E69F00" />
+<circle cx="629.0" cy="267.3" r="3.1" fill="#E69F00" />
+<circle cx="666.0" cy="281.1" r="3.1" fill="#E69F00" />
+<circle cx="703.0" cy="299.7" r="3.1" fill="#E69F00" />
+<circle cx="740.0" cy="323.0" r="3.1" fill="#E69F00" />
+<polyline fill="none" stroke="#D55E00" stroke-width="2.2" points="444.0,329.4 481.0,311.7 518.0,311.0 555.0,250.5 592.0,198.2 629.0,260.3 666.0,300.4 703.0,314.2 740.0,346.5" />
+<circle cx="444.0" cy="329.4" r="3.1" fill="#D55E00" />
+<circle cx="481.0" cy="311.7" r="3.1" fill="#D55E00" />
+<circle cx="518.0" cy="311.0" r="3.1" fill="#D55E00" />
+<circle cx="555.0" cy="250.5" r="3.1" fill="#D55E00" />
+<circle cx="592.0" cy="198.2" r="3.1" fill="#D55E00" />
+<circle cx="629.0" cy="260.3" r="3.1" fill="#D55E00" />
+<circle cx="666.0" cy="300.4" r="3.1" fill="#D55E00" />
+<circle cx="703.0" cy="314.2" r="3.1" fill="#D55E00" />
+<circle cx="740.0" cy="346.5" r="3.1" fill="#D55E00" />
+<line x1="414" y1="479" x2="430" y2="479" stroke="#0072B2" stroke-width="2.2" />
+<text x="435" y="482" class="tiny">Qwen3-4B (36L Attn)</text>
+<line x1="586" y1="479" x2="602" y2="479" stroke="#E69F00" stroke-width="2.2" />
+<text x="607" y="482" class="tiny">Granite-2B (40L Attn)</text>
+<line x1="414" y1="493" x2="430" y2="493" stroke="#D55E00" stroke-width="2.2" />
+<text x="435" y="496" class="tiny">Mamba-2.8B (64L SSM)</text>
+<text x="414" y="510" class="mono">dSR(0.5-&gt;1): Q=+0.66 G=+0.35 M=+0.70 (all p&lt;1e-25)</text>
+<rect x="790" y="62" width="750" height="470" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="804" y="84" class="panel-title">(b) W10.1-L2 [TIER 1]: Strict Step-Erased 8D Linear Dark Continuum (Pillar 1)</text>
+<text x="804" y="100" class="tiny">5,200 step sentences | 85 step confounds LEACE-erased (cov&lt;=1.2e-15) | OPTIMA N=240 (3 unseen sciences) | Exact-55 min_r=0.6014</text>
+<rect x="804" y="114" width="354" height="404" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="814" y="132" class="sec-title">Per-Mode 8D Cross-Substrate Alignment (Unseen OPTIMA)</text>
+<rect x="846" y="144" width="296" height="298" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+<line x1="846" y1="442.0" x2="1142" y2="442.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="840" y="445.0" text-anchor="end" class="tiny">0.30</text>
+<line x1="846" y1="360.7" x2="1142" y2="360.7" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="840" y="363.7" text-anchor="end" class="tiny">0.45</text>
+<line x1="846" y1="279.5" x2="1142" y2="279.5" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="840" y="282.5" text-anchor="end" class="tiny">0.60</text>
+<line x1="846" y1="198.2" x2="1142" y2="198.2" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="840" y="201.2" text-anchor="end" class="tiny">0.75</text>
+<line x1="846" y1="144.0" x2="1142" y2="144.0" stroke="#E2E8F0" stroke-width="0.8" />
+<text x="840" y="147.0" text-anchor="end" class="tiny">0.85</text>
+<line x1="846.0" y1="144" x2="846.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="846.0" y="455" text-anchor="middle" class="tiny">1</text>
+<line x1="888.3" y1="144" x2="888.3" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="888.3" y="455" text-anchor="middle" class="tiny">2</text>
+<line x1="930.6" y1="144" x2="930.6" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="930.6" y="455" text-anchor="middle" class="tiny">3</text>
+<line x1="972.9" y1="144" x2="972.9" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="972.9" y="455" text-anchor="middle" class="tiny">4</text>
+<line x1="1015.1" y1="144" x2="1015.1" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="1015.1" y="455" text-anchor="middle" class="tiny">5</text>
+<line x1="1057.4" y1="144" x2="1057.4" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="1057.4" y="455" text-anchor="middle" class="tiny">6</text>
+<line x1="1099.7" y1="144" x2="1099.7" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="1099.7" y="455" text-anchor="middle" class="tiny">7</text>
+<line x1="1142.0" y1="144" x2="1142.0" y2="442" stroke="#E2E8F0" stroke-width="0.65" />
+<text x="1142.0" y="455" text-anchor="middle" class="tiny">8</text>
+<text x="994.0" y="468" text-anchor="middle" class="tiny">Multiset CCA Mode Index (1..8)</text>
+<polyline fill="none" stroke="#0072B2" stroke-width="2.2" points="846.0,217.4 888.3,223.6 930.6,240.8 972.9,242.0 1015.1,273.9 1057.4,279.1 1099.7,241.4 1142.0,295.0" />
+<circle cx="846.0" cy="217.4" r="3.1" fill="#0072B2" />
+<circle cx="888.3" cy="223.6" r="3.1" fill="#0072B2" />
+<circle cx="930.6" cy="240.8" r="3.1" fill="#0072B2" />
+<circle cx="972.9" cy="242.0" r="3.1" fill="#0072B2" />
+<circle cx="1015.1" cy="273.9" r="3.1" fill="#0072B2" />
+<circle cx="1057.4" cy="279.1" r="3.1" fill="#0072B2" />
+<circle cx="1099.7" cy="241.4" r="3.1" fill="#0072B2" />
+<circle cx="1142.0" cy="295.0" r="3.1" fill="#0072B2" />
+<polyline fill="none" stroke="#009E73" stroke-width="2.2" points="846.0,233.5 888.3,239.3 930.6,246.2 972.9,268.7 1015.1,286.6 1057.4,270.2 1099.7,276.0 1142.0,303.6" />
+<circle cx="846.0" cy="233.5" r="3.1" fill="#009E73" />
+<circle cx="888.3" cy="239.3" r="3.1" fill="#009E73" />
+<circle cx="930.6" cy="246.2" r="3.1" fill="#009E73" />
+<circle cx="972.9" cy="268.7" r="3.1" fill="#009E73" />
+<circle cx="1015.1" cy="286.6" r="3.1" fill="#009E73" />
+<circle cx="1057.4" cy="270.2" r="3.1" fill="#009E73" />
+<circle cx="1099.7" cy="276.0" r="3.1" fill="#009E73" />
+<circle cx="1142.0" cy="303.6" r="3.1" fill="#009E73" />
+<polyline fill="none" stroke="#D55E00" stroke-width="2.2" points="846.0,251.6 888.3,269.1 930.6,251.2 972.9,299.9 1015.1,285.2 1057.4,303.0 1099.7,270.1 1142.0,338.2" />
+<circle cx="846.0" cy="251.6" r="3.1" fill="#D55E00" />
+<circle cx="888.3" cy="269.1" r="3.1" fill="#D55E00" />
+<circle cx="930.6" cy="251.2" r="3.1" fill="#D55E00" />
+<circle cx="972.9" cy="299.9" r="3.1" fill="#D55E00" />
+<circle cx="1015.1" cy="285.2" r="3.1" fill="#D55E00" />
+<circle cx="1057.4" cy="303.0" r="3.1" fill="#D55E00" />
+<circle cx="1099.7" cy="270.1" r="3.1" fill="#D55E00" />
+<circle cx="1142.0" cy="338.2" r="3.1" fill="#D55E00" />
+<line x1="816" y1="479" x2="832" y2="479" stroke="#0072B2" stroke-width="2.2" />
+<text x="837" y="482" class="tiny">Q&lt;-&gt;G (mean r=0.651)</text>
+<line x1="988" y1="479" x2="1004" y2="479" stroke="#009E73" stroke-width="2.2" />
+<text x="1009" y="482" class="tiny">Q&lt;-&gt;M (mean r=0.626)</text>
+<line x1="816" y1="493" x2="832" y2="493" stroke="#D55E00" stroke-width="2.2" />
+<text x="837" y="496" class="tiny">G&lt;-&gt;M (mean r=0.593)</text>
+<text x="816" y="510" class="mono">All 3 pairs p=9.99e-04 (1k passage perms) | Exact-55 r&gt;=0.601</text>
+<rect x="1172" y="114" width="354" height="404" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="1182" y="132" class="sec-title">Unseen-Science 8D Continuum &amp; Falsification Audit</text>
+<text x="1182" y="161" class="lbl">Min 8D Pair r</text>
+<rect x="1284" y="152" width="136" height="11" rx="3" fill="#E2E8F0" />
+<rect x="1284" y="152" width="80.6" height="11" rx="3" fill="#0072B2" />
+<text x="1284" y="176" class="mono">0.5925 (&gt;=0.50 PASS)</text>
+<text x="1182" y="207" class="lbl">Stable Rank SR8/8</text>
+<rect x="1284" y="198" width="136" height="11" rx="3" fill="#E2E8F0" />
+<rect x="1284" y="198" width="103.0" height="11" rx="3" fill="#56B4E9" />
+<text x="1284" y="222" class="mono">SR8=6.06 (&gt;=5.0 PASS)</text>
+<text x="1182" y="253" class="lbl">Part. Ratio PR8/8</text>
+<rect x="1284" y="244" width="136" height="11" rx="3" fill="#E2E8F0" />
+<rect x="1284" y="244" width="131.9" height="11" rx="3" fill="#009E73" />
+<text x="1284" y="268" class="mono">PR8=7.76 / 8.00</text>
+<text x="1182" y="299" class="lbl">12-Field Ent H12</text>
+<rect x="1284" y="290" width="136" height="11" rx="3" fill="#E2E8F0" />
+<rect x="1284" y="290" width="135.9" height="11" rx="3" fill="#E69F00" />
+<text x="1284" y="314" class="mono">0.9991 (&gt;=0.95 PASS)</text>
+<text x="1182" y="345" class="lbl">Parkinson&#x27;s Win%</text>
+<rect x="1284" y="336" width="136" height="11" rx="3" fill="#E2E8F0" />
+<rect x="1341.1" y="334" width="21.8" height="15" fill="#DCFCE7" />
+<rect x="1284" y="336" width="61.2" height="11" rx="3" fill="#CC79A7" />
+<text x="1284" y="360" class="mono">45.0% (50+-8% PASS)</text>
+<text x="1182" y="391" class="lbl">Gate #6 Max R2</text>
+<rect x="1284" y="382" width="136" height="11" rx="3" fill="#E2E8F0" />
+<rect x="1284" y="382" width="2.0" height="11" rx="3" fill="#009E73" />
+<text x="1284" y="406" class="mono">0.0000 (&lt;0.02 PASS)</text>
+<line x1="1182" y1="432" x2="1516" y2="432" stroke="#E2E8F0" stroke-width="1" />
+<text x="1182" y="450" class="sec-title">Geometry Diagnosis: Linear/Euclidean (Non-Chiral)</text>
+<text x="1182" y="468" class="mono">Gate #8 (top 4D): k=0.637, z=+2.06 (BRICK_SHUFFLE_NULL)</text>
+<text x="1182" y="486" class="tiny">Shared 8D dark continuum survives per-sentence 85-dim erasure</text>
+<text x="1182" y="502" class="tiny">across Attention &amp; Mamba without coupled SO(4) chiral rotors.</text>
+<rect x="20" y="548" width="750" height="472" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="34" y="570" class="panel-title">(c) W10.1-L3 [TIER 2] 2D Attention Hysteresis &amp; W10.1-L4 [TIER 1] 0-Top-K Torus Splitting</text>
+<text x="34" y="586" class="tiny">Left: Assay 2B-i Val-selected k=2 Attention hysteresis vs Mamba null | Right: Assay 2C 2-axis LEACE Gate #1 torus &amp; orthogonal winding</text>
+<rect x="34" y="600" width="354" height="406" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="44" y="618" class="sec-title">W10.1-L3: 2D Terminal Hysteresis (Val k=2, 0 OPTIMA Leak)</text>
+<text x="44" y="634" class="tiny">Discovery-Val (geophysical_hydrology, N=20) Unit Cosine by k:</text>
+<rect x="48" y="657.5" width="54" height="34.5" rx="3" fill="#94A3B8" />
+<text x="75" y="653.5" text-anchor="middle" class="mono">0.300</text>
+<text x="75" y="706" text-anchor="middle" class="lbl">k=1</text>
+<rect x="130" y="655.4" width="54" height="36.6" rx="3" fill="#0072B2" />
+<text x="157" y="651.4" text-anchor="middle" class="mono">0.319</text>
+<text x="157" y="706" text-anchor="middle" class="lbl">k=2*</text>
+<rect x="212" y="657.5" width="54" height="34.5" rx="3" fill="#94A3B8" />
+<text x="239" y="653.5" text-anchor="middle" class="mono">0.300</text>
+<text x="239" y="706" text-anchor="middle" class="lbl">k=3</text>
+<rect x="294" y="672.8" width="54" height="19.2" rx="3" fill="#94A3B8" />
+<text x="321" y="668.8" text-anchor="middle" class="mono">0.167</text>
+<text x="321" y="706" text-anchor="middle" class="lbl">k=4</text>
+<line x1="44" y1="718" x2="378" y2="718" stroke="#E2E8F0" stroke-width="1" />
+<text x="44" y="735" class="sec-title">Blind OPTIMA (N=40) Within-Pair Swap z_swap (k=2)</text>
+<line x1="222.2" y1="744" x2="222.2" y2="872" stroke="#475569" stroke-width="1.0" />
+<line x1="322.9" y1="744" x2="322.9" y2="872" stroke="#009E73" stroke-dasharray="3,2" stroke-width="1.1" />
+<text x="322.9" y="884" text-anchor="middle" class="tiny">z=+3.5</text>
+<text x="222.2" y="884" text-anchor="middle" class="tiny">0</text>
+<text x="44" y="761" class="lbl">T2 Q&lt;-&gt;G Attn</text>
+<rect x="222.2" y="752" width="108.0" height="12" rx="3" fill="#0072B2" />
+<text x="44" y="777" class="mono">cos=+0.4465, z_swap=+3.75, p=1.0e-04</text>
+<text x="44" y="801" class="lbl">T1 Q&lt;-&gt;M SSM</text>
+<rect x="182.4" y="792" width="39.9" height="12" rx="3" fill="#D55E00" />
+<text x="44" y="817" class="mono">cos=-0.1581, z_swap=-1.39, p=9.1e-01</text>
+<text x="44" y="841" class="lbl">T1 G&lt;-&gt;M SSM</text>
+<rect x="182.5" y="832" width="39.7" height="12" rx="3" fill="#E69F00" />
+<text x="44" y="857" class="mono">cos=-0.1403, z_swap=-1.38, p=9.1e-01</text>
+<line x1="44" y1="896" x2="378" y2="896" stroke="#E2E8F0" stroke-width="1" />
+<text x="44" y="916" class="mono">Vec perm r=+0.4221 (z=+3.73, p=3.0e-04)</text>
+<text x="44" y="937" class="mono">Row perm z=+3.43 (polarity=+0.094)</text>
+<text x="44" y="958" class="mono">Zero-shot Q_tr-&gt;G_op sign: 29/40 (72.5%, p=3.21e-03)</text>
+<text x="44" y="979" class="mono">Gate #6 R2=0.0000 (PASS) | Mamba |z_swap|&lt;1.5 (NULL)</text>
+<rect x="402" y="600" width="354" height="406" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="412" y="618" class="sec-title">W10.1-L4: 0-Top-K 2-Axis Abelian Torus (Assay 2C)</text>
+<text x="412" y="633" class="tiny">Unconditional Gate #1 z_cond (1k draws; dashed z=+3.5):</text>
+<line x1="561.3" y1="642" x2="561.3" y2="832" stroke="#475569" stroke-width="1.0" />
+<line x1="685.0" y1="642" x2="685.0" y2="832" stroke="#009E73" stroke-dasharray="3,2" stroke-width="1.1" />
+<text x="412" y="659" class="lbl">2-Axis QGM (Clean)</text>
+<rect x="561.3" y="650" width="131.8" height="11" rx="3" fill="#0072B2" />
+<text x="412" y="673" class="mono">z=+3.73 (p=2.0e-03) | G6=0.000(PASS)</text>
+<text x="412" y="695" class="lbl">Solo Qwen3 (Clean)</text>
+<rect x="561.3" y="686" width="47.8" height="11" rx="3" fill="#56B4E9" />
+<text x="412" y="709" class="mono">z=+1.35 (p=8.8e-02) | G6=0.087(FAIL)</text>
+<text x="412" y="731" class="lbl">Solo Granite (Clean)</text>
+<rect x="561.3" y="722" width="2.1" height="11" rx="3" fill="#CC79A7" />
+<text x="412" y="745" class="mono">z=+0.06 (p=4.6e-01) | G6=0.392(FAIL)</text>
+<text x="412" y="767" class="lbl">Solo Mamba (Clean)</text>
+<rect x="561.3" y="758" width="46.2" height="11" rx="3" fill="#E69F00" />
+<text x="412" y="781" class="mono">z=+1.31 (p=9.1e-02) | G6=0.453(FAIL)</text>
+<text x="412" y="803" class="lbl">Raw Granite (BPE!)</text>
+<rect x="561.3" y="794" width="176.7" height="11" rx="3" fill="#D55E00" />
+<text x="412" y="817" class="mono">z=+6.27 (p=1.0e-03) | G6=0.370(FAIL)</text>
+<line x1="412" y1="842" x2="746" y2="842" stroke="#E2E8F0" stroke-width="1" />
+<text x="412" y="860" class="sec-title">Orthogonal 2D+2D Winding in R_opt (2-Axis QGM)</text>
+<text x="566" y="874" text-anchor="middle" class="lbl">Plane 1</text>
+<text x="670" y="874" text-anchor="middle" class="lbl">Plane 2</text>
+<text x="412" y="902" class="lbl">Base Axis (S2)</text>
+<rect x="518" y="884" width="96" height="26" rx="4" fill="#BAE6FD" stroke="#E2E8F0" stroke-width="1" />
+<text x="566" y="901" text-anchor="middle" class="val">0.500</text>
+<rect x="622" y="884" width="96" height="26" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1" />
+<text x="670" y="901" text-anchor="middle" class="val">0.062</text>
+<text x="412" y="936" class="lbl">Phase Axis (S1)</text>
+<rect x="518" y="918" width="96" height="26" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1" />
+<text x="566" y="935" text-anchor="middle" class="val">0.062</text>
+<rect x="622" y="918" width="96" height="26" rx="4" fill="#BAE6FD" stroke="#E2E8F0" stroke-width="1" />
+<text x="670" y="935" text-anchor="middle" class="val">0.500</text>
+<text x="412" y="966" class="mono">2-Axis CCA min_r=0.9062 | G7 z=-7.62 (Non-Hopf)</text>
+<text x="412" y="986" class="mono">G8 k=0.395, z=+0.48 | Abelian U(1)xU(1) Product</text>
+<rect x="790" y="548" width="750" height="472" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+<text x="804" y="570" class="panel-title">(d) W10.1-N1 &amp; W10.1-N2 [CONTROLS]: Zero-Epistasis Parallelogram, AB-Free Collapse &amp; Curl Null</text>
+<text x="804" y="586" class="tiny">Candid falsification controls: single-mutant saturation explains protein epistasis; multiset-identical closed loops have zero 4D curl</text>
+<rect x="804" y="600" width="722" height="218" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="814" y="618" class="sec-title">W10.1-N1: Within-Protein 5-Fold CV Collapse After AB-Free Single-Mutant Erasure (10 Proteins, N=2,000)</text>
+<line x1="1049.5" y1="632" x2="1049.5" y2="796" stroke="#475569" stroke-width="1.0" />
+<text x="1049.5" y="808" text-anchor="middle" class="tiny">rho=0</text>
+<text x="1252.0" y="808" text-anchor="end" class="tiny">rho=+0.45</text>
+<text x="814" y="651" class="lbl">C_single_only (0 AB!)</text>
+<rect x="1049.5" y="640" width="176.1" height="10" rx="2" fill="#009E73" />
+<text x="1266" y="653" class="mono">Alone=+0.3913 (beats LMs!)</text>
+<text x="814" y="690" class="lbl">ESM-2 L16 Mobius</text>
+<rect x="1049.5" y="679" width="142.6" height="10" rx="2" fill="#0072B2" />
+<rect x="1021.8" y="692" width="27.7" height="10" rx="2" fill="#D55E00" />
+<text x="1266" y="692" class="mono">raw=+0.317 -&gt; er=-0.062</text>
+<text x="814" y="729" class="lbl">ProtGPT2 L18 Mobius</text>
+<rect x="1049.5" y="718" width="142.7" height="10" rx="2" fill="#E69F00" />
+<rect x="1041.9" y="731" width="7.6" height="10" rx="2" fill="#D55E00" />
+<text x="1266" y="731" class="mono">raw=+0.317 -&gt; er=-0.017</text>
+<text x="814" y="768" class="lbl">dpg_epi (Seq LL Epi)</text>
+<rect x="1049.5" y="757" width="2.0" height="10" rx="2" fill="#CC79A7" />
+<rect x="1049.5" y="770" width="2.0" height="10" rx="2" fill="#D55E00" />
+<text x="1266" y="770" class="mono">raw=+0.003 -&gt; er=+0.000</text>
+<rect x="1266" y="796" width="12" height="8" fill="#0072B2" />
+<text x="1282" y="803" class="tiny">Raw 5-fold rho</text>
+<rect x="1370" y="796" width="12" height="8" fill="#D55E00" />
+<text x="1386" y="803" class="tiny">AB-Free Erased rho</text>
+<rect x="804" y="830" width="722" height="176" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="814" y="848" class="sec-title">Additive-Parallelogram Theorem Proof (ESM-2) &amp; W10.1-N2 Multiset-Identical Loop Curl Null</text>
+<text x="816" y="868" class="mono">1. Zero-Epistasis Control (z_AB := z_A + z_B - z_0 on ESM-2 LODO N=510): max Mobius = 5.14e-15.</text>
+<text x="816" y="888" class="mono">2. Exact Rank&lt;=2 Theorem: obs |Pf_4| = 0.0 (z_pf4 = +0.0, p = 1.0) — centered 4-pt span &lt;= V_3.</text>
+<text x="816" y="908" class="mono">3. Parallelogram Artifact Reproduced: Gate #7 z_fro = +31.69 (&gt;+30), Gate #8 k=0.374, z=+5.47 (&gt;+4.5).</text>
+<text x="816" y="928" class="mono">4. LODO Distal (N=510) AB-Free Erased: ESM-2 rho=-0.096, ProtGPT2 rho=+0.037, ESM2&lt;-&gt;PG Mobius r=+0.0215.</text>
+<text x="816" y="948" class="mono">5. W10.1-N2 Berry-Steps 4-Step Curl (100% multiset): T1 QGM AUC=0.391 (p=0.94), T2 QG AUC=0.549 (p=0.24).</text>
+<text x="816" y="968" class="mono">6. W10.1-N2 Plaq Eq-Only Curl (no hinge, 100% multiset): T1 QGM AUC=0.525 (p=0.39), T2 QG AUC=0.640 (p=4.30e-02).</text>
+<text x="816" y="988" class="mono">7. Master Ledger Verdict: 3 TIER_1 Laws + 1 TIER_2 Attention Law (all BH-FDR q&lt;=3.0e-03) | 2 Controls REJECTED.</text>
+</svg>

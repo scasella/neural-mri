@@ -1,0 +1,427 @@
+[
+  {
+    "xenocard_id": "XC-W11-A1",
+    "candidate_id": "W11-A1",
+    "promoted": false,
+    "card_role": "DIAGNOSTIC_FALSIFICATION_POSTMORTEM",
+    "blocking_gates": [
+      "Gate #6 nonlinear nuisance R^2=0.1429 >= 0.02",
+      "Gate #8 irreducibility kappa=0.315, z=+1.49",
+      "BH-FDR q=1.00e+00 >= 0.01"
+    ],
+    "tier": "REJECTED_REDUCIBLE_OR_NULL",
+    "title": "8D Protein Triadic Epistasis & Bianchi Face-Twist",
+    "dim": "8D",
+    "layer1_algebraic_species": {
+      "cartan_eigenfrequencies": [
+        9.16632,
+        3.016207,
+        0.0,
+        0.0
+      ],
+      "wedge_norms": [
+        9.75588,
+        30.003278,
+        0.0,
+        0.0
+      ],
+      "mean_abs_pfaffian": 0.0,
+      "mean_abs_hodge_chirality": 0.0,
+      "kappa_irred": 0.3149,
+      "gate8_z_brick_shuffle": 1.485
+    },
+    "layer2_cross_domain_isomorphism": {
+      "domain_entropy_H": 0.7862,
+      "per_protein_transfer": {
+        "GB1_local_39_40_41": 0.0783,
+        "GB1_long_beta_x54": 0.0576,
+        "GFP_AEQVI_Sarkisyan_2016": 0.0753,
+        "HIS7_YEAST_Pokusaeva_2019": 0.0
+      },
+      "resonant_twins": [
+        "GB1 beta-sheet long-range rescue (V39, D40, V54) <-> HIS7 / GFP non-additive 3-site fold rescue"
+      ]
+    },
+    "layer3_tuning_fork_table": {
+      "cube_label": "GB1(V39Y:G41L:V54Y)",
+      "y_abc": -6.6802,
+      "norm_dabc": 2.2316,
+      "norm_bianchi": 4.2542,
+      "chi_8d": 0.0,
+      "rows": [
+        {
+          "bits": "000",
+          "geno": "c000",
+          "fitness": 0.001,
+          "dist_8d": 0.0,
+          "role": "WT"
+        },
+        {
+          "bits": "001",
+          "geno": "c001",
+          "fitness": -3.5225,
+          "dist_8d": 3.817,
+          "role": "+C"
+        },
+        {
+          "bits": "010",
+          "geno": "c010",
+          "fitness": -4.531,
+          "dist_8d": 4.4204,
+          "role": "+B"
+        },
+        {
+          "bits": "011",
+          "geno": "c011",
+          "fitness": -5.0878,
+          "dist_8d": 6.3804,
+          "role": "+BC"
+        },
+        {
+          "bits": "100",
+          "geno": "c100",
+          "fitness": -2.617,
+          "dist_8d": 2.7294,
+          "role": "+A"
+        },
+        {
+          "bits": "101",
+          "geno": "c101",
+          "fitness": -2.7526,
+          "dist_8d": 3.8539,
+          "role": "+AC"
+        },
+        {
+          "bits": "110",
+          "geno": "c110",
+          "fitness": -1.157,
+          "dist_8d": 4.5939,
+          "role": "+AB(del)"
+        },
+        {
+          "bits": "111",
+          "geno": "c111",
+          "fitness": -5.0061,
+          "dist_8d": 6.4229,
+          "role": "+ABC(rescue)"
+        }
+      ]
+    },
+    "layer4_tomographic_visual": {
+      "svg_path": "artifacts/wave11_hyperdim_8d_12d/figures/fig_wave11_pilotA_epistasis_hypercubes.svg",
+      "panels": [
+        "Panel (a) Gate #9 Lift",
+        "Panel (b) Contact-Range Curve",
+        "Panel (c) 8D Cartan & Rescue Cube"
+      ],
+      "zero_umap_tsne": true
+    },
+    "layer5_whitebox_symbolic_law": {
+      "n_weights": 8,
+      "feature_names": [
+        "delta_ABC_m1",
+        "bianchi_AB_C",
+        "bianchi_sum",
+        "bianchi_BC_A",
+        "bianchi_AC_B",
+        "wedge2_8d_norm",
+        "norm_delta_ABC",
+        "delta_ABC_m3"
+      ],
+      "weights": [
+        -0.101848,
+        0.039025,
+        0.005728,
+        0.024948,
+        -0.04279,
+        -0.010611,
+        0.047673,
+        0.009998
+      ],
+      "intercept": 1.426218,
+      "formula": "s(x) = +1.4262 -0.1018*delta_ABC_m1 +0.0390*bianchi_AB_C +0.0057*bianchi_sum +0.0249*bianchi_BC_A -0.0428*bianchi_AC_B -0.0106*wedge2_8d_norm +0.0477*norm_delta_ABC +0.0100*delta_ABC_m3",
+      "metric_name": "pearson_r",
+      "val_score": 0.1871,
+      "optima_score": 0.0591,
+      "optima_r2": -0.0064,
+      "optima_ci95": [
+        -0.0881,
+        0.2496
+      ],
+      "optima_p": 0.52153
+    }
+  },
+  {
+    "xenocard_id": "XC-W11-B1",
+    "candidate_id": "W11-B1",
+    "promoted": false,
+    "card_role": "DIAGNOSTIC_FALSIFICATION_POSTMORTEM",
+    "blocking_gates": [
+      "Gate #8 irreducibility kappa=0.347, z=-0.71",
+      "Gate #9 lower-order sufficiency R^2_lo=0.0000, lift=-0.1811, p=1.00e+00",
+      "Parkinson's neutrality fail (Q4 Assoc AUROC=0.742 (raw=0.741, cos=+0.665))",
+      "BH-FDR q=1.00e+00 >= 0.01"
+    ],
+    "tier": "REJECTED_REDUCIBLE_OR_NULL",
+    "title": "8D Semantic Non-Associative Tree Associator [x,y,z]_B",
+    "dim": "8D",
+    "layer1_algebraic_species": {
+      "cartan_eigenfrequencies": [
+        1.167563,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wedge_norms": [
+        1.167563,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_abs_pfaffian": 0.0,
+      "mean_abs_hodge_chirality": 0.0,
+      "kappa_irred": 0.3474,
+      "associator_cosine_optima": 0.113439,
+      "associator_norm_mean": 1.501256,
+      "hopf_gate7_z": -2.151
+    },
+    "layer2_cross_domain_isomorphism": {
+      "domain_entropy_H": 1.0,
+      "per_domain_aucs": {
+        "causal_counterfactual": 1.0,
+        "organic_synthesis": 1.0,
+        "relational_logic": 0.9959,
+        "symbolic_lie_algebra": 0.9981,
+        "thermodynamic_chains": 1.0,
+        "typed_functional_ast": 0.9906
+      },
+      "resonant_twins": [
+        "Thermodynamic irreversible process chains <-> Relational non-associative logical entailment <-> Lie bracket trees"
+      ]
+    },
+    "layer3_tuning_fork_table": [
+      {
+        "domain": "thermodynamic_chains",
+        "Q1_left": "Thermodynamic process chain: ( ( plasma throttles coolant ) heats expander ) . Final entropy state:",
+        "Q2_right": "Thermodynamic process chain: ( plasma throttles ( coolant heats expander ) ) . Final entropy state:",
+        "Q3_swap_4D": "Thermodynamic process chain: ( ( coolant throttles plasma ) heats expander ) . Final entropy state:",
+        "Q4_assoc_control": "Thermodynamic process chain: ( ( plasma equilibrates coolant ) equilibrates expander ) . Final entropy state:"
+      },
+      {
+        "domain": "relational_logic",
+        "Q1_left": "Formal deductive clause: ( ( clause negates schema ) constrains lemma ) . Derived truth valuation:",
+        "Q2_right": "Formal deductive clause: ( clause negates ( schema constrains lemma ) ) . Derived truth valuation:",
+        "Q3_swap_4D": "Formal deductive clause: ( ( schema negates clause ) constrains lemma ) . Derived truth valuation:",
+        "Q4_assoc_control": "Formal deductive clause: ( ( clause conjoins schema ) conjoins lemma ) . Derived truth valuation:"
+      }
+    ],
+    "layer4_tomographic_visual": {
+      "svg_path": "artifacts/wave11_hyperdim_8d_12d/figures/fig_wave11_pilotB_octonionic_associator_tiers.svg",
+      "panels": [
+        "Panel (a) Attention vs Mamba Associator",
+        "Panel (b) 12x12 Hopf Curvature Map",
+        "Panel (c) Gate #8/#9 Scorecard"
+      ],
+      "zero_umap_tsne": true
+    },
+    "layer5_whitebox_symbolic_law": {
+      "n_weights": 1,
+      "feature_names": [
+        "tree_8d_m1"
+      ],
+      "weights": [
+        -8.949397
+      ],
+      "intercept": -0.543874,
+      "formula": "s(x) = -0.5439 -8.9494*tree_8d_m1",
+      "metric_name": "auroc",
+      "val_score": 0.9906,
+      "optima_score": 0.7585,
+      "optima_r2": 0.0,
+      "optima_ci95": [
+        0.7024,
+        0.8074
+      ],
+      "optima_p": 0.000999
+    }
+  },
+  {
+    "xenocard_id": "XC-W11-C2",
+    "candidate_id": "W11-C2",
+    "promoted": false,
+    "card_role": "DIAGNOSTIC_NEAR_PROMOTION_GATE6_HOLD",
+    "blocking_gates": [
+      "Gate #6 nonlinear nuisance R^2=0.1584 >= 0.02"
+    ],
+    "tier": "REJECTED_REDUCIBLE_OR_NULL",
+    "title": "12D Chiral Wilson 3-Cycle Orientation (T_fwd vs T_rev)",
+    "dim": "12D",
+    "layer1_algebraic_species": {
+      "cartan_eigenfrequencies": [
+        0.508858,
+        0.186784,
+        0.054933,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wedge_norms": [
+        0.548542,
+        0.100226,
+        0.004765,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_abs_pfaffian": 0.0,
+      "mean_abs_hodge_chirality": 0.0,
+      "kappa_irred": 0.3348,
+      "gate8_z_brick_shuffle": 11.545,
+      "o4_cubed_gauge_err": 8.673617379884035e-18,
+      "time_reversal_antisym_err": 0.0,
+      "wilson_cycle_trace_T_fwd": -0.004269,
+      "wilson_cycle_trace_T_rev": 0.001499,
+      "wilson_cycle_trace_T_eq": -0.001543,
+      "optima_triad_opposite_sign_rate": 0.8333,
+      "optima_triad_opposite_sign_p": 2.7542e-14
+    },
+    "layer2_cross_domain_isomorphism": {
+      "domain_entropy_H": 0.8738,
+      "per_science_aucs": {
+        "algebraic_proof_loops": 0.8339,
+        "biochemical_futile_cycles": 0.4972,
+        "catalytic_reaction_networks": 0.6667,
+        "distributed_lock_deadlocks": 0.6331,
+        "microbial_rps_ecology": 0.2461,
+        "power_grid_ssr": 0.8131
+      },
+      "s3_gauge_parity_note": "5/6 sciences with canonical thermodynamic/process ordering (S1->S2->S3: biochemical, power_grid_ssr, distributed_lock_deadlocks, catalytic_reaction_networks, algebraic_proof_loops) share identical -I_cycle chiral sign; symmetric Rock-Paper-Scissors microbial_rps_ecology flips by exact S_3 room-transposition parity (+I_cycle) across all 3 models.",
+      "leave_one_substrate_out": {
+        "Q_plus_G_no_Mamba": {
+          "optima_I_norm_auc": 0.235,
+          "optima_abs_parity_auc": 0.765,
+          "gate8_kappa_irred": 0.3478,
+          "gate8_z_brick_shuffle": 6.089,
+          "gate8_passed": true
+        },
+        "G_plus_M_no_Qwen3": {
+          "optima_I_norm_auc": 0.7793,
+          "optima_abs_parity_auc": 0.7793,
+          "gate8_kappa_irred": 0.348,
+          "gate8_z_brick_shuffle": 5.849,
+          "gate8_passed": true
+        },
+        "Q_plus_M_no_Granite": {
+          "optima_I_norm_auc": 0.2778,
+          "optima_abs_parity_auc": 0.7222,
+          "gate8_kappa_irred": 0.3494,
+          "gate8_z_brick_shuffle": -1.109,
+          "gate8_passed": false
+        }
+      },
+      "resonant_twins": [
+        "3-Bus power-grid SSR <-> Distributed lock deadlocks <-> Catalytic turnover <-> Deductive proof loops <-> Microbial RPS ecology (exact S_3 parity conjugate)"
+      ]
+    },
+    "layer3_tuning_fork_table": {
+      "T_fwd": "S_a -> S_b -> S_c -> S_a -> S_b -> S_c (strictly neutral verbs, 2x each state, identical unigrams)",
+      "T_rev": "S_a -> S_c -> S_b -> S_a -> S_c -> S_b (strictly neutral verbs, 2x each state, opposite Wilson sign)",
+      "T_eq": "S_a -> S_b -> S_c -> S_c -> S_b -> S_a (strictly neutral verbs, 2x each state, vanishing net circulation)",
+      "optima_120_triads_opposite_sign": "100/120 (83.3%, p=2.75e-14)",
+      "regime_stats_optima": {
+        "T_fwd": {
+          "n": 120,
+          "mean_I_cycle": -0.004269,
+          "mean_I_cycle_norm": -0.198721,
+          "mean_abs_I_cycle": 0.004764,
+          "mean_bridges": [
+            0.46054,
+            0.18931,
+            0.21824
+          ],
+          "mean_w3": 0.0044,
+          "mean_chi12": 0.0,
+          "mean_cartan6": [
+            0.53254,
+            0.12742,
+            0.06656,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "T_rev": {
+          "n": 120,
+          "mean_I_cycle": 0.001499,
+          "mean_I_cycle_norm": 0.100493,
+          "mean_abs_I_cycle": 0.00634,
+          "mean_bridges": [
+            0.4183,
+            0.19382,
+            0.24131
+          ],
+          "mean_w3": 0.00468,
+          "mean_chi12": -0.0,
+          "mean_cartan6": [
+            0.50028,
+            0.12733,
+            0.07461,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "T_eq": {
+          "n": 120,
+          "mean_I_cycle": -0.001543,
+          "mean_I_cycle_norm": -0.084531,
+          "mean_abs_I_cycle": 0.002839,
+          "mean_bridges": [
+            0.37993,
+            0.17477,
+            0.23629
+          ],
+          "mean_w3": 0.005891,
+          "mean_chi12": 0.0,
+          "mean_cartan6": [
+            0.49635,
+            0.19883,
+            0.05969,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "layer4_tomographic_visual": {
+      "svg_path": "artifacts/wave11_hyperdim_8d_12d/figures/fig_wave11_pilotC_12d_wilson_3cycles_xenocards.svg",
+      "panels": [
+        "Panel (a) 12D Wilson 3-Room Flux Triangles",
+        "Panel (b) 6-Plane Cartan Phase Carpet",
+        "Panel (c) Unseen-Science OPTIMA ROC"
+      ],
+      "zero_umap_tsne": true
+    },
+    "layer5_whitebox_symbolic_law": {
+      "n_weights": 1,
+      "feature_names": [
+        "I_cycle_norm_signed"
+      ],
+      "weights": [
+        -0.024106
+      ],
+      "intercept": 0.0,
+      "formula": "s(x) = +0.0000 -0.0241*I_cycle_norm_signed",
+      "metric_name": "auroc",
+      "val_score": 0.6331,
+      "optima_score": 0.7497,
+      "optima_r2": 0.0,
+      "optima_ci95": [
+        0.6759,
+        0.8091
+      ],
+      "optima_p": 0.000999
+    }
+  }
+]

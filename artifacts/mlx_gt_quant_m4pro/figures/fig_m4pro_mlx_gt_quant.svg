@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="860" viewBox="0 0 1360 860">
+<rect x="0" y="0" width="1360" height="860" fill="#0b1020"/>
+<text x="680" y="34" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Apple Silicon M4 Pro MLX GT-Full Mixed {2, 3, 4}-Bit Checkpoints (Native QuantizedLinear)</text>
+<text x="680" y="55" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">100% Zero-Shot Cross-Species Transfer to Pure BF16 Granite-3.1-2B-Instruct + Qwen3-4B-Instruct-2507 Baselines &amp; Bit Plans</text>
+<rect x="28" y="74" width="640" height="368" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
+<text x="46" y="100" fill="#e2e8f0" font-family="ui-sans-serif, system-ui" font-size="14" font-weight="700">A. Granite-3.1-2B-Instruct (100% Zero-Shot from BF16): WikiText-2 PPL</text>
+<text x="46" y="118" fill="#94a3b8" font-family="ui-sans-serif, system-ui" font-size="11">Lower is better | Strict packed-byte parity (GT-Full bytes &lt;= Uniform 3-bit &amp; GPTQ-OBS)</text>
+<text x="46" y="150" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">BF16 Oracle (16.0b)</text>
+<rect x="228" y="138" width="88.1" height="18" rx="3" fill="#64748b"/>
+<text x="324.1" y="151" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11">PPL 7.86 (16.00b)</text>
+<text x="46" y="182" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">MLX Uniform 3b RTN</text>
+<rect x="228" y="170" width="152.0" height="18" rx="3" fill="#f59e0b"/>
+<text x="388.0" y="183" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11">PPL 13.57 (3.25b)</text>
+<text x="46" y="214" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">MLX Stock mixed_3_4</text>
+<rect x="228" y="202" width="138.1" height="18" rx="3" fill="#a855f7"/>
+<text x="374.1" y="215" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11">PPL 12.33 (3.39b)</text>
+<text x="46" y="246" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">MLX GPTQ-OBS 3b</text>
+<rect x="228" y="234" width="113.1" height="18" rx="3" fill="#38bdf8"/>
+<text x="349.1" y="247" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11">PPL 10.09 (3.25b)</text>
+<text x="46" y="278" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">MLX GT-Full 3b (Ours)</text>
+<rect x="228" y="266" width="108.4" height="18" rx="3" fill="#10b981"/>
+<text x="344.4" y="279" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11">PPL 9.68 (3.25b)</text>
+<text x="46" y="310" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">GPTQ-OBS 2.55b Clean</text>
+<rect x="228" y="298" width="138.9" height="18" rx="3" fill="#0284c7"/>
+<text x="374.9" y="311" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11">PPL 12.40 (2.86b)</text>
+<text x="46" y="342" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">GT-Full 2.55b Clean</text>
+<rect x="228" y="330" width="280.0" height="18" rx="3" fill="#f97316"/>
+<text x="516.0" y="343" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11">PPL 47.09 (2.86b)</text>
+<text x="46" y="374" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">GPTQ-OBS 2.55b Sink</text>
+<rect x="228" y="362" width="143.0" height="18" rx="3" fill="#ef4444"/>
+<text x="379.0" y="375" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11">PPL 12.77 (2.86b)</text>
+<text x="46" y="406" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">GT-Full 2.55b Sink</text>
+<rect x="228" y="394" width="138.5" height="18" rx="3" fill="#22c55e"/>
+<text x="374.5" y="407" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11">PPL 12.36 (2.86b)</text>
+<rect x="692" y="74" width="640" height="368" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
+<text x="710" y="100" fill="#e2e8f0" font-family="ui-sans-serif, system-ui" font-size="14" font-weight="700">B. Held-Out GSM8K Exact-Match (%) &amp; Real M4 Pro Decode Speed</text>
+<text x="710" y="118" fill="#94a3b8" font-family="ui-sans-serif, system-ui" font-size="11">Higher is better | Native Apple Metal mx.quantized_matmul fused kernels</text>
+<text x="710" y="148" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">G: BF16 Oracle</text>
+<rect x="890" y="136" width="150.0" height="16" rx="3" fill="#64748b"/>
+<text x="1146" y="148" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11"> 62.5% |  42.3 tok/s</text>
+<text x="710" y="177" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">G: Uniform 3b RTN</text>
+<rect x="890" y="165" width="30.0" height="16" rx="3" fill="#f59e0b"/>
+<text x="1146" y="177" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11"> 12.5% | 122.2 tok/s</text>
+<text x="710" y="206" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">G: Stock mixed_3_4</text>
+<rect x="890" y="194" width="27.0" height="16" rx="3" fill="#a855f7"/>
+<text x="1146" y="206" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11"> 11.2% | 124.6 tok/s</text>
+<text x="710" y="235" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">G: GPTQ-OBS 3b</text>
+<rect x="890" y="223" width="27.0" height="16" rx="3" fill="#38bdf8"/>
+<text x="1146" y="235" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11"> 11.2% | 124.7 tok/s</text>
+<text x="710" y="264" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">G: GT-Full 3b (Ours)</text>
+<rect x="890" y="252" width="90.0" height="16" rx="3" fill="#10b981"/>
+<text x="1146" y="264" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11"> 37.5% | 119.9 tok/s</text>
+<text x="710" y="293" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">G: GPTQ-OBS 2.5b Sink</text>
+<rect x="890" y="281" width="6.0" height="16" rx="3" fill="#ef4444"/>
+<text x="1146" y="293" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11">  2.5% | 141.0 tok/s</text>
+<text x="710" y="322" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">G: GT-Full 2.5b Sink</text>
+<rect x="890" y="310" width="12.0" height="16" rx="3" fill="#22c55e"/>
+<text x="1146" y="322" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11">  5.0% | 138.4 tok/s</text>
+<text x="710" y="351" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">Q: 6-bit Anchor</text>
+<rect x="890" y="339" width="174.0" height="16" rx="3" fill="#64748b"/>
+<text x="1146" y="351" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11"> 72.5% |  27.7 tok/s</text>
+<text x="710" y="380" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">Q: Uniform 3b RTN</text>
+<rect x="890" y="368" width="69.0" height="16" rx="3" fill="#f59e0b"/>
+<text x="1146" y="380" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11"> 28.8% |  99.8 tok/s</text>
+<text x="710" y="409" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">Q: Stock mixed_3_4</text>
+<rect x="890" y="397" width="84.0" height="16" rx="3" fill="#a855f7"/>
+<text x="1146" y="409" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11"> 35.0% |  97.2 tok/s</text>
+<rect x="28" y="462" width="640" height="370" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
+<text x="46" y="488" fill="#e2e8f0" font-family="ui-sans-serif, system-ui" font-size="14" font-weight="700">C. Granite-3.1-2B {2, 3, 4}-Bit Allocation: Depth Curve &amp; Role Rescue</text>
+<text x="46" y="506" fill="#94a3b8" font-family="ui-sans-serif, system-ui" font-size="11">40 layers: GT-Full protects o_proj (4.0b) &amp; down_proj (3.05b) vs OBS starvation (2.08b / 2.35b)</text>
+<rect x="70.0" y="530.0" width="560.0" height="155.0" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<line x1="70.0" y1="685.0" x2="630.0" y2="685.0" stroke="#1e293b" stroke-dasharray="3,3"/>
+<text x="62.0" y="689.0" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10" text-anchor="end">2.0b</text>
+<line x1="70.0" y1="607.5" x2="630.0" y2="607.5" stroke="#1e293b" stroke-dasharray="3,3"/>
+<text x="62.0" y="611.5" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10" text-anchor="end">3.0b</text>
+<line x1="70.0" y1="530.0" x2="630.0" y2="530.0" stroke="#1e293b" stroke-dasharray="3,3"/>
+<text x="62.0" y="534.0" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10" text-anchor="end">4.0b</text>
+<polyline points="70.0,626.2 84.4,626.2 98.7,626.2 113.1,604.8 127.4,626.2 141.8,626.2 156.2,626.2 170.5,626.2 184.9,583.5 199.2,626.2 213.6,626.2 227.9,626.2 242.3,626.2 256.7,626.2 271.0,626.2 285.4,626.2 299.7,626.2 314.1,626.2 328.5,626.2 342.8,626.2 357.2,626.2 371.5,626.2 385.9,626.2 400.3,626.2 414.6,626.2 429.0,626.2 443.3,626.2 457.7,626.2 472.1,626.2 486.4,626.2 500.8,626.2 515.1,626.2 529.5,583.5 543.8,583.5 558.2,562.1 572.6,562.1 586.9,562.1 601.3,535.3 615.6,535.3 630.0,535.3" fill="none" stroke="#38bdf8" stroke-width="2.0"/>
+<polyline points="70.0,636.9 84.4,642.2 98.7,642.2 113.1,642.2 127.4,642.2 141.8,642.2 156.2,642.2 170.5,620.9 184.9,620.9 199.2,599.5 213.6,599.5 227.9,594.1 242.3,594.1 256.7,594.1 271.0,594.1 285.4,594.1 299.7,594.1 314.1,594.1 328.5,594.1 342.8,594.1 357.2,594.1 371.5,594.1 385.9,594.1 400.3,594.1 414.6,594.1 429.0,594.1 443.3,594.1 457.7,594.1 472.1,594.1 486.4,599.5 500.8,599.5 515.1,620.9 529.5,620.9 543.8,642.2 558.2,642.2 572.6,642.2 586.9,620.9 601.3,620.9 615.6,620.9 630.0,578.1" fill="none" stroke="#10b981" stroke-width="2.6"/>
+<text x="84" y="548" fill="#10b981" font-family="ui-monospace, monospace" font-size="11">GT-Full 3b (Mid-Depth + Output)</text>
+<text x="350" y="548" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11">GPTQ-OBS 3b (Raw Hessian)</text>
+<text x="46" y="714" fill="#cbd5e1" font-family="ui-sans-serif, system-ui" font-size="11" font-weight="600">Granite Mean Bit-Width by Projection Role (GT-Full vs GPTQ-OBS):</text>
+<text x="90" y="736" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">q</text>
+<text x="90" y="756" fill="#10b981" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">GT 3.48b</text>
+<text x="90" y="775" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">OB 4.00b</text>
+<text x="176" y="736" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">k</text>
+<text x="176" y="756" fill="#10b981" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">GT 4.00b</text>
+<text x="176" y="775" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">OB 4.00b</text>
+<text x="262" y="736" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">v</text>
+<text x="262" y="756" fill="#10b981" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">GT 4.00b</text>
+<text x="262" y="775" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">OB 4.00b</text>
+<text x="348" y="736" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">o</text>
+<text x="348" y="756" fill="#10b981" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">GT 4.00b</text>
+<text x="348" y="775" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">OB 2.08b</text>
+<text x="434" y="736" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">gate</text>
+<text x="434" y="756" fill="#10b981" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">GT 2.58b</text>
+<text x="434" y="775" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">OB 3.15b</text>
+<text x="520" y="736" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">up</text>
+<text x="520" y="756" fill="#10b981" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">GT 2.73b</text>
+<text x="520" y="775" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">OB 3.20b</text>
+<text x="606" y="736" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">down</text>
+<text x="606" y="756" fill="#10b981" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">GT 3.05b</text>
+<text x="606" y="775" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">OB 2.35b</text>
+<text x="46" y="810" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Exported Granite GT-Full 3b checkpoint loads via mlx_lm.load() with 0.00e+00 logit drift.</text>
+<rect x="692" y="462" width="640" height="370" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
+<text x="710" y="488" fill="#e2e8f0" font-family="ui-sans-serif, system-ui" font-size="14" font-weight="700">D. Qwen3-4B Depth Allocation (36L) &amp; Paired Statistical Duels</text>
+<text x="710" y="506" fill="#94a3b8" font-family="ui-sans-serif, system-ui" font-size="11">Cross-species mid-depth bottleneck + strict byte-matched Wilcoxon / McNemar p-values</text>
+<rect x="734.0" y="530.0" width="560.0" height="155.0" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<line x1="734.0" y1="685.0" x2="1294.0" y2="685.0" stroke="#1e293b" stroke-dasharray="3,3"/>
+<text x="726.0" y="689.0" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10" text-anchor="end">2.0b</text>
+<line x1="734.0" y1="607.5" x2="1294.0" y2="607.5" stroke="#1e293b" stroke-dasharray="3,3"/>
+<text x="726.0" y="611.5" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10" text-anchor="end">3.0b</text>
+<line x1="734.0" y1="530.0" x2="1294.0" y2="530.0" stroke="#1e293b" stroke-dasharray="3,3"/>
+<text x="726.0" y="534.0" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10" text-anchor="end">4.0b</text>
+<polyline points="734.0,685.0 750.0,665.9 766.0,646.8 782.0,646.8 798.0,627.6 814.0,665.9 830.0,608.5 846.0,646.8 862.0,646.8 878.0,646.8 894.0,644.7 910.0,646.8 926.0,646.8 942.0,646.8 958.0,646.8 974.0,646.8 990.0,615.6 1006.0,646.8 1022.0,644.7 1038.0,634.7 1054.0,634.7 1070.0,634.7 1086.0,634.7 1102.0,615.6 1118.0,603.5 1134.0,603.5 1150.0,603.5 1166.0,603.5 1182.0,546.1 1198.0,546.1 1214.0,546.1 1230.0,546.1 1246.0,538.1 1262.0,538.1 1278.0,538.1 1294.0,530.0" fill="none" stroke="#38bdf8" stroke-width="2.0"/>
+<polyline points="734.0,662.9 750.0,653.8 766.0,654.8 782.0,616.6 798.0,597.4 814.0,635.7 830.0,643.7 846.0,635.7 862.0,635.7 878.0,635.7 894.0,595.4 910.0,597.4 926.0,597.4 942.0,597.4 958.0,595.4 974.0,597.4 990.0,595.4 1006.0,595.4 1022.0,595.4 1038.0,595.4 1054.0,595.4 1070.0,595.4 1086.0,595.4 1102.0,595.4 1118.0,597.4 1134.0,616.6 1150.0,635.7 1166.0,635.7 1182.0,635.7 1198.0,635.7 1214.0,635.7 1230.0,635.7 1246.0,635.7 1262.0,635.7 1278.0,578.3 1294.0,576.3" fill="none" stroke="#10b981" stroke-width="2.6"/>
+<text x="748" y="548" fill="#10b981" font-family="ui-monospace, monospace" font-size="11">Qwen3 GT-Full 3b Plan</text>
+<text x="980" y="548" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11">Qwen3 GPTQ-OBS 3b Plan</text>
+<text x="710" y="716" fill="#10b981" font-family="ui-monospace, monospace" font-size="10.5">GT-Full 3b vs Uniform 3b: dPPL=-3.90 (p=3.5e-12), dGSM8K=+25.0pp (p=3.6e-05)</text>
+<text x="710" y="740" fill="#10b981" font-family="ui-monospace, monospace" font-size="10.5">GT-Full 3b vs GPTQ-OBS 3b: dPPL=-0.42 (p=8.0e-10), dGSM8K=+26.2pp (p=3.2e-04)</text>
+<text x="710" y="764" fill="#10b981" font-family="ui-monospace, monospace" font-size="10.5">GT-Full 2.5b Sink vs OBS: dPPL=-0.41 (p=3.9e-04), dKL=-0.170 (p=1.1e-03)</text>
+<text x="710" y="788" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Pairs with mlx-gtkv v1.3.1 4D SO(4) KV (162 MiB cap, 113.8x KV compression at 128K).</text>
+</svg>

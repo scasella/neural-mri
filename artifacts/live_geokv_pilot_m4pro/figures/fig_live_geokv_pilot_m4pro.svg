@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780">
+<rect x="0" y="0" width="1280" height="780" fill="#F8FAFC"/>
+<text x="36" y="40" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0F172A">M4 Pro Decision-Forcing Pilot: Live-GeoKV vs. Static 8-Weight Rule (Granite-3.1-2B-GT-Full-3bit, B = 1,080 tok)</text>
+<text x="36" y="64" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Unseen OPTIMA N = 30 Problems  |  Peak Metal RAM: 1.98 GiB  |  Total Elapsed: 13.62 min  |  Verdict: FALSIFIED_KILL_CRITERION_TRIGGERED</text>
+<rect x="32" y="84" width="596" height="320" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="52" y="112" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0F172A">A. Unseen OPTIMA Solve Rate (%) at Strict B &lt;= 1,080 Token Cap</text>
+<rect x="64" y="332.0" width="68" height="20.0" rx="4" fill="#94A3B8"/>
+<text x="98" y="324.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A">10.0%</text>
+<text x="98" y="370" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#334155">Arm 0</text>
+<text x="98" y="385" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#64748B">Uncontrolled</text>
+<rect x="174" y="318.7" width="68" height="33.3" rx="4" fill="#E69F00"/>
+<text x="208" y="310.7" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A">16.7%</text>
+<text x="208" y="370" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#334155">Arm 1</text>
+<text x="208" y="385" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#64748B">Static P5 (8-wt)</text>
+<rect x="284" y="332.0" width="68" height="20.0" rx="4" fill="#56B4E9"/>
+<text x="318" y="324.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A">10.0%</text>
+<text x="318" y="370" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#334155">Arm 2</text>
+<text x="318" y="385" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#64748B">Live LogProb P2</text>
+<rect x="394" y="332.0" width="68" height="20.0" rx="4" fill="#009E73"/>
+<text x="428" y="324.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A">10.0%</text>
+<text x="428" y="370" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#334155">Arm 3a</text>
+<text x="428" y="385" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#64748B">Live-GeoKV Pure</text>
+<rect x="504" y="325.3" width="68" height="26.7" rx="4" fill="#0072B2"/>
+<text x="538" y="317.3" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A">13.3%</text>
+<text x="538" y="370" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#334155">Arm 3b</text>
+<text x="538" y="385" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#64748B">GeoKV + MicroChk</text>
+<line x1="52" y1="352" x2="608" y2="352" stroke="#64748B" stroke-width="1.2"/>
+<rect x="652" y="84" width="596" height="320" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="672" y="112" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0F172A">B. Unseen OPTIMA Solve Rate by Disjoint OOD Domain</text>
+<text x="672" y="146" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155">Domain (N=10 each)</text>
+<text x="895" y="146" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155">Arm 0</text>
+<text x="965" y="146" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155">Arm 1 (P5)</text>
+<text x="1040" y="146" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155">Arm 2 (P2)</text>
+<text x="1115" y="146" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155">Arm 3a</text>
+<text x="1185" y="146" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155">Arm 3b</text>
+<line x1="672" y1="156" x2="1228" y2="156" stroke="#CBD5E1" stroke-width="1"/>
+<text x="672" y="186" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#0F172A">bug invariant localization</text>
+<text x="895" y="186" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">10.0%</text>
+<text x="965" y="186" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">10.0%</text>
+<text x="1040" y="186" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">10.0%</text>
+<text x="1115" y="186" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">10.0%</text>
+<text x="1185" y="186" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">10.0%</text>
+<text x="672" y="230" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#0F172A">network cut bottleneck</text>
+<text x="895" y="230" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">10.0%</text>
+<text x="965" y="230" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">0.0%</text>
+<text x="1040" y="230" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">0.0%</text>
+<text x="1115" y="230" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">10.0%</text>
+<text x="1185" y="230" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">10.0%</text>
+<text x="672" y="274" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#0F172A">state machine reachability</text>
+<text x="895" y="274" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">10.0%</text>
+<text x="965" y="274" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">40.0%</text>
+<text x="1040" y="274" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">20.0%</text>
+<text x="1115" y="274" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">10.0%</text>
+<text x="1185" y="274" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">20.0%</text>
+<line x1="672" y1="308" x2="1228" y2="308" stroke="#E2E8F0" stroke-width="1"/>
+<text x="672" y="334" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155">Mean Tokens (&lt;=1080)</text>
+<text x="895" y="334" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">930</text>
+<text x="965" y="334" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">982</text>
+<text x="1040" y="334" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">1014</text>
+<text x="1115" y="334" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">870</text>
+<text x="1185" y="334" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">847</text>
+<text x="672" y="364" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155">Horizon Rescues (&gt;360)</text>
+<text x="895" y="364" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">0/30</text>
+<text x="965" y="364" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">0/30</text>
+<text x="1040" y="364" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">0/30</text>
+<text x="1115" y="364" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">0/30</text>
+<text x="1185" y="364" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">0/30</text>
+<rect x="32" y="424" width="596" height="324" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="52" y="452" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0F172A">C. Gate S0 3-Bit Subspace Fidelity &amp; Micro-Verifier Telemetry</text>
+<text x="52" y="488" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">BF16 vs. 3-Bit L22 Goal Cosine (Mean / Med): 0.9322 / 0.9337</text>
+<text x="52" y="522" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">BF16 vs. 3-Bit L22 Step Cosine (Mean / Med): 0.8870 / 0.8917</text>
+<text x="52" y="556" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">Discovery-Train Lucky-Guess Positives Filtered: 25 / 70 traces</text>
+<text x="52" y="590" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">3-Bit Prefix LEACE Residual / CCA Swap Err: 6.27e-16 / 0.00e+00</text>
+<text x="52" y="624" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">SO(4) Basis U_4 Orthonormality Error: 8.88e-16  |  Parkinson's: 44.4%</text>
+<text x="52" y="658" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">L22 Curvature Micro-Checks (Caught / Run): 0 / 4 (prec 0.0%)</text>
+<text x="52" y="692" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">Token-Entropy Trigger Counterfactual: 1 / 2 (prec 50.0% -> 0.00x lift)</text>
+<rect x="652" y="424" width="596" height="324" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="672" y="452" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0F172A">D. Paired McNemar Duels &amp; Pre-Committed Kill-Criterion Verdict</text>
+<text x="672" y="488" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">Arm 3a (Pure GeoKV) vs. Arm 1 (Static P5): -6.7 pp (2W/4L, p_1s=0.891)</text>
+<text x="672" y="520" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">Arm 3a (Pure GeoKV) vs. Arm 2 (Live P2): +0.0 pp (2W/2L, p_1s=0.688)</text>
+<text x="672" y="552" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">Arm 3b (GeoKV+Chk) vs. Arm 1 (Static P5): -3.3 pp (3W/4L, p_1s=0.773)</text>
+<text x="672" y="584" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">Arm 3b (GeoKV+Chk) vs. Arm 2 (Live P2): +3.3 pp (3W/2L, p_1s=0.5)</text>
+<text x="672" y="616" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">Arm 3b (GeoKV+Chk) vs. Arm 3a (Pure GeoKV): +3.3 pp (2W/1L, p_1s=0.5)</text>
+<line x1="672" y1="654" x2="1228" y2="654" stroke="#CBD5E1" stroke-width="1"/>
+<text x="672" y="682" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">Kill Gate 1 (Pure Live-GeoKV &gt;= +10 pp vs Arm 1 &amp; Arm 2, Loss &lt;= 15%): KILLED</text>
+<text x="672" y="710" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">Kill Gate 2 (Epistemic Micro-Check &gt;= 1.5x Prec &amp; &gt;= +6.7 pp vs Arm 1): KILLED</text>
+<text x="672" y="736" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0072B2">Final Pre-Registered Verdict: FALSIFIED_KILL_CRITERION_TRIGGERED</text>
+</svg>

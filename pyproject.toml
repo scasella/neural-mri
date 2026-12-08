@@ -58,6 +58,8 @@ all = [
 [project.scripts]
 platonic-mri = "platonic_mri.cli:main"
 neural-mri-observatory = "neural_mri.observatory_cli:main"
+mlx-gtkv-demo = "mlx_gtkv.cli:main_demo"
+mlx-gtkv-bench = "mlx_gtkv.cli:main_bench"
 
 [project.urls]
 Homepage = "https://scasella.github.io/neural-mri/"
@@ -68,7 +70,7 @@ Issues = "https://github.com/scasella/neural-mri/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["neural_mri*", "platonic_mri*"]
+include = ["neural_mri*", "platonic_mri*", "mlx_gtkv*"]
 
 [tool.setuptools.package-data]
 "neural_mri.server" = ["static/*", "static/vendor/*"]

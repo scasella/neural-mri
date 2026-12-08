@@ -1,0 +1,61 @@
+{
+  "campaign": "wave11_1_cleanroom_12d_cycles",
+  "gpu_name": "NVIDIA L4",
+  "bf16_supported": true,
+  "torch_version": "2.14.1+cu130",
+  "zero_generate_calls": true,
+  "zero_chat_templates": true,
+  "zero_state_tags": true,
+  "zero_lookahead_pointers": true,
+  "n_main_trajectories": 1440,
+  "n_parkinsons_trajectories": 60,
+  "n_steps_per_trajectory": 13,
+  "vault_file": "cleanroom_12d_cycles_13step.npz",
+  "vault_mb": 17.478,
+  "within_20mb_cap": true,
+  "elapsed_total_s": 1439.54,
+  "models": {
+    "qwen3": {
+      "ambient_dim": 2560,
+      "p_dim": 192,
+      "train_evr": 0.93886,
+      "orth_err": 1.11e-15,
+      "evr_all": 0.79595,
+      "evr_optima": 0.66225,
+      "model_id": "Qwen/Qwen3-4B-Base",
+      "layer": 18,
+      "n_layers": 36,
+      "dtype": "torch.bfloat16",
+      "elapsed_s": 185.38,
+      "mean_total_toks": 367.14
+    },
+    "granite": {
+      "ambient_dim": 2048,
+      "p_dim": 192,
+      "train_evr": 0.92522,
+      "orth_err": 8.88e-16,
+      "evr_all": 0.77139,
+      "evr_optima": 0.63517,
+      "model_id": "ibm-granite/granite-3.1-2b-base",
+      "layer": 20,
+      "n_layers": 40,
+      "dtype": "torch.bfloat16",
+      "elapsed_s": 124.28,
+      "mean_total_toks": 423.63
+    },
+    "mamba": {
+      "ambient_dim": 2560,
+      "p_dim": 192,
+      "train_evr": 0.92355,
+      "orth_err": 8.88e-16,
+      "evr_all": 0.66968,
+      "evr_optima": 0.47588,
+      "model_id": "state-spaces/mamba-2.8b-hf",
+      "layer": 32,
+      "n_layers": 64,
+      "dtype": "torch.float32",
+      "elapsed_s": 1079.96,
+      "mean_total_toks": 382.8
+    }
+  }
+}
