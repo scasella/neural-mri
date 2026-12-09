@@ -1,0 +1,151 @@
+/* Every sentence on the page in warm, plain everyday English.
+   {tokens} are filled from the measured data in app.js; no figure is typed here. Only <b> and <em> markup is kept. */
+window.COPY = {
+ "page.title": "A Periodic Table of How Systems Break",
+ "h1": "A periodic table of <em>how systems break</em>",
+ "state.ground.layout": "Neighborhood map · nearby pins tell similar stories",
+ "state.ground.shadow": "Flat top-down shadow · two widest of {K} directions",
+ "state.space.raw": "Before removing topic",
+ "state.space.erased": "Topic removed",
+ "state.space.between": "In transition",
+ "state.tint": "colored by {kind}",
+ "state.sum.onePer": "{hills} hills — one clean hill for each {kind}.",
+ "state.sum.some": "{hills} hills across {kinds} {kind}s.",
+ "state.sum.lowPile": "No {kind} hill rises above water. The tallest bump sits {gap} stories above chance, under one {contour}-story ring.",
+ "state.sum.none": "No {kind} group rises above random chance.",
+ "state.flag.blend": "In-between animation frames are not measured.",
+ "state.flag.bad": "Warning: live hill heights do not match the saved numbers.",
+ "sw.raw": "With topic words",
+ "sw.erased": "Topic removed",
+ "sw.byField": "By topic",
+ "sw.byMech": "By how it failed",
+ "btn.above": "Top view",
+ "btn.reset": "Reset view",
+ "btn.loupe": "Magnify",
+ "btn.motion": "Motion",
+ "btn.night": "Dark",
+ "btn.day": "Light",
+ "btn.cinema": "Full screen",
+ "btn.snapshot": "Save 4K",
+ "hint.sw.raw": "See how the AI first sorted the stories before topic words were removed",
+ "hint.sw.erased": "See the hidden breakdown map left behind after removing topic words",
+ "hint.sw.byField": "Color hills and pins by everyday subject (like traffic or biology)",
+ "hint.sw.byMech": "Color hills and pins by the underlying way the system broke",
+ "hint.btn.above": "Switch between a 3D angled view and looking straight down",
+ "hint.btn.reset": "Return the camera to its starting angle",
+ "hint.btn.loupe": "Turn a magnifying glass under your cursor on or off",
+ "hint.btn.motion": "Turn smooth map animations on or off",
+ "hint.btn.night": "Switch to a dark theme",
+ "hint.btn.day": "Switch to a light theme",
+ "hint.btn.cinema": "Hide side panels for an unobstructed full-screen view (H)",
+ "hint.btn.snapshot": "Save a crisp high-resolution picture of this map",
+ "aria.controls": "Map controls",
+ "aria.space": "Choose before or after removing topic",
+ "aria.tint": "Choose hill coloring",
+ "aria.view": "Camera and display",
+ "guide.counter": "Step {i} of {n}",
+ "guide.back": "Back",
+ "s1.head": "At first, the AI sorts stories by surface topic",
+ "s1.body": "These {N} pins are short real-world breakdown stories from {nFields} everyday subjects (like biology, traffic, or power grids) covering {nMechs} ways systems fail — {perPair} stories for every combination. An AI ({modelA}) read them and placed similar stories side by side. Right now, {rawFieldHills} topic hills stand out, and {rawSameField} of each story's five closest neighbors come from the same topic.",
+ "s1.try": "Drag to spin the map, or click any hill label to spotlight that topic.",
+ "s1.next": "Color by how it failed",
+ "s2.head": "Hidden failure patterns are already there, just scattered",
+ "s2.body": "No pin moved — we simply recolored the exact same map by how each system failed instead of its surface topic. Even before cleanup, <b>{rawSameMech}</b> of five nearest neighbors already share the same breakdown pattern (versus <b>{chance}</b> by pure luck). Here {rawMechHills} hills cover {rawMechKinds} of the {nMechs} patterns; a few split into pieces, while {rawMechMissing} {missingVerb} no hill yet.",
+ "s2.try": "Hover over pins sitting in the blue water to see scattered stories without a hill.",
+ "s2.next": "Remove the surface topic",
+ "s3.head": "Peeling away surface topics sinks every topic hill",
+ "s3.body": "Next we strip out topic words and writing style — without ever showing the filter any failure labels or two held-out subjects — keeping only the {K} hidden directions agreed on by two separate AIs ({modelA} and {modelB}). Every topic hill sinks under the water: same-topic neighbors drop from <b>{rawSameField}</b> down to <b>{erasedSameField}</b>. The tallest leftover bump sits just {erasedFieldGap} stories above chance, below a single {contour}-story ring.",
+ "s3.try": "Toggle between With topic words and Topic removed to watch the topic islands sink.",
+ "s3.next": "Color by how it failed",
+ "s4.head": "Topic removed: one clean island per way systems break",
+ "s4.body": "Only the color switched — and suddenly {erasedMechHills} crisp islands stand up, one for each breakdown pattern. Notice how scale matters: up close (five nearest neighbors), same-pattern matches stayed steady (<b>{rawSameMech}</b> before vs. <b>{erasedSameMech}</b> after), while across wider neighborhoods (forty nearest), they jumped from <b>{raw40}</b> to <b>{erased40}</b>, building these eight islands.",
+ "s4.limit": {
+  "lead": "Heads up: a 2D map exaggerates how sharp these islands look.",
+  "body": "Squishing the full space onto a flat map bumps forty-nearest matches to <b>{map40}</b>, compared with <b>{erased40}</b> in the real high-dimensional space. A strict flat shadow keeps only {shadowHills} of the islands."
+ },
+ "s4.try": "Click any island name to open its element card and see how that failure works.",
+ "s4.next": "Inspect one story",
+ "s5.head": "One story matching twins in completely different worlds",
+ "s5.body": "<b>{caseName}</b> ({caseField} · {caseMech}): we picked this example because all three of its closest matches in other subjects ({nbFields}) share the exact same breakdown pattern across all {K} shared directions. To stay honest, {misses} of the {NU} brand-new test stories do miss their #1 match, and long arcs can cross the map because only local closeness is preserved.",
+ "s5.try": "Click any other pin to read its short breakdown story and inspect its three closest twins.",
+ "s5.next": "Test two brand-new topics",
+ "s6.head": "Testing on two topics the map never saw",
+ "s6.body": "All {NU} stories from {unseenFields} were locked away while building this map. Each arc connects one held-out story to its closest twin in a completely different field: <b>{hits} of {NU}</b> match the exact same breakdown pattern, compared with just <b>{words}</b> when matching by shared words alone. The {misses} dashed pink arcs show every miss.",
+ "s6.limit": {
+  "lead": "Honest caveat: removing topics did not create those matches.",
+  "body": "Even before removing topic words, the raw AI readings already matched <b>{rawHits} of {NU}</b> held-out stories, versus <b>{hits}</b> afterward. Removing topics made the islands visible rather than inventing the matches."
+ },
+ "s6.try": "Follow any dashed pink arc to see where the map got fooled.",
+ "s6.next": "What held up & what didn't",
+ "s7.head": "Honest scorecard: what held up, and what didn't",
+ "s7.next": "Start tour again",
+ "key.toggle": "Map Key",
+ "key.byField": "Color shows everyday topic",
+ "key.byMech": "Color shows how the system failed",
+ "key.pin": "One pin = one real breakdown story",
+ "key.peak": "Number by name = stories piled at that peak",
+ "key.contour": "Each ring line = {contour} more stories",
+ "key.sea": "Water line ({sea} stories): random-chance level; blue water = no clear cluster",
+ "key.arcSame": "Solid arc: same breakdown pattern",
+ "key.arcOther": "Dashed pink arc: wrong match",
+ "ledger.held": "What held up ({n})",
+ "ledger.notHeld": "What didn't hold up ({n})",
+ "ledger.mapCue": "Show on map",
+ "ledger.mapCueOn": "Showing",
+ "L1": {
+  "lead": "One clean hill per breakdown pattern after removing topics",
+  "body": "Peeling away surface topics and writing style leaves {erasedMechHills} distinct hills — one for each breakdown pattern — with <b>{ownLand} of all {N} stories</b> standing on an island led by their own pattern."
+ },
+ "L2": {
+  "lead": "Brand-new topics match {hits} of {NU} times (word-matching gets {words})",
+  "body": "Across all {NU} held-out stories from {unseenFields}, the closest neighbor in another field shares the same breakdown pattern <b>{hits} of {NU} times</b>, while simple keyword matching only gets <b>{words}</b>."
+ },
+ "L3": {
+  "lead": "Two completely separate AIs agree on every pattern",
+  "body": "{modelA} and {modelB} map each breakdown pattern along nearly the same internal direction: agreement runs from <b>{agreeMin} to {agreeMax}</b> across all {nMechs} patterns (where 1.00 is a perfect match)."
+ },
+ "L4": {
+  "lead": "A tiny rule picks the right fix {ruleRight} of the time (coin flip: {coin})",
+  "body": "Given a breakdown from the two unseen topics and two candidate fixes, a simple {ruleWeights}-number scoring rule chooses the genuinely helpful fix <b>{ruleRight} of the time</b> versus <b>{coin}</b> by chance — though see the smooth-talking trap below."
+ },
+ "L5": {
+  "lead": "Removing topics didn't boost cross-topic matching",
+  "body": "Before any cleanup, the raw AI readings already matched <b>{rawHits} of {NU}</b> held-out stories versus <b>{hits}</b> afterward. The pairings were already inside the AI; removing topic words cleared away surface islands so the breakdown hills stood out clearly."
+ },
+ "L6": {
+  "lead": "The 2D map exaggerates how sharp the hills look",
+  "body": "Drawing the map in 2D keeps {keepNb} of five nearest neighbors and stretches forty-nearest matching up to <b>{map40}</b> (versus <b>{erased40}</b> in all {K} true directions). A flat shadow using only the widest two directions ({varShare} of total spread) shows just {shadowHills} hills."
+ },
+ "L7": {
+  "lead": "Smooth corporate wording fools the fix rule ({ruleFooled} of the time)",
+  "body": "When we pitted two useless fixes against each other — one written in polished executive buzzwords, one in plain speech — the {ruleWeights}-number rule picked the polished fluff <b>{ruleFooled}</b> of the time. A cleaned-up {rule2Weights}-number rule drops that bias to <b>{rule2Fooled}</b> while still picking real fixes {rule2Right} of the time."
+ },
+ "L8": {
+  "lead": "Transplanting coordinates rarely flips the AI's final answer",
+  "body": "Copying one story's {K} internal numbers into another story mid-read changes the AI's top breakdown call only <b>{steerA}</b> of the time in {modelA} and <b>{steerB}</b> in {modelB} (compared with <b>{chance8}</b> by pure luck)."
+ },
+ "L9": {
+  "lead": "A third biology AI missed {extraFailed} of {extraTotal} extra patterns",
+  "body": "Reading {reports} real-world incident reports suggested {extraTotal} extra candidate failure patterns. On a third AI trained on human cell biology, only two showed up (<b>{seen}</b>), while {extraFailed} did not hold up (<b>{unseen}</b>)."
+ },
+ "L10": {
+  "lead": "{outside} of the shared signal lies outside our named patterns",
+  "body": "Inside the {K} shared directions, <b>{outside} of what varies</b> sits outside our {nMechs} named breakdown patterns — pointing to unnamed patterns we still don't have labels for."
+ },
+ "el.named": "Plain-English summary (project label)",
+ "el.measured": "Measured directly on the data",
+ "el.label": "Element {num} · {family}",
+ "el.across": "<b>Closest cross-topic twins:</b> {caseA} ({fieldA}) and {caseB} ({fieldB}), match score {sim}.",
+ "el.agree": "Agreement between two AIs",
+ "el.found": "Matched on unseen topics",
+ "case.unseen": "held out during map building",
+ "case.closest": "Three closest twins in other topics",
+ "case.sim": "{field} · match {sim}",
+ "case.same": "Same pattern",
+ "tip.position": "Map coordinates: {xy}",
+ "tag.allSame": "All {count}: {name}",
+ "aria.hill.mech": "{name} hill, peak {summit} stories. Open element card.",
+ "aria.hill.field": "{name} hill, peak {summit} stories. Spotlight this topic.",
+ "aria.map": "3D raised map of {N} breakdown stories: {view}. {sum} Keys: arrows turn or slide when overhead; + and − zoom; 0 resets; P top view; N next, B previous story.",
+ "footer": "Snapshot {release} (not re-run since). Follow-up tests on other AIs checked {laterN} extra candidate patterns ({laterHeld} held up, {laterPartly} partly, {laterRejected} did not); none changed this map."
+};

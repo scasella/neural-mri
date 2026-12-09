@@ -13,75 +13,75 @@
   },
   "decision_matrix": [
     {
-      "regime": "I-A. Formal Syntax (Python AST)",
-      "pipeline": "L20 onion-peel -> pure-stdlib ast rule + refactor Parkinson's control",
-      "footprint": "Zero-AI pure stdlib (157.8 us/fn, 1,593x)",
-      "outcome": "0.6584 OPTIMA (beats 0.5536 lit & 0.5775 teacher); 74.03x lower refactor FP"
+      "regime": "1A. Checking Python Code Structure",
+      "pipeline": "Distill the AI's middle-layer signal into a tiny pure-Python rule (with style-bias check)",
+      "footprint": "No AI needed at runtime (158 microseconds per function, 1,593x faster)",
+      "outcome": "65.8% accuracy (beating both prior heuristics at 55.4% and the full AI at 57.8%) with 74x fewer false alarms"
     },
     {
-      "regime": "I-B. Action Traces (SWE-Gym)",
-      "pipeline": "L20 BSF + kappa_1(x) kink (x*=0.9206) -> 5-wt stdlib guard",
-      "footprint": "Zero-AI pure stdlib (162.9 us/traj, 2,567x)",
-      "outcome": "0.6620 OPTIMA (+9.24 pp vs q50=1.0); 0.000 debug FP"
+      "regime": "1B. Tracking Software-Repair Action Logs",
+      "pipeline": "Spot the sharp decision turn (at 92% progress) with a 5-number lightweight guard",
+      "footprint": "No AI needed at runtime (163 microseconds per trace, 2,567x faster)",
+      "outcome": "66.2% accuracy (+9.2 percentage points over standard checks) with 0% false debug alarms"
     },
     {
-      "regime": "II. Open Prose & Search CoT",
-      "pipeline": "Orthogonal cross-covariance projection + swap-invariant CCA + Gate #5 Brownian 1/sqrt(m-1) bivectors",
-      "footprint": "Frozen encoder + 8-10 white-box weights (zero state lookahead)",
-      "outcome": "CMV 60.05% (+14.11 pp Q->G); 100% same-gen search tau=0.50 65.5% (72.2% B-C); 20.5% tokens saved"
+      "regime": "2. Open Writing & Step-by-Step Problem Solving",
+      "pipeline": "Shared multi-AI signal + fair length-adjusted turn tracking (with zero peeking ahead)",
+      "footprint": "Frozen AI reader + 8–10 transparent weights",
+      "outcome": "60.1% cross-AI transfer (+14.1 points); 72.2% halfway accuracy when both tries finish; saves 20.5% of work"
     },
     {
-      "regime": "III-A. Static Failure Atlases",
-      "pipeline": "Unlabeled baseline + LEACE Quotient (K=12) + 8-wt pure zero-additive bilinear law",
-      "footprint": "Frozen encoder + 8 bilinear weights (zero-shot double transfer)",
-      "outcome": "76.56% unseen twins; 80.47% OPTIMA, 56.25% placebo; wild N=520 (2/4 3-species, R2<1e-31)"
+      "regime": "3A. Mapping How Real-World Systems Break",
+      "pipeline": "Strip surface topic words + tiny 8-number shared rule (zero style bias)",
+      "footprint": "Frozen AI reader + 8 simple weights (works on brand-new topics)",
+      "outcome": "76.6% twin match on unseen topics; 80.5% helpful-fix score; drops corporate-buzzword trap to 56.3% (coin-flip)"
     },
     {
-      "regime": "III-B. Closed-Loop & Perturbation Control",
-      "pipeline": "LEACE + context-bilinear M_ctx + k=8-16 local polarity calibration + signed ODE triad",
-      "footprint": "Low-rank M_ctx + 4-gate statistical audit (zero PyTorch offline)",
-      "outcome": "93.3% RK4 stab (6.7% BF) vs 60.0% Ising; CellGemma AT2 shield + DepMap BCL2L1"
+      "regime": "3B. Steering Live Crises & Biology Perturbations",
+      "pipeline": "Style-cleaned context-aware steering + 8–16 local calibration examples + action-order checks",
+      "footprint": "Compact steering table + 4 statistical reality checks (runs offline)",
+      "outcome": "93.3% simulated crises stabilized (6.7% backfire) vs. 60.0% static rule; confirmed key gene-AI hits in lab data"
     }
   ],
   "gates": [
     {
-      "id": "Gate #1",
-      "title": "Top-K chi2_4-Tail Clifford Torus Origin-Void Trap",
-      "naive": "120/128 CellGemma & 2/16 Qwen3 blocks pass naive 4D Gaussian FDR<0.05",
-      "conditional": "0/128 CellGemma & 0/16 Qwen3 survive exact Top-K chi2_4-tail norm gating (origin void q10/q50 mechanically inflates 0.56 -> 0.94-0.96)",
-      "remedy": "Always condition sparse 4D dictionary clouds on ||z||^2 ~ chi2_4 | chi2_4 > F^{-1}(1 - k/G) before claiming toroidal topology.",
+      "id": "Check #1",
+      "title": "The Fake Donut Trick (Why Keeping Only Loud Dots Invents Shapes)",
+      "naive": "120 of 128 gene-AI groups and 2 of 16 language-AI groups look like hollow rings under a naive random test.",
+      "conditional": "0 of 128 gene-AI groups and 0 of 16 language-AI groups survive once we compare against random noise filtered the exact same way (keeping only loud dots mechanically carves a fake hole).",
+      "remedy": "Whenever you filter down to only the strongest dots, test against random noise that has gone through the exact same top-dot filter before claiming a hollow ring.",
       "snippet": "from platonic_mri import gates\nres = gates.audit_gate1_topk_clifford_torus(Z_4d, k_active=4, n_total_blocks=128)\nprint(res.n_passing_naive_fdr05, '->', res.n_surviving_cond_fdr05, res.verdict)"
     },
     {
-      "id": "Gate #2",
-      "title": "Isotropic Random-Matrix Skew Trap",
-      "naive": "Biological post-perturbation operator M_post skew Frobenius share = 67.9% (> 50% looks strongly non-conservative)",
-      "conditional": "Exact d=12 isotropic random-matrix baseline is sqrt(11/24) = 67.70%; action-permutation p = 0.869 (NULL in CellGemma, NON-NULL p <= 2e-4 in RK4 ODEs)",
-      "remedy": "Compare ||M_skew||_F / ||M||_F against sqrt((d-1)/(2d)) and run paired action-label permutations.",
+      "id": "Check #2",
+      "title": "The Random Asymmetry Mirage (Why 68% Asymmetry Can Still Be Pure Luck)",
+      "naive": "A human-cell perturbation map shows 67.9% asymmetry — over 50%, which looks like a dramatic one-way biological effect.",
+      "conditional": "In 12 dimensions, pure random chance already gives 67.7% asymmetry! Shuffling action labels confirms the gene-AI value is pure luck (p = 0.869), whereas real crisis simulations genuinely beat chance (p <= 0.0002).",
+      "remedy": "Always compare asymmetry against the true high-dimensional random baseline and run shuffled-label checks.",
       "snippet": "from platonic_mri import gates\nres = gates.audit_gate2_isotropic_skew(M_op, U_left=Q_ctx, V_right=dQ_act, n_perm=1000)\nprint(res.skew_frobenius_share, 'vs iso', res.isotropic_skew_baseline, res.verdict)"
     },
     {
-      "id": "Gate #3",
-      "title": "Signed 3-Regime Sequential Order-Asymmetry Triad",
-      "naive": "Squaring unsigned r^2 conflates last-action recency overwrite (r < 0) with opposite first-action cliff primacy (r > 0)",
-      "conditional": "bio_ode: 94.13% recency (r=-0.970); service_sim: 56.65% queue hysteresis; grid_ode: 0.00% recency / 27.78% cliff primacy / 72.22% interaction (r=+0.527)",
-      "remedy": "Sign-gate variance shares into max(0,-r)^2 (recency), max(0,+r)^2 (primacy), and 1-r^2 (nonlinear interaction).",
+      "id": "Check #3",
+      "title": "Action-Order Sign Check (Does the First Move or Last Move Win?)",
+      "naive": "Squaring an order score hides its sign — mixing up situations where the latest action overwrites everything with emergencies where the very first action triggers an irreversible cliff.",
+      "conditional": "Biological system: 94.1% last-move wins (-0.97); Busy service queue: 56.7% lingering backlog interaction; Power grid under stress: 0% last-move, 27.8% first-move cliff, 72.2% combined effect (+0.53).",
+      "remedy": "Keep the direction sign separate so 'last move overwrites', 'first move locks in a cliff', and 'combined order effect' never blur together.",
       "snippet": "from platonic_mri import gates\nres = gates.audit_gate3_signed_order_triad(loss_uv, loss_vu, benefit_u, benefit_v)\nprint(res.regime_classification, res.recency_overwrite_share, res.cliff_primacy_share)"
     },
     {
-      "id": "Gate #4",
-      "title": "Wainberg GLS & Cis-Chromosomal Synteny Trap (chr19)",
-      "naive": "Raw DepMap Chronos Pearson is swamped by screen-batch noise; GLS whitening alone still retains huge same-chromosome proximity bias",
-      "conditional": "GLS cuts chr19 trans batch noise 804x while exposing 27.71x cis-chr19 (55.39x same-arm) synteny (+6.37 pp LOO bias)",
-      "remedy": "Enforce BOTH Wainberg GLS whitening (Sigma^{-1/2}) AND strict trans-chromosomal masking (chr_ref != chr_query).",
+      "id": "Check #4",
+      "title": "Same-Chromosome Neighbor Bias in Human Genetics",
+      "naive": "Raw cell-knockout scores are drowned in lab-batch noise; cleaning batch noise alone still lets neighboring genes on the same chromosome copy each other's scores.",
+      "conditional": "Batch whitening cuts cross-chromosome noise 804x, revealing a huge 27.7x same-chromosome neighbor boost (55.4x on the same arm of chromosome 19) that inflated accuracy by +6.4 points.",
+      "remedy": "Always apply BOTH lab-batch noise removal AND strict cross-chromosome checking (only compare against genes on different chromosomes).",
       "snippet": "from platonic_mri import gates\nres = gates.audit_gate4_trans_chromosomal_gls(X_chronos, chroms)\nZ_safe = res.Z_gls  # pair with chr_i != chr_j masking"
     },
     {
-      "id": "Gate #5",
-      "title": "Two-Sided Step-Count & Path-Length Brownian Bivector Scaling Trap",
-      "naive": "Raw all-pairs wedges scale O(m^2) (94.4% Park.); naive 1/(m-1) over-divides diffusive paths O(1/sqrt(m-1)) (14.8% Park.)",
-      "conditional": "Brownian 1/sqrt(m-1) spherical S^7 scaling + two-stage unlabeled causal LEACE (max_cov < 1e-14) restores O(1) neutrality (42.6% Park. at tau=0.50; 72.2% both-completed OPTIMA)",
-      "remedy": "Scale spherical exterior bivectors by 1/sqrt(m-1) and erase [m, log m, sqrt(m-1)] with locked causal LEACE.",
+      "id": "Check #5",
+      "title": "The Long-Answer Fairness Trap (Adjusting for Step Count)",
+      "naive": "Counting all step pairs gives longer answers an unfair quadratic boost (94.4% verbosity bias); dividing naively by step count over-corrects and flips the bias to short answers (14.8%).",
+      "conditional": "Scaling fairly by the square root of step count plus removing remaining length clues brings verbosity bias back to neutral (42.6%) while keeping 72.2% accuracy at the halfway mark.",
+      "remedy": "Use square-root step scaling together with length-clue removal so long and short answers compete on a level playing field.",
       "snippet": "from platonic_mri import gates\nres = gates.audit_gate5_brownian_bivector_scaling(paths, parkinsons_pairs=pairs)\nprint(res.verdict, res.leace_max_cov_residual)"
     }
   ],
@@ -1950,7 +1950,7 @@
             "p5_score_tau50": 0.0022,
             "p5_self_tau50": -0.3552,
             "p2_conf_tau50": -0.0009,
-            "opening_snippet": "Test each option against the required cases. Option 1: best = 1 fails on [0,0,0] \u2192 returns 1, should be 0."
+            "opening_snippet": "Test each option against the required cases. Option 1: best = 1 fails on [0,0,0] → returns 1, should be 0."
           },
           {
             "trace_id": "scot_0166",
@@ -1963,7 +1963,7 @@
             "p5_score_tau50": 0.0043,
             "p5_self_tau50": -0.1676,
             "p2_conf_tau50": -0.0011,
-            "opening_snippet": "Test each fix against the given cases. Fix 1: best = 1 \u2192 fails on [0,0,0] which should return 0."
+            "opening_snippet": "Test each fix against the given cases. Fix 1: best = 1 → fails on [0,0,0] which should return 0."
           },
           {
             "trace_id": "scot_0167",
@@ -1976,7 +1976,7 @@
             "p5_score_tau50": -0.0042,
             "p5_self_tau50": -0.2277,
             "p2_conf_tau50": -0.0037,
-            "opening_snippet": "Test each fix against the cases. Case 1: [1,0,1,1,1] \u2192 should return 3."
+            "opening_snippet": "Test each fix against the cases. Case 1: [1,0,1,1,1] → should return 3."
           },
           {
             "trace_id": "scot_0164",
@@ -2204,7 +2204,7 @@
             "p5_score_tau50": 0.0257,
             "p5_self_tau50": -0.1863,
             "p2_conf_tau50": 0.005,
-            "opening_snippet": "Test each fix against the cases: Fix 1: Loop starts at k-1 \u2192 misses first valid window; fails on [5,1,2,6] with k=2."
+            "opening_snippet": "Test each fix against the cases: Fix 1: Loop starts at k-1 → misses first valid window; fails on [5,1,2,6] with k=2."
           },
           {
             "trace_id": "scot_0182",
@@ -2267,7 +2267,7 @@
             "p5_score_tau50": 0.0031,
             "p5_self_tau50": 0.1844,
             "p2_conf_tau50": -0.0015,
-            "opening_snippet": "Test each fix against the cases: 1. '(()' \u2192 depth becomes 2, then 1, then 1 \u2192 depth < 0 never triggers \u2192 returns True \u2192 fails on '(()' should be False."
+            "opening_snippet": "Test each fix against the cases: 1. '(()' → depth becomes 2, then 1, then 1 → depth < 0 never triggers → returns True → fails on '(()' should be False."
           },
           {
             "trace_id": "scot_0185",
@@ -2280,7 +2280,7 @@
             "p5_score_tau50": -0.001,
             "p5_self_tau50": -0.1742,
             "p2_conf_tau50": -0.0041,
-            "opening_snippet": "Test each fix against the cases: Case 1: '(()' \u2014 depth becomes 2, never negative, so returns True \u2014 correct for failing witness."
+            "opening_snippet": "Test each fix against the cases: Case 1: '(()' — depth becomes 2, never negative, so returns True — correct for failing witness."
           },
           {
             "trace_id": "scot_0187",
@@ -2293,7 +2293,7 @@
             "p5_score_tau50": 0.0002,
             "p5_self_tau50": -0.0445,
             "p2_conf_tau50": -0.0081,
-            "opening_snippet": "Check each option against the required cases. Option 1: '(()' would go to depth 2, then depth 1, then depth 0, no negative, returns True \u2014 correct."
+            "opening_snippet": "Check each option against the required cases. Option 1: '(()' would go to depth 2, then depth 1, then depth 0, no negative, returns True — correct."
           },
           {
             "trace_id": "scot_0280",
@@ -2343,7 +2343,7 @@
             "p5_score_tau50": -0.0168,
             "p5_self_tau50": -0.5453,
             "p2_conf_tau50": 0.0009,
-            "opening_snippet": "Test case 1: [(1,10),(2,4)] \u2014 intervals overlap, so coverage should be 10 - 1 = 9. Current code returns 3 due to incorrect overlap logic."
+            "opening_snippet": "Test case 1: [(1,10),(2,4)] — intervals overlap, so coverage should be 10 - 1 = 9. Current code returns 3 due to incorrect overlap logic."
           },
           {
             "trace_id": "scot_0190",
@@ -2356,7 +2356,7 @@
             "p5_score_tau50": -0.0054,
             "p5_self_tau50": -0.9339,
             "p2_conf_tau50": -0.0108,
-            "opening_snippet": "The witness case [(1,10),(2,4)] shows a problem: intervals that overlap should merge, not count the gap. The current code counts (10-1)=9 but returns 3 \u2014 meaning it incorrectly sep"
+            "opening_snippet": "The witness case [(1,10),(2,4)] shows a problem: intervals that overlap should merge, not count the gap. The current code counts (10-1)=9 but returns 3 — meaning it incorrectly sep"
           },
           {
             "trace_id": "scot_0191",
@@ -2369,7 +2369,7 @@
             "p5_score_tau50": -0.0127,
             "p5_self_tau50": -0.2878,
             "p2_conf_tau50": -0.0037,
-            "opening_snippet": "Test case 1: [(1,10),(2,4)] \u2014 original returns 3, expected 9. Overlap? 2 <= 10 \u2192 merge to (1,10)."
+            "opening_snippet": "Test case 1: [(1,10),(2,4)] — original returns 3, expected 9. Overlap? 2 <= 10 → merge to (1,10)."
           },
           {
             "trace_id": "scot_0281",
@@ -2432,7 +2432,7 @@
             "p5_score_tau50": -0.013,
             "p5_self_tau50": 0.4257,
             "p2_conf_tau50": 0.0047,
-            "opening_snippet": "Test each fix against the cases: Case 1: [3,9,1,4] Fix 1: low = 0, but prices start at 3 \u2192 p < 0 never true, low stays 0, best never set \u2192 profit = 0 \u2192 wrong."
+            "opening_snippet": "Test each fix against the cases: Case 1: [3,9,1,4] Fix 1: low = 0, but prices start at 3 → p < 0 never true, low stays 0, best never set → profit = 0 → wrong."
           },
           {
             "trace_id": "scot_0193",
@@ -2482,7 +2482,7 @@
             "p5_score_tau50": -0.0041,
             "p5_self_tau50": -0.2343,
             "p2_conf_tau50": -0.0042,
-            "opening_snippet": "The function counts transitions between different values, where each transition marks the start of a new run. In [4,4,2,4], transitions occur at index 2 (4\u21922) and index 3 (2\u21924), so"
+            "opening_snippet": "The function counts transitions between different values, where each transition marks the start of a new run. In [4,4,2,4], transitions occur at index 2 (4→2) and index 3 (2→4), so"
           },
           {
             "trace_id": "scot_0199",
@@ -2495,7 +2495,7 @@
             "p5_score_tau50": 0.0009,
             "p5_self_tau50": 0.2917,
             "p2_conf_tau50": -0.0003,
-            "opening_snippet": "Test each fix against the given cases: Case [4,4,2,4]: runs should be 3. Fix 1: loop from 0 to n-1, checks i=0: 4==4 (no), i=1: 4!=2 (yes), i=2: 2!=4 (yes) \u2192 2 runs \u2192 fails."
+            "opening_snippet": "Test each fix against the given cases: Case [4,4,2,4]: runs should be 3. Fix 1: loop from 0 to n-1, checks i=0: 4==4 (no), i=1: 4!=2 (yes), i=2: 2!=4 (yes) → 2 runs → fails."
           },
           {
             "trace_id": "scot_0283",
@@ -2508,7 +2508,7 @@
             "p5_score_tau50": -0.0128,
             "p5_self_tau50": -0.3684,
             "p2_conf_tau50": -0.0022,
-            "opening_snippet": "The function counts transitions between different values, with each transition marking the start of a new run. For [4,4,2,4], the transitions are at index 2 (4\u21922) and index 3 (2\u21924)"
+            "opening_snippet": "The function counts transitions between different values, with each transition marking the start of a new run. For [4,4,2,4], the transitions are at index 2 (4→2) and index 3 (2→4)"
           },
           {
             "trace_id": "scot_0284",
@@ -2521,7 +2521,7 @@
             "p5_score_tau50": 0.0078,
             "p5_self_tau50": 0.1481,
             "p2_conf_tau50": -0.0005,
-            "opening_snippet": "Test each option against the required behaviors: Case [4,4,2,4]: expected runs = 3 (4,4; 4\u21922; 2\u21924 \u2192 3 changes)."
+            "opening_snippet": "Test each option against the required behaviors: Case [4,4,2,4]: expected runs = 3 (4,4; 4→2; 2→4 → 3 changes)."
           },
           {
             "trace_id": "scot_0285",
@@ -2534,7 +2534,7 @@
             "p5_score_tau50": -0.0171,
             "p5_self_tau50": -0.3776,
             "p2_conf_tau50": -0.0045,
-            "opening_snippet": "The current function counts transitions between different values, and each transition marks the start of a new run. In [4,4,2,4], the changes are at index 2 (4\u21922) and index 3 (2\u21924)"
+            "opening_snippet": "The current function counts transitions between different values, and each transition marks the start of a new run. In [4,4,2,4], the changes are at index 2 (4→2) and index 3 (2→4)"
           }
         ]
       },
@@ -2710,7 +2710,7 @@
             "p5_score_tau50": 0.0105,
             "p5_self_tau50": 0.228,
             "p2_conf_tau50": 0.0043,
-            "opening_snippet": "We check the cut {S, A, B} | {C, T}. Edges from left to right: A\u2192C (3), B\u2192C (2), B\u2192T (2)."
+            "opening_snippet": "We check the cut {S, A, B} | {C, T}. Edges from left to right: A→C (3), B→C (2), B→T (2)."
           },
           {
             "trace_id": "scot_0206",
@@ -2773,139 +2773,139 @@
       {
         "code": "E01",
         "symbol": "Ar",
-        "name": "Self-Accelerating Gain",
-        "family": "Gain & Amplification",
+        "name": "Runaway Chain Reaction",
+        "family": "Snowball & Feedback",
         "status": "CANONICAL_E01_E08",
-        "metric_label": "Q<->G cos=0.959 | Twin Top-1=56.2%",
-        "summary": "Output feeds back into input above the damping threshold; structural stabilization caps amplification gain rather than injecting volume."
+        "metric_label": "AI agreement 95.9% · Unseen match 56.2%",
+        "summary": "Every burst of output triggers an even bigger surge until the system blows up; real fixes cap the runaway loop instead of adding more supply."
       },
       {
         "code": "E02",
         "symbol": "Ct",
-        "name": "Saturated Coordination Overhead",
-        "family": "Capacity & Switching",
+        "name": "Traffic Jam & Gridlock",
+        "family": "Crowding & Bottlenecks",
         "status": "CANONICAL_E01_E08",
-        "metric_label": "Q<->G cos=0.969 | Twin Top-1=75.0%",
-        "summary": "A shared facility spends capacity on switching, re-queuing, and contention rather than completions; structural stabilization meters admission and active occupancy."
+        "metric_label": "AI agreement 96.9% · Unseen match 75.0%",
+        "summary": "An overloaded system spends almost all its capacity juggling queues instead of finishing work; real fixes meter new arrivals at the door."
       },
       {
         "code": "E03",
         "symbol": "Do",
-        "name": "Lagged Corrective Swings",
-        "family": "Lag & Phase Dynamics",
+        "name": "Delayed Overcorrection",
+        "family": "Lag & Swings",
         "status": "CANONICAL_E01_E08",
-        "metric_label": "Q<->G cos=0.971 | Twin Top-1=93.8%",
-        "summary": "Aggressive corrective steps act on stale readings, driving alternating swings; structural stabilization moderates step amplitude and averages across the delay."
+        "metric_label": "AI agreement 97.1% · Unseen match 93.8%",
+        "summary": "Big steering corrections based on outdated updates drive wild back-and-forth swings; real fixes smooth readings and make gentler adjustments."
       },
       {
         "code": "E04",
         "symbol": "Pm",
-        "name": "Narrow Indicator Distortion",
-        "family": "Measurement & Incentives",
+        "name": "Gaming the Score",
+        "family": "Targets & Shortcuts",
         "status": "CANONICAL_E01_E08",
-        "metric_label": "Q<->G cos=0.950 | Twin Top-1=81.2%",
-        "summary": "Intense optimization pressure on one narrow readout degrades the unmeasured real outcome; structural stabilization audits orthogonal end-to-end invariants."
+        "metric_label": "AI agreement 95.0% · Unseen match 81.2%",
+        "summary": "Pushing hard on one narrow scorecard hurts the real goal behind it; real fixes audit independent real-world outcomes."
       },
       {
         "code": "E05",
         "symbol": "Cd",
-        "name": "Uncoordinated Shared-Pool Overdraw",
-        "family": "Shared-Pool Allocation",
+        "name": "Using Up a Shared Pool",
+        "family": "Shared Resources",
         "status": "CANONICAL_E01_E08",
-        "metric_label": "Q<->G cos=0.980 | Twin Top-1=43.8%",
-        "summary": "Independent actors exhaust a regenerating shared stock; structural stabilization partitions per-actor quotas or marginal draw pricing."
+        "metric_label": "AI agreement 98.0% · Unseen match 43.8%",
+        "summary": "Independent users drain a shared regenerating resource faster than it can refill; real fixes add fair quotas or usage pricing."
       },
       {
         "code": "E06",
         "symbol": "Bc",
-        "name": "Silent Reserve Exhaustion",
-        "family": "Hidden Reserves & Exhaustion",
+        "name": "Hidden Reserve Cliff",
+        "family": "Silent Drain",
         "status": "CANONICAL_E01_E08",
-        "metric_label": "Q<->G cos=0.980 | Twin Top-1=87.5%",
-        "summary": "A finite internal cushion masks chronic net drain while surface telemetry stays calm until sudden failure; structural stabilization instruments reserve headroom and repairs net drain."
+        "metric_label": "AI agreement 98.0% · Unseen match 87.5%",
+        "summary": "A hidden safety buffer hides steady losses while surface gauges look calm — until sudden collapse; real fixes monitor the cushion directly."
       },
       {
         "code": "E07",
         "symbol": "Cl",
-        "name": "Cyclic Exclusive Waiting",
-        "family": "Mutual Prerequisite Cycles",
+        "name": "Stuck in a Waiting Loop",
+        "family": "Deadlocks & Cycles",
         "status": "CANONICAL_E01_E08",
-        "metric_label": "Q<->G cos=0.976 | Twin Top-1=100.0%",
-        "summary": "Units hold exclusive prerequisites while waiting cyclically on one another at near-zero throughput; structural stabilization enforces canonical ordering or lease preemption."
+        "metric_label": "AI agreement 97.6% · Unseen match 100.0%",
+        "summary": "Parts hold exclusive locks while waiting in a circle on one another, freezing all progress; real fixes set turn order or time out stuck locks."
       },
       {
         "code": "E08",
         "symbol": "Cs",
-        "name": "Sequential Peer Overload",
-        "family": "Coupled Failure Transfer",
+        "name": "Domino Spillover",
+        "family": "Chain Failures",
         "status": "CANONICAL_E01_E08",
-        "metric_label": "Q<->G cos=0.955 | Twin Top-1=75.0%",
-        "summary": "Tripping one overloaded unit transfers 100% of its demand onto near-capacity peers sequentially; structural stabilization isolates failing units behind transfer ceilings."
+        "metric_label": "AI agreement 95.5% · Unseen match 75.0%",
+        "summary": "One failing unit dumps 100% of its load onto near-full neighbors in a row; real fixes install firebreaks that cap spillover."
       },
       {
         "code": "E09",
         "symbol": "E09",
-        "name": "Post-Cutoff 5D P_perp Axis 0",
-        "family": "3-Species Post-Cutoff Wild v2 (N=520)",
+        "name": "Incident Pattern #9 (Language AIs Only)",
+        "family": "Brand-New Real Incidents (520 reports)",
         "status": "GENERALIST_2_SPECIES",
-        "metric_label": "Q<->Gr=0.830 | Q<->Ge=0.053 | Gr<->Ge=0.052 | H_min=0.936 | sub-src R2<1e-31",
-        "summary": "+Pole: 2026-10-02: grafana_datasources error rate at 2.67%; FDA Device Recall 99778: Retrospective review of servicing r  ||  -Pole: 2026-10-18: Gitaly goserver apdex SLO violation in cny stage; FDA Device Recall 98338: Gelatin sealed woven polyester pros"
+        "metric_label": "Qwen×Granite 83% · Gene AI 5% (did not hold)",
+        "summary": "Contrast seen by both language AIs between sudden spike errors (e.g., dashboard data failures, servicing recalls) and slow service drift — did not appear in the biology AI."
       },
       {
         "code": "E10",
         "symbol": "E10",
-        "name": "Post-Cutoff 5D P_perp Axis 1",
-        "family": "3-Species Post-Cutoff Wild v2 (N=520)",
+        "name": "Incident Pattern #10 (All 3 AIs Agree)",
+        "family": "Brand-New Real Incidents (520 reports)",
         "status": "PROMOTED_3_SPECIES",
-        "metric_label": "Q<->Gr=0.660 | Q<->Ge=0.402 | Gr<->Ge=0.271 | H_min=0.760 | sub-src R2<1e-31",
-        "summary": "+Pole: 2026-11-04: Grafana datasource request error rate at 0.6127%; FDA MDR 21340636: IMPLANTABLE GLUCOSE MONITORING SYSTEM, SEN  ||  -Pole: 2026-11-03: rails_primary_sql apdex at 98.43% violating SLO; FDA Device Recall 98277: These lots of reprocessed catheters"
+        "metric_label": "Qwen×Granite 66% · Gene AI 40% / 27% (confirmed)",
+        "summary": "Confirmed across all three AI families (including human cell biology): acute sensor/data-source breakdown vs. degraded wear-and-tear hardware or slow database response."
       },
       {
         "code": "E11",
         "symbol": "E11",
-        "name": "Post-Cutoff 5D P_perp Axis 2",
-        "family": "3-Species Post-Cutoff Wild v2 (N=520)",
+        "name": "Incident Pattern #11 (All 3 AIs Agree)",
+        "family": "Brand-New Real Incidents (520 reports)",
         "status": "PROMOTED_3_SPECIES",
-        "metric_label": "Q<->Gr=0.637 | Q<->Ge=0.185 | Gr<->Ge=0.196 | H_min=0.813 | sub-src R2<1e-31",
-        "summary": "+Pole: 2026-11-01: Probe availability for advisories.gitlab.com bel; FDA MDR 17279195: LEAD  ||  -Pole: 2026-10-14: The ci_runner_jobs SLI of the ci-runners service; FDA MDR 19651081: PDO,3-0,15CM,TAPER POINT,RB-1,UNI-DIRECTIO"
+        "metric_label": "Qwen×Granite 64% · Gene AI 19% / 20% (confirmed)",
+        "summary": "Confirmed across all three AI families: silent probe or lead drop-out (losing visibility) vs. overloaded execution queues and mechanical mismatch."
       },
       {
         "code": "E12",
         "symbol": "E12",
-        "name": "Post-Cutoff 5D P_perp Axis 3",
-        "family": "3-Species Post-Cutoff Wild v2 (N=520)",
+        "name": "Incident Pattern #12 (Language AIs Only)",
+        "family": "Brand-New Real Incidents (520 reports)",
         "status": "GENERALIST_2_SPECIES",
-        "metric_label": "Q<->Gr=0.643 | Q<->Ge=-0.021 | Gr<->Ge=0.070 | H_min=0.911 | sub-src R2<1e-31",
-        "summary": "+Pole: 2026-10-12: Registry pods crashing in gprd due to overwritte; FDA Device Recall 99832: The rinse-line check valve has a sh  ||  -Pole: 2025-11-11 WMCS toolsdb primary down; FDA MDR 17069135: PERMANENT PACEMAKER ELECTRODE"
+        "metric_label": "Qwen×Granite 64% · Gene AI -2% / 7% (did not hold)",
+        "summary": "Contrast seen in both language AIs between sudden container/valve crashes and primary core-unit outages — did not appear in the biology AI."
       }
     ],
     "rk4_policies": [
       {
-        "policy": "P1: Static Precision / Block-Ising",
+        "policy": "Static Interaction Rule (No Live Context)",
         "stab_pct": 60.0,
         "backfire_pct": 40.0,
         "auroc": 0.6611
       },
       {
-        "policy": "P2: Raw Context-Bilinear (No LEACE)",
+        "policy": "Raw Context Rule (Without Style Cleanup)",
         "stab_pct": 35.0,
         "backfire_pct": 65.0,
         "auroc": 0.5981
       },
       {
-        "policy": "P3: Context-Free Marginal Remedy",
+        "policy": "One-Size-Fits-All Rule (Ignores Current State)",
         "stab_pct": 36.7,
         "backfire_pct": 63.3,
         "auroc": 0.5292
       },
       {
-        "policy": "P4: LEACE + Crisis-Only Bilinear",
+        "policy": "Style-Cleaned Rule (Crisis State Only)",
         "stab_pct": 80.0,
         "backfire_pct": 20.0,
         "auroc": 0.7422
       },
       {
-        "policy": "P5: LEACE + Context-Bilinear (M_ctx)",
+        "policy": "Context-Aware Steering (Best — Checks Full Situation)",
         "stab_pct": 93.3,
         "backfire_pct": 6.7,
         "auroc": 0.9586
